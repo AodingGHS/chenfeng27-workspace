@@ -124,7 +124,7 @@ def audit(board, plan, hardware, checkout):
     baseline_adt = dt.generate(hardware, board)
     plain_baseline = chosen(baseline_adt)
     if (plain_baseline["dram-base"] != struct.pack("<Q", 0x8C0000000)
-            or plain_baseline["dram-size"] != struct.pack("<Q", 0x20000000)):
+            or plain_baseline["dram-size"] != struct.pack("<Q", 0x200000000)):
         raise ValueError("baseline ADT dram range disagrees with the declared memory node")
     if any(name in plain_baseline for name in names):
         raise ValueError("baseline ADT carries unexpected darwinboot fields")
@@ -162,7 +162,7 @@ def audit(board, plan, hardware, checkout):
                   memory_nodes=[n.name for n in dt.read_fdt(hardware.read_bytes()).children
                                 if n.strings("device_type")==["memory"] and n.enabled()],
                   baseline_error=baseline_error, baseline_adt_generated=baseline_error is None,
-                  baseline_dram_base=hex(0x8C0000000), baseline_dram_size=hex(0x20000000),
+                  baseline_dram_base=hex(0x8C0000000), baseline_dram_size=hex(0x200000000),
                   synthetic_single_range=True, synthetic_multi_range_rejected=True,
                   continuous_control=check_contiguous(dt,hardware,board,names,measure()),
                   mr3_control=check_contiguous(dt,hardware,board,names,measure_mr3()),
