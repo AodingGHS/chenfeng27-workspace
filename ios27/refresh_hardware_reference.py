@@ -70,11 +70,13 @@ def main(destination=DEST, repo=None):
         "added: /soc/ufsphy_mem@1d80000",  # wait: node names below are the real ones
     }
     # The exact expectations are spelled out after seeing the printout; assert conservatively:
-    # every changed key must live under the ufs nodes, and no node may have been removed.
-    ufs_paths = ("ufshc@1d84000", "phy@1d80000", "iommu@15000000", "apps_smmu", "ufsphy")
+    # every changed key must live under the ufs nodes or the new memory node, and no node may be
+    # removed.
+    allowed = ("ufshc@1d84000", "phy@1d80000", "iommu@15000000", "apps_smmu", "ufsphy",
+               "memory@8c0000000")
     for kind, key, detail in changes:
         assert kind != "removed", f"unexpected removal: {key}"
-        assert any(u in key for u in ufs_paths), f"change outside the UFS nodes: {key} {detail}"
+        assert any(u in key for u in allowed), f"change outside the known nodes: {key} {detail}"
     assert changes, "nothing changed; the reference does not need refreshing"
 
     (destination / "hardware.dtb").write_bytes(blob)

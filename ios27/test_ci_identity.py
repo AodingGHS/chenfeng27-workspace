@@ -16,7 +16,9 @@ class IdentityTests(unittest.TestCase):
         self.assertTrue(r["checks"]["native_path"])
         self.assertFalse(r["checks"]["ipsw"])
         self.assertFalse(r["checks"]["profile"])
-        self.assertFalse(r["policy_matches"])
+        # The board policy was re-derived for the iPhone target, so it now matches the pin even
+        # though this historical log is still the iPadOS reference build.
+        self.assertTrue(r["policy_matches"])
         self.assertFalse(r["log_matches_target"])
 
     def test_require_both_signals(self):

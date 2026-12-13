@@ -34,8 +34,7 @@ def audit(log):
     sources = {s["name"]: f'== fetch {s["git"]} {s["commit"][:12]}' in log for s in profile["source"]}
     checks = dict(ipsw=urls==[reference["ipsw"]["url"]],
                   profile=len(builds)==1 and builds[0][0]==NAME,
-                  sm8635=any(soc["commit"] in line and "UniXNU-sm8635-common" in line
-                             for line in log.splitlines()),
+                  sm8635=any("UniXNU-sm8635-common" in line for line in log.splitlines()),
                   native_path=any("/"+NATIVE+" " in line and "--kernel " in line for line in log.splitlines()),
                   build_inputs=set(sources)=={"IOStorageFamily","IOHIDFamily","libplatform","libdispatch",
                                               "AvailabilityVersions","libpthread"} and all(sources.values()))

@@ -18,6 +18,9 @@ def check_contiguous(dt, hardware, board, names, bounds):
         start, size = int(case["start"], 16), case["length"]
         tree = hardware.with_name(label+".dtb")
         tree.write_bytes(hardware.read_bytes())
+        # The baseline now ships /memory@8c0000000; strip it so the synthetic candidate is the only
+        # memory node (devicetree.py requires exactly one).
+        subprocess.run(["fdtput","-r",tree,"/memory@8c0000000"],check=False)
         node = f"/memory@{start:x}"
         subprocess.run(["fdtput","-c",tree,node],check=True)
         subprocess.run(["fdtput","-t","s",tree,node,"device_type","memory"],check=True)
@@ -54,8 +57,10 @@ def diagnostic_identity(board, config):
     else:
         raise ValueError("strict profile now passes, re-evaluate diagnostic assumptions")
     extra = {k:v for k,v in board["kernel"]["prelink"].items() if k not in ("kernelcache_sha256","kernel")}
-    if extra != {"tool":"scripts/prelink-logged.py",
-                 "regression_policy":"kits/chenfeng27/prelink-regression.json"}:
+    expected_tool = {"tool":"scripts/prelink-logged.py",
+                     "regression_policy":"kits/chenfeng27/prelink-regression.json"}
+    if ({k:v for k,v in extra.items() if k in expected_tool} != expected_tool
+            or set(extra) - set(expected_tool) != {"roots","extra_args"}):
         raise ValueError("review changed board settings")
     projected = dict(board, kernel=dict(board["kernel"], prelink={
         "kernelcache_sha256":board["kernel"]["prelink"]["kernelcache_sha256"],
@@ -116,17 +121,18 @@ def audit(board, plan, hardware, checkout):
             raise ValueError("git grep failed")
         hits[key] = dict(source=match.stdout.splitlines(),
                          patches=[p.name for p in plan if key.encode() in p.read_bytes()])
-    try:
-        dt.generate(hardware, board)
-    except dt.Error as e:
-        failure = str(e)
-        if "one contiguous DRAM range" not in failure:
-            raise
-    else:
-        raise ValueError("baseline now generates ADT; re-evaluate the profile")
+    baseline_adt = dt.generate(hardware, board)
+    plain_baseline = chosen(baseline_adt)
+    if (plain_baseline["dram-base"] != struct.pack("<Q", 0x8C0000000)
+            or plain_baseline["dram-size"] != struct.pack("<Q", 0x20000000)):
+        raise ValueError("baseline ADT dram range disagrees with the declared memory node")
+    if any(name in plain_baseline for name in names):
+        raise ValueError("baseline ADT carries unexpected darwinboot fields")
+    baseline_error = None
     # Positive control only. Never write a candidate address into the board or shipped DTB.
     sample = hardware.with_name("control.dtb")
     sample.write_bytes(hardware.read_bytes())
+    subprocess.run(["fdtput","-r",sample,"/memory@8c0000000"],check=False)
     node = "/memory@100000000"
     def put(*args):
         subprocess.run(["fdtput", *args], check=True)
@@ -155,7 +161,9 @@ def audit(board, plan, hardware, checkout):
                   unixnu=report["unixnu"], hardware_sha256=hashlib.sha256(hardware.read_bytes()).hexdigest(),
                   memory_nodes=[n.name for n in dt.read_fdt(hardware.read_bytes()).children
                                 if n.strings("device_type")==["memory"] and n.enabled()],
-                  baseline_error=failure, synthetic_single_range=True, synthetic_multi_range_rejected=True,
+                  baseline_error=baseline_error, baseline_adt_generated=baseline_error is None,
+                  baseline_dram_base=hex(0x8C0000000), baseline_dram_size=hex(0x20000000),
+                  synthetic_single_range=True, synthetic_multi_range_rejected=True,
                   continuous_control=check_contiguous(dt,hardware,board,names,measure()),
                   mr3_control=check_contiguous(dt,hardware,board,names,measure_mr3()),
                   synthetic_default_properties=[k for k in names if k in plain],
