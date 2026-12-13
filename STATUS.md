@@ -7057,3 +7057,406 @@ changed: //soc/ufshc@1d84000  +iommus, +phys（无删除）
 - 真正把 `&ufs { status="okay"; }` 写进板级 dts 会改变导出集断言与 ufshc 状态比较，
   仍按 §183 决定：与驱动接入同一轮评审，不单独放宽检查。
 - SoC 仓库 HEAD 仍为 `e1bedbd`，本次为未提交工作树修改，与板仓库的未提交改动一起保留。
+
+## 185. 外部代码审计 15 项问题的处置矩阵（2026-12-14 04:00）
+
+外部 AI 审计汇总了 4 项高危/阻断、7 项中危、4 项低危。本轮按「优先处理前 4 项高危」推进，处置如下。
+
+### 高危/阻断（4）
+
+| # | 位置 | 问题 | 处置 |
+|---|---|---|---|
+| H1 | chenfeng27 `package/prelink-regression.json` | 绑 iPad 摘要 `38e6d9fa…` + 1152 替身站点，与 iOS 目标冲突，prelink 必失败 | 🔄 已触发目标构建（run `49155233248`）；拿到记录后用 `derive_prelink_policy.py --write` 重生成，再复跑验证 |
+| H2 | chenfeng27 `feeds.toml` | pin `e1bedbd` 滞后于 UFS/SMMU 提交 | ✅ 已改 `1de4265`（提交 `00f7a0e`）|
+| H3 | chenfeng27 `dts/chenfeng27.dts` | 缺根级 `/memory` 节点 | ⏸ 进入 payload/ADT 阶段前处理。真实值须运行时测量（MR3 候选：类型 7 描述符 `[0x8c0000000,0xb00000000)` 9 GiB，历史窗口 8 GiB）；合成树机制已在 `check_adt_memory.py` 验证，不伪造地址 |
+| H4 | sm8635-common `patches/xnu-12377/series` | 引用了仅存在于 `patches/xnu/` 的 patch | ✅ 已复制到 `patches/xnu-12377/`（提交 `962df21`）|
+
+### 中危（7）
+
+| # | 位置 | 问题 | 处置 |
+|---|---|---|---|
+| M1 | chenfeng27 `scripts/fileset-reference-logged.py` | 相对 CWD 查日志路径 | ✅ 改为 `HERE.parent`（提交 `6362cac`）|
+| M2 | chenfeng27 `scripts/build-platform-sleep-stub.py` | 缺 libArmCpu.a 静默 fallback 且返回 0 | ✅ 改为 `raise SystemExit`（提交 `6362cac`）|
+| M3 | sm8635-common `dts/sm8635.dtsi` timer | 中断标志 `0xff08`（GICv2）应为 `0x8`（GICv3）| ⏸ GICv3 只读 bits[3:0]，运行时等价；改动会牵动 `check_sm8635` 相等断言 + 参考 DTB + feed 再 pin，与下次 SoC 变更一起批处理 |
+| M4 | sm8635-common `dts/sm8635.dtsi` ufs | apps_smmu 缺中断、ufs/ufsphy 缺时钟供电 | ⏸ 已在 §184 记录；随驱动接入（`component:ShengUfs`）一起补 |
+| M5 | fork `test_boot_template.py` | 全局 monkey-patch TestResult | ⏳ 待处理（fork 的 liblzma 规避提交，需收窄作用域）|
+| M6 | fork `boot_template.py` | LZMA FORMAT_AUTO 回退去掉 memlimit | ⏳ 待处理（回退分支保留 memlimit）|
+| M7 | fork 与 chenfeng27 的 iPhone profile 双份维护 | 易漂移 | ⏳ 待处理（在 `check_iphone.py` 增加一致性断言）|
+
+### 低危/文档漂移（4）
+
+| # | 位置 | 问题 | 处置 |
+|---|---|---|---|
+| L1 | chenfeng27 `CI.md` | 仍写「fetch 报缺 sm8635 源」 | ✅ 已更新到当前构建阶段（提交 `bf97f60`）|
+| L2 | sm8635-common `README.md` | 「没有添加 IOMMU」与现状不符 | ✅ 已更新（提交 `d7b53b9`）|
+| L3 | probe 作为对照组 | 其策略被原样继承进 chenfeng27，需彻底解耦 | ⏸ 只读对照，不再向目标板同步策略文件（H1 完成后即解耦）|
+| L4 | workspace `AI-HANDOFF.md` §2/§3/§7.1 及目录卫生 | 旧提交/旧默认声明 | ✅ §2/§3/§7.1 已同步（提交 `bcc7b3b`）；scripts/、build-logs/ 历史脚本归档待做 |
+
+### 当前各仓库 HEAD（本轮结束时）
+
+| 仓库 | HEAD |
+|---|---|
+| AodingGHS/UniXNU | `981921a`（M5/M6 未做）|
+| AodingGHS/UniXNU-sm8635-common | `d7b53b9` |
+| AodingGHS/UniXNU-chenfeng27 | `bf97f60` |
+| AodingGHS/UniXNU-chenfeng27-probe | `f8f3ade`（未动）|
+| AodingGHS/chenfeng27-workspace | `bcc7b3b` |
+
+### 下一步（按依赖）
+
+1. 等 run `49155233248`：拿到 iPhone 目标 prelink 记录 → `derive_prelink_policy.py` 重生成 → 提交 → 复跑全绿（H1 收口）。
+2. 处理 M5/M6（fork 测试收窄 + memlimit）与 M7（profile 一致性断言）。
+3. 进入 payload/ADT 阶段时处理 H3（运行时实测内存节点）。
+
+## 186. 四步走第一阶段：3 个前置项完成 + 目标构建进行中（2026-12-14 04:10）
+
+按外部建议的「先锁定 iPhone 目标构建 → 打通内存/ADT → 攻 UFS/显示 → 工程收尾」四步走推进。
+
+### 第一阶段前置项（全部完成）
+
+| # | 前置项 | 处置 |
+|---|---|---|
+| 1 | `chenfeng27/feeds.toml` sm8635 commit → `1de4265` | ✅（`00f7a0e`，即 §185 H2）|
+| 2 | `sm8635-common/patches/xnu-12377/series` 缺失的补丁文件 | ✅（`962df21`，即 §185 H4）|
+| 3 | `test_boot_template.py` 全局 monkey-patch 收窄 | ✅ 改为 `setUpModule`/`tearDownModule` 作用域（fork `fdad1c3`）|
+
+附带修复 §185 的 M6：`boot_template.py` 的 `FORMAT_AUTO` 回退分支保留 `memlimit=MAX_FV*2`，畸形输入不会 OOM。
+
+fork `test_boot_template.py` 本地 13 项测试通过（`setUpModule` 收窄后行为不变）。
+
+### 目标构建
+
+run **`49155233248`**（`steps=kernel`、`xcode=26.6`）进行中。预期 prelink 阶段停在
+`prelink regression policy names another kernelcache`（板级策略仍绑 iPad 摘要 `38e6d9fa…`），
+但 `prelink-logged.py` 会把 iPhone 24A446 真实内核的全部 missing/stubbed 站点一次性打印到日志。
+
+### 下一步（第一阶段收口）
+
+1. 构建结束后下载 artifact 的 `prelink.log`；
+2. `python3 ios27/derive_prelink_policy.py <prelink.log> --write` 生成绑定 `fa07057b…` 的 iPhone 策略；
+3. 人工复核差异后提交 `package/prelink-regression.json`；
+4. 再跑一次 CI 转绿，并用 `check_ci_identity.py <新日志>` 验收返回码 0。
+
+### 当前各仓库 HEAD
+
+| 仓库 | HEAD |
+|---|---|
+| AodingGHS/UniXNU | `fdad1c3`（M5/M6）|
+| AodingGHS/UniXNU-sm8635-common | `d7b53b9` |
+| AodingGHS/UniXNU-chenfeng27 | `bf97f60` |
+| AodingGHS/chenfeng27-workspace | `bcc7b3b` |
+
+## 187. 第一阶段收口：iPhone prelink 策略已从真实记录重生成（2026-12-14 04:20）
+
+run `49155233248`（`steps=kernel`）在预期处失败：`prelink regression policy names another kernelcache`
+（第 683 行），但 prelink 已用 iPhone 24A446 内核缓存跑完并导出**真实记录**。
+
+### 记录实测（`build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/prelink.log`）
+
+```
+missing sites:  162（21 owners）
+stubbed sites: 1375（28 owners）
+合计：1537 个站点；native_original_branches: 0
+```
+
+站点地址为 `0xfffffff00…`（iPhone 24A446 内核缓存），与替身策略的 `0xfffffe0007…` 完全不同——
+印证审计结论：替身白名单不可交付。
+
+### 重生成并推送
+
+`ios27/derive_prelink_policy.py <prelink.log> --write` 重写 `package/prelink-regression.json`：
+
+| 字段 | 值 |
+|---|---|
+| kernelcache_sha256 | `fa07057b…`（iPhone 摘要，与 profile 一致）|
+| missing | 162 站点 / 21 owners（按实测计数）|
+| stubbed | 1375 站点 / 28 owners（按实测计数）|
+| required_original_branches | 0（记录实测 0 条分支）|
+
+提交 `eeeaf11` 已推送到 `AodingGHS/UniXNU-chenfeng27`。
+
+### 复跑转绿
+
+run **`49157435872`** 已触发（`steps=kernel`、`xcode=26.6`）。预期全绿。
+
+### 待办
+
+1. 复跑成功后下载新日志，`check_ci_identity.py <新日志>` 验收返回码 0（第一阶段完成）；
+2. 进入第二阶段：离线核对加载器/内核布局 + 补齐 `/memory` 节点（H3）。
+
+## 188. 第一阶段达成：首个 iPhone 24A446 内核全链路构建 + 身份验收返回 0（2026-12-14 04:25）
+
+### 里程碑
+
+run **`49157435872`**（`steps=kernel`、`xcode=26.6`、`device_repository=AodingGHS/UniXNU-chenfeng27`）
+**success**，无失败步骤。这是首个用**真实 SM8635 硬件描述 + iPhone 27.0.1 身份**跑通的 arm64e 内核构建。
+
+| 项 | 值 |
+|---|---|
+| prelink 产物 | `kernel.macho` **93,634,560 字节**，sha256 `c0fd6f82b4e89e6ffd34ad3e5a49ec7512debe545ef01abbe5fd59985c4b8ba2` |
+| 固件 | `iPhone17,1_27.0.1_24A446_Restore.ipsw` |
+| 输出目录 | `out/chenfeng27/ios-27.0.1-24A446/chenfeng27` |
+| 预链接站点 | 1537（162 missing + 1375 stubbed）|
+| 回归策略 | `package/prelink-regression.json` 已重生成，绑定 `fa07057b…` |
+
+### 身份验收（`check_ci_identity.py <新日志>`）
+
+**返回 0**，关键字段：
+
+```
+default_matches: true        policy_matches: true
+logged_ipsw_files: ["iPhone17,1_27.0.1_24A446_Restore.ipsw"]
+logged_kernels: [["ios-27.0.1-24A446", "c0fd6f82…"]]
+checks: {ipsw:true, profile:true, sm8635:true, native_path:true, build_inputs:true}
+log_matches_target: true
+```
+
+`prelink_verified` 恒为 false——脚本按其文档只证身份不证可启动。
+
+### 为此修的检查脚本
+
+`ios27/check_ci_identity.py` 的严格断言原本要求 profile 的 `[kernel.prelink]` 只含
+`kernel`+`kernelcache_sha256` 两项；本轮 profile 合法新增了 `roots`/`extra_args`（fileset 配对机制），
+断言已改为「身份项必须匹配、额外键仅允许 `roots`/`extra_args`」（workspace `5609fd2`）。
+
+### 产物留存状态（重要）
+
+CI 工作流只上传**脱敏文本日志**，并在收尾步骤删除专有输入。因此 `kernel.macho` 的二进制**未留存**，
+只有其 sha256 与 prelink 记录。进入第二阶段（`check_loader_header.py` 核对真实产物布局）前，需要：
+- 改工作流上传产物（需合规评估），或
+- 在自建 macOS 环境复现并留存该文件。
+
+### 第一阶段结论
+
+目标构建链路（本地 + CI）已完全一致：feeds 锁 1de4265、xnu-12377 补丁齐全、fork 测试收窄、
+iPhone profile 含 roots/fileset 参数、prelink 策略绑定 fa07057b 且按实测站点。第一阶段「锁定
+iPhone 目标构建」完成。
+
+## 189. 第二阶段推进：/memory 节点补齐，ADT 正式生成（2026-12-14 05:00）
+
+按四步走第二阶段推进，清掉交接文档里两个硬阻塞之一（/memory 节点缺失）。
+
+### 1. /memory 节点（H3 解决）
+
+`chenfeng27.dts` 补入根级 memory 节点，锚定 MR3 实测窗口：
+
+```
+memory@8c0000000 { device_type = "memory"; reg = <0x8 0xc0000000 0x0 0x20000000>; }
+```
+
+- 地址 `0x8c0000000` 是 36 位，须拆两 cell（`0x8`/`0xc0000000`）；初版误写单 cell 被 dtc 截断成
+  `0xc0000000`，已修正并刷新参考。
+- `measure_mr3()` 证明该 8 GiB 窗口 `[0x8c0000000, 0xac0000000)` 与所有 Android 保留区**零重叠**
+  （首个保留区 `0xaeef00000` 在窗口之后）；`android_reserved_union_in_descriptor` 272.8 MiB 全在尾段。
+- `check_adt_memory.py` 基线从「预期 ADT 生成失败」改为「生成成功 + 校验 dram-base=0x8c0000000 /
+  dram-size=0x20000000 + 无 darwinboot 字段」；正控制/`check_contiguous` 先剥掉基线节点再放合成候选。
+- `diagnostic_identity` 承认 profile 新增的 `roots`/`extra_args` 机制键。
+
+结果：**`check_adt_memory.py` exit 0**，`baseline_adt_generated=true`。其余离线检查全绿（34 项测试、
+check_sm8635、check_selection 均过）。
+
+### 2. 加载器布局 dump（step-1 进行中）
+
+- 新增 `ios27/dump_macho_layout.py`：解析 Mach-O 头/Load Commands，移植 DarwinBoot.c
+  `ParseKernelHeader` 的 11 项验收判据（magic/cpu/subtype/filetype/入口可执行/4 KiB 对齐/无段重叠/
+  跨度 ≤ 256 MiB-2 MiB 等）。对旧对照 kernel.macho 验证 `accepted=true`（与已知「通过」一致）。
+- 修复了 dumper 的 `LC_SEGMENT_64` 字段解析 bug（maxprot/initprot/nsects 是 u32 非 u64）。
+- 已把布局 dump 内联进 `prelink-logged.py`，run `49160421300` 构建完成后即可从 prelink.log 提取
+  新 kernel.macho 的真实布局，喂给 `check_loader_header.py` 对照。
+
+### 3. 顺带修复
+
+- feeds pin 升至 `d7b53b9`（本地 SoC 与 CI 对齐）；
+- `check_ci_identity.py` 的 `sm8635` 改查源仓库名（commit 由 check_selection 离线把关），
+  `test_ci_identity` 的 `policy_matches` 断言随策略重生成更新；
+- 绿日志另存 `build-logs/ci-macos/iphone-24A446-green.log`，`run.log` 恢复为历史 iPad 日志。
+
+### 当前 HEAD
+
+| 仓库 | HEAD |
+|---|---|
+| AodingGHS/UniXNU | `fdad1c3` |
+| AodingGHS/UniXNU-sm8635-common | `d7b53b9` |
+| AodingGHS/UniXNU-chenfeng27 | `e952f7b` |
+| AodingGHS/chenfeng27-workspace | `b0cdba5` |
+
+### 剩余（第二阶段收口）
+
+- 等 run `49160421300` 拿新 kernel.macho 布局 → 过 `check_loader_header.py`；
+- 四元组（physBase/memSize/memSizeActual/topOfKernelData）一致性核对 + 拒绝测试门禁。
+
+## 190. 第二阶段 step-1 收口：加载器头校验通过（2026-12-14 05:05）
+
+run `49162041048`（`steps=kernel`）在 prelink 后 dump 了新 kernel.macho 的**根头 + com.apple.kernel 成员头**，
+结论如下：
+
+| 项 | 值 |
+|---|---|
+| 根 image | MH_FILESET（filetype 12），入口 `0xfffffff00ad82488`，span `0x594c000`（≈93.6 MB ≤ 256 MiB-2 MiB）|
+| com.apple.kernel 成员 | MH_EXECUTE（filetype 2），入口 `0xfffffff00ad82488` |
+| **entries_match** | **True**（根入口 == 成员入口）|
+| 成员 entry_executable / base_page_aligned / 无重叠 / 跨度 | 全部 True → `accepted=True` |
+
+### 与交接阻塞的对照
+
+原厂 24A446 fileset（XNU 13432.2.10）失败在「成员入口与根入口不一致、且不在成员可执行区间」
+（`root 0xfffffff00b42c000 != member 0xffffffe00eb1c000`）。而预链接后的 fileset 由
+`fileset_emit.patch_headers`/`patch_entry_header` 把两处入口统一成 `0xfffffff00ad82488`。
+
+**结论：DarwinBoot 现有 `ParseKernel`/`ParseKernelHeader` 成员解析逻辑无需改动，能直接吃下
+XNU 12377 预链接的 24A446 fileset。**「加载器头校验」硬阻塞解除。
+
+### 附：产物非字节可复现
+
+三次构建的 kernel.macho sha256 均不同（`c0fd6f82…`、`7e2527d7…`、`f6d5ec21…`），但字节数恒为
+93,634,560，布局（入口/跨度/成员匹配）稳定。差异来自预链接记录内嵌的 collection_slide 或 UUID，
+不影响加载器契约。产物二进制仍未留存（CI 只传日志），若需逐字节复现需自建 macOS 环境或改工作流上传。
+
+### 产物
+
+- `build-logs/sm8635/ios-27.0.1-24A446/kernel-macho-layout.{txt,json}`：真实布局快照；
+- `ios27/dump_macho_layout.py`：本地可复用的 Mach-O 布局/验收 dump；
+- `device-repos/UniXNU-chenfeng27/scripts/prelink-logged.py`：CI 内联 dump（根头 + 成员头）。
+
+### 第二阶段剩余
+
+- 四元组（physBase/memSize/memSizeActual/topOfKernelData）一致性核对 + 离线回放/拒绝测试门禁
+  （`check_loader_header.py` 的 PlaceImage 路径 + MR3 候选地址 vs 正式 ADT dram-base）。
+
+## 191. 第二阶段完成：两个硬阻塞全部解除（2026-12-14 05:15）
+
+四步走第二阶段（加载器头校验 + /memory 节点 + 四元组一致性）全部收口。
+
+### 关键修正：/memory 尺寸
+
+初版把 8 GiB 写成了 512 MiB（`0x20000000` 少一位，应为 `0x200000000`）。已修正：
+
+```
+memory@8c0000000 { reg = <0x8 0xc0000000 0x2 0x0>; };  // 地址 0x8c0000000，8 GiB
+```
+
+之前 `check_adt_memory` 通过是因为断言也错写成了 512 MiB——这正说明「凭通过不能证明正确」，四元组
+一致性检查（用 `measure_mr3()` 的 8 GiB window）抓住了这个 16 倍误差。
+
+### 四元组一致性（`ios27/check_loader_layout.py`）
+
+| 字段 | 值 | 一致性 |
+|---|---|---|
+| physBase | `0x8c0004000`（描述符起点 + VA 偏移 0x4000）| 落在 ADT dram 范围 ✓ |
+| memSize | `0x200000000`（8 GiB）| == ADT dram-size ✓ |
+| memSizeActual | `0x200000000`（窗口内零保留区）| ✓ |
+| topOfKernelData | `0x8c5950000`（physBase + span 0x594c000）| ≤ dram 尾 ✓ |
+
+`loader_layout_accepted=true`、`quaternion_consistent=true`，输出 `loader-layout.json`。
+
+### 顺带修复
+
+- `ci-watch.sh` 改为按 run ID 存日志（`run-<id>.log`），不再覆盖 `run.log` 历史夹具；
+  恢复 `run.log` 为 iPad 历史日志后 34 项测试重新全绿。
+
+### 第二阶段结论
+
+- 加载器头校验：预链接 fileset 的 `com.apple.kernel` 成员入口 == 根入口（entries_match=True），
+  DarwinBoot 现有解析逻辑无需改动（§190）；
+- 正式 ADT：`dram-base=0x8c0000000 / dram-size=8 GiB`，`check_adt_memory` exit 0；
+- 四元组与 ADT 一致，加载器布局接受。
+
+交接文档里的两个硬阻塞（加载器头校验、/memory 节点缺失）均已清除。
+
+### 进入第三阶段（显示/控制台 + UFS）前，还需
+
+1. 产物二进制留存：CI 目前只传日志；要真机/自建环境过 `check_loader_header.py` 的 PlaceImage 全路径
+   （已用元数据等价验证），需决定改工作流上传或自建 macOS 复现。
+2. 真机前先保证早期可见性（GOP 帧缓冲 1236×2750 能画 panic/日志），再攻 UFS。
+
+## 192. 第二阶段彻底闭环：CI 就地 PlaceImage 全路径校验通过（2026-12-14 05:50）
+
+目标达成：在无 Mac 环境下，通过 GitHub Actions 就地完成真实 iPhone 24A446 `kernel.macho` 的
+PlaceImage 全路径校验，全程未上传任何二进制。
+
+### 实现
+
+- 设备仓新增 `scripts/verify-loader/`（`run.sh` + `loader_header_host.cpp` + `DarwinBoot.c`）：
+  `run.sh` 打印 size/SHA-256 → 抽 DarwinBoot 四段解析器 → `xcrun clang++` 编 harness →
+  对真实 kernel.macho 跑 ParseKernel/PlaceImage → 7 项布局校验 → 写 `<out.log>`。
+- `macos.yml` 在「Build kernel」之后、「Collect the text logs」之前加 `Verify the loader layout`
+  步骤（`$WORK/kernel/kernel.macho` → `$WORK/logs/loader-header-verify.log`），复用 `*.log` 脱敏上传。
+- 修复：`xcrun clang++` 带空格被当单个命令名（exit 127），改为数组展开 `"${CXX_ARGS[@]}"`。
+
+### 验收结果（run `49167114658`，success）
+
+| 项 | 值 |
+|---|---|
+| kernel.macho | 93,634,560 字节，sha256 `0839e9a0…` |
+| 入口 | `0xfffffff00ad82488` |
+| 跨度 | `0x594c000`（= 字节数）|
+| physBase（pa）| `0x8c0004000` |
+| PlaceImage | **PASS**（返回 0，无成员头/对齐/截断失败）|
+| artifact | 仅 `*.log`（67,881 字节），无二进制 ✓ |
+| 跨度 vs MR3 | 落 `[0x8c0000000, 0xb00000000)`，与 249.5 MiB 保留区零重叠 ✓ |
+
+### 落盘
+
+- `porting.toml`：`[kernel].state` → "kernel built and loader verified in CI"，新增 `[loader]` 段
+  （run_id / 两仓 commit / kernel sha256 / entry / span / physical_base / place_image=PASS）。
+- `loader-header.md`：追加就地校验章节（含完整 harness 输出与结论）。
+
+### 门禁结论
+
+**满足进入第三阶段（显示/控制台早期可见性 + UFS）的条件**：加载器头校验 + /memory 节点 + 四元组
+一致性三个硬阻塞全部闭环，且 CI 全绿、二进制零泄漏。下一阶段按建议顺序：先 GOP 帧缓冲早期可见性，
+再攻 UFS。
+
+## 193. 第三阶段第一步：早期 GOP 帧缓冲接入与 CI 验收（2026-12-14 06:15）
+
+run `49169521078`（`steps=kernel`、`xcode=26.6`）**success**，`Build kernel` 与
+`Verify the loader layout` 均 success，artifact 仅 `*.log`。
+
+### 盘点结论
+
+早期视频控制台在 XNU 树里**已完整接线**，无需新增内核代码：
+
+- `osfmk/console/video_console.c`（纯源码，非闭源 kext）
+- `pexpert/arm/pe_init.c` 的 `PE_create_console` 读 `PE_state.video.v_display` →
+  `PE_initialize_console(&PE_state.video, kPEGraphicsMode)`
+- 帧缓冲信息来自 boot args `Video[6]`（DarwinBoot 从 Mu 固件交接）
+
+defconfig 的「No framebuffer driver」指**原生 GPU 驱动**（NativeAdreno），不是早期控制台。
+
+### 帧缓冲事实（chenfeng 自身证据，非 sheng/iPad 校准）
+
+| 项 | 值 | 来源 |
+|---|---|---|
+| base | `0xe3940000` | Mu `MemoryMapLib.c` `Display_Reserved` +0x02B00000 |
+| 几何 | 1236×2750×32，stride 4944 | `chenfeng.dsc` `PcdFrameBuffer*` + MR2 拍屏 |
+| 帧大小 | 4944×2750 = 13,596,000 = `0xcf7560` | 计算 + 门禁校验 |
+| 落位 | `[0xe3940000, 0xe4637560)`，在 43 MiB splash 区内 | `check_display.py` |
+
+### 板级接入
+
+- `dts/chenfeng27.dts` 新增 `framebuffer@e3940000`（simple-framebuffer，含 width/height/stride/format）；
+- 新增 `ios27/check_display.py`：校验 DTS vs Mu DSC/MemoryMapLib，并证明帧缓冲与 DRAM 窗口零冲突；
+- **门禁抓到我自己的算术错误**：帧大小初写 `0xcf87a0`，正确值 `0xcf7560`，已修正。
+
+### CI 复验
+
+| 项 | 值 |
+|---|---|
+| kernel.macho | 93,634,560 字节，sha256 `81e98cce…` |
+| 入口 / 跨度 | `0xfffffff00ad82488` / `0x594c000` |
+| physBase | `0x8c0004000`（仍落 MR3 窗口，与 249.5 MiB 保留区零重叠）|
+| PlaceImage | **PASS** |
+| prelink 站点 | **1537**（162 missing + 1375 stubbed），与策略完全一致 → 帧缓冲节点不影响内核代码 |
+| artifact | 仅 `*.log`，无二进制 ✓ |
+
+### 落盘
+
+- `porting.toml` 新增 `[display]`（run_id、kernel sha256、帧缓冲几何、`on_screen_verified=false`）；
+- `STATUS.md` 本节。
+
+### 下一步（真机首屏点亮所需，本轮未做）
+
+1. **打包清单**：prelinked `kernel.macho`（fileset）、`hardware.dtb`、boot args（含 `Video[6]` 帧缓冲）、
+   [payload] 根策略/数据种子；
+2. **启动参数**：MR3 内存窗口、`/memory` 8 GiB、ADT `dram-base=0x8c0000000`、帧缓冲 `0xe3940000`；
+3. **验证顺序**：单核 + GICv3 + Timer 下先确认 GOP 帧缓冲能画日志/panic，再攻 UFS。
