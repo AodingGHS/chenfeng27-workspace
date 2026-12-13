@@ -1,0 +1,19 @@
+# Minimal first-screen configuration (single core, video console, no UFS/UART).
+# The video console (osfmk/console/video_console.c + PE_create_console) renders to the Mu GOP
+# framebuffer handed over in boot args Video[6]; no serial port is assumed.
+version = 1
+
+[boot]
+timeout = 30
+default = "first-screen"
+
+[ui]
+title = "CHENFENG"
+logo = true
+layout = "auto"
+
+[[entry]]
+id = "first-screen"
+title = "Boot kernel.macho (cpu0, video console, panic screen)"
+type = "kernel"
+kernel_args = "-v debug=0x14e cpus=1"
