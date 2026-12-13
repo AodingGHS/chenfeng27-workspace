@@ -24,15 +24,17 @@ for i in $(seq 1 180); do
   if [ "$status" = "completed" ]; then
     echo "run finished: $conclusion"
     echo "=== download log ==="
-    "$GH" run view "$RUN_ID" -R "$R" --log > "$OUT/run.log" 2>"$OUT/log.err"
-    echo "log bytes: $(wc -c < "$OUT/run.log")"
+    # Save per-run; run.log is the historical default fixture the offline checks compare against.
+    RUNLOG="$OUT/run-$RUN_ID.log"
+    "$GH" run view "$RUN_ID" -R "$R" --log > "$RUNLOG" 2>"$OUT/log.err"
+    echo "log bytes: $(wc -c < "$RUNLOG")"
     echo
     echo "=== failed steps ==="
     "$GH" run view "$RUN_ID" -R "$R" --json jobs \
       --jq '.jobs[] | .name as $j | .steps[] | select(.conclusion=="failure") | "\($j): \(.name)"' 2>&1 | head -10
     echo
     echo "=== first error lines ==="
-    grep -n -m 20 -E "error:|fatal error:|Error:|FAILED|unixnu: " "$OUT/run.log" 2>/dev/null | head -25
+    grep -n -m 20 -E "error:|fatal error:|Error:|FAILED|unixnu: " "$RUNLOG" 2>/dev/null | head -25
     break
   fi
   sleep 60
