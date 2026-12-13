@@ -21,6 +21,15 @@
 - 若启用 `ramdisk_compression = "uefi-chunks"`（TianoCompress）只会更小；CI/本地若无
   TianoCompress，用 `none` 也在容量内。
 
+## 2.5 上机前预飞检查（2026-12-14 07:20 确认）
+
+1. **槽位**：先 `fastboot getvar current-slot`，返回值 a 就刷 `vendor_boot_a`，b 就刷 `vendor_boot_b`；
+   上次实测（2026-12-13 handoff）为 `a`。回退时刷回**同一槽位**。
+2. **回退镜像在位**：`C:\cf\restore\vendor_boot-stock.img` 已核验存在且结构正确
+   （96 MiB、`VNDRBOOT`、原厂 DTB `d00dfeed`、`AVBf` footer、sha256 `0bf4a80a…`）；
+   `C:\cf\restore\misc-fixed.img`（A/B 元数据，sha256 `ff2d688b…`）同样在位。
+3. **UEFI 镜像**：`out/Mu-chenfeng-firstboot.img`（1,155,072 字节，sha256 `8660508a…`，无诊断暂存）。
+
 ## 3. 打包命令（拿到真实 kernel.macho 后）
 
 ```sh
@@ -59,11 +68,13 @@ fastboot reboot
 
 ```sh
 adb reboot bootloader
-fastboot flash vendor_boot_a out/vendor_boot-stock.img   # 原厂 96 MiB 镜像
+fastboot flash vendor_boot_a C:\cf\restore\vendor_boot-stock.img   # 原厂 96 MiB 镜像
 fastboot reboot
 ```
 
-`vendor_boot_a-stock.img` 必须来自本机同版本 ROM（`OS3.0.310.0.WNJCNXM`），不要用其它机型/版本。
+回退镜像实测位置：`C:\cf\restore\vendor_boot-stock.img`（100,663,296 字节，sha256 `0bf4a80a…`，
+`VNDRBOOT` + 原厂 DTB `d00dfeed` + `AVBf` 完好）。完整恢复用
+`powershell -File C:\cf\restore\restore-android.ps1`（vendor_boot_a/b + misc + userdata）。
 
 ## 6. 首屏可见性判据
 

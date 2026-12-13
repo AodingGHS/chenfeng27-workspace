@@ -7627,3 +7627,36 @@ cd 'E:\新建文件夹 (2)'
   拍照留存（panic 拍清 pc/far）；
 - 卡在菜单前 / 找不到菜单项 → 选错 UEFI 或 vendor_boot 刷错槽位；
 - 跳内核后纯黑屏 → 先刷回原厂 `vendor_boot-stock.img` 恢复安卓，再查 DarwinBoot 传参/video_console。
+
+## 197. 上机前预飞确认：槽位规则 + 回退镜像在位（2026-12-14 07:20）
+
+用户要求上机前只核对两点，均已确认。
+
+### 1. 槽位一致（需在设备上执行）
+
+- 步骤：`fastboot getvar current-slot` → 若 `a` 刷 `vendor_boot_a`，若 `b` 刷 `vendor_boot_b`；
+  回退时刷回**同一槽位**；
+- 上次设备实测（`build-logs/chenfeng-handoff/fastboot-20261213-083826.log`）：`current-slot: a`；
+- 本轮**不执行**（不操作手机），由用户现场按返回值决定。
+
+### 2. 回退镜像在位（已核验）
+
+之前 README/STATUS 引用的 `out/vendor_boot-stock.img` **并不存在**——真实位置是
+`C:\cf\restore\vendor_boot-stock.img`（既有 `restore-android.ps1` 使用的 kit 目录），已核验：
+
+| 项 | 值 |
+|---|---|
+| 路径 | `C:\cf\restore\vendor_boot-stock.img` |
+| 大小 | 100,663,296 字节（96 MiB）|
+| 魔数 | `VNDRBOOT`，header v4/page 4096 |
+| 原厂 DTB | `d00dfeed` @ 37,789,696 |
+| AVB footer | `AVBf` |
+| SHA-256 | `0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab` |
+| A/B 元数据 | `C:\cf\restore\misc-fixed.img`（4,194,304 字节，sha256 `ff2d688b…`）|
+| 完整恢复 | `powershell -NoProfile -ExecutionPolicy Bypass -File C:\cf\restore\restore-android.ps1`（刷 vendor_boot_a/b + misc + userdata）|
+
+文档已修正：`build-logs/firstboot/README-firstboot.md` 的回退命令改为上述真实路径。
+
+### 结论
+
+两点均已就绪，可以上机；等待用户单独授权。
