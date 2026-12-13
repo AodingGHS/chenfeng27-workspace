@@ -25,7 +25,7 @@
 | 安卓采样时状态 | OS3.0.310.0.WNJCNXM，A 槽，有 Root。当前连接和活动槽未重新确认 |
 | 苹果固件身份 | iPhone 16 Pro，产品标识 `iPhone17,1`，设备类 `d93ap`，CPID `0x8140`，BDID `0x0c` |
 | 目标配置 | `ios-27.0.1-24A446`，arm64e，固件版本取自 `[ipsw].version` |
-| 当前板级默认 | `ipados-27.0.1-24A446` |
+| 当前板级默认 | `ios-27.0.1-24A446`（已切到 iPhone 目标；iPad 参考组仍可用 `--os ipados-27.0.1-24A446` 保留） |
 | 原厂 iPhone 缓存解析 | Darwin 27.0.0，XNU 13432.2.10 |
 | 暂用源码 | Darwin 25.5.0，XNU 12377.121.6，提交 `ac9718fb1af618d5ce8678d0dc6e8a58f252216f` |
 | 工具链字段 | `[os].ios_version = "27.0"`，与固件完整版本分开记录。SDK 和 ABI 仍待验证 |
@@ -53,6 +53,9 @@ Windows 根目录为 `E:\新建文件夹 (2)`，WSL 对应 `/mnt/e/新建文件�
 | AodingGHS/UniXNU-chenfeng27 | [板仓库](device-repos/UniXNU-chenfeng27/) | `f94c168` | 目标板配置、DTS、脚本、策略 |
 | AodingGHS/UniXNU-chenfeng27-probe | `device-repos/UniXNU-chenfeng27-probe` | `f8f3ade` | 旧 SM8550 对照 |
 | Mu 固件源码 | WSL 的 `~/mu-silicium` | `f00902f` 为静态分析基线 | EFI 内存表和诊断固件 |
+
+> 上表「交接基线」是交接时刻的快照。四个仓库的 HEAD 此后已前进（fork 加入 iPhone profile、
+> 板仓库切换默认 profile、SoC 仓库补齐 UFS/SMMU 描述）；最新 HEAD 见 [STATUS.md](STATUS.md) 末尾各节。
 
 **本地差异要单独保留。** 交接时板仓库 HEAD 为 `f94c168`，README.md 与 iPhone profile.toml 有未提交修改。根目录的 `ios27/`、`scripts/`、`build-logs/` 和本文也要单独保留。切换机器前先核对差异和所需原始输入，避免只克隆远端 main。不要覆盖工作树已有修改。
 
@@ -133,7 +136,7 @@ FULL LIST 只说明相交条目完整，另外 126 条没有展示边界。旧�
 
 ### 7.1 构建子系统选错配置
 
-[board.toml](device-repos/UniXNU-chenfeng27/board.toml) 的 os_profile 仍为 iPadOS。WSL fork 的 profiles/os 尚未提供本地这份 iPhone 配置。[check_iphone.py](ios27/check_iphone.py) 在临时目录挂载配置，CI 不会继承临时目录。检查 fork 的 `.github/workflows/macos.yml` 和 `scripts/unixnu/kernel.py`，关注 defconfig 的实际选择、预链接输入路径和策略摘要检查。
+[board.toml](device-repos/UniXNU-chenfeng27/board.toml) 的 os_profile 已切到 `ios-27.0.1-24A446`，且 iPhone profile 已同步进 fork（`profiles/os/ios-27.0.1-24A446/`），CI 能直接选中 iPhone 身份。当前剩余阻塞在预链接回归策略：板级 `package/prelink-regression.json` 仍绑定 iPadOS 摘要 `38e6d9fa…`，与 iPhone 摘要 `fa07057b…` 不符，须用目标构建的 prelink 记录重生成（见 [derive_prelink_policy.py](ios27/derive_prelink_policy.py)）。
 
 [scripts/gh-dispatch2.sh](scripts/gh-dispatch2.sh) 指向 SM8550 probe。[scripts/gh-dispatch-device.sh](scripts/gh-dispatch-device.sh) 虽可选择仓库，但不能单靠传入目标仓库名切换 OS。不要把历史触发命令当作 iPhone 构建命令。当前 Linux clang 对所需四参数 `__ptrauth` 支持不足，历史 arm64e 构建使用 macOS Apple clang。
 
