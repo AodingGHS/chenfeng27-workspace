@@ -1,0 +1,711 @@
+Restored 0 omitted public headers from Apple; blob hashes verified
+       GENERATE bsd/sys/sysproto.h from bsd.syscalls.master
+             CC mac_base.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+     LDFILELIST security
+             CC bsd_stubs.o
+             CC nfs_syscalls.o
+             CC systrace.o
+             CC systrace_args.o
+             CC randomdev.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/dev/dtrace/systrace.c:1008:15: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+ 1008 |         int sysnum = SYSTRACE_SYSNUM(parg);
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/dev/dtrace/systrace.c:349:42: note: expanded from macro 'SYSTRACE_SYSNUM'
+  349 | #define SYSTRACE_SYSNUM(x)              ((int)(x) & ((1 << SYSTRACE_SHIFT) - 1))
+      |                                          ^~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/dev/dtrace/systrace.c:1010:12: warning: variable 'uargs' set but not used [-Wunused-but-set-variable]
+ 1010 |         uint64_t *uargs = NULL;
+      |                   ^
+             CC vfs_attrlist.o
+             CC vfs_syscalls.o
+2 warnings generated.
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC necp.o
+             CC necp_client.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:4167:20: warning: variable 'sp' set but not used [-Wunused-but-set-variable]
+ 4167 |         struct vfsstatfs *sp;
+      |                           ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:4215:6: warning: variable 'count' set but not used [-Wunused-but-set-variable]
+ 4215 |         int count, maxcount;
+      |             ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:6114:7: warning: variable 'len' set but not used [-Wunused-but-set-variable]
+ 6114 |                 int len, link_name_len;
+      |                     ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:6445:7: warning: variable 'len_path' set but not used [-Wunused-but-set-variable]
+ 6445 |         int  len_path = 0;
+      |              ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:9636:6: warning: variable 'from_len' set but not used [-Wunused-but-set-variable]
+ 9636 |         int from_len = 0, to_len = 0;
+      |             ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:9636:20: warning: variable 'to_len' set but not used [-Wunused-but-set-variable]
+ 9636 |         int from_len = 0, to_len = 0;
+      |                           ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:2938:7: warning: variable 'has_real_application_condition' set but not used [-Wunused-but-set-variable]
+ 2938 |         bool has_real_application_condition = FALSE;
+      |              ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:10488:6: warning: variable 'batched' set but not used [-Wunused-but-set-variable]
+ 10488 |         int batched;
+       |             ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:10681:12: warning: variable 'len_path' set but not used [-Wunused-but-set-variable]
+ 10681 |         int       len_path = 0;
+       |                   ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:4081:7: warning: variable 'ip_output_layer_tunnel_condition_from_non_id' set but not used [-Wunused-but-set-variable]
+ 4081 |         bool ip_output_layer_tunnel_condition_from_non_id = FALSE;
+      |              ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:12317:38: warning: variable 'bucket' set but not used [-Wunused-but-set-variable]
+ 12317 |         struct nspace_resolver_requesthead *bucket;
+       |                                             ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vfs/vfs_syscalls.c:13517:16: warning: variable 'mp' set but not used [-Wunused-but-set-variable]
+ 13517 |         struct mount *mp = NULL;
+       |                       ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:7606:9: warning: variable 'copied_string_length' set but not used [-Wunused-but-set-variable]
+ 7606 |         size_t copied_string_length = 0;
+      |                ^
+             CC network_agent.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11468:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11468 |         NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11468:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11468 |         NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11468:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11468 |         NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11468:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11468 |         NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11506:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11506 |                                 NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11506:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11506 |                                 NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11506:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11506 |                                 NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11506:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11506 |                                 NECP_DATA_TRACE_LOG_IP4(debug, "IP4", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:767:382: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP4'
+  767 |                 caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip->ip_len, ntohs(ip->ip_len)); \
+      |                                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11641:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11641 |         NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11641:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11641 |         NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11641:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11641 |         NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11641:2: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11641 |         NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "START");
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11679:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11679 |                                 NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11679:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11679 |                                 NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1162:77: note: expanded from macro 'NECPDATATRACELOG'
+ 1162 |         os_log_error(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__); \
+      |                                                                                    ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:322:56: note: expanded from macro 'os_log_error'
+  322 |     os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11679:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11679 |                                 NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:380:38: note: expanded from macro 'os_log_with_type'
+  380 |         _os_log_verify_format_str(format, ##__VA_ARGS__);                                   \
+      |                                             ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:11679:5: warning: cast to smaller integer type 'unsigned int' from 'struct mbuf *' [-Wpointer-to-int-cast]
+ 11679 |                                 NECP_DATA_TRACE_LOG_IP6(debug, "IP6", "RESULT - DROP <NO MATCH>");
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.c:775:373: note: expanded from macro 'NECP_DATA_TRACE_LOG_IP6'
+  775 | caller, log_msg, local_addr.sin.sin_family, protocol, ntohs(local_addr.sin.sin_port), ntohs(local_addr.sin6.sin6_port), ntohs(remote_addr.sin.sin_port), ntohs(remote_addr.sin6.sin6_port), necp_get_address_string(&local_addr, laddr_str), necp_get_address_string(&remote_addr, raddr_str), necp_drop_all_order, bound_interface_index, socket_policy_id, socket_skip_policy_id, (unsigned int)packet, ip6->ip6_plen, ntohs(ip6->ip6_plen), packet ? packet->m_pkthdr.len : 0); \
+      |                                                                                                                                                                                                                                                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/necp.h:1164:71: note: expanded from macro 'NECPDATATRACELOG'
+ 1164 |         os_log(necp_data_trace_log_handle, "%s: " format "\n", __FUNCTION__, __VA_ARGS__);       \
+      |                                                                              ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:233:58: note: expanded from macro 'os_log'
+  233 |     os_log_with_type(log, OS_LOG_TYPE_DEFAULT, format, ##__VA_ARGS__)
+      |                                                          ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/os/log.h:382:60: note: expanded from macro 'os_log_with_type'
+  382 |         _os_log_internal(&__dso_handle, log, type, _os_log_fmt, ##__VA_ARGS__);             \
+      |                                                                   ^~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/net/network_agent.c:2556:9: warning: variable 'response_size' set but not used [-Wunused-but-set-variable]
+ 2556 |         size_t response_size = 0;
+      |                ^
+             CC in_tclass.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC audit_session.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC audit_syscalls.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC pthread_shims.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+10 warnings generated.
+             CC pthread_workqueue.o
+             CC init_sysent.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kdebug.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_acct.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_aio.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_authorization.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_credential.o
+             CC kern_crossarch.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_debug.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_descrip.o
+             CC kern_guarded.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_debug.c:118:57: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+  118 | static syscall_rejection_mask_t syscall_rejection_masks[syscall_rejection_mask_count];
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_debug.c:371:12: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+  371 |         char name[max_name_len];
+      |                   ^~~~~~~~~~~~
+2 warnings generated.
+             CC kern_event.o
+             CC kern_exec.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_descrip.c:5030:12: warning: cast to smaller integer type 'uint32_t' (aka 'unsigned int') from 'caddr_t' (aka 'char *') [-Wpointer-to-int-cast]
+ 5030 |                         param = (uint32_t) param_ptr;
+      |                                 ^~~~~~~~~~~~~~~~~~~~
+             CC kern_exit.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:1932:27: warning: variable 'uthread' set but not used [-Wunused-but-set-variable]
+ 1932 |         struct uthread          *uthread;
+      |                                  ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:4345:19: warning: variable 'uthread' set but not used [-Wunused-but-set-variable]
+ 4345 |         struct uthread  *uthread = 0;   /* compiler complains if not set to 0*/
+      |                          ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:6038:19: warning: variable 'uthread' set but not used [-Wunused-but-set-variable]
+ 6038 |         struct uthread  *uthread = NULL;
+      |                          ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:7017:19: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 7017 |         uint64_t entropy[limit];
+      |                          ^~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:7367:25: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 7367 |                 char hardened_runtime[HR_STRING_SIZE];
+      |                                       ^~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:9521:27: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 9521 | cdhash_to_string(char str[CS_CDHASH_STRING_SIZE], uint8_t const * const cdhash)
+      |                           ^~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:9827:24: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 9827 |                                 char cdhash_string[CS_CDHASH_STRING_SIZE];
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exec.c:9870:23: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 9870 |                         char cdhash_string[CS_CDHASH_STRING_SIZE];
+      |                                            ^~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_exit.c:1647:18: warning: variable 'ut' set but not used [-Wunused-but-set-variable]
+ 1647 |         struct uthread *ut;
+      |                         ^
+19 warnings generated.
+1 warning generated.
+             CC kern_fork.o
+             CC kern_mman.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC kern_proc.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_fork.c:677:9: warning: variable 'child_task' set but not used [-Wunused-but-set-variable]
+  677 |         task_t child_task;
+      |                ^
+8 warnings generated.
+             CC kern_prot.o
+1 warning generated.
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_resource.o
+             CC kern_shutdown.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_resource.c:3517:11: warning: variable 'interval_max_footprint' set but not used [-Wunused-but-set-variable]
+ 3517 |         uint64_t interval_max_footprint;
+      |                  ^
+             CC kern_sig.o
+             CC kern_sysctl.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_newsysctl.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC kern_memorystatus.o
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_sig.c:2014:28: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2014 |                         char truncated_procname[proc_name_length];
+      |                                                 ^~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_sysctl.c:2651:36: warning: cast to smaller integer type 'perfcontrol_callout_stat_t' (aka 'enum perfcontrol_callout_stat') from 'void *' [-Wvoid-pointer-to-enum-cast]
+ 2651 |         perfcontrol_callout_stat_t stat = (perfcontrol_callout_stat_t)arg1;
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_sysctl.c:3386:24: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+ 3386 |         int             oid = (int)arg1;
+      |                               ^~~~~~~~~
+1 warning generated.
+             CC kern_memorystatus_freeze.o
+             CC kern_memorystatus_notify.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus.c:2592:20: warning: variable 'demotion_bucket' set but not used [-Wunused-but-set-variable]
+ 2592 |         memstat_bucket_t *demotion_bucket;
+      |                           ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus.c:6492:18: warning: variable 'tv_msec' set but not used [-Wunused-but-set-variable]
+ 6492 |         uint32_t        tv_msec;
+      |                         ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus.c:6988:18: warning: variable 'tv_msec' set but not used [-Wunused-but-set-variable]
+ 6988 |         uint32_t        tv_msec;
+      |                         ^
+2 warnings generated.
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus.c:7222:8: warning: variable 'aPid' set but not used [-Wunused-but-set-variable]
+ 7222 |         pid_t aPid = 0;
+      |               ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus.c:7226:11: warning: variable 'aPid_ep' set but not used [-Wunused-but-set-variable]
+ 7226 |         uint32_t aPid_ep;
+      |                  ^
+             CC kern_sfi.o
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus.c:8011:12: warning: variable 'is_at_boot_snapshot' set but not used [-Wunused-but-set-variable]
+ 8011 |         boolean_t is_at_boot_snapshot = FALSE;
+      |                   ^
+             CC kern_time.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus_notify.c:265:6: warning: variable 'prev_kn_sfflags' set but not used [-Wunused-but-set-variable]
+  265 |         int prev_kn_sfflags = 0;
+      |             ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/kern_memorystatus_freeze.c:860:27: warning: variable 'bucket' set but not used [-Wunused-but-set-variable]
+  860 |         memstat_bucket_t        *bucket;
+      |                                  ^
+             CC kern_xxx.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC mach_process.o
+             CC stackshot.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC subr_xxx.o
+             CC sys_eventlink.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sys_generic.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sys_pipe.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sys_record_event.o
+             CC sys_coalition.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/sys_generic.c:1585:6: warning: variable 'nc' set but not used [-Wunused-but-set-variable]
+ 1585 |         int nc = 0;             /* bit vector offset (nc'th bit) */
+      |             ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/sys_generic.c:2029:23: warning: variable 'seldata' set but not used [-Wunused-but-set-variable]
+ 2029 |         struct _select_data *seldata;
+      |                              ^
+             CC sys_persona.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sys_ulock.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sys_work_interval.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+6 warnings generated.
+             CC ubc_subr.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+2 warnings generated.
+             CC uipc_syscalls.o
+             CC sysv_shm.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sysv_sem.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/ubc_subr.c:2125:19: warning: variable 'uip' set but not used [-Wunused-but-set-variable]
+ 2125 |         struct ubc_info *uip;
+      |                          ^
+             CC sysv_msg.o
+             CC posix_sem.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC posix_shm.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC proc_info.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC process_policy.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_overrides.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC sys_recount.o
+1 warning generated.
+             CC tracker.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC socket_flows.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC vm_unix.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC kern_ntptime.o
+             CC imageboot.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/tracker.c:628:2: warning: variable 'dst_domain_buffer_size' set but not used [-Wunused-but-set-variable]
+  628 |         GET_METADATA_BUFFERS_DST((&entry->metadata))
+      |         ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/tracker.c:203:12: note: expanded from macro 'GET_METADATA_BUFFERS_DST'
+  203 |     size_t dst_domain_buffer_size = 0;                                                              \
+      |            ^
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/tracker.c:628:2: warning: variable 'dst_domain_owner_buffer_size' set but not used [-Wunused-but-set-variable]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/kern/tracker.c:205:12: note: expanded from macro 'GET_METADATA_BUFFERS_DST'
+  205 |     size_t dst_domain_owner_buffer_size = 0;                                                        \
+      |            ^
+2 warnings generated.
+             CC proc_uuid_policy.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/vm/vm_unix.c:2480:34: warning: variable 'file_size' set but not used [-Wunused-but-set-variable]
+ 2480 |         size_t                          file_size;
+      |                                         ^
+             CC profile_runtime.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC channel_syscalls.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC nexus_syscalls.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC stubs.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+             CC systemcalls.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+1 warning generated.
+             CC unix_signal.o
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/dev/arm/unix_signal.c:420:7: warning: cast to smaller integer type 'user32_addr_t' (aka 'unsigned int') from 'mcontext32_t *' (aka 'struct mcontext32 *') [-Wpointer-to-int-cast]
+  420 |                     (user32_addr_t)&((struct user_sigframe32*)sp)->mctx);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/bsd/dev/arm/unix_signal.c:645:67: warning: cast to smaller integer type 'user32_addr_t' (aka 'unsigned int') from 'user32_siginfo_t *' (aka 'struct user32_siginfo *') [-Wpointer-to-int-cast]
+  645 |                     CAST_DOWN_EXPLICIT(user32_addr_t, catcher), infostyle, sig, (user32_addr_t)&((struct user_sigframe32*)sp)->sinfo,
+      |                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+     LDFILELIST bsd
+             LD mach.development.bcm2837.unstripped.noctf
+ld: warning: search path '/Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/usr/local/lib/kernel/platform' not found
+ld: warning: -segment_order should list all segments, __PRELINK_TEXT is missing
+ld: warning: -segment_order should list all segments, __PRELINK_INFO is missing
+ld: warning: -segment_order should list all segments, __PLK_TEXT_EXEC is missing
+ld: warning: -segment_order should list all segments, __PRELINK_DATA is missing
+ld: warning: -segment_order should list all segments, __PLK_DATA_CONST is missing
+ld: warning: -segment_order should list all segments, __PLK_LLVM_COV is missing
+ld: warning: -segment_order should list all segments, __PLK_LINKEDIT is missing
+ld: warning: -segment_order should list all segments, __LINKINFO is missing
+ld: warning: -segment_order of __LINKEDIT is ignored, the segment must be ordered last
+       DSYMUTIL mach.development.bcm2837.dSYM
+          STRIP mach.development.bcm2837
+        LIBTOOL mach.development.bcm2837.a
+built kernel at /Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837
+libtool: warning: 'exclaves_aoe.o' has no symbols
+libtool: warning: 'exclaves_conclave.o' has no symbols
+libtool: warning: 'exclaves_driverkit.o' has no symbols
+libtool: warning: 'exclaves_frame_mint.o' has no symbols
+libtool: warning: 'exclaves_inspection.o' has no symbols
+libtool: warning: 'exclaves_log.o' has no symbols
+libtool: warning: 'exclaves_memory.o' has no symbols
+libtool: warning: 'exclaves_panic.o' has no symbols
+libtool: warning: 'exclaves_resource.o' has no symbols
+libtool: warning: 'exclaves_shared_memory.o' has no symbols
+libtool: warning: 'exclaves_storage.o' has no symbols
+libtool: warning: 'exclaves_tests.o' has no symbols
+libtool: warning: 'exclaves_xnuproxy.o' has no symbols
+libtool: warning: 'sched_amp.o' has no symbols
+libtool: warning: 'sched_amp_common.o' has no symbols
+libtool: warning: 'bcopy_test.o' has no symbols
+libtool: warning: 'vm_memtag.o' has no symbols
+libtool: warning: 'vm_mteinfo.o' has no symbols
+libtool: warning: 'vm_mte_tests.o' has no symbols
+libtool: warning: 'pmap_cs.o' has no symbols
+libtool: warning: 'pmap_iommu.o' has no symbols
+libtool: warning: 'iofilter_asm.o' has no symbols
+libtool: warning: 'iofilter.o' has no symbols
+libtool: warning: 'gxf_exceptions.o' has no symbols
+libtool: warning: 'pinst.o' has no symbols
+libtool: warning: 'mte.o' has no symbols
+libtool: warning: 'vm_mte_compress.o' has no symbols
+libtool: warning: 'ecc_init.o' has no symbols
+libtool: warning: 'net_stubs.o' has no symbols
+libtool: warning: 'classq_util.o' has no symbols
+libtool: warning: 'key_debug.o' has no symbols
+libtool: warning: 'txm.o' has no symbols
+libtool: warning: 'ppl.o' has no symbols
+libtool: warning: 'sysv_shm.o' has no symbols
+libtool: warning: 'sysv_sem.o' has no symbols
+libtool: warning: 'sysv_msg.o' has no symbols
+libtool: warning: 'readonly_proc_tests_sysctl.o' has no symbols
+libtool: warning: 'skywalk_stubs.o' has no symbols
+libtool: warning: 'cpu_copy_in_cksum_gen.o' has no symbols
+libtool: warning: 'ctrr_test_sysctl.o' has no symbols
+libtool: warning: 'IOCommandQueue.cpo' has no symbols
+libtool: warning: 'TestIODeviceMemoryRosetta.cpo' has no symbols
+libtool: warning: 'AppleARMSMP.cpo' has no symbols
+Source kernel POST integrity field populated; runtime selftests are still required
