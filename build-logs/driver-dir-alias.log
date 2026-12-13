@@ -1,0 +1,14 @@
+=== alias ShenUfs -> NativeUfs (the component id vs the local directory name) ===
+drwxr-xr-x 3 sx sx 4096 Dec 11 18:03 /home/sx/chenfeng-local/drivers/NativeUfs
+drwxr-xr-x 2 sx sx 4096 Dec 12 09:04 /home/sx/chenfeng-local/drivers/ShengUfs
+/home/sx/chenfeng-local/drivers/ShengUfs/NativeUfs.cpp
+
+=== link it into the tree under both names ===
+lrwxrwxrwx 1 sx sx 40 Dec 12 09:04 /home/sx/UniXNU/out/chenfeng/tree/drivers/ShengUfs -> /home/sx/chenfeng-local/drivers/ShengUfs
+
+=== compile ===
+step1 rc=1
+      |         ^
+12 errors generated.
+
+DRIVER_DIR_ALIAS_DONE

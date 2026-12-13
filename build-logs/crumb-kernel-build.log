@@ -1,0 +1,34 @@
+=== environment ===
+board.toml ipsw: product = "iPad7,1" build = "21H461" device_class = "j120ap" 
+-rw-r--r-- 1 sx sx 46415872 Dec 10 20:16 /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed
+
+=== pass 1: kernel with the PMGR stub (no audit), iPad 21H461 cache Thu Dec 10 23:00:08 CST 2026 ===
+pass1 rc=0
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-1ea7ks_v/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 62f24f2cf71fdd79d6def5df9ad5c43361df1e98807641b9a60ece57ad44dc4b
+start.s compiled into start.o at: -rw-r--r-- 1 sx sx 10696 2026-12-10 23:01:44.279359510 +0800 out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/start.o
+
+=== pass 2: same kernel with the real PMGR bridge (contract audit) Thu Dec 10 23:02:01 CST 2026 ===
+pass2 rc=0
+== kernel: prelink
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-_ivbc90x/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 ff8af7cd3a4296f07776e6a033fc6a00dff671a295869d51de5b7d1b585e74cc
+ff8af7cd3a4296f07776e6a033fc6a00dff671a295869d51de5b7d1b585e74cc  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+kernel.macho size: 51073024
+
+=== payload Thu Dec 10 23:02:38 CST 2026 ===
+payload rc=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
+0xfffffff007424488 holds 0xaa0003e9, expected 0x140006f5: not the kernel these probes are for
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/payload-patch.log
+payload kernel sha256: cc865e0affe43fbd83314c5fec73c203f9d3c9717d0c1000ad60144f4bb810da
+trust cache sha256   : 7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7
+
+=== vendor_boot Thu Dec 10 23:02:39 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-kcrumb.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+d9b98d7ce0632b208f705edb60705bab8d39a8eb98eac3e9098dbb91b471fb9e  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-kcrumb.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:02 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-kcrumb.img
+CRUMB_KERNEL_BUILD_DONE Thu Dec 10 23:02:41 CST 2026

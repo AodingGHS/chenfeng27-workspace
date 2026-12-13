@@ -1,0 +1,28 @@
+== does the built kernel still contain dc zva in bzero? ==
+fffffff0079ded40:      	stp	x1, x1, [x0, #0x10]
+fffffff0079ded44:      	stp	x1, x1, [x0, #0x20]
+fffffff0079ded48:      	stp	x1, x1, [x0, #0x30]
+fffffff0079ded4c:      	add	x3, x0, #0x40
+fffffff0079ded50:      	and	x3, x3, #0xffffffffffffffc0
+fffffff0079ded54:      	add	x2, x2, x0
+fffffff0079ded58:      	add	x4, x3, #0x40
+fffffff0079ded5c:      	subs	x2, x2, x4
+fffffff0079ded60:      	b.ls	0xfffffff0079ded80 <_bzero+0x60>
+fffffff0079ded64:      	stp	x1, x1, [x3]
+fffffff0079ded68:      	stp	x1, x1, [x3, #0x10]
+fffffff0079ded6c:      	stp	x1, x1, [x3, #0x20]
+fffffff0079ded70:      	stp	x1, x1, [x3, #0x30]
+fffffff0079ded74:      	add	x3, x3, #0x40
+fffffff0079ded78:      	subs	x2, x2, #0x40
+fffffff0079ded7c:      	b.hi	0xfffffff0079ded64 <_bzero+0x44>
+fffffff0079ded80:      	add	x3, x3, x2
+fffffff0079ded84:      	stp	x1, x1, [x3]
+fffffff0079ded88:      	stp	x1, x1, [x3, #0x10]
+fffffff0079ded8c:      	stp	x1, x1, [x3, #0x20]
+
+== is the patch still in the source? ==
+1
+
+== which bzero objects exist and when were they built ==
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/bzero.o
+BZERO_VERIFY_DONE

@@ -1,0 +1,32 @@
+0xfffffff007a189f4 -> _panic_with_thread_kernel_state+0x19c
+0xfffffff007422890 -> _sleh_synchronous+0xc74
+0xfffffff0074215d8 -> _fleh_synchronous+0x28
+0xfffffff007a17924 -> _entropy_init+0x20
+0xfffffff0078db198 -> _SHA512_Init+0x10
+== disassembly near the top frame ==
+fffffff00742286c:      	mov	x1, x19
+fffffff007422870:      	bl	0xfffffff007a18858 <_panic_with_thread_kernel_state>
+fffffff007422874:      	adrp	x8, 0xfffffff007a79000 <_pset0+0x3700>
+fffffff007422878:      	ldr	x9, [sp, #0x60]
+fffffff00742287c:      	str	x9, [x8, #0xda8]
+fffffff007422880:      	adrp	x0, 0xfffffff007088000 <___doprnt.digits+0x2b987>
+fffffff007422884:      	add	x0, x0, #0xe68
+fffffff007422888:      	mov	x1, x19
+fffffff00742288c:      	bl	0xfffffff007a18858 <_panic_with_thread_kernel_state>
+fffffff007422890:      	adrp	x0, 0xfffffff007088000 <___doprnt.digits+0x2b987>
+fffffff007422894:      	add	x0, x0, #0xe09
+fffffff007422898:      	mov	x1, x19
+fffffff00742289c:      	bl	0xfffffff007a18858 <_panic_with_thread_kernel_state>
+fffffff0074228a0:      	str	x25, [sp]
+fffffff0074228a4:      	adrp	x0, 0xfffffff007088000 <___doprnt.digits+0x2b987>
+fffffff0074228a8:      	add	x0, x0, #0xe3b
+fffffff0074228ac:      	bl	0xfffffff0079b27e8 <_kprintf>
+fffffff0074228b0:      	b	0xfffffff007422880 <_sleh_synchronous+0xc64>
+fffffff0074228b4:      	ldr	x0, [x19, #0x108]
+fffffff0074228b8:      	add	x1, sp, #0x6c
+fffffff0074228bc:      	mov	w2, #0x4        ; =4
+fffffff0074228c0:      	bl	0xfffffff007416ea8 <_copyin>
+fffffff0074228c4:      	ldr	w8, [sp, #0x6c]
+fffffff0074228c8:      	str	x8, [sp, #0x78]
+fffffff0074228cc:      	add	x1, sp, #0x70
+CHENFENG_FRAMES2_DONE

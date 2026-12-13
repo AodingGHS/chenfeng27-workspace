@@ -1,0 +1,11 @@
+== remove the whole assembled tree so the driver rebuilds it from the repo ==
+tree removed
+=== full rebuild Thu Dec 10 21:43:41 CST 2026 ===
+kernel rc=0
+28:clang: error: linker command failed with exit code 1 (use -v to see invocation)
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-8oeohh2h/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 b2e5fff53dcb9d7308dfe75245549534f66e2c45aec4bb3e05af935edccf149f
+-rw-r--r-- 1 sx sx 51073024 Dec 10 21:46 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+FULL_TREE_REBUILD_DONE Thu Dec 10 21:46:35 CST 2026

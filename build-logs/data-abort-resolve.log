@@ -1,0 +1,25 @@
+0xfffffff007764a0c -> _load_static_trust_cache+0x4c
+0xfffffff0072d475c -> _kernel_bootstrap_thread+0x3d8
+
+== disassembly at the faulting pc ==
+fffffff0077649f0:      	strb	w9, [x8, #0x950]
+fffffff0077649f4:      	adrp	x26, 0xfffffff0071b4000 <_sysctl__hw_optional_AdvSIMD+0x20>
+fffffff0077649f8:      	ldr	x8, [x26, #0x940]
+fffffff0077649fc:      	cbz	x8, 0xfffffff007764c4c <_load_static_trust_cache+0x28c>
+fffffff007764a00:      	adrp	x27, 0xfffffff0071c4000 <__ZTV5OSSet+0x48>
+fffffff007764a04:      	add	x27, x27, #0x718
+fffffff007764a08:      	ldr	x8, [x27]
+fffffff007764a0c:      	ldr	w8, [x8, #0x118]
+fffffff007764a10:      	cbz	w8, 0xfffffff007764bf0 <_load_static_trust_cache+0x230>
+fffffff007764a14:      	adrp	x1, 0xfffffff007087000 <___doprnt.digits+0x2a9c7>
+fffffff007764a18:      	add	x1, x1, #0x550
+fffffff007764a1c:      	add	x2, sp, #0x48
+fffffff007764a20:      	mov	x0, #0x0        ; =0
+fffffff007764a24:      	bl	0xfffffff0079aee2c <_SecureDTLookupEntry>
+fffffff007764a28:      	cmp	w0, #0x1
+fffffff007764a2c:      	b.ne	0xfffffff007764c18 <_load_static_trust_cache+0x258>
+fffffff007764a30:      	ldr	x0, [sp, #0x48]
+fffffff007764a34:      	adrp	x1, 0xfffffff007087000 <___doprnt.digits+0x2a9c7>
+fffffff007764a38:      	add	x1, x1, #0x562
+fffffff007764a3c:      	add	x2, sp, #0x40
+DATA_ABORT_RESOLVE_DONE

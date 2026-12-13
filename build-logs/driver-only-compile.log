@@ -1,0 +1,30 @@
+=== copy the local driver into the tree ===
+=== compile the driver archive only ===
+#52 0x00005cdfe3ecc706 clang::FrontendAction::Execute() (/opt/unixnu-linux/llvm/bin/clang-24+0x280a706)
+#53 0x00005cdfe3e41657 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/unixnu-linux/llvm/bin/clang-24+0x277f657)
+#54 0x00005cdfe3f87159 clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/unixnu-linux/llvm/bin/clang-24+0x28c5159)
+#55 0x00005cdfe1ef32dd cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/unixnu-linux/llvm/bin/clang-24+0x8312dd)
+#56 0x00005cdfe1eef1c3 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) driver.cpp:0:0
+#57 0x00005cdfe1ef172d int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) driver.cpp:0:0
+#58 0x00005cdfe3c7d0a9 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const::$_0>(long) Job.cpp:0:0
+#59 0x00005cdfe31e4c1e llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/unixnu-linux/llvm/bin/clang-24+0x1b22c1e)
+#60 0x00005cdfe3c7c7c4 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/opt/unixnu-linux/llvm/bin/clang-24+0x25ba7c4)
+#61 0x00005cdfe3c3ed0c clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257cd0c)
+#62 0x00005cdfe3c3f6f3 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257d6f3)
+#63 0x00005cdfe3c5f698 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/opt/unixnu-linux/llvm/bin/clang-24+0x259d698)
+#64 0x00005cdfe1eeea44 clang_main(int, char**, llvm::ToolContext const&) (/opt/unixnu-linux/llvm/bin/clang-24+0x82ca44)
+#65 0x00005cdfe1efe5ad main (/opt/unixnu-linux/llvm/bin/clang-24+0x83c5ad)
+#66 0x000075e7cdc2a601 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a601)
+#67 0x000075e7cdc2a718 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a718)
+#68 0x00005cdfe1eecc35 _start (/opt/unixnu-linux/llvm/bin/clang-24+0x82ac35)
+clang-24: error: clang frontend command failed due to signal (use -v to see invocation)
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+Target: arm64-apple-ios17.0.0
+Thread model: posix
+InstalledDir: /opt/unixnu-linux/llvm/bin
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+rc=0
+-rw-r--r-- 1 sx sx 872984 Dec 11 20:25 /home/sx/UniXNU/out/chenfeng/tree/build/sheng-ufs/libShengUfs.a
+DRIVER_ONLY_COMPILE_DONE

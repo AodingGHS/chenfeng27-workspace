@@ -1,0 +1,17 @@
+=== resolve launcher activity ===
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.sukisu.nova/.ui.jtrncdxzsyqActivityAliasDefaultStatic
+
+=== screen state ===
+
+=== launch via monkey ===
+Events injected: 1
+## Network stats: elapsed time=7ms (0ms mobile, 0ms wifi, 7ms not connected)
+
+=== screenshot via file ===
+-rw-rw---- 1 u0_a266 media_rw 418800 2026-10-27 17:39 /sdcard/ksu.png
+/sdcard/ksu.png: 1 file pulled, 0 skipped. 19.2 MB/s (418800 bytes in 0.021s)
+-rwxrwxrwx 1 sx sx 418800 Dec 14 00:42 /mnt/c/cf/sukisu/screen.png
+
+=== focus ===
+SUKISU_SCREEN2_DONE

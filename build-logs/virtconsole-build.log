@@ -1,0 +1,25 @@
+===== 1. enable the virtio console component =====
+defconfig: virtio console on
+board: archive added
+26:CONFIG_XNU_NATIVE_VIRTIO_CONSOLE=y
+33:  "build-arm-driver.py NativeVirtioConsole",
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+===== 2. kernel Thu Dec 10 19:06:01 CST 2026 =====
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
+== kernel: archive-07-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py NativeVirtioConsole
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-7k44mdkq/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 1c39fee6bfa8bf8210a5dd1feb7b04d2a527a50bc7f5530be0f94406f356b890
+KERNEL_RC=0
+-rw-r--r-- 1 sx sx 55988224 Dec 10 19:06 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+VIRTCONSOLE_BUILD_DONE Thu Dec 10 19:06:35 CST 2026

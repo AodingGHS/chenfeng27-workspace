@@ -1,0 +1,30 @@
+===== build a real FAT image from the ESP tree =====
+ Volume in drive : is UNIXNUQEMU 
+ Volume Serial Number is 1B6A-0E54
+Directory for ::/
+
+EFI          <DIR>     2026-12-10  18:54 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     2026-12-10  18:54 
+..           <DIR>     2026-12-10  18:54 
+BOOT         <DIR>     2026-12-10  18:54 
+UNIXNU       <DIR>     2026-12-10  18:54  UniXNU
+        4 files                   0 bytes
+
+Directory for ::/EFI/BOOT
+
+.            <DIR>     2026-12-10  18:54 
+..           <DIR>     2026-12-10  18:54 
+BOOTAA64 EFI     99840 2026-12-10  18:54 
+===== qemu boot attempt 3 Thu Dec 10 18:54:25 CST 2026 =====
+qemu-system-aarch64: terminating on signal 15 from pid 494 (timeout)
+qemu rc=0
+===== serial size =====
+77 /home/sx/qemu-serial.log
+===== markers =====
+===== tail 30 =====
+UEFI firmware (version 2025.11-3ubuntu7.4 built at 12:58:05 on Oct  8 2026)
+QEMU_BOOT3_DONE Thu Dec 10 18:56:55 CST 2026

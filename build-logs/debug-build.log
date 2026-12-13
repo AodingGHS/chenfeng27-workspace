@@ -1,0 +1,51 @@
+== DEBUG build ==
+INFO - Generate Region at Offset 0x0
+INFO -    Region Size = 0x300000
+INFO -    Region Name = FV
+INFO - 
+INFO - Generating FVMAIN_COMPACT FV
+INFO - 
+INFO - Generating FVMAIN FV
+INFO - ########################################
+INFO - ########################################
+INFO - ########################################
+INFO - ########################################
+INFO - ###############
+INFO - GUID cross reference file can be found at /home/sx/mu-silicium/Build/chenfengPkg/DEBUG_CLANGPDB/FV/Guid.xref
+INFO - 
+INFO - FV Space Information
+INFO - FVMAIN [99%Full] 7528448 (0x72e000) total, 7526376 (0x72d7e8) used, 2072 (0x818) free
+INFO - FVMAIN_COMPACT [41%Full] 3145728 (0x300000) total, 1292704 (0x13b9a0) used, 1853024 (0x1c4660) free
+INFO - Build report can be found at /home/sx/mu-silicium/Build/chenfengPkg/DEBUG_CLANGPDB/BUILD_REPORT.TXT
+INFO - 
+INFO - - Done -
+INFO - Build end time: 09:32:07, Dec.10 2026
+INFO - Build total time: 00:00:19
+INFO - 
+INFO - ------------------------------------------------
+INFO - --------------Cmd Output Finished---------------
+INFO - --------- Running Time (mm:ss): 00:19 ----------
+INFO - ----------- Return Code: 0x00000000 ------------
+INFO - ------------------------------------------------
+PROGRESS - Running Post Build
+INFO - ---------------------------------------------------------
+INFO - -----------Postbuild Image Validation Starting-----------
+INFO - ---------------------------------------------------------
+INFO - PE_VALIDATION_PATH not set, Using default configuration
+INFO - Review ImageValidation/Readme.md for configuration options.
+INFO - ---------------------------------------------------------
+INFO - -----------Postbuild Image Validation Finished-----------
+INFO - ------------------0054 Images Verified-------------------
+INFO - -------------- Running Time (mm:ss): 00:00 --------------
+INFO - ---------------------------------------------------------
+CRITICAL - Copying Symbols to flat directory
+INFO - Writing BuildToolsReports to /home/sx/mu-silicium/Build/chenfengPkg/DEBUG_CLANGPDB/BUILD_TOOLS_REPORT
+PROGRESS - End time: 2026-12-10 09:32:07.709960	 Total time Elapsed: 0:00:20
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+DEBUG_RC=0
+== artifacts ==
+-rw-r--r-- 1 sx sx  3145728 Dec 10 09:32 Build/chenfengPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd
+-rw-r--r-- 1 sx sx 18042880 Dec 10 09:32 Mu-chenfeng.img
+DEBUG_DONE

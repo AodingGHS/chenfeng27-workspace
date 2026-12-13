@@ -1,0 +1,61 @@
+  if (rsp[3] != tag) return hostProtocolError (2);
+  if (rsp[2] != lun) return hostProtocolError (3);
+  unsigned length = (unsigned (rsp[10]) << 8) | rsp[11];
+  if (rsp[8] || length > 512 - 32) return hostProtocolError (4);
+  return kIOReturnSuccess;
+}
+
+// Bring-up commands (NOP, query, the wake-up SCSI commands) run on slot 0 before any other command can start.
+static IOReturn hostNop (void)
+{
+  const UfsSlot slot = ufsSlot (0);
+  if (!hostClearUcd (slot)) return kIOReturnNotReady;
+  slot.ucd[3] = 1;
+  uint32_t ocs = 15;
+  IOReturn result = hostSubmit (slot, 0, 0, 200000, &ocs);
+  if (result != kIOReturnSuccess) return result;
+  result = hostResponseHeader (slot, 0x20, 0, 1);
+  if (result != kIOReturnSuccess) return result;
+  const uint8_t *rsp = slot.ucd + kRspOffset;
+  if (rsp[10] || rsp[11]) return hostProtocolError (4);
+  if (rsp[6] || rsp[7]) return hostProtocolError (7);
+  return kIOReturnSuccess;
+}
+
+// Run a SCSI command. direction 0: no data, 1: host -> device from the DMA data area (already filled by the caller), 2: device
+// -> host into the DMA data area. Callers other than hostWrite4k never pass direction 1.
+// The task tag is the slot's request list entry, unique among the commands in flight. hostScsiIssue builds and rings the command,
+// hostScsiAwait waits for it and checks its response; hostScsiDir runs both.
+static IOReturn hostScsiIssue (const UfsSlot &slot, uint8_t lun, const uint8_t *cdb, unsigned cdbLength, unsigned direction,
+                               uint32_t dataBytes, uint32_t timeoutUs, uint64_t *deadline, uint32_t *scsiStatus,
+                               const UfsPrd *prd = nullptr, unsigned prds = 0, const void *buffer = nullptr)
+{
+  *scsiStatus = 0xffff;
+  if (!cdb || !cdbLength || cdbLength > 16 || dataBytes > (prds ? kXferMax : kDataMax) || direction > 2 ||
+      (dataBytes & 3) || (dataBytes ? !direction : direction)) return kIOReturnBadArgument;
+  if (!hostClearUcd (slot)) return kIOReturnNotReady;
+  uint8_t *ucd = slot.ucd;
+  const uint8_t tag = static_cast<uint8_t> (slot.entry);
+  ucd[0] = 0x01;                      // COMMAND UPIU
+  ucd[1] = direction == 2 ? 0x40 : direction == 1 ? 0x20 : 0x00;   // R: data in, W: data out
+  ucd[2] = lun;
+  ucd[3] = tag;
+  putBe32 (ucd + 12, dataBytes);
+  for (unsigned index = 0; index < cdbLength; index++) {
+    ucd[16 + index] = cdb[index];
+  }
+  uint32_t ocs = 0xf;
+  return hostIssue (slot, direction ? direction : 0U, dataBytes, timeoutUs, deadline, &ocs, prd, prds, buffer);
+}
+
+static IOReturn hostScsiAwait (const UfsSlot &slot, uint8_t lun, uint32_t dataBytes, uint64_t deadline, uint32_t *scsiStatus,
+                               const void *buffer = nullptr, unsigned direction = 2)
+{
+  *scsiStatus = 0xffff;
+  uint32_t ocs = 0xf;
+  IOReturn status = hostAwait (slot, dataBytes, deadline, &ocs, buffer, direction);
+  if (status != kIOReturnSuccess) return status;
+  const uint8_t tag = static_cast<uint8_t> (slot.entry);
+  status = hostResponseHeader (slot, 0x21, lun, tag);
+  if (status != kIOReturnSuccess) return status;
+  const uint8_t *rsp = slot.ucd + kRspOffset;

@@ -1,0 +1,17 @@
+=== drop the rate-limited GitHub mirror rewrite ===
+url.https://mirrors.tuna.tsinghua.edu.cn/git/AOSP.insteadof https://android.googlesource.com
+
+=== args: cpus=1 pmgr=2 native-ufs-root=1 dma=1 wait=3 dma-dump=1 ===
+=== pass 1 Sat Dec 12 09:31:53 CST 2026 ===
+pass1 rc=0
+== kernel: prelink
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-mv8i954t/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 5399854f0b4d971f1c26433cf6768fd7b362daa66ba1c08a7d6e82f234f55fc1
+=== pass 2 Sat Dec 12 09:32:46 CST 2026 ===
+pass2 rc=0
+2e74f069c8dd7cfad155aef1f2ed7ff6568c88e1d45f1115ec11e59fd7a5876a  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+=== payload Sat Dec 12 09:33:25 CST 2026 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-dmadump.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+2653ad2afaee5d93c8481bfad5a9e68db91b05379a1329930a73fb76ccde7bdd  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-dmadump.img
+REBUILD_AFTER_MIRROR_DONE Sat Dec 12 09:33:28 CST 2026

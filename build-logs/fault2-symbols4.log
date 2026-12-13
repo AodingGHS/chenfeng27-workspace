@@ -1,0 +1,13 @@
+=== prelinked native segments ===
+  __TEXT         0xfffffff007004000 .. 0xfffffff007168000
+  __DATA_CONST   0xfffffff007168000 .. 0xfffffff007258000
+  __TEXT_EXEC    0xfffffff007258000 .. 0xfffffff007a34000
+=== noctf segments ===
+  __TEXT         0xfffffff007004000 .. 0xfffffff007168000
+  __DATA_CONST   0xfffffff007168000 .. 0xfffffff007258000
+  __TEXT_EXEC    0xfffffff007258000 .. 0xfffffff007a34000
+pc   0xfffffff0078ecf58 -> __TEXT_EXEC:0x694f58 -> noctf 0xfffffff0078ecf58 = _amfi_interface_register +0xc
+far  0xfffffff0071d5718 -> __DATA_CONST:0x6d718 -> noctf 0xfffffff0071d5718 = __ZTVN11OSDextCrash9MetaClassE +0x40
+x8   0xfffffff0071d6000 -> __DATA_CONST:0x6e000 -> noctf 0xfffffff0071d6000 = __ZTV5OSSet +0x48
+x16  0xfffffff0078ecf4c -> __TEXT_EXEC:0x694f4c -> noctf 0xfffffff0078ecf4c = _amfi_interface_register +0x0
+FAULT2_SYMBOLS4_DONE

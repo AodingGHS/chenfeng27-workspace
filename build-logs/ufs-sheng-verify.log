@@ -1,0 +1,23 @@
+=== SM8550 driver constants vs the device DT ===
+8:#define GCC_BASE                      0x00100000ULL
+9:#define UFS_HC_BASE                   0x01d84000ULL
+12:#define GCC_UFS_PHY_GDSCR             0x77004
+15:#define GCC_UFS_PHY_AXI_ENABLE        0x77018
+16:#define GCC_UFS_PHY_AHB_ENABLE        0x77024
+
+=== device DT (stock.dtb) ===
+--- /soc/ufshc@1d84000 ---
+1d84000 3000 1d88000 8000 1d90000 9000 1da5000 2000 1da4000 10
+--- /soc/ufsphy_mem@1d80000 ---
+1d80000 2000
+
+=== kernel ===
+0c0b63968ebc8a045e898ef1
+NativeUfs strings: 199
+sm8550-ufshc strings: 0
+qcom,ufshc strings: 0
+
+=== test image ===
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:34 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe10.img
+38789feb8661e7bea03c0f1a
+UFS_SHENG_VERIFY_DONE

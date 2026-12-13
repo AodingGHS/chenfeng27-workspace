@@ -1,0 +1,22 @@
+corecrypto restored
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-arm-driver.py ArmVirtPlatform",
+  "build-arm-driver.py NativeVirtioConsole",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+9:CONFIG_XNU_SOURCE_CORECRYPTO14=y
+== how corecrypto registers its function table ==
+REVERT_CRYPTO_DONE

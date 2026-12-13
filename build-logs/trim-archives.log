@@ -1,0 +1,36 @@
+archives trimmed
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+]
+
+[kernel.prelink]
+== rerun kernel build ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: bootstrap pass for compile records and kernel headers
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+Restored 0 omitted public headers from Apple; blob hashes verified
+build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+
+real	2m1.238s
+user	15m30.308s
+sys	6m25.671s
+KERNEL_RC=1
+TRIM_AND_BUILD_DONE Thu Dec 10 10:45:19 CST 2026

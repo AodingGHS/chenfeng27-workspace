@@ -1,0 +1,27 @@
+== .config before ==
+# CONFIG_XNU_SOURCE_CORECRYPTO14 is not set
+CONFIG_XNU_ARMCPU=y
+CONFIG_XNU_ARMVIRT_PLATFORM=y
+== regenerate .config ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+CONFIG_XNU_SOURCE_CORECRYPTO14=y
+CONFIG_XNU_ARMCPU=y
+CONFIG_XNU_ARMVIRT_PLATFORM=y
+== rebuild kernel Thu Dec 10 19:40:24 CST 2026 ==
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
+== kernel: archive-07-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py NativeVirtioConsole
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-7a8hw8ii/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 e04ce30e9ddc88acf2a28e17b6d5c33cc28451aefe13afa096ffdbdaa5220c84
+KERNEL_RC=0
+-rw-r--r-- 1 sx sx 55963648 Dec 10 19:40 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+ESP payload updated
+REBUILD_KERNEL_DONE Thu Dec 10 19:40:56 CST 2026

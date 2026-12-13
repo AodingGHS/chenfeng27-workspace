@@ -1,0 +1,45 @@
+== edk2 build with visible output ==
+Build environment: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+SOURCE_DATE_EPOCH not set - using 1796905186
+Build start time: 20:19:46, Dec.10 2026
+
+
+
+build.py...
+ : error 000E: One Path in PACKAGES_PATH doesn't exist
+	/home/sx/UniXNU-qemu/drivers/DarwinBoot
+
+- Failed -
+Build end time: 20:19:46, Dec.10 2026
+Build total time: 00:00:00
+
+rc=0
+DARWINBOOT_BUILD_DBG_DONE
+== edk2 build with visible output ==
+EDK_TOOLS_PATH   = /home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools
+CONF_PATH        = /home/sx/UniXNU-qemu/build/darwinboot-efi/Conf
+PYTHON_COMMAND   = python3
+
+
+Processing meta-data 
+.Architecture(s)  = AARCH64
+Build target     = DEBUG
+Toolchain        = CLANGPDB
+
+Active Platform          = /home/sx/UniXNU-qemu/drivers/DarwinBoot/DarwinBootPkg/DarwinBoot.dsc
+
+
+build.py...
+/home/sx/UniXNU-qemu/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf(22): error 000E: File/directory not found in workspace
+	UniXNUPkg/UniXNUPkg.dec is not found in packages path:
+	/home/sx/UniXNU-qemu/drivers/DarwinBoot
+	/home/sx/UniXNU-qemu/package
+	/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb
+ 
+
+- Failed -
+Build end time: 20:19:57, Dec.10 2026
+Build total time: 00:00:00
+
+rc=0
+DARWINBOOT_BUILD_DBG_DONE

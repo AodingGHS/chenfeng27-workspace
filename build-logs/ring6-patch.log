@@ -1,0 +1,5 @@
+ring=6 (memory-only completion polling) added
+1374:          panic ("NATIVE_UFS ring6: bias not set");
+1381:          panic ("NATIVE_UFS ring6: no firmware list bus=%llx", listBus);
+1407:        panic ("NATIVE_UFS ring6: ocs=%02x loops=%u db=%u (memory completion only)",
+RING6_PATCH_DONE

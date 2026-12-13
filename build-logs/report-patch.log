@@ -1,0 +1,3 @@
+native-ufs-report=1 added (one screen, everything)
+1577:    PE_parse_boot_argn ("native-ufs-report", &report, sizeof (report));
+REPORT_PATCH_DONE

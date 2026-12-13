@@ -1,0 +1,7 @@
+RootQueue.h: native-ufs-nostop support added
+NativeUfs.cpp: native-ufs-nostop parsed before the queue stop
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:16:static unsigned gNoStop = 0;
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:40:  if (!gNoStop) {
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:68:  if (!gNoStop) {
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1374:  PE_parse_boot_argn ("native-ufs-nostop", &gNoStop, sizeof (gNoStop));
+NOSTOP_PATCH_DONE

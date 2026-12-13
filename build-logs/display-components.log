@@ -1,0 +1,21 @@
+== display / console related components ==
+GopFramebuffer             build=[] stage=embedded config=None deps=[]
+
+== drivers available ==
+Adreno740
+AdrenoMetal
+AppleKeyStoreState
+ArmCpu
+ArmDTPlatform
+ArmVirtPlatform
+DarwinBoot
+GopFramebuffer
+QcomBaseband
+QcomGeniSpi
+RamBlock
+SoftwareAES
+VirtioMmioBlock
+VirtioMmioConsole
+
+== what xnu drivers exist for display ==
+DISPLAY_COMPONENTS_DONE

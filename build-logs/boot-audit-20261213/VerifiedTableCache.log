@@ -1,0 +1,2 @@
+concurrent: hits=757 misses=843 reads=843 evictions=841 waits=3786
+PASS: verified table cache

@@ -1,0 +1,8 @@
+ownBank takeover added
+6:  bool ownBank = false;   // chenfeng: the stream's own translating bank, taken over
+71:        p.ownBank = true;
+79:  if (!p.ownBank && ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
+119:  if (!p.reuse || p.ownBank) write(cb, 0);
+124:  if (!p.reuse || p.ownBank) write(0x1000 + 4 * p.bank, 0x10000);
+127:  if (!p.reuse || p.ownBank) {
+UFS_SMMU_OWNBANK_DONE

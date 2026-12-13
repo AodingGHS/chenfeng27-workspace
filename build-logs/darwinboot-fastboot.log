@@ -1,0 +1,5 @@
+RebootToFastboot + marker trigger added
+985:RebootToFastboot (
+1173:      Print (L"DARWINBOOT: fastboot marker present\n");
+1174:      RebootToFastboot ();
+DARWINBOOT_FASTBOOT_DONE

@@ -1,0 +1,46 @@
+ArmCpu and the stub archive entry removed
+EXTRA_LD_ARCHIVES removed
+"schema_version" = 2
+
+["board"]
+"name" = "chenfeng27"
+"soc" = "SM8635"
+"description" = "Xiaomi Civi 4 Pro (diagnostic stand-in)"
+"kit" = "chenfeng27"
+"soc_source" = "sm8550"
+"os_profile" = "ipados-27.0.1-24A446"
+
+[components]
+# The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
+# from the assembled tree and the prelink step cannot run.
+# ArmCpu is intentionally absent: the RELEASE reference build links its own archive list and
+# does not carry CONFIG_XNU_EXTRA_LD_ARCHIVES, so its arm64_platform_sleep_hook reference cannot
+# be satisfied. This repository only needs a kernel that compiles, links and prelinks.
+include = ["ArmDTPlatform", "XnuPrelink"]
+
+["userdata"]
+# TODO: real GPT geometry. Read-only on the device before any write, never a guess.
+"first_lba" = 0
+"last_lba" = 0
+"lba_bytes" = 4096
+
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
+  "fileset-reference-logged.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["firmware"]
+# TODO: this board boots the existing Mu-chenfeng UEFI image; no DSC/fd is built for it yet.
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   1b7e28e..a35f53a  HEAD -> main
+probe main: a35f53ad94d75c3967daf207f685bef7a44a7b31
+PROBE_DROP_ARMCPU_DONE

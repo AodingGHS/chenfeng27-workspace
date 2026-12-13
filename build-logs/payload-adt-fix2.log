@@ -1,0 +1,33 @@
+deduplicated
+== [payload.adt] now ==
+== key count ==
+1
+== build payload Thu Dec 10 11:22:05 CST 2026 ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== payload
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/./unixnu", line 19, in <module>
+    main()
+    ~~~~^^
+  File "/home/sx/UniXNU/scripts/unixnu/cli.py", line 376, in main
+    {'defconfig': cmd_defconfig, 'fetch': cmd_fetch, 'tree': lambda c: prepare(c), 'build': cmd_build,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'bootimg': cmd_bootimg, 'vendor_boot': cmd_vendor_boot, 'ipsw': cmd_ipsw, 'status': cmd_status,
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'clean': cmd_clean, 'release': cmd_release}[args.command](ctx)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/sx/UniXNU/scripts/unixnu/cli.py", line 202, in cmd_build
+    payload.build(ctx)
+    ~~~~~~~~~~~~~^^^^^
+  File "/home/sx/UniXNU/scripts/unixnu/payload.py", line 226, in build
+    command = ['python3', ctx.tree / adt['tool'], '--output', payloads / 'kernel.macho.adt', '--dram-size', str(spec['dram_size'])]
+                                     ~~~^^^^^^^^
+KeyError: 'tool'
+PAYLOAD_RC=1
+total 4
+drwxr-xr-x 3 sx sx 4096 Dec 10 11:22 stage
+PAYLOAD_ADT_FIX2_DONE Thu Dec 10 11:22:07 CST 2026

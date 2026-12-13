@@ -1,0 +1,22 @@
+=== board.toml: link the component into the kernel ===
+archives entry: ['"component:NativeUfs",']
+=== ADT: zero CPU values ===
+ADT zeroed
+=== board.toml: cpus=1 + panic screen ===
+
+=== pass 1 Fri Dec 11 02:33:18 CST 2026 ===
+pass1 rc=1
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'component:NativeUfs'
+19:== kernel: archive-06-component:NativeUfs
+20:+ component:NativeUfs
+58:FileNotFoundError: [Errno 2] No such file or directory: 'component:NativeUfs'
+
+=== pass 2 Fri Dec 11 02:33:48 CST 2026 ===
+pass2 rc=1
+
+=== payload + vendor_boot Fri Dec 11 02:34:18 CST 2026 ===
+
+=== revert generator + cpus=1 (keep the archives entry) ===
+UFS_STAGE5_DONE Fri Dec 11 02:34:18 CST 2026

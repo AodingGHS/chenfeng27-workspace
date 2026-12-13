@@ -1,0 +1,7 @@
+pc  0xfffffff0078ecf58 -> _amfi_interface_register +0xc
+far 0xfffffff0071d5718 -> __ZTVN11OSDextCrash9MetaClassE +0x40
+lr  0xfffffff004ab161c -> _sheng_original_pmgr_nub_read +0x8cb40
+x16 0xfffffff0078ecf4c -> _amfi_interface_register +0x0
+
+symbols parsed: 52039
+FAULT2_SYMBOLS2_DONE

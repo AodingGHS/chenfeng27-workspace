@@ -1,0 +1,20 @@
+===== stage the ESP ===== Thu Dec 10 18:46:53 CST 2026
+UniXNU.efi   : /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNUPkg/Application/UniXNU/UniXNU/OUTPUT/UniXNU.efi
+DarwinBoot.efi: /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi
+== QEMU ADT ==
+Synthetic QEMU DT: 2400 bytes, timebase 62500000 Hz
+total 54668
+-rw-r--r-- 1 sx sx 55975936 Dec 10 18:46 kernel.macho
+-rw-r--r-- 1 sx sx     2400 Dec 10 18:46 kernel.macho.adt
+== unixnu.toml ==
+total 12
+drwxr-xr-x 2 sx sx 4096 Dec 10 18:46 Drivers
+drwxr-xr-x 2 sx sx 4096 Dec 10 18:46 Payloads
+-rw-r--r-- 1 sx sx  415 Dec 10 18:46 unixnu.toml
+== run QEMU (serial captured) ==
+qemu-system-aarch64: failed to find romfile "efi-virtio.rom"
+qemu rc=0
+== serial log (last 80 lines) ==
+== markers ==
+0
+QEMU_ESP_DONE Thu Dec 10 18:46:54 CST 2026

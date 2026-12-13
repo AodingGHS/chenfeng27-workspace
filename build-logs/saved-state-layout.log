@@ -1,0 +1,28 @@
+== arm_saved_state layout ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:377:struct arm_saved_state {
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-378-	arm_state_hdr_t ash;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-379-	union {
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-380-		struct arm_saved_state32 ss_32;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-381-		struct arm_saved_state64 ss_64;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-382-	} uss;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-383-} __attribute__((aligned(16)));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-384-#define ss_32 uss.ss_32
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-385-#define ss_64 uss.ss_64
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-386-
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-387-typedef struct arm_saved_state arm_saved_state_t;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-388-
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-389-struct arm_kernel_saved_state {
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-390-	uint64_t x[10];     /* General purpose registers x19-x28 */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-391-	uint64_t fp;        /* Frame pointer x29 */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-392-	uint64_t lr;        /* Link register x30 */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-393-	uint64_t sp;        /* Stack pointer x31 */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-394-	/* Some things here we DO need to preserve */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-395-	uint8_t pc_was_in_userspace;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-396-	uint8_t ssbs;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-397-	uint8_t dit;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-398-	uint8_t uao;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-399-} __attribute__((aligned(16)));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-400-
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-401-typedef struct arm_kernel_saved_state arm_kernel_saved_state_t;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h-402-
+SAVED_STATE_LAYOUT_DONE

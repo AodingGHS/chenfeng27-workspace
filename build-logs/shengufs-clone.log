@@ -1,0 +1,33 @@
+=== back up the odin copy ===
+backup: /tmp/NativeUfs-odin
+
+=== clone ShengUfs at the pinned revision ===
+clone rc=0
+HEAD: 8f7ea0f20edef952a62233275c2e1ac659f281e2
+
+=== files ===
+AGENTS.md
+CompletionWait.h
+GccUfs.h
+Info.plist
+LICENSE
+NativeUfs.cpp
+README.md
+RootCommands.h
+RootDiagnostics.h
+RootLayout.h
+RootPublication.h
+RootQueue.h
+RootTransportLayout.h
+RootWindowRead.h
+SmmuTakeover.h
+TransferPoll.h
+VerifiedTableCache.h
+tests
+
+=== SM8550 constants ===
+9:#define UFS_HC_BASE                   0x01d84000ULL
+12:#define GCC_UFS_PHY_GDSCR             0x77004
+15:#define GCC_UFS_PHY_AXI_ENABLE        0x77018
+16:#define GCC_UFS_PHY_AHB_ENABLE        0x77024
+SHENGUFS_CLONE_DONE

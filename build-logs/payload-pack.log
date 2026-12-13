@@ -1,0 +1,11 @@
+== which script packs the payload image ==
+/home/sx/UniXNU/scripts/unixnu/payload.py
+/home/sx/UniXNU/scripts/unixnu/pipeline.py
+/home/sx/UniXNU/scripts/unixnu/__pycache__/payload.cpython-314.pyc
+/home/sx/UniXNU/scripts/unixnu/__pycache__/pipeline.cpython-314.pyc
+---
+--- staging dir ----
+total 55712
+-rw-r--r-- 1 sx sx 67108864 Dec 10 18:16 payload.img
+-rw-r--r-- 1 sx sx      996 Dec 10 18:16 payload.json
+PAYLOAD_PACK_DONE

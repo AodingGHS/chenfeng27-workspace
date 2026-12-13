@@ -1,0 +1,26 @@
+[board]
+name = "chenfeng"
+soc = "SM8635"
+
+[target]
+family = "iOS"
+product = "iPhone17,1"
+device_class = "d93ap"
+chip_id = 0x8140
+board_id = 0x0C
+variant = "Customer Erase Install (IPSW)"
+version = "27.0.1"
+build = "24A446"
+arch = "arm64e"
+ipsw = "iPhone17,1_27.0.1_24A446_Restore.ipsw"
+url = "https://updates.cdn-apple.com/2026FallFCS/59ffd938-75b6-41e5-af04-f4295ee8aeb3/iPhone17,1_27.0.1_24A446_Restore.ipsw"
+bytes = 12314583077
+
+[reference]
+profile = "ipados-27.0.1-24A446"
+product = "iPad17,3"
+
+[baseline]
+profile = "ipados-17.7.11-21H461"
+product = "iPad7,1"
+arch = "arm64"

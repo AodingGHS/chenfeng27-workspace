@@ -1,0 +1,5 @@
+=== pull patched image ===
+kernelsu_patched_20261027_095051.img
+patched: kernelsu_patched_20261027_095051.img
+adb: error: cannot create file/directory '/mnt/c/cf/sukisu/init_boot_patched.img': No such file or directory
+ls: cannot access '/mnt/c/cf/sukisu/init_boot_patched.img': No such file or directory

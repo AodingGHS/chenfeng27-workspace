@@ -1,0 +1,26 @@
+generated files:
+   ../Resources/Configs/chenfeng.toml
+   DeviceBuild.py
+   Include/APRIORI.inc
+   Include/DXE.inc
+   Include/RAW.inc
+   Library/ConfigurationMapLib/ConfigurationMapLib.c
+   Library/ConfigurationMapLib/ConfigurationMapLib.inf
+   Library/MemoryMapLib/MemoryMapLib.c
+   Library/MemoryMapLib/MemoryMapLib.inf
+   chenfeng.dec
+   chenfeng.dsc
+   chenfeng.fdf
+rc=0
+== tree ==
+Platforms/Xiaomi/chenfengPkg/DeviceBuild.py
+Platforms/Xiaomi/chenfengPkg/Include/APRIORI.inc
+Platforms/Xiaomi/chenfengPkg/Include/DXE.inc
+Platforms/Xiaomi/chenfengPkg/Include/RAW.inc
+Platforms/Xiaomi/chenfengPkg/Library/ConfigurationMapLib/ConfigurationMapLib.c
+Platforms/Xiaomi/chenfengPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
+Platforms/Xiaomi/chenfengPkg/Library/MemoryMapLib/MemoryMapLib.c
+Platforms/Xiaomi/chenfengPkg/Library/MemoryMapLib/MemoryMapLib.inf
+Platforms/Xiaomi/chenfengPkg/chenfeng.dec
+Platforms/Xiaomi/chenfengPkg/chenfeng.dsc
+Platforms/Xiaomi/chenfengPkg/chenfeng.fdf

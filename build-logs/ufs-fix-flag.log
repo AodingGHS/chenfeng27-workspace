@@ -1,0 +1,6 @@
+native-ufs-fix=1 added (hibernate exit + task-management list)
+1125:static unsigned gUfsFix = 0;      // native-ufs-fix: apply every bring-up fix that needs a boot arg
+1407:  PE_parse_boot_argn ("native-ufs-fix", &gUfsFix, sizeof (gUfsFix));
+1622:    if (gUfsFix && !hibexit) hibexit = 1;              // native-ufs-fix implies the hibernate exit
+1676:    if (gUfsFix && !tm) tm = 1;                        // native-ufs-fix implies the TM list
+UFS_FIX_FLAG_DONE

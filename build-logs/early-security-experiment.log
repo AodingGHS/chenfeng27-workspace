@@ -1,0 +1,5 @@
+full roots restored
+=== build 1: full roots Thu Dec 10 21:11:46 CST 2026 ===
+rc=0
+AMFI entrypoint: {'kmod_info_va': 18446744005101295360, 'start_va': 18446744005064570776, 'stop_va': 18446744005064570804}
+EARLY_SECURITY_EXPERIMENT_STAGE1_DONE Thu Dec 10 21:12:21 CST 2026

@@ -1,0 +1,24 @@
+===== 1. drop the display archive again (it cannot link yet), keep ArmVirtPlatform =====
+display off, archive entry removed
+20:# CONFIG_XNU_NATIVE_LEGACY_DISPLAY is not set
+21:# CONFIG_XNU_NATIVE_MOBILE_DISPLAY is not set
+24:CONFIG_XNU_ARMVIRT_PLATFORM=y
+32:  "build-arm-driver.py ArmVirtPlatform",
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+===== 2. kernel with ArmVirtPlatform Thu Dec 10 18:44:47 CST 2026 =====
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-ax3b5xjb/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 77e4aaab612c8a6a7402ac55376195f35e32b94084de8b619c408294b28a3bc8
+KERNEL_RC=0
+-rw-r--r-- 1 sx sx 55975936 Dec 10 18:45 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+QEMU_RUN_DONE Thu Dec 10 18:45:26 CST 2026

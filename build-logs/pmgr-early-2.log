@@ -1,0 +1,16 @@
+== revert the bsd_init edit that conflicts with the patch series ==
+reverted
+loose_ends.c patched
+933:/* CHENFENG_PMGR_EARLY: the original AMFI kext starts before bsd_init and will
+934- * not register its interface while the PMGR bridge is missing, so the bridge
+935- * runs as an EARLY_BOOT startup. bsd_init calls this once-wrapper as well. */
+936-void
+bsd_init.c call switched to the once-wrapper
+=== kernel Thu Dec 10 21:41:20 CST 2026 ===
+kernel rc=1
+27:error: patch failed: iokit/Kernel/IOUserClient.cpp:6693
+28:error: iokit/Kernel/IOUserClient.cpp: patch does not apply
+error: iokit/Kernel/IOUserClient.cpp: patch does not apply
+build-xnu-4k-baseline.sh: line 61: git -C .cache/xnu-work apply --check "$PATCH" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+PMGR_EARLY2_DONE Thu Dec 10 21:41:52 CST 2026

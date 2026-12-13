@@ -1,0 +1,20 @@
+== first includes ==
+29:#include <libkern/crypto/sha2.h>
+30:#include <libkern/crypto/crypto.h>
+31:#include <os/atomic_private.h>
+32:#include <kern/assert.h>
+33:#include <kern/percpu.h>
+34:#include <kern/zalloc.h>
+35:#include <kern/lock_group.h>
+36:#include <kern/locks.h>
+include already present
+40:#include <libkern/crypto/register_crypto.h>
+=== rebuild Thu Dec 10 20:35:52 CST 2026 ===
+rc=1
+make: *** [Makefile:234: build] Error 2
+make: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work'
+build-xnu-4k-baseline.sh: line 835: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+unixnu: bash failed (2); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:31 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+ESP updated
+ENTROPY_INCLUDE_DONE Thu Dec 10 20:36:21 CST 2026

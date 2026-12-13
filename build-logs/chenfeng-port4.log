@@ -1,0 +1,13 @@
+platform-power: stub branch added
+=== build Thu Dec 10 20:24:54 CST 2026 ===
+rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-link-stubs.py
+== kernel: archive-09-build-platform-power
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-platform-power.py
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-7a4h_wnf/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 a40dedfc56b20942d1cfa45fcd91db16aa31e1019197c76022395a4ea6944c6a
+-rw-r--r-- 1 sx sx 55959552 Dec 10 20:26 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+CHENFENG_PORT4_DONE Thu Dec 10 20:26:23 CST 2026

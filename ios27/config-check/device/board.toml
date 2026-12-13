@@ -1,0 +1,11 @@
+schema_version = 2
+[board]
+name = "chenfeng"
+soc = "SM8635"
+kit = "chenfeng"
+description = "Civi 4 Pro configuration test only"
+soc_source = "sm8635"
+os_profile = "ios-27.0.1-24A446"
+[kernel]
+defconfig = "chenfeng_ios27_defconfig"
+config_fragments = ["arch:configs/common.config", "os:configs/ios.config"]

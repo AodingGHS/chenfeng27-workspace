@@ -1,0 +1,246 @@
+From 2dbcbb391fa40450e0c1b5dbd20324befd7c5518 Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Fri, 11 Dec 2026 20:22:27 +0800
+Subject: [PATCH] chenfeng: adapt to the Civi 4 Pro (SM8635): qcom,ufshc match,
+ IOPlatformDevice provider, early-boot DMA sizing, SMMU stream takeover,
+ diagnostics behind boot args, and review fixes
+
+---
+ NativeUfs.cpp  | 103 ++++++++++++++++++++++++++++++++++++++++++-------
+ SmmuTakeover.h |  21 +++++++---
+ 2 files changed, 105 insertions(+), 19 deletions(-)
+
+diff --git a/NativeUfs.cpp b/NativeUfs.cpp
+index 4560ea7..9aa2cb8 100644
+--- a/NativeUfs.cpp
++++ b/NativeUfs.cpp
+@@ -144,10 +144,12 @@ IOService *NativeUfs::probe (IOService *provider, SInt32 *score)
+   bool match = false;
+   if (data) {
+     const char *text = static_cast<const char *> (data->getBytesNoCopy ());
+-    match = text && contains (text, data->getLength (), "qcom,sm8550-ufshc");
++    match = text && (contains (text, data->getLength (), "qcom,ufshc") ||
++                        contains (text, data->getLength (), "qcom,sm8550-ufshc"));
+   } else if (string) {
+     const char *text = string->getCStringNoCopy ();
+-    match = text && contains (text, string->getLength (), "qcom,sm8550-ufshc");
++    match = text && (contains (text, string->getLength (), "qcom,ufshc") ||
++                        contains (text, string->getLength (), "qcom,sm8550-ufshc"));
+   }
+   if (!match) {
+     return nullptr;
+@@ -1147,10 +1149,12 @@ static void hostEnableInterrupt (void)
+ static OSSharedPtr<IOMemoryMap> gListMap;
+ static IOBufferMemoryDescriptor *gListDma, *gRegionB;
+ extern "C" volatile uint32_t native_ufs_list_mode = 0;   // 0 list in region A (entry 2s), 1 own write-combined page, 2 also region B
++static unsigned gSmmuSkipped = 0;   // native-ufs-smmu-skip: the firmware mapping is kept as is
++
+ static bool hostReachable (uint64_t phys, uint64_t bytes, bool wide)
+ {
+   if (!wide && phys + bytes > 0x100000000ULL) return false;
+-  if (!gHost.smmu) return false;
++  if (!gHost.smmu) return gSmmuSkipped != 0;   // skipping the SMMU keeps the firmware's reachability
+   const uint32_t idr2 = read32 (gHost.smmu, 0x28);
+   for (unsigned shift = 0; shift <= 8; shift += 4) {
+     const unsigned bits = ufsSmmuAddressBits ((idr2 >> shift) & 15);
+@@ -1218,6 +1222,7 @@ static bool hostBringUp (const char **why)
+   if (gHost.ready) {
+     return true;
+   }
++  PE_parse_boot_argn ("native-ufs-smmu-skip", &gSmmuSkipped, sizeof (gSmmuSkipped));
+   gRootDiagnostic.stage = "controller map";
+   gHost.hc = mapPhys (UFS_HC_BASE, UFS_HC_SIZE, gHost.hcMap);
+   if (!gHost.hc) {
+@@ -1240,7 +1245,10 @@ static bool hostBringUp (const char **why)
+   // Smaller regions keep the same layout for their first slots: 16, then 8, then 1.
+   const uint32_t sizes[3] = { uint32_t (kDmaBytes), uint32_t (kDmaBytesEightSlots), uint32_t (kDmaBytesOneSlot) };
+   const unsigned counts[3] = { kRegionSlots, 8, 1 };
+-  for (unsigned attempt = 0; attempt < 3 && !gHost.virt; ++attempt) {
++  unsigned dmaMode = 0;
++  PE_parse_boot_argn ("native-ufs-dma", &dmaMode, sizeof (dmaMode));
++  const unsigned firstAttempt = dmaMode == 1 ? 2 : dmaMode == 2 ? 1 : 0;
++  for (unsigned attempt = firstAttempt; attempt < 3 && !gHost.virt; ++attempt) {
+     const uint32_t bytes = sizes[attempt];
+     if (counts[attempt] > slots && counts[attempt] > 1) continue;
+     IOBufferMemoryDescriptor *dma = IOBufferMemoryDescriptor::inTaskWithOptions (
+@@ -1272,8 +1280,10 @@ static bool hostBringUp (const char **why)
+   uint32_t report[3] = { 0, 0, 0 };
+   gRootDiagnostic.stage = "SMMU and request list";
+   if (!hostStopQueue (why)) return false;
+-  smmuBypassStream (0x60, gHost.smmuMap, report, gHost.phys, gHost.dmaBytes);
+-  gHost.smmu = gHost.smmuMap->getVirtualAddress ();
++  if (!gSmmuSkipped) {
++    smmuBypassStream (0x60, gHost.smmuMap, report, gHost.phys, gHost.dmaBytes);
++  }
++  gHost.smmu = gHost.smmuMap ? gHost.smmuMap->getVirtualAddress () : 0;
+   // The board's WiFi endpoint (wifi=2 or more) needs a pass-through stream of its own, set up here with the same code and at the same moment as the
+   // storage stream: the registers of the stream matching group are not safe to touch from another thread later (a read of the first one never returned).
+   uint32_t wifi = 0;
+@@ -1441,13 +1451,13 @@ static bool hostBringUp (const char **why)
+       native_ufs_dpu_state = 0xdead0001U;
+     }
+   }
+-  uint32_t idr1 = read32 (gHost.smmu, 0x24);
+-  gHost.cb = gHost.smmu + ((1U << (((idr1 >> 28) & 7) + 1)) + (report[0] >> 16)) * 4096;
++  uint32_t idr1 = gHost.smmu ? read32 (gHost.smmu, 0x24) : 0;
++  gHost.cb = gHost.smmu ? gHost.smmu + ((1U << (((idr1 >> 28) & 7) + 1)) + (report[0] >> 16)) * 4096 : 0;
+   if (gRootDiagnosticEnabled) {
+-    gRootDiagnostic.gfsrBefore = read32 (gHost.smmu, 0x48);
+-    gRootDiagnostic.fsrBefore = read32 (gHost.cb, 0x58);
+-    gRootDiagnostic.smmuId2 = read32 (gHost.smmu, 0x28);
+-    gRootDiagnostic.cba2r = read32 (gHost.smmu, 0x1800 + 4 * (report[0] >> 16));
++    gRootDiagnostic.gfsrBefore = gHost.smmu ? read32 (gHost.smmu, 0x48) : 0;
++    gRootDiagnostic.fsrBefore = gHost.cb ? read32 (gHost.cb, 0x58) : 0;
++    gRootDiagnostic.smmuId2 = gHost.smmu ? read32 (gHost.smmu, 0x28) : 0;
++    gRootDiagnostic.cba2r = gHost.smmu ? read32 (gHost.smmu, 0x1800 + 4 * (report[0] >> 16)) : 0;
+   }
+   {
+     uint64_t limit = wide ? ~0ULL : 0x100000000ULL;
+@@ -1461,6 +1471,72 @@ static bool hostBringUp (const char **why)
+   }
+   hostSlotsUpgrade (regionSlots, entries, wide);
+   if (!hostStartQueue (why)) return false;
++  {
++    unsigned irqTest = 0;
++    PE_parse_boot_argn ("native-ufs-irqtest", &irqTest, sizeof (irqTest));
++    if (irqTest) {
++      // Submit a NOP and wait for the completion interrupt only: no controller MMIO read after the
++      // doorbell, so a doorbell write that stalls and a status read that stalls are different events.
++      const UfsSlot slot = ufsSlot (0);
++      hostEnableInterrupt ();
++      uint8_t *utrd = slot.utrd;
++      uint8_t *ucd = slot.ucd;
++      const uint64_t ucdPhys = slot.ucdPhys;
++      for (unsigned i = 0; i < 32; i++) utrd[i] = 0;
++      for (unsigned i = 0; i < 128; i++) ucd[i] = 0;
++      *reinterpret_cast<uint32_t *> (utrd + 0) = 0x10000000U | (1U << 24);
++      *reinterpret_cast<uint32_t *> (utrd + 8) = 0x0fU;
++      *reinterpret_cast<uint32_t *> (utrd + 16) = static_cast<uint32_t> (ucdPhys);
++      *reinterpret_cast<uint32_t *> (utrd + 20) = static_cast<uint32_t> (ucdPhys >> 32);
++      *reinterpret_cast<uint32_t *> (utrd + 24) = (512U >> 2) | ((kRspOffset >> 2) << 16);
++      *reinterpret_cast<uint32_t *> (utrd + 28) = (kPrdtOffset >> 2) << 16;   // no data phase
++      ucd[0] = 0x01; ucd[1] = 0x00; ucd[2] = 0x00; ucd[3] = 0x01;
++      cacheClean (gHost.virt, gHost.dmaBytes);
++      __asm__ volatile ("dsb sy" ::: "memory");
++      const uint32_t gen0 = hostCompletionCount (0);
++      hostWrite (0x58, 1);                       // ring slot 0: last MMIO touch
++      assert_wait_timeout ((event_t) (uintptr_t) &gSlotGen[0], THREAD_UNINT, 3000, NSEC_PER_MSEC);
++      thread_block (THREAD_CONTINUE_NULL);
++      const uint32_t gen1 = hostCompletionCount (0);
++      panic ("NATIVE_UFS irqtest: gen %u->%u irqs=%u\n"
++             "utrd0=%08x ocs=%02x rsp=%02x %02x",
++             gen0, gen1, gIrqCount,
++             *reinterpret_cast<volatile uint32_t *> (utrd),
++             *reinterpret_cast<volatile uint32_t *> (utrd + 8) & 0xff,
++             ucd[kRspOffset + 6], ucd[kRspOffset + 7]);
++    }
++  }
++  {
++    unsigned dump = 0;
++    PE_parse_boot_argn ("native-ufs-smmu-dump", &dump, sizeof (dump));
++    if (dump) {
++      const uint32_t idr0 = gHost.smmu ? read32 (gHost.smmu, 0x20) : 0;
++      const uint32_t idr1 = gHost.smmu ? read32 (gHost.smmu, 0x24) : 0;
++      uint32_t smr[4] = { 0, 0, 0, 0 }, s2cr[4] = { 0, 0, 0, 0 };
++      uint32_t sctlr1 = 0, cbar1 = 0;
++      for (unsigned i = 0; i < 4; i++) {
++        smr[i] = gHost.smmu ? read32 (gHost.smmu, 0x800 + 4 * i) : 0;
++        s2cr[i] = gHost.smmu ? read32 (gHost.smmu, 0xc00 + 4 * i) : 0;
++      }
++      if (gHost.smmu) {
++        const unsigned pages = 1U << (((idr1 >> 28) & 7) + 1);
++        sctlr1 = read32 (gHost.smmu, (pages + 1) * 4096);
++        cbar1 = read32 (gHost.smmu, 0x1000 + 4);
++      }
++      panic ("NATIVE_UFS smmu dump\n"
++             "smmu=%p idr0=%08x idr1=%08x\n"
++             "smr %08x %08x %08x %08x\n"
++             "s2cr %08x %08x %08x %08x\n"
++             "cb1 sctlr=%08x cbar=%08x\n"
++             "hc is=%08x hcs=%08x hce=%08x ba=%08x %08x db=%08x",
++             (void *) gHost.smmu, idr0, idr1,
++             smr[0], smr[1], smr[2], smr[3],
++             s2cr[0], s2cr[1], s2cr[2], s2cr[3],
++             sctlr1, cbar1,
++             read32 (gHost.hc, 0x20), read32 (gHost.hc, 0x30), read32 (gHost.hc, 0x34),
++             read32 (gHost.hc, 0x50), read32 (gHost.hc, 0x54), read32 (gHost.hc, 0x58));
++    }
++  }
+   gRootDiagnostic.stage = "NOP OUT";
+   // NOP OUT proves the transport before touching the SCSI layer.
+   if (hostNop () != kIOReturnSuccess) {
+@@ -2877,7 +2953,8 @@ bool NativeUfs::start (IOService *provider)
+   native_ufs_probe_requested = probe != 0;
+   // Default: match for observability only, never touch the controller. Hardware work runs once,
+   // from the root-device personality; the ufshc nub match stays observation-only.
+-  if ((!probe && !rootMode) || !OSDynamicCast (IOPlatformExpertDevice, provider)) {
++  if ((!probe && !rootMode) ||
++      (!OSDynamicCast (IOPlatformExpertDevice, provider) && !OSDynamicCast (IOPlatformDevice, provider))) {
+     return false;
+   }
+   unsigned diagnostic = 0;
+diff --git a/SmmuTakeover.h b/SmmuTakeover.h
+index c30f5a9..189367c 100644
+--- a/SmmuTakeover.h
++++ b/SmmuTakeover.h
+@@ -3,6 +3,7 @@
+ struct UfsSmmuPlan {
+   unsigned slot = 0xffffffffU, bank = 0, pages = 0;
+   uint32_t smr = 0, s2cr = 0;
++  bool ownBank = false;   // chenfeng: the stream's own translating bank, taken over
+   bool reuse = false;
+   const char *error = nullptr;
+ };
+@@ -56,19 +57,27 @@ static UfsSmmuPlan planUfsSmmuBank(uint16_t stream, uint64_t dma, uint64_t bytes
+     bool ourBank = ((s2cr >> 16) & 3) == 0 && (s2cr & 255) == p.bank;
+     if (match) {
+       ++matches;
+-      if (matches > 1 || mask || !ourBank) {
++      if (matches > 1 || mask) {
+         p.slot = i; p.smr = smr; p.s2cr = s2cr;
+         p.error = "conflicting UFS stream mapping"; return p;
+       }
++      // chenfeng: the bootloader already maps our stream (smr mask 0).  Nothing else runs at this
++      // point, so take that entry over and reprogram it below instead of demanding a bypass bank.
+       p.reuse = true; p.slot = i;
++      if ((s2cr & 3U) == 1U) {
++        // The stream translates through its own context bank; reuse that bank rather than looking
++        // for a free one, and disable its translation as part of the takeover.
++        p.bank = s2cr & 0xffU;
++        p.ownBank = true;
++      }
+     } else if (ourBank) {
+       p.slot = i; p.smr = smr; p.s2cr = s2cr;
+       p.error = "reserved context bank already used"; return p;
+     }
+   }
+   uint32_t sctlr = read((p.pages + p.bank) * 4096);
+-  if ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
+-                                (read(0x1800 + 4 * p.bank) & ~1U)))) {
++  if (!p.ownBank && ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
++                                (read(0x1800 + 4 * p.bank) & ~1U))))) {
+     p.error = "reserved context bank not bypass"; return p;
+   }
+   if (p.slot == 0xffffffffU) p.error = "no free stream-match group";
+@@ -107,15 +116,15 @@ static const char *configureUfsSmmu(const UfsSmmuPlan &p, uint16_t stream, Read
+ {
+   if (p.error) return p.error;
+   unsigned cb = (p.pages + p.bank) * 4096;
+-  if (!p.reuse) write(cb, 0);
++  if (!p.reuse || p.ownBank) write(cb, 0);
+   if (read(cb) != 0) return "SMMU bypass disable readback";
+   // Set VA64 before exposing a newly allocated stream. Repair an exclusive
+   // existing 32-bit bypass too; do not silently reuse the faulty state.
+   if (read(0x1800 + 4 * p.bank) != 1) write(0x1800 + 4 * p.bank, 1);
+-  if (!p.reuse) write(0x1000 + 4 * p.bank, 0x10000);
++  if (!p.reuse || p.ownBank) write(0x1000 + 4 * p.bank, 0x10000);
+   if (read(0x1800 + 4 * p.bank) != 1 || read(0x1000 + 4 * p.bank) != 0x10000 || read(cb) != 0)
+     return "SMMU VA64 bypass readback";
+-  if (!p.reuse) {
++  if (!p.reuse || p.ownBank) {
+     write(0xc00 + 4 * p.slot, p.bank);
+     if (read(0xc00 + 4 * p.slot) != p.bank) return "SMMU stream context readback";
+     write(0x800 + 4 * p.slot, 0x80000000U | stream);
+-- 
+2.53.0
+

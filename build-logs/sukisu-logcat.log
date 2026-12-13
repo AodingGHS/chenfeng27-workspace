@@ -1,0 +1,20 @@
+=== kernel messages about kernelsu / ksuinit ===
+
+=== logcat: sukisu / ksud / KernelSU ===
+10-27 17:37:53.612 11568 12041 I com.sukisu.nova: ProcessProfilingInfo new_methods=47 is saved saved_to_disk=1
+10-27 17:38:01.001  2992  2992 I adbd    : in ShellService: dmesg 2>/dev/null | grep -i -E 'kernelsu|ksu|init_boot' | tail -20
+
+=== files the kernel module exposes ===
+ls: /dev/ksu*: No such file or directory
+ls: /sys/kernel/ksu*: No such file or directory
+---
+ls: /data/adb/ksu: Permission denied
+ls: /data/adb/ksu/bin: Permission denied
+
+=== manager version / kernel uapi via ksud ===
+error: unrecognized subcommand 'info'
+
+Usage: ksud kernel <COMMAND>
+
+For more information, try '--help'.
+SUKISU_LOGCAT_DONE

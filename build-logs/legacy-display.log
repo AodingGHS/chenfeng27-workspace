@@ -1,0 +1,81 @@
+===== 1. the display driver lives in drivers/GopFramebuffer now; the build script wants NativeMobileDisplay =====
+symlinked NativeMobileDisplay -> GopFramebuffer
+drwxr-xr-x 4 sx sx 4096 Dec 10 10:56 ArmCpu
+lrwxrwxrwx 1 sx sx   39 Dec 10 10:56 GopFramebuffer -> /home/sx/UniXNU/drivers/GopFramebuffer/
+lrwxrwxrwx 1 sx sx   38 Dec 10 18:15 NativeMobileDisplay -> /home/sx/UniXNU/drivers/GopFramebuffer
+===== 2. add the legacy display archive =====
+archive added
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+  "build-arm-driver.py NativeLegacyDisplay",
+]
+
+[kernel.prelink]
+===== 3. switch the defconfig switch on =====
+legacy display on
+20:CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
+21:# CONFIG_XNU_NATIVE_MOBILE_DISPLAY is not set
+===== 4. regenerate .config =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+CONFIG_XNU_BUILD_ARCHIVES=y
+CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
+===== 5. kernel Thu Dec 10 18:15:49 CST 2026 =====
+linux/llvm/bin/clang-24+0x39879ca)
+#49 0x0000596b76708a7e clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*) (/opt/unixnu-linux/llvm/bin/clang-24+0x3986a7e)
+#50 0x0000596b76706e50 clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&) (/opt/unixnu-linux/llvm/bin/clang-24+0x3984e50)
+#51 0x0000596b766fa0de clang::ParseAST(clang::Sema&, bool, bool) (/opt/unixnu-linux/llvm/bin/clang-24+0x39780de)
+#52 0x0000596b7558c706 clang::FrontendAction::Execute() (/opt/unixnu-linux/llvm/bin/clang-24+0x280a706)
+#53 0x0000596b75501657 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/unixnu-linux/llvm/bin/clang-24+0x277f657)
+#54 0x0000596b75647159 clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/unixnu-linux/llvm/bin/clang-24+0x28c5159)
+#55 0x0000596b735b32dd cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/unixnu-linux/llvm/bin/clang-24+0x8312dd)
+#56 0x0000596b735af1c3 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) driver.cpp:0:0
+#57 0x0000596b735b172d int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) driver.cpp:0:0
+#58 0x0000596b7533d0a9 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const::$_0>(long) Job.cpp:0:0
+#59 0x0000596b748a4c1e llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/unixnu-linux/llvm/bin/clang-24+0x1b22c1e)
+#60 0x0000596b7533c7c4 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/opt/unixnu-linux/llvm/bin/clang-24+0x25ba7c4)
+#61 0x0000596b752fed0c clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257cd0c)
+#62 0x0000596b752ff6f3 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257d6f3)
+#63 0x0000596b7531f698 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/opt/unixnu-linux/llvm/bin/clang-24+0x259d698)
+#64 0x0000596b735aea44 clang_main(int, char**, llvm::ToolContext const&) (/opt/unixnu-linux/llvm/bin/clang-24+0x82ca44)
+#65 0x0000596b735be5ad main (/opt/unixnu-linux/llvm/bin/clang-24+0x83c5ad)
+#66 0x00007ae7c742a601 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a601)
+#67 0x00007ae7c742a718 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a718)
+#68 0x0000596b735acc35 _start (/opt/unixnu-linux/llvm/bin/clang-24+0x82ac35)
+clang-24: error: clang frontend command failed due to signal (use -v to see invocation)
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+Target: arm64-apple-ios17.0.0
+Thread model: posix
+InstalledDir: /opt/unixnu-linux/llvm/bin
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-06-build-arm-driver.log
+KERNEL_RC=1
+-rw-r--r-- 1 sx sx 55967744 Dec 10 11:10 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+===== 6. payload =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== payload
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/make-chenfeng-adt.py --output /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x200000000 --owned-memory-size 0x200000000 --chip-id 8015 --cpu-regs 0,0x100,0x200,0x300,0x400,0x500,0x600,0x700 --psci-method smc
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+PAYLOAD_RC=0
+-rw-r--r-- 1 sx sx 67108864 Dec 10 18:16 /home/sx/UniXNU/out/chenfeng/payload/payload.img
+LEGACY_DISPLAY_DONE Thu Dec 10 18:16:23 CST 2026

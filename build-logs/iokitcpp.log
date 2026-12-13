@@ -1,0 +1,22 @@
+== conf dirs ==
+Makefile
+Makefile.arm64
+Makefile.template
+Makefile.x86_64
+compat_hdrs.awk
+copyright
+files
+files.arm64
+files.x86_64
+param.c
+-- where is iokitcpp mentioned --
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/conf/files.arm64
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/conf/files.x86_64
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/conf/files
+
+== current kernel config file for the build ==
+148:    MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT \
+836:  MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT \
+
+== the DEVELOPMENT config used ==
+IOKITCPP_DONE

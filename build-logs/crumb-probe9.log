@@ -1,0 +1,171 @@
+=== patches/xnu ===
+total 340
+drwxr-xr-x 2 sx sx  4096 Dec 10 22:40 .
+drwxr-xr-x 6 sx sx  4096 Dec 10 09:12 ..
+-rw-r--r-- 1 sx sx   783 Dec 10 09:12 apple-only-cpu-tunables.patch
+-rw-r--r-- 1 sx sx   395 Dec 10 09:12 architectural-timer-entry.patch
+-rw-r--r-- 1 sx sx   990 Dec 10 09:12 armvirt-platform-personality.patch
+-rw-r--r-- 1 sx sx  4316 Dec 10 09:12 cxx-flag-dependencies.patch
+-rw-r--r-- 1 sx sx   261 Dec 10 09:12 disabled-deferred-reclaim.patch
+-rw-r--r-- 1 sx sx   923 Dec 10 09:12 external-archive-dependencies.patch
+-rw-r--r-- 1 sx sx  1258 Dec 10 09:12 kernel-sdk-root.patch
+-rw-r--r-- 1 sx sx   503 Dec 10 09:12 local-availability.patch
+-rw-r--r-- 1 sx sx   440 Dec 10 09:12 mockfs-intermediate-lookup.patch
+-rw-r--r-- 1 sx sx   983 Dec 10 09:12 mockfs-memory-device-width.patch
+-rw-r--r-- 1 sx sx  1251 Dec 10 09:12 mockfs-statfs.patch
+-rw-r--r-- 1 sx sx  9938 Dec 10 09:12 mockfs-test-file.patch
+-rw-r--r-- 1 sx sx   707 Dec 10 09:12 mockfs-typed-allocation.patch
+-rw-r--r-- 1 sx sx  2300 Dec 10 09:12 native-4k-bootstrap-capacity.patch
+-rw-r--r-- 1 sx sx 10363 Dec 10 09:12 native-4k-signature-hash-cache.patch
+-rw-r--r-- 1 sx sx  3136 Dec 10 09:12 native-4k-user-abi.patch
+-rw-r--r-- 1 sx sx  1737 Dec 10 09:12 native-aes-personality.patch
+-rw-r--r-- 1 sx sx   402 Dec 10 09:12 native-arm-pan.patch
+-rw-r--r-- 1 sx sx  1571 Dec 10 09:12 native-dt-panic-region.patch
+-rw-r--r-- 1 sx sx  1797 Dec 10 09:12 native-lookup-trace.patch
+-rw-r--r-- 1 sx sx   747 Dec 10 09:12 native-priv-work-interval.patch
+-rw-r--r-- 1 sx sx  1228 Dec 10 09:12 native-quiet-managed-page-report.patch
+-rw-r--r-- 1 sx sx  1041 Dec 10 09:12 native-smp-secondary.patch
+-rw-r--r-- 1 sx sx  7297 Dec 10 09:12 native-text-fixup.patch
+-rw-r--r-- 1 sx sx   336 Dec 10 09:12 native-trust-cache-runtime.patch
+-rw-r--r-- 1 sx sx  1939 Dec 10 09:12 native-union-getattrlistbulk.patch
+-rw-r--r-- 1 sx sx   532 Dec 10 09:12 native-union-lower-directory.patch
+-rw-r--r-- 1 sx sx   712 Dec 10 09:12 native-work-interval-instance.patch
+-rw-r--r-- 1 sx sx   925 Dec 10 09:12 native-work-interval-soft-fail.patch
+-rw-r--r-- 1 sx sx  1565 Dec 10 09:12 native-work-interval-trace.patch
+-rw-r--r-- 1 sx sx   869 Dec 10 09:12 non-apple-cache-monitor.patch
+-rw-r--r-- 1 sx sx  2647 Dec 10 09:12 non-apple-iommu-bootstrap.patch
+-rw-r--r-- 1 sx sx   268 Dec 10 09:12 non-apple-pmap-field.patch
+-rw-r--r-- 1 sx sx   835 Dec 10 09:12 null-root-media.patch
+-rw-r--r-- 1 sx sx  6315 Dec 10 09:12 offline-component-load-probes.patch
+-rw-r--r-- 1 sx sx   551 Dec 10 09:12 offline-legacy-start.patch
+-rw-r--r-- 1 sx sx   369 Dec 10 09:12 offline-native-gpu-broker.patch
+
+=== series? ===
+
+=== save-xnu-patch.py ===
+#!/usr/bin/env python3
+"""Regenerate one incremental XNU patch from the working tree: save-xnu-patch.py NAME FILE...
+
+The result is the difference between "pinned XNU + every patch that sorts before NAME" and the working tree, for the named
+files only, written to patches/xnu/NAME. zzz-boot-progress.patch must be reversed in the working tree first (the build
+script reverses and re-applies it around the others)."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+XNU = ROOT / '.cache/xnu-work'
+name, files = sys.argv[1], sys.argv[2:]
+earlier = [p for p in sorted((ROOT / 'patches/xnu').glob('*.patch')) if p.name < name]
+
+
+def git(tmp, *args, check=True):
+    return subprocess.run(['git', '-c', 'user.email=a@b', '-c', 'user.name=n', *args], cwd=tmp, check=check,
+                          capture_output=True, text=True).stdout
+
+
+tmp = Path(tempfile.mkdtemp(dir=ROOT / '.cache'))
+try:
+    git(tmp, 'init', '-q')
+    for f in files:
+        (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp / f).write_bytes(subprocess.run(['git', 'show', 'HEAD:' + f], cwd=XNU, check=True, capture_output=True).stdout)
+    git(tmp, 'add', '-A')
+    git(tmp, 'commit', '-q', '-m', 'base')
+    for patch in earlier:
+        for f in files:
+            git(tmp, 'apply', '--include=' + f, str(patch), check=False)
+    git(tmp, 'add', '-A')
+    git(tmp, 'commit', '-q', '-m', 'earlier', '--allow-empty')
+    for f in files:
+        shutil.copy(XNU / f, tmp / f)
+    diff = git(tmp, 'diff', '--binary')
+finally:
+    shutil.rmtree(tmp)
+(ROOT / 'patches/xnu' / name).write_text(diff)
+print('wrote patches/xnu/%s (%d lines)' % (name, len(diff.splitlines())))
+
+=== linux/prepare-xnu.py (head 80) ===
+#!/usr/bin/env python3
+"""The Linux-only steps of scripts/build-xnu-4k-baseline.sh, run from the build tree.
+
+    prepare-xnu.py source   after the xnu patches: rewrite the xnu sources that assume Apple's clang or BSD tools,
+                            and install TargetConditionals.h, which the iPhoneOS SDK provides, into the fakeroot.
+    prepare-xnu.py libs     after installhdrs: libcc_kext.a in the fakeroot. MakeInc.def links it as -lcc_kext; a Mac
+                            takes it from Apple clang.
+
+Each rewrite checks whether it is still needed, so both modes can run on every build.
+"""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+XNU = ROOT / '.cache/xnu-work'
+FAKEROOT = ROOT / '.cache/fakeroot'
+# llvm-project at the commit setup-toolchain.py builds clang from, and the Libc that macOS 14.6 ships with
+# xnu-10063.141.1 (distribution-macOS release.json).
+LLVM_COMMIT = '58c46bae21181fb4240cf964461bea738d96d50e'
+LIBC_COMMIT = '899a3b2d52d95d75e05fb286a5e64975ec3de757'   # Libc-1592.100.35
+PROFILE_SOURCES = ('InstrProfiling', 'InstrProfilingBuffer', 'InstrProfilingPlatformDarwin', 'InstrProfilingWriter',
+                   'InstrProfilingInternal', 'InstrProfilingVersionVar')
+
+ISA_APPLE = '#if defined(__clang__) && ((defined(__apple_build_version__) && __apple_build_version__ > 5010000))\n'
+ISA_ANY = '#if defined(__clang__) && (!defined(__apple_build_version__) || __apple_build_version__ > 5010000)\n'
+SEEK_OLD = '''	if (offset != lseek(fd, offset, SEEK_SET)) {
+		err = kErrorDiskFull;
+	} else {
+		err = kErrorNone;
+	}
+'''
+SEEK_NEW = '''	if (offset != lseek(fd, offset, SEEK_SET)) {
+		struct stat st;
+		/* Linux lseek() returns 0 on character devices such as the
+		 * /dev/null that check_all_exports writes to; not an error. */
+		if (0 == fstat(fd, &st) && S_ISCHR(st.st_mode)) {
+			return kErrorNone;
+		}
+		err = kErrorDiskFull;
+	} else {
+		err = kErrorNone;
+	}
+'''
+
+
+def info(message):
+    print(f'[info] {message}', file=sys.stderr)
+
+
+def rewrite_sources():
+    # bsd/kern/makesyscalls.sh writes `\(sy_call_t *\)` inside an awk string. BSD awk and gawk drop the unknown
+    # escape; Debian's default mawk keeps the backslash, and init_sysent.c does not compile. The escape is bogus
+    # either way: remove it, and any generated file that carries it.
+    script = XNU / 'bsd/kern/makesyscalls.sh'
+    text = script.read_text()
+    if '\\(sy_call_t *\\)' in text:
+        script.write_text(text.replace('\\(sy_call_t *\\)', '(sy_call_t *)'))
+        info('patched bsd/kern/makesyscalls.sh: dropped the \\( escapes mawk keeps')
+    for generated in (ROOT / 'build/xnu').rglob('*.c') if (ROOT / 'build/xnu').is_dir() else ():
+        if b'\\(sy_call_t' in generated.read_bytes():
+            generated.unlink()
+            info(f'removed mis-generated {generated}')
+
+    # arm64_isa_compatibility.h gives Apple clang newer than 5010000 the standard `v0.4s` SHA/AES assembler forms and
+    # every other compiler the pre-2014 `q0, q1` forms, which no current assembler accepts. Upstream clang has no
+    # __apple_build_version__ and is newer than 5010000.
+    isa = XNU / 'osfmk/arm64/corecrypto/arm64_isa_compatibility.h'
+    text = isa.read_text()
+    if ISA_APPLE in text:
+        isa.write_text(text.replace(ISA_APPLE, ISA_ANY))
+        info('patched corecrypto/arm64_isa_compatibility.h: standard vector syntax for non-Apple clang')
+
+    # SETUP/kextsymboltool's seekFile() treats `offset != lseek()` as a full disk. check_all_exports runs it with
+    # `-output /dev/null`, where Linux lseek() returns 0, so the export check failed after the kernel link. make
+    # rebuilds the tool when its source changes.
+    tool = XNU / 'SETUP/kextsymboltool/kextsymboltool.c'
+    text = tool.read_text()
+CRUMB_PROBE9_DONE

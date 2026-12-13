@@ -1,0 +1,53 @@
+policy written to /mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27-probe/package/prelink-regression.json
+missing bundles: {'com.apple.driver.AppleARMWatchdogTimer': 1, 'com.apple.iokit.IOHIDFamily': 1, 'com.apple.driver.AppleARMPlatform': 1}
+stubbed bundles: {'com.apple.driver.AppleARMPlatform': 7, 'com.apple.driver.AppleARMWatchdogTimer': 2, 'com.apple.driver.ApplePMGR': 2, 'com.apple.iokit.IOCryptoAcceleratorFamily': 1, 'com.apple.iokit.IOGPUFamily': 1, 'com.apple.iokit.IOHIDFamily': 3, 'com.apple.iokit.IOStorageFamily': 2, 'com.apple.iokit.IOSurface': 1, 'com.apple.security.AppleImage4': 1, 'com.apple.security.Image4': 4}
+board.toml: [kernel.prelink] regression_policy added
+"schema_version" = 2
+
+["board"]
+"name" = "chenfeng27"
+"soc" = "SM8635"
+"description" = "Xiaomi Civi 4 Pro (diagnostic stand-in)"
+"kit" = "chenfeng27"
+"soc_source" = "sm8550"
+"os_profile" = "ipados-27.0.1-24A446"
+
+[components]
+# The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
+# from the assembled tree and the prelink step cannot run.
+# ArmCpu stays selected, as the arch profile expects it. Its weak reference to
+# arm64_platform_sleep_hook is satisfied by appending a one-symbol object to its own archive
+# (scripts/build-platform-sleep-stub.py), which both links already include.
+include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
+
+["userdata"]
+# TODO: real GPT geometry. Read-only on the device before any write, never a guess.
+"first_lba" = 0
+"last_lba" = 0
+"lba_bytes" = 4096
+
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
+  "fileset-reference-logged.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+["kernel"."prelink"]
+# The OS profile's policy is calibrated for another board; this board ships its own copy,
+# mounted from package/ at kits/<kit>, and grows as prelink reports sites it lacks.
+"regression_policy" = "kits/chenfeng27/prelink-regression.json"
+
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["firmware"]
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   aa6e447..3506bfc  HEAD -> main
+probe main: 3506bfcc617642fd3714c641f91f612a04b5adde
+PROBE_POLICY_DONE

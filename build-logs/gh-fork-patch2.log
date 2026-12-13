@@ -1,0 +1,15 @@
+boot_template.py patched
+----------------------------------------------------------------------
+Ran 13 tests in 0.159s
+
+OK
+local test rc=0
+f6328b8 boot-template: tolerate liblzma builds that reject the alone format or memlimit
+46e7331 Merge pull request #366 from zus12873/perf/macos-kernel-vm-locationd-fixes
+=== push (no workflow file involved) ===
+To https://github.com/AodingGHS/UniXNU.git
+   46e7331..f6328b8  HEAD -> main
+push rc=0
+remote main: f6328b8734c126042c348abfe1e5c94704860981
+local  HEAD: f6328b8734c126042c348abfe1e5c94704860981
+GH_FORK_PATCH2_DONE

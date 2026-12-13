@@ -1,0 +1,13 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8f0
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8f0 in ?? ()
+=== panic hit, walking frames ===
+$1 = 0xfffffffa8f6179b0
+/tmp/gdb-frames.cmd:8: Error in sourced command file:
+Left operand of assignment is not an lvalue.
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 335 (bash)
+FRAME_WALK_DONE Thu Dec 10 20:04:37 CST 2026

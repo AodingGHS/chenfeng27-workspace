@@ -1,0 +1,43 @@
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   987629b..f8f3ade  HEAD -> main
+UniXNU-chenfeng27-probe files:
+  .gitignore
+  CI.md
+  README.md
+  board.toml
+  configs/chenfeng27_defconfig
+  dts/chenfeng27.dts
+  feeds.toml
+  local.toml.example
+  package/.gitkeep
+  package/prelink-regression.json
+  patches/xnu/chenfeng-kernel-stack-shift.patch
+  patches/xnu/series
+  porting.toml
+  scripts/build-platform-sleep-stub.py
+  scripts/fileset-reference-logged.py
+  scripts/package.sh
+  scripts/prelink-logged.py
+UniXNU-chenfeng27-probe main: f8f3ade46f4fe5ac76d0428e890321b1c2050c48
+
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   54ad700..35fc5b3  HEAD -> main
+UniXNU-chenfeng27 files:
+  .gitignore
+  CI.md
+  README.md
+  board.toml
+  configs/chenfeng27_defconfig
+  dts/chenfeng27.dts
+  feeds.toml
+  local.toml.example
+  package/.gitkeep
+  patches/xnu/chenfeng-kernel-stack-shift.patch
+  patches/xnu/series
+  porting.toml
+  scripts/build-platform-sleep-stub.py
+  scripts/fileset-reference-logged.py
+  scripts/package.sh
+UniXNU-chenfeng27 main: 35fc5b3ca83c8a42e57b7a3d6acc0112f5e8ba2c
+
+PROBE_CLEAN_DONE

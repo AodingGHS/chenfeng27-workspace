@@ -1,0 +1,17 @@
+=== ADT zero values ===
+ADT zeroed
+=== board.toml: RAMDisk placeholder + rd=md0 + cpus=1 ===
+board.toml updated
+
+=== payload Fri Dec 11 02:22:42 CST 2026 ===
+payload rc=0
+9:+ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/make-chenfeng-adt.py --output /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x200000000 --owned-memory-size 0x200000000 --chip-id 8015 --cpu-regs 0,0x100,0x200,0x300,0x400,0x500,0x600,0x700 --psci-method smc --data-ramdisk --trust-cache
+
+=== boot image with the payload ramdisk Fri Dec 11 02:22:44 CST 2026 ===
+bootimg rc=1
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== bootimg
+unixnu: device tree (--dtb) not found: None
+
+=== revert board.toml + generator ===
+MDROOT5_BUILD_DONE Fri Dec 11 02:22:44 CST 2026

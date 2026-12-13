@@ -1,0 +1,4 @@
+gRT -> gST->RuntimeServices; ReadFile cast fixed
+1037:          gST->RuntimeServices->ResetSystem (EfiResetCold, EFI_SUCCESS, 0, NULL);
+1170:    if (!EFI_ERROR (ReadFile (Root, L"\\EFI\\UniXNU\\Payloads\\fastboot", 64, (VOID **)&Marker, &MarkerSize))) {
+DARWINBOOT_FASTBOOT3_DONE

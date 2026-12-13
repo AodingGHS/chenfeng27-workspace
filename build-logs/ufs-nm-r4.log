@@ -1,0 +1,19 @@
+=== object symbols ===
+                 U _IODelay
+                 U _IOFree
+                 U _IOLockAlloc
+                 U _IOLockFree
+                 U _IOLog
+total: 675
+configureVerification:
+00000000000044c8 T __ZN14NativeUfsBlock21configureVerificationEv
+ufsReadWindow:
+0000000000004dc0 t __ZN12_GLOBAL__N_113ufsReadWindowIZN14NativeUfsBlock16doAsyncReadWriteEP18IOMemoryDescriptoryyP19IOStorageAttributesP19IOStorageCompletionE10OperationsEENS_15UfsWindowResultERT_yyyyPh
+
+=== archive symbols ===
+
+NativeUfs.o:
+                 U _IODelay
+total: 677
+1
+UFS_R4_NM_DONE

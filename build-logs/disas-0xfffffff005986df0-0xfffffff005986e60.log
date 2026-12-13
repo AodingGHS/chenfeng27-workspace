@@ -1,0 +1,30 @@
+words: 28   instructions: 28
+fffffff005986df0: add	x23, x8, x22, lsl #3
+fffffff005986df4: ldr	w8, [x23]
+fffffff005986df8: mov	w9, #51914                      // =0xcaca
+fffffff005986dfc: movk	w9, #51914, lsl #16
+fffffff005986e00: cmp	w8, w9
+fffffff005986e04: b.ne	#152
+fffffff005986e08: ldr	x8, [x28]
+fffffff005986e0c: ldr	x8, [x8, #280]
+fffffff005986e10: mov	x0, x28
+fffffff005986e14: adrp	x27, #-7323648
+fffffff005986e18: add	x27, x27, #487
+fffffff005986e1c: mov	x1, x27
+fffffff005986e20: blr	x8
+fffffff005986e24: ldr	x1, [sp, #80]
+fffffff005986e28: bl	#225980
+fffffff005986e2c: cbz	x0, #148
+fffffff005986e30: mov	x25, x0
+fffffff005986e34: ldr	x8, [x0]
+fffffff005986e38: ldr	x8, [x8, #160]
+fffffff005986e3c: blr	x8
+fffffff005986e40: ldr	x8, [sp, #48]
+fffffff005986e44: cmp	w0, w8
+fffffff005986e48: b.hs	#704
+fffffff005986e4c: stp	x0, x8, [sp, #24]
+fffffff005986e50: stp	x22, x27, [sp, #8]
+fffffff005986e54: adrp	x8, #-7327744
+fffffff005986e58: add	x8, x8, #3967
+fffffff005986e5c: str	x8, [sp]
+DISAS_DONE

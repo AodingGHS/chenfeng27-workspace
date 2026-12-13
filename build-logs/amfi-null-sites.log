@@ -1,0 +1,25 @@
+== all amfi NULL handling in kern_trustcache.c ==
+105:	if (amfi == NULL) {
+111:	} else if (amfi->TrustCache.version < 2) {
+112:		panic("amfi interface is stale: %u", amfi->TrustCache.version);
+309:	if (amfi == NULL) {
+310:		panic("amfi interface not available");
+311:	} else if (amfi->TrustCache.version < 2) {
+312:		panic("amfi interface is stale: %u", amfi->TrustCache.version);
+480:	if (amfi == NULL) {
+481:		panic("amfi interface not available");
+482:	} else if (amfi->TrustCache.version < 2) {
+483:		panic("amfi interface is stale: %u", amfi->TrustCache.version);
+532:	TCReturn_t tc_ret = amfi->TrustCache.load(
+584:	TCReturn_t tc_ret = amfi->TrustCache.loadModule(
+634:	TCReturn_t tc_ret = amfi->TrustCache.query(
+662:	if (amfi->TrustCache.version < 3) {
+671:	TCReturn_t tc_ret = amfi->TrustCache.checkRuntimeForUUID(
+1009:	if (amfi->TrustCache.version < 1) {
+1102:		tc_ret = amfi->TrustCache.loadModule(
+1159:	if (amfi->TrustCache.version < 2) {
+1168:	tcRet = amfi->TrustCache.getCapabilities(&trust_cache_static0, capabilities0_ret);
+
+== line count ==
+1179 /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_trustcache.c
+AMFI_NULL_SITES_DONE

@@ -1,0 +1,36 @@
+collapsed 2 duplicated call(s)
+=== call sites now ===
+65:STATIC VOID DarwinArmFastboot (VOID);
+1425:      DarwinArmFastboot ();
+1439:      DarwinArmFastboot ();
+1472:DarwinArmFastboot (
+=== context around the first call ===
+      if (Attempt == 0) { Status = EFI_LOAD_ERROR; goto Fail; }
+      CpuDeadLoop ();
+    }
+    Status = gBS->ExitBootServices (mImage, Key);
+    if (!EFI_ERROR (Status)) {
+      if (Excluded == NULL) {
+        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+      DarwinArmFastboot ();
+      /* DARWINBOOT_NOJUMP: hold here instead of jumping */
+      CpuDeadLoop ();
+        CpuDeadLoop ();
+      }
+      // The usable memory behind the head leaves the data cache as the head does in DarwinEnter. An excluded
+      // range is not touched: the firmware may not even map it.
+      Cursor = Address + HeadSize;
+      for (Index = 0; Index < ExcludedCount; Index++) {
+        if (DarwinRangeBase (Excluded, Index) > Cursor) { DarwinFlush (Cursor, DarwinRangeBase (Excluded, Index) - Cursor); }
+        Cursor = DarwinRangeBase (Excluded, Index) + DarwinRangeSize (Excluded, Index);
+      }
+      if (Address + WindowSize > Cursor) { DarwinFlush (Cursor, Address + WindowSize - Cursor); }
+      DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+      DarwinArmFastboot ();
+      /* DARWINBOOT_NOJUMP: hold here instead of jumping */
+      CpuDeadLoop ();
+      CpuDeadLoop ();
+    }
+    if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+  }
+DARWINBOOT_MISC_FIX_DONE

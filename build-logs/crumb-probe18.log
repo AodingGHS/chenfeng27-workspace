@@ -1,0 +1,17 @@
+-rwxr-xr-x 1 sx sx 14733720 Dec 10 22:40 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837
+-rwxr-xr-x 1 sx sx 18496712 Dec 10 22:40 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped
+-rw-r--r-- 1 sx sx      342 Dec 10 22:40 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.crypto-hmac.json
+-rwxr-xr-x 1 sx sx 18496712 Dec 10 22:40 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf
+
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.dSYM:
+total 8
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 .
+drwxr-xr-x 13 sx sx 4096 Dec 10 22:40 ..
+
+
+nm=/usr/bin/llvm-nm
+
+=== entry point from LC_MAIN of the unstripped kernel ===
+magic 0xfeedfacf filetype 2 ncmds 25
+__TEXT vmaddr=0xfffffff007004000 vmsize=0x164000 fileoff=0x0 filesize=0x164000
+CRUMB_PROBE18_DONE

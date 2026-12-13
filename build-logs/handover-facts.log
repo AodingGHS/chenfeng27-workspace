@@ -1,0 +1,78 @@
+=== UniXNU-chenfeng27-probe ===
+987629b probe: scope the required branch check to this kernel and dump the branches it has
+056e974 probe: allow the exact prelink sites this kernel records
+62b180b probe: make the prelink wrapper import native_prelink from the kit
+77f85f0 probe: dump the whole prelink record so the regression policy can be written in one pass
+7750ec3 probe: keep patch_series under [kernel] and place [kernel.prelink] after it
+3506bfc probe: ship a board-specific prelink regression policy and allow the reported site
+aa6e447 config: enable chained fixups and split-segment records for prelink
+184c0c0 probe: publish unixnu_kernel_stack_shift for the 24A446 reviewed prelink site
+24f94f6 probe: satisfy arm64_platform_sleep_hook inside libArmCpu.a for both links
+350cbf1 probe: disable CONFIG_XNU_ARMCPU with the component it builds
+45482a1 probe: drop the component:ArmCpu archive marker too
+a35f53a probe: drop the optional ArmCpu component so the RELEASE reference build can link
+local HEAD : 987629b3d5cb59d9eb781d2a0ab4f5e8419d85f1
+remote HEAD: 987629b3d5cb59d9eb781d2a0ab4f5e8419d85f1
+files:
+  .gitignore
+  CI.md
+  README.md
+  board.toml
+  configs/chenfeng27_defconfig
+  dts/chenfeng27.dts
+  feeds.toml
+  local.toml.example
+  package/.gitkeep
+  package/prelink-regression.json
+  patches/xnu/chenfeng-kernel-stack-shift.patch
+  patches/xnu/series
+  porting.toml
+  scripts/__pycache__/build-platform-sleep-stub.cpython-314.pyc
+  scripts/__pycache__/fileset-reference-logged.cpython-314.pyc
+  scripts/__pycache__/prelink-logged.cpython-314.pyc
+  scripts/build-platform-sleep-stub.py
+  scripts/fileset-reference-logged.py
+  scripts/package.sh
+  scripts/prelink-logged.py
+
+=== UniXNU-chenfeng27 ===
+54ad700 config: enable chained fixups and split-segment records for prelink
+85b498f chenfeng27: carry the probe's stack-shift patch and prelink prerequisites
+bc55067 components: keep XnuPrelink (the device list replaces the arch list)
+25050fb board: no payload section for a kernel-only build (no platform seed needed)
+56d369d docs: how to run the arm64e kernel build on the UniXNU macOS CI
+5b57649 chenfeng27: minimal iOS 27.0.1 arm64e device skeleton (SM8635 feed pending)
+local HEAD : 54ad70037bcbe26de678e389151cc66588f427e0
+remote HEAD: 54ad70037bcbe26de678e389151cc66588f427e0
+files:
+  .gitignore
+  CI.md
+  README.md
+  board.toml
+  configs/chenfeng27_defconfig
+  dts/chenfeng27.dts
+  feeds.toml
+  local.toml.example
+  package/.gitkeep
+  patches/xnu/chenfeng-kernel-stack-shift.patch
+  patches/xnu/series
+  porting.toml
+  scripts/build-platform-sleep-stub.py
+  scripts/fileset-reference-logged.py
+  scripts/package.sh
+
+=== fork ===
+fdac5e3 ci: re-indent the Xcode version read so the workflow stays valid YAML
+2c84881 ci: read the Xcode version without a pipe that xcodebuild cannot survive
+441e2dd tests: skip subtest cases that the runner's liblzma rejects
+60d33e5 tests: record the runner's liblzma firmware-volume errors as skips
+daab1c6 tests: skip the boot-template cases that the runner's liblzma rejects
+fork remote main: fdac5e3742354504e6513ee7e94b4a91f5b3e49f
+
+=== latest runs ===
+49105579917  success  macOS build
+49105499029  failure  ci: read the Xcode version without a pipe that xcodebuild cannot survive
+49075074349  failure  macOS build
+=== artifacts of the green run ===
+unixnu-chenfeng27-logs-1  64648 bytes
+HANDOVER_FACTS_DONE

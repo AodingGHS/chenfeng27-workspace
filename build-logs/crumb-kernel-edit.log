@@ -1,0 +1,47 @@
+before: bf9864bfa4afbc56e31040a445fd078f08be7f702321e146e356d960719022e3  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+inserted 943 bytes after LEXT(_start)
+after: c2a8e7be541a6a8ef685d708892b2c373526b1da71e66aebfc127137afba5a60  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+
+=== diff ===
+--- /tmp/start.s.kcrumb.orig	2026-12-10 23:00:00.650684258 +0800
++++ /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s	2026-12-10 23:00:00.679354698 +0800
+@@ -224,6 +224,35 @@
+ 	.align	3
+ 	.globl EXT(_start)
+ LEXT(_start)
++	//
++	// chenfeng bring-up breadcrumb #2: this is the first kernel instruction
++	// that runs.  Paint a green bar (0x0000FF00 at 32 bpp) at rows 64..127,
++	// columns 0..511 of the framebuffer DarwinBoot handed over in
++	// boot_args.Video.  MMU, caches and interrupts are all off here, x0 is
++	// the boot_args physical address, and everything below is scratch.
++	//
++	mov	x9, x0				// boot_args, physical
++	ldr	x10, [x9, #0x28]		// Video.v_baseAddr
++	cbz	x10, 1f
++	ldr	x11, [x9, #0x50]		// Video.v_depth
++	and	w11, w11, #0xff
++	cmp	w11, #32
++	b.ne	1f
++	ldr	x12, [x9, #0x38]		// Video.v_rowBytes
++	cmp	x12, #2048
++	b.lo	1f
++	mov	x13, #64			// first row below DarwinBoot's magenta block
++	mov	x14, #64			// 64 rows
++	movz	w15, #0xff00			// 0x0000FF00, one green pixel
++2:	madd	x16, x13, x12, x10		// row address
++	mov	x17, #256			// 256 * 8 bytes = 512 pixels
++3:	stp	w15, w15, [x16], #8
++	subs	x17, x17, #1
++	b.ne	3b
++	add	x13, x13, #1
++	subs	x14, x14, #1
++	b.ne	2b
++1:
+ 	b	EXT(start_first_cpu)
+ 
+ 
+
+=== what else changed in the tree? ===
+ M osfmk/arm64/start.s
+CRUMB_KERNEL_EDIT_DONE

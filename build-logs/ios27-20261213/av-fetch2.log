@@ -1,0 +1,22 @@
+=== configure remote ===
+origin	https://github.com/apple-oss-distributions/AvailabilityVersions.git (fetch)
+origin	https://github.com/apple-oss-distributions/AvailabilityVersions.git (push)
+
+=== fetch the pinned commit (240s timeout) ===
+From https://github.com/apple-oss-distributions/AvailabilityVersions
+ * branch            149b1777f3e8c2133042d8e188f72e3adf6a7110 -> FETCH_HEAD
+fetch rc=0
+
+=== checkout ===
+HEAD 149b1777f3e8c2133042d8e188f72e3adf6a7110
+  AvailabilityVersions-157.2
+CMakeLists.txt
+Makefile
+README.md
+availability
+availability.dsl
+availability.pl
+build_compare.py
+templates
+unifdef_command.sh
+AV_FETCH2_DONE

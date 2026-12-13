@@ -1,0 +1,4 @@
+adopt-break=1 added right before the first command
+520:  PE_parse_boot_argn ("native-ufs-adopt-break", &adoptBreak, sizeof (adoptBreak));
+522:    panic ("NATIVE_UFS adopt ready: phys=%llx hcs=%08x is=%08x db=%08x hce=%08x ba=%08x bau=%08x level=%u",
+UFS_ADOPT_BREAK_DONE

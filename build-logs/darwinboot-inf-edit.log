@@ -1,0 +1,24 @@
+=== current [Protocols] ===
+[Protocols]
+  gUniXNULoaderProtocolGuid ## PRODUCES
+  gEfiSimpleFileSystemProtocolGuid ## CONSUMES
+  gEfiLoadedImageProtocolGuid ## CONSUMES
+  gEfiGraphicsOutputProtocolGuid ## CONSUMES
+  gEfiBlockIoProtocolGuid ## SOMETIMES_CONSUMES
+  gEfiDecompressProtocolGuid ## SOMETIMES_CONSUMES
+
+[Guids]
+declared gEfiPartitionInfoProtocolGuid
+
+=== after ===
+[Protocols]
+  gUniXNULoaderProtocolGuid ## PRODUCES
+  gEfiSimpleFileSystemProtocolGuid ## CONSUMES
+  gEfiLoadedImageProtocolGuid ## CONSUMES
+  gEfiGraphicsOutputProtocolGuid ## CONSUMES
+  gEfiBlockIoProtocolGuid ## SOMETIMES_CONSUMES
+  gEfiDecompressProtocolGuid ## SOMETIMES_CONSUMES
+  gEfiPartitionInfoProtocolGuid                ## CONSUMES
+
+[Guids]
+DARWINBOOT_INF_EDIT_DONE

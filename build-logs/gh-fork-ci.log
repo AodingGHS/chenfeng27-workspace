@@ -1,0 +1,16 @@
+=== fork UniXNU/UniXNU ===
+https://github.com/AodingGHS/UniXNU
+fork rc=0
+
+=== repo view ===
+UniXNU PUBLIC main
+
+=== enable actions on the fork ===
+enable rc=0
+{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}
+=== workflows on the fork ===
+Docs	active	451787073
+macOS build	active	451787074
+Porting record	active	451787075
+USB terminal tests	active	451787078
+GH_FORK_CI_DONE

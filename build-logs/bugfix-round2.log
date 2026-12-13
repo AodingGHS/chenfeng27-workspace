@@ -1,0 +1,6 @@
+applied: F1-decl, F1-body, F1-hoist, F1-use, F2-slot, F2-note
+1152:static unsigned gSmmuSkipped = 0;   // native-ufs-smmu-skip: the firmware mapping is kept as is
+1157:  if (!gHost.smmu) return gSmmuSkipped != 0;   // skipping the SMMU keeps the firmware's reachability
+1225:  PE_parse_boot_argn ("native-ufs-smmu-skip", &gSmmuSkipped, sizeof (gSmmuSkipped));
+1283:  if (!gSmmuSkipped) {
+BUGFIX_ROUND2_DONE

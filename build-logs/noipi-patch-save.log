@@ -1,0 +1,18 @@
+=== save machine_routines.c change ===
+wrote patches/xnu/zzzz-chenfeng-noipi.patch (68 lines)
+lines: 68
+1:diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
+5:@@ -238,22 +238,20 @@ ml_cpu_signal_type(unsigned int cpu_mpidr, uint32_t type)
+33:@@ -294,29 +292,27 @@ ml_cpu_signal_deferred_get_timer()
+
+=== reverse-check against the tree ===
+reverse-check OK
+
+=== our patches now ===
+-rw-r--r-- 1 sx sx  2775 Dec 11 01:21 zzzz-chenfeng-amfi.patch
+-rw-r--r-- 1 sx sx  5101 Dec 10 21:46 zzzz-chenfeng-bringup.patch
+-rw-r--r-- 1 sx sx   837 Dec 10 22:07 zzzz-chenfeng-bzero.patch
+-rw-r--r-- 1 sx sx  4667 Dec 10 23:27 zzzz-chenfeng-entry.patch
+-rw-r--r-- 1 sx sx   681 Dec 10 21:56 zzzz-chenfeng-kstack.patch
+-rw-r--r-- 1 sx sx  1672 Dec 11 01:33 zzzz-chenfeng-noipi.patch
+NOIPI_PATCH_SAVE_DONE

@@ -1,0 +1,45 @@
+usage: stuart [-h] [--SKIPBUILD] [--SKIPPREBUILD] [--SKIPPOSTBUILD]
+              [--FLASHONLY] [--FLASHROM] [--UPDATECONF] [--CLEAN]
+              [--CLEANONLY] [--OUTPUTCONFIG OUTPUTCONFIG] [-a BUILD_ARCH]
+              [--build-config BUILD_CONFIG]
+
+options:
+  -h, --help            show this help message and exit
+  --SKIPBUILD, --skipbuild, --SkipBuild
+                        Skip the build process
+  --SKIPPREBUILD, --skipprebuild, --SkipPrebuild
+                        Skip prebuild process
+  --SKIPPOSTBUILD, --skippostbuild, --SkipPostBuild
+                        Skip postbuild process
+  --FLASHONLY, --flashonly, --FlashOnly
+                        Flash rom after build.
+  --FLASHROM, --flashrom, --FlashRom
+                        Flash rom. Rom must be built previously.
+  --UPDATECONF, --updateconf, --UpdateConf
+                        Update Conf. Builders Conf files will be replaced with
+                        latest template files
+  --CLEAN, --clean, --CLEAN
+                        Clean. Remove all old build artifacts and intermediate
+                        files
+  --CLEANONLY, --cleanonly, --CleanOnly
+                        Clean Only. Do clean operation and don't build just
+                        exit.
+  --OUTPUTCONFIG, --outputconfig, --OutputConfig OUTPUTCONFIG
+                        Provide shell variables in a file
+  -a, --arch BUILD_ARCH
+                        Optional - CSV of architecture to build. AARCH64 is
+                        used for PEI and DXE and is the only valid option for
+                        this platform.
+  --build-config BUILD_CONFIG
+                        Provide shell variables in a file
+
+CLI Env Guide:
+  <key>=<value>              - Set an env variable for the pre/post build process
+  <key>                      - Set a non-valued env variable for the pre/post build process
+  BLD_*_<key>=<value>        - Set a build flag for all build types
+                               (key=value will get passed to build process)
+  BLD_*_<key>                - Set a non-valued build flag for all build types
+  BLD_<TARGET>_<key>=<value> - Set a build flag for build type of <target>
+                               (key=value will get passed to build process for given build type)
+  BLD_<TARGET>_<key>         - Set a non-valued build flag for a build type of <target>
+=== build help ===

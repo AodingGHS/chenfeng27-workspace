@@ -1,0 +1,21 @@
+early_security_init set
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+slide = "-0x1000000"
+early_security_init = "com.apple.driver.AppleMobileFileIntegrity=0xfffffff00570b798"
+# early_security_init dropped for the first boot: its pinned address is
+# inside peridot's kernelcache layout and the prelink step rejects it here.
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.filesystems.apfs",
+  "com.apple.kec.corecrypto",
+=== build 2: with early_security_init Thu Dec 10 21:12:38 CST 2026 ===
+rc=0
+29:+ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff00570b798 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-6njx34b0/kernel.macho
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff00570b798 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-6njx34b0/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 6ed6dd185f134f5cd21d858c2c0e57bd9471804099c01cbec826e4c6b0c3cf0c
+early_security_initializers: {'com.apple.driver.AppleMobileFileIntegrity': 18446744005064570776}
+EARLY_SECURITY_2_DONE Thu Dec 10 21:13:10 CST 2026

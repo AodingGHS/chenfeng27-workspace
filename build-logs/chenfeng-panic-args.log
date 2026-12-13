@@ -1,0 +1,36 @@
+panic at 0xfffffff0079cd120
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cd120
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cd120 in ?? ()
+=== panic ===
+0xfffffff00707d0e1:	"Undefined kernel instruction: pc=%p instr=%x @%s:%d"
+$1 = 0xfffffff0079d8e28
+$2 = 0x0
+$3 = 0xfffffff007b7ba90
+$4 = 0x21
+--- lr ---
+$5 = 0xfffffff00740ede0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10292 (bash)
+CHENFENG_PANIC_ARGS_DONE Thu Dec 10 20:27:34 CST 2026
+panic at 0xfffffff007a0c664
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic ===
+0xfffffff007088b4b:	"Undefined kernel instruction: pc=%p instr=%x @%s:%d"
+$1 = 0xfffffff007a1836c
+$2 = 0x0
+$3 = 0xfffffff007bc3a90
+$4 = 0x21
+--- lr ---
+$5 = 0xfffffff007422de0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 17425 (bash)
+CHENFENG_PANIC_ARGS_DONE Thu Dec 10 20:32:55 CST 2026

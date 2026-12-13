@@ -1,0 +1,18 @@
+== stage the trust cache and a QEMU ADT with the TrustCache placeholder ==
+-rw-r--r-- 1 sx sx 66289 Dec 10 20:57 /tmp/tc-bundle
+Synthetic QEMU DT: 2452 bytes, timebase 62500000 Hz
+total 55068
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:57 kernel.macho
+-rw-r--r-- 1 sx sx     2452 Dec 10 20:57 kernel.macho.adt
+-rw-r--r-- 1 sx sx    66289 Dec 10 20:57 kernel.macho.trustcache
+qemu-system-aarch64: terminating on signal 15 from pid 851 (bash)
+== serial tail ==
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: boot refused: Compromised Data; firmware retained
+UNIXNU: menu: entry 0 returned Compromised Data
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout -1 ms, input yes, rotate 0 ms
+QEMU_TRUSTCACHE_DONE Thu Dec 10 20:58:15 CST 2026

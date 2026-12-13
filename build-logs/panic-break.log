@@ -1,0 +1,28 @@
+== _panic symbols ==
+fffffff0079cc8d8 S _panic
+fffffff007276d14 S _panic_trap_to_debugger
+
+panic address: 0xfffffff0079cc8d8
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8d8
+=== waiting for panic ===
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8d8 in ?? ()
+=== panic() hit ===
+pc             0xfffffff0079cc8d8  0xfffffff0079cc8d8
+x0             0xfffffff00707cbb9  -68601525319
+x1             0xfffffff0078c6238  -68592836040
+x2             0x1                 1
+x3             0x96000005600003c4  -7638104944934911036
+0xfffffff00707cbb9:	"%s at pc 0x%016llx, lr 0x%016llx (saved state: %p%s)\n\t  x0:  0x%016llx x1:  0x%016llx  x2:  0x%016llx  x3:  0x%016llx\n\t  x4:  0x%016llx x5:  0x%016llx  x6:  0x%016llx  x7:  0x%016llx\n\t  x8:  0x%016llx"...
+=== caller lr ===
+=> 0xfffffff0079cc8d8:	sub	sp, sp, #0x20
+   0xfffffff0079cc8dc:	stp	x29, x30, [sp, #16]
+   0xfffffff0079cc8e0:	add	x29, sp, #0x10
+   0xfffffff0079cc8e4:	add	x8, x29, #0x10
+[Inferior 1 (process 1) detached]
+gdb rc=0
+qemu-system-aarch64: terminating on signal 15 from pid 768 (bash)
+PANIC_BREAK_DONE Thu Dec 10 19:24:20 CST 2026

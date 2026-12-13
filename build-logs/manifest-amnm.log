@@ -1,0 +1,18 @@
+manifest-properties now carries AMNM=1
+253:        node('manifest-properties', [('AMNM', struct.pack('<I', 1))])])
+254-
+255-    cpus = node('cpus', children=cpu_nodes(cpu_regs))
+256-    psci = node('psci', [('compatible', b'arm,psci-1.0\0'), ('method', args.psci_method.encode() + b'\0')])
+=== payload with AMNM Thu Dec 10 21:17:25 CST 2026 ===
+payload rc=0
+8:+ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/make-chenfeng-adt.py --output /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x200000000 --owned-memory-size 0x200000000 --chip-id 8015 --cpu-regs 0,0x100,0x200,0x300,0x400,0x500,0x600,0x700 --psci-method smc --trust-cache
+chenfeng ADT: 19280 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+qemu-system-aarch64: terminating on signal 15 from pid 10937 (bash)
+== serial tail ==
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+MANIFEST_AMNM_DONE Thu Dec 10 21:18:07 CST 2026

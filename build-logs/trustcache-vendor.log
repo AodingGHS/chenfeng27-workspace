@@ -1,0 +1,17 @@
+== payload volume contents ==
+UNIXNU~1 TOM       765 1980-01-01   0:00  unixnu.toml
+KERNEL~1 MAC  56315904 1980-01-01   0:00  kernel.macho
+KERNEL~1 TRU     66289 1980-01-01   0:00  kernel.macho.trustcache
+KERNEL~1 JSO       342 1980-01-01   0:00  kernel.macho.crypto-hmac.json
+KERNEL~1 ADT     19240 1980-01-01   0:00  kernel.macho.adt
+
+== ADT TrustCache entry ==
+adt size 19240
+TrustCache 9472
+RAMDisk -1
+amfi-only-platform-code 1028
+=== vendor_boot Thu Dec 10 20:57:31 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-xnu.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 20:57 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-xnu.img
+TRUSTCACHE_VENDOR_DONE Thu Dec 10 20:57:32 CST 2026

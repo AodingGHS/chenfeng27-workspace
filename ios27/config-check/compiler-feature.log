@@ -1,0 +1,18 @@
+Ubuntu clang version 21.1.8 (6ubuntu1)
+ios27/compiler_feature.cpp:2:12: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+    2 |     void * __ptrauth(2, 1, 0, "authenticates-null-values") value;
+      |            ^
+1 error generated.
+FAIL
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+ios27/compiler_feature.cpp:2:12: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+    2 |     void * __ptrauth(2, 1, 0, "authenticates-null-values") value;
+      |            ^
+1 error generated.
+FAIL
+Ubuntu clang version 21.1.8 (6ubuntu1)
+ios27/compiler_feature.cpp:2:12: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+    2 |     void * __ptrauth(2, 1, 0, "authenticates-null-values") value;
+      |            ^
+1 error generated.
+FAIL

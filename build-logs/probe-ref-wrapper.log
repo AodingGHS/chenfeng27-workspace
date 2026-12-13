@@ -1,0 +1,7 @@
+archives now call the logged wrapper
+wrapper compiles
+32:  "fileset-reference-logged.py --tree . --lto",
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   a0d4221..ad133e2  HEAD -> main
+probe main: ad133e22a290895eb457d60ce3cd43bfa35a88ae
+PROBE_REF_WRAPPER_DONE

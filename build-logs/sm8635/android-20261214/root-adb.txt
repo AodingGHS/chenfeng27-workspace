@@ -1,0 +1,416 @@
+META
+chenfeng
+OS3.0.310.0.WNJCNXM
+_a
+614
+4096
+6.1.157-android14-11-g78a0a76cd7b7-ab15497637
+1
+0
+8000000
+MEMINFO
+MemTotal:       11542188 kB
+CmaTotal:         561152 kB
+CmaFree:               0 kB
+ZONES
+Node 0, zone    DMA32
+        spanned  0
+        present  0
+        managed  0
+        cma      0
+Node 0, zone   Normal
+        spanned  11004191
+        present  2958237
+        managed  2885547
+        cma      140288
+  start_pfn:           530145
+Node 0, zone  Movable
+        spanned  0
+        present  0
+        managed  0
+        cma      0
+Node 0, zone   Device
+        spanned  0
+        present  0
+        managed  0
+        cma      0
+IOMEM
+816e1000-819fffff : System RAM
+81a40000-81bfffff : System RAM
+81cf5000-81cfefff : System RAM
+81f20000-8249ffff : System RAM
+82800000-849fffff : System RAM
+  82800000-847fffff : reserved
+84c00000-86afffff : System RAM
+8a200000-8bbfffff : System RAM
+9989c000-998fffff : System RAM
+9ad80000-9b2fffff : System RAM
+a1980000-a63fffff : System RAM
+a7000000-d7ffffff : System RAM
+  a7000000-a73fffff : reserved
+  a9be0000-a9ffffff : reserved
+  affff000-afffffff : reserved
+  b5730000-b57f4fff : reserved
+  b5931000-b7ffffff : reserved
+  d2000000-d7ffffff : reserved
+e34b0000-ff7fffff : System RAM
+  e3940000-e643ffff : reserved
+  e6c00000-ff7fffff : reserved
+ffb80000-ffffffff : System RAM
+880000000-8af8fffff : System RAM
+8b0000000-8b7efffff : System RAM
+8b8100000-8b9efffff : System RAM
+8c0000000-afe7fefff : System RAM
+  aeef00000-afcbfffff : reserved
+  afcc32000-afcc32fff : reserved
+  afcc33000-afcd22fff : reserved
+  afcd25000-afcd25fff : reserved
+  afcd26000-afcd26fff : reserved
+  afcd27000-afcd36fff : reserved
+  afcd37000-afcd38fff : reserved
+  afcd39000-afcd5afff : reserved
+  afcd5b000-afe7fefff : reserved
+afe7ff000-afe7fffff : reserved
+  afe7ff000-afe7fffff : reserved
+afe800000-affffffff : System RAM
+  afe800000-affffffff : reserved
+BOOTLOG
+[    0.000000] OF: fdt: Reserved memory: failed to reserve memory for node 'demura_region_0': base 0x0000000000000000, size 0 MiB
+[    0.000000] OF: fdt: Reserved memory: failed to reserve memory for node 'demura_region_1': base 0x0000000000000000, size 0 MiB
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000e9400000, size 164 MiB
+[    0.000000] OF: reserved mem: initialized node non_secure_display_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000e9400000..0x00000000f37fffff (167936 KiB) map reusable non_secure_display_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fe000000, size 24 MiB
+[    0.000000] OF: reserved mem: initialized node qseecom_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000fe000000..0x00000000ff7fffff (24576 KiB) map reusable qseecom_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000e6c00000, size 40 MiB
+[    0.000000] OF: reserved mem: initialized node secure_cdsp_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000e6c00000..0x00000000e93fffff (40960 KiB) map reusable secure_cdsp_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fd000000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node va_md_mem_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000fd000000..0x00000000fdffffff (16384 KiB) map reusable va_md_mem_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fcc00000, size 4 MiB
+[    0.000000] OF: reserved mem: initialized node vm_comm_mem_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000fcc00000..0x00000000fcffffff (4096 KiB) map reusable vm_comm_mem_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x0000000afe800000, size 24 MiB
+[    0.000000] OF: reserved mem: initialized node mem_dump_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000afe800000..0x0000000affffffff (24576 KiB) map reusable mem_dump_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000d4c00000, size 52 MiB
+[    0.000000] OF: reserved mem: initialized node qseecom_ta_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000d4c00000..0x00000000d7ffffff (53248 KiB) map reusable qseecom_ta_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000d2c00000, size 32 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000d2c00000..0x00000000d4bfffff (32768 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x0000000afe7ff000..0x0000000afe7fffff (4 KiB) nomap non-reusable debug_kinfo_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fc800000, size 4 MiB
+[    0.000000] OF: reserved mem: initialized node cdsp_eva_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000fc800000..0x00000000fcbfffff (4096 KiB) map reusable cdsp_eva_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000d2000000, size 12 MiB
+[    0.000000] OF: reserved mem: initialized node adsp_heap_region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000d2000000..0x00000000d2bfffff (12288 KiB) map reusable adsp_heap_region
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x0000000080dfffff (14336 KiB) nomap non-reusable gunyah_hyp_region@80000000
+[    0.000000] OF: reserved mem: 0x0000000080e00000..0x00000000811fffff (4096 KiB) nomap non-reusable cpusys_vm_region@80e00000
+[    0.000000] OF: reserved mem: 0x0000000081200000..0x00000000816dffff (4992 KiB) nomap non-reusable tags_region@81200000
+[    0.000000] OF: reserved mem: 0x00000000816e0000..0x00000000816e07ff (2 KiB) nomap non-reusable dump_display_region@816e0000
+[    0.000000] OF: reserved mem: 0x0000000081a00000..0x0000000081a3ffff (256 KiB) nomap non-reusable xbl_dtlog_region@81a00000
+[    0.000000] OF: reserved mem: 0x0000000081c00000..0x0000000081c5ffff (384 KiB) nomap non-reusable aop_image_region@81c00000
+[    0.000000] OF: reserved mem: 0x0000000081c60000..0x0000000081c7ffff (128 KiB) nomap non-reusable aop_cmd_db_region@81c60000
+[    0.000000] OF: reserved mem: 0x0000000081c80000..0x0000000081c9ffff (128 KiB) nomap non-reusable aop_config_region@81c80000
+[    0.000000] OF: reserved mem: 0x0000000081ca0000..0x0000000081cdffff (256 KiB) nomap non-reusable tme_crash_dump_region@81ca0000
+[    0.000000] OF: reserved mem: 0x0000000081ce0000..0x0000000081ce3fff (16 KiB) nomap non-reusable tme_log_region@81ce0000
+[    0.000000] OF: reserved mem: 0x0000000081ce4000..0x0000000081cf3fff (64 KiB) nomap non-reusable uefi_log_region@81ce4000
+[    0.000000] OF: reserved mem: 0x0000000081cf4000..0x0000000081cf4fff (4 KiB) nomap non-reusable chipinfo_region@81cf4000
+[    0.000000] OF: reserved mem: 0x0000000081cff000..0x0000000081cfffff (4 KiB) nomap non-reusable secdata_apss_region@81cff000
+[    0.000000] OF: reserved mem: 0x0000000081d00000..0x0000000081efffff (2048 KiB) nomap non-reusable smem_region@81d00000
+[    0.000000] OF: reserved mem: 0x0000000081f00000..0x0000000081f1ffff (128 KiB) nomap non-reusable adsp_mhi_region@81f00000
+[    0.000000] OF: reserved mem: 0x00000000824a0000..0x000000008259ffff (1024 KiB) nomap non-reusable pvm_fw_region@824a0000
+[    0.000000] OF: reserved mem: 0x00000000825a0000..0x00000000825fffff (384 KiB) nomap non-reusable hyp_mem_database_region@825a0000
+[    0.000000] OF: reserved mem: 0x0000000082600000..0x00000000826fffff (1024 KiB) nomap non-reusable global_sync_region@82600000
+[    0.000000] OF: reserved mem: 0x0000000082700000..0x00000000827fffff (1024 KiB) nomap non-reusable tz_stat_region@82700000
+[    0.000000] Reserved memory: created CMA memory pool at 0x0000000082800000, size 32 MiB
+[    0.000000] OF: reserved mem: initialized node qdss_apps_region@82800000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000082800000..0x00000000847fffff (32768 KiB) map reusable qdss_apps_region@82800000
+[    0.000000] OF: reserved mem: 0x0000000084a00000..0x0000000084bfffff (2048 KiB) nomap non-reusable xbl_ramdump_region@84a00000
+[    0.000000] OF: reserved mem: 0x0000000086b00000..0x000000008a1fffff (56320 KiB) nomap non-reusable dsm_partition_1_region@86b00000
+[    0.000000] OF: reserved mem: 0x000000008bc00000..0x00000000988fffff (209920 KiB) nomap non-reusable mpss_region@8bc00000
+[    0.000000] OF: reserved mem: 0x0000000098900000..0x000000009897ffff (512 KiB) nomap non-reusable q6_mpss_dtb_region@98900000
+[    0.000000] OF: reserved mem: 0x0000000098980000..0x000000009898ffff (64 KiB) nomap non-reusable ipa_fw_region@98980000
+[    0.000000] OF: reserved mem: 0x0000000098990000..0x0000000098999fff (40 KiB) nomap non-reusable ipa_gsi_region@98990000
+[    0.000000] OF: reserved mem: 0x000000009899a000..0x000000009899bfff (8 KiB) nomap non-reusable gpu_microcode_region@9899a000
+[    0.000000] OF: reserved mem: 0x000000009899c000..0x000000009919bfff (8192 KiB) nomap non-reusable video_region@9899c000
+[    0.000000] OF: reserved mem: 0x000000009919c000..0x000000009989bfff (7168 KiB) nomap non-reusable cvp_region@9919c000
+[    0.000000] OF: reserved mem: 0x0000000099900000..0x000000009acfffff (20480 KiB) nomap non-reusable cdsp_region@99900000
+[    0.000000] OF: reserved mem: 0x000000009ad00000..0x000000009ad7ffff (512 KiB) nomap non-reusable q6_cdsp_dtb_region@9ad00000
+[    0.000000] OF: reserved mem: 0x000000009b300000..0x000000009bafffff (8192 KiB) nomap non-reusable camera_region@9b300000
+[    0.000000] OF: reserved mem: 0x000000009bb00000..0x000000009d3fffff (25600 KiB) nomap non-reusable wpss_region@9bb00000
+[    0.000000] OF: reserved mem: 0x000000009d400000..0x00000000a18fffff (70656 KiB) nomap non-reusable adspslpi_region@9d400000
+[    0.000000] OF: reserved mem: 0x00000000a1900000..0x00000000a197ffff (512 KiB) nomap non-reusable q6_adsp_dtb_region@a1900000
+[    0.000000] OF: reserved mem: 0x00000000a6400000..0x00000000a6ffffff (12288 KiB) nomap non-reusable wlan_msa_region@a6400000
+[    0.000000] OF: reserved mem: 0x00000000a7000000..0x00000000a73fffff (4096 KiB) map non-reusable ramoops_region
+[    0.000000] OF: reserved mem: 0x00000000d8000000..0x00000000d803ffff (256 KiB) nomap non-reusable xbl_sc_region@d8000000
+[    0.000000] OF: reserved mem: 0x00000000d8040000..0x00000000d81fffff (1792 KiB) nomap non-reusable cpucp_fw_region@d8040000
+[    0.000000] OF: reserved mem: 0x00000000d8200000..0x00000000d82dffff (896 KiB) nomap non-reusable reserved_region@d8200000
+[    0.000000] OF: reserved mem: 0x00000000d82e0000..0x00000000d87fffff (5248 KiB) nomap non-reusable qtee_region@d82e0000
+[    0.000000] OF: reserved mem: 0x00000000d8800000..0x00000000e1baffff (151232 KiB) nomap non-reusable tatags_region@d8800000
+[    0.000000] OF: reserved mem: 0x00000000e1bb0000..0x00000000e1d3ffff (1600 KiB) nomap non-reusable reserved_region@e1bb0000
+[    0.000000] OF: reserved mem: 0x00000000e3940000..0x00000000e643ffff (44032 KiB) map non-reusable splash_region
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000f3800000, size 68 MiB
+[    0.000000] OF: reserved mem: initialized node trust_ui_vm_region@f3800000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000f3800000..0x00000000f7bfffff (69632 KiB) map reusable trust_ui_vm_region@f3800000
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000f7c00000, size 76 MiB
+[    0.000000] OF: reserved mem: initialized node oem_vm_region@f7c00000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000f7c00000..0x00000000fc7fffff (77824 KiB) map reusable oem_vm_region@f7c00000
+[    0.000000] OF: reserved mem: 0x00000000ff800000..0x00000000ffb7ffff (3584 KiB) nomap non-reusable llcc_lpi_region@ff800000
+[    0.000000] Early memory node ranges
+PROPERTIES
+PROP #address-cells
+ 00 00 00 02
+PROP #size-cells
+ 00 00 00 02
+PROP memory/reg
+ 00 00 00 00 81 6e 08 00 00 00 00 00 00 31 f8 00
+ 00 00 00 00 81 a4 00 00 00 00 00 00 00 1c 00 00
+ 00 00 00 00 81 cf 50 00 00 00 00 00 00 00 a0 00
+ 00 00 00 00 81 f2 00 00 00 00 00 00 00 58 00 00
+ 00 00 00 00 d8 80 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 e3 4b 00 00 00 00 00 00 1c 35 00 00
+ 00 00 00 00 ff b8 00 00 00 00 00 00 00 48 00 00
+ 00 00 00 08 80 00 00 00 00 00 00 00 2f 90 00 00
+ 00 00 00 08 b0 00 00 00 00 00 00 00 07 f0 00 00
+ 00 00 00 09 80 00 00 00 00 00 00 01 80 00 00 00
+ 00 00 00 08 c0 00 00 00 00 00 00 00 c0 00 00 00
+ 00 00 00 08 b8 10 00 00 00 00 00 00 01 e0 00 00
+ 00 00 00 00 82 80 00 00 00 00 00 00 02 20 00 00
+ 00 00 00 00 84 c0 00 00 00 00 00 00 01 f0 00 00
+ 00 00 00 00 8a 20 00 00 00 00 00 00 01 a0 00 00
+ 00 00 00 00 99 89 c0 00 00 00 00 00 00 06 40 00
+ 00 00 00 00 9a d8 00 00 00 00 00 00 00 58 00 00
+ 00 00 00 00 a1 98 00 00 00 00 00 00 04 a8 00 00
+ 00 00 00 00 a7 00 00 00 00 00 00 00 31 00 00 00
+PROP memory/ddr_size
+ 00 00 00 0c
+PROP reserved-memory/#address-cells
+ 00 00 00 02
+PROP reserved-memory/#size-cells
+ 00 00 00 02
+PROP reserved-memory/adsp_mhi_region@81f00000/reg
+ 00 00 00 00 81 f0 00 00 00 00 00 00 00 02 00 00
+PROP reserved-memory/adspslpi_region@9d400000/reg
+ 00 00 00 00 9d 40 00 00 00 00 00 00 04 50 00 00
+PROP reserved-memory/aop_cmd_db_region@81c60000/reg
+ 00 00 00 00 81 c6 00 00 00 00 00 00 00 02 00 00
+PROP reserved-memory/aop_config_region@81c80000/reg
+ 00 00 00 00 81 c8 00 00 00 00 00 00 00 02 00 00
+PROP reserved-memory/aop_image_region@81c00000/reg
+ 00 00 00 00 81 c0 00 00 00 00 00 00 00 06 00 00
+PROP reserved-memory/camera_region@9b300000/reg
+ 00 00 00 00 9b 30 00 00 00 00 00 00 00 80 00 00
+PROP reserved-memory/cdsp_region@99900000/reg
+ 00 00 00 00 99 90 00 00 00 00 00 00 01 40 00 00
+PROP reserved-memory/chipinfo_region@81cf4000/reg
+ 00 00 00 00 81 cf 40 00 00 00 00 00 00 00 10 00
+PROP reserved-memory/cpucp_fw_region@d8040000/reg
+ 00 00 00 00 d8 04 00 00 00 00 00 00 00 1c 00 00
+PROP reserved-memory/cpusys_vm_region@80e00000/reg
+ 00 00 00 00 80 e0 00 00 00 00 00 00 00 40 00 00
+PROP reserved-memory/cvp_region@9919c000/reg
+ 00 00 00 00 99 19 c0 00 00 00 00 00 00 70 00 00
+PROP reserved-memory/demura_region_0/reg
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+PROP reserved-memory/demura_region_1/reg
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+PROP reserved-memory/dsm_partition_1_region@86b00000/reg
+ 00 00 00 00 86 b0 00 00 00 00 00 00 03 70 00 00
+PROP reserved-memory/dump_display_region@816e0000/reg
+ 00 00 00 00 81 6e 00 00 00 00 00 00 00 00 08 00
+PROP reserved-memory/global_sync_region@82600000/reg
+ 00 00 00 00 82 60 00 00 00 00 00 00 00 10 00 00
+PROP reserved-memory/gpu_microcode_region@9899a000/reg
+ 00 00 00 00 98 99 a0 00 00 00 00 00 00 00 20 00
+PROP reserved-memory/gunyah_hyp_region@80000000/reg
+ 00 00 00 00 80 00 00 00 00 00 00 00 00 e0 00 00
+PROP reserved-memory/hyp_mem_database_region@825a0000/reg
+ 00 00 00 00 82 5a 00 00 00 00 00 00 00 06 00 00
+PROP reserved-memory/ipa_fw_region@98980000/reg
+ 00 00 00 00 98 98 00 00 00 00 00 00 00 01 00 00
+PROP reserved-memory/ipa_gsi_region@98990000/reg
+ 00 00 00 00 98 99 00 00 00 00 00 00 00 00 a0 00
+PROP reserved-memory/llcc_lpi_region@ff800000/reg
+ 00 00 00 00 ff 80 00 00 00 00 00 00 00 38 00 00
+PROP reserved-memory/mpss_region@8bc00000/reg
+ 00 00 00 00 8b c0 00 00 00 00 00 00 0c d0 00 00
+PROP reserved-memory/oem_vm_region@f7c00000/reg
+ 00 00 00 00 f7 c0 00 00 00 00 00 00 04 c0 00 00
+PROP reserved-memory/pvm_fw_region@824a0000/reg
+ 00 00 00 00 82 4a 00 00 00 00 00 00 00 10 00 00
+PROP reserved-memory/q6_adsp_dtb_region@a1900000/reg
+ 00 00 00 00 a1 90 00 00 00 00 00 00 00 08 00 00
+PROP reserved-memory/q6_cdsp_dtb_region@9ad00000/reg
+ 00 00 00 00 9a d0 00 00 00 00 00 00 00 08 00 00
+PROP reserved-memory/q6_mpss_dtb_region@98900000/reg
+ 00 00 00 00 98 90 00 00 00 00 00 00 00 08 00 00
+PROP reserved-memory/qdss_apps_region@82800000/reg
+ 00 00 00 00 82 80 00 00 00 00 00 00 02 00 00 00
+PROP reserved-memory/qtee_region@d82e0000/reg
+ 00 00 00 00 d8 2e 00 00 00 00 00 00 00 52 00 00
+PROP reserved-memory/ramoops_region/reg
+ 00 00 00 00 a7 00 00 00 00 00 00 00 00 40 00 00
+PROP reserved-memory/reserved_region@d8200000/reg
+ 00 00 00 00 d8 20 00 00 00 00 00 00 00 0e 00 00
+PROP reserved-memory/reserved_region@e1bb0000/reg
+ 00 00 00 00 e1 bb 00 00 00 00 00 00 00 19 00 00
+PROP reserved-memory/secdata_apss_region@81cff000/reg
+ 00 00 00 00 81 cf f0 00 00 00 00 00 00 00 10 00
+PROP reserved-memory/smem_region@81d00000/reg
+ 00 00 00 00 81 d0 00 00 00 00 00 00 00 20 00 00
+PROP reserved-memory/splash_region/reg
+ 00 00 00 00 e3 94 00 00 00 00 00 00 02 b0 00 00
+PROP reserved-memory/tags_region@81200000/reg
+ 00 00 00 00 81 20 00 00 00 00 00 00 00 4e 00 00
+PROP reserved-memory/tatags_region@d8800000/reg
+ 00 00 00 00 d8 80 00 00 00 00 00 00 09 3b 00 00
+PROP reserved-memory/tme_crash_dump_region@81ca0000/reg
+ 00 00 00 00 81 ca 00 00 00 00 00 00 00 04 00 00
+PROP reserved-memory/tme_log_region@81ce0000/reg
+ 00 00 00 00 81 ce 00 00 00 00 00 00 00 00 40 00
+PROP reserved-memory/trust_ui_vm_region@f3800000/reg
+ 00 00 00 00 f3 80 00 00 00 00 00 00 04 40 00 00
+PROP reserved-memory/tz_stat_region@82700000/reg
+ 00 00 00 00 82 70 00 00 00 00 00 00 00 10 00 00
+PROP reserved-memory/uefi_log_region@81ce4000/reg
+ 00 00 00 00 81 ce 40 00 00 00 00 00 00 01 00 00
+PROP reserved-memory/video_region@9899c000/reg
+ 00 00 00 00 98 99 c0 00 00 00 00 00 00 80 00 00
+PROP reserved-memory/wlan_msa_region@a6400000/reg
+ 00 00 00 00 a6 40 00 00 00 00 00 00 00 c0 00 00
+PROP reserved-memory/wpss_region@9bb00000/reg
+ 00 00 00 00 9b b0 00 00 00 00 00 00 01 90 00 00
+PROP reserved-memory/xbl_dtlog_region@81a00000/reg
+ 00 00 00 00 81 a0 00 00 00 00 00 00 00 04 00 00
+PROP reserved-memory/xbl_ramdump_region@84a00000/reg
+ 00 00 00 00 84 a0 00 00 00 00 00 00 00 20 00 00
+PROP reserved-memory/xbl_sc_region@d8000000/reg
+ 00 00 00 00 d8 00 00 00 00 00 00 00 00 04 00 00
+PROP reserved-memory/adsp_heap_region/size
+ 00 00 00 00 00 c0 00 00
+PROP reserved-memory/cdsp_eva_region/size
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/debug_kinfo_region/size
+ 00 00 00 00 00 00 10 00
+PROP reserved-memory/linux,cma/size
+ 00 00 00 00 02 00 00 00
+PROP reserved-memory/mem_dump_region/size
+ 00 00 00 00 01 80 00 00
+PROP reserved-memory/non_secure_display_region/size
+ 00 00 00 00 0a 40 00 00
+PROP reserved-memory/qseecom_region/size
+ 00 00 00 00 01 80 00 00
+PROP reserved-memory/qseecom_ta_region/size
+ 00 00 00 00 03 40 00 00
+PROP reserved-memory/secure_cdsp_region/size
+ 00 00 00 00 02 80 00 00
+PROP reserved-memory/va_md_mem_region/size
+ 00 00 00 00 01 00 00 00
+PROP reserved-memory/vm_comm_mem_region/size
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/adsp_heap_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/cdsp_eva_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/linux,cma/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/mem_dump_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/non_secure_display_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/oem_vm_region@f7c00000/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/qseecom_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/qseecom_ta_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/secure_cdsp_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/trust_ui_vm_region@f3800000/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/vm_comm_mem_region/alignment
+ 00 00 00 00 00 40 00 00
+PROP reserved-memory/adsp_heap_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/cdsp_eva_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/debug_kinfo_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 ff ff ff ff ff ff ff ff
+PROP reserved-memory/linux,cma/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/mem_dump_region/alloc-ranges
+ 00 00 00 01 00 00 00 00 ff ff ff fe ff ff ff ff
+PROP reserved-memory/non_secure_display_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/qseecom_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/qseecom_ta_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/secure_cdsp_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/va_md_mem_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/vm_comm_mem_region/alloc-ranges
+ 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff
+PROP reserved-memory/adsp_mhi_region@81f00000/no-map
+PROP reserved-memory/adspslpi_region@9d400000/no-map
+PROP reserved-memory/aop_cmd_db_region@81c60000/no-map
+PROP reserved-memory/aop_config_region@81c80000/no-map
+PROP reserved-memory/aop_image_region@81c00000/no-map
+PROP reserved-memory/camera_region@9b300000/no-map
+PROP reserved-memory/cdsp_region@99900000/no-map
+PROP reserved-memory/chipinfo_region@81cf4000/no-map
+PROP reserved-memory/cpucp_fw_region@d8040000/no-map
+PROP reserved-memory/cpusys_vm_region@80e00000/no-map
+PROP reserved-memory/cvp_region@9919c000/no-map
+PROP reserved-memory/debug_kinfo_region/no-map
+PROP reserved-memory/dsm_partition_1_region@86b00000/no-map
+PROP reserved-memory/dump_display_region@816e0000/no-map
+PROP reserved-memory/global_sync_region@82600000/no-map
+PROP reserved-memory/gpu_microcode_region@9899a000/no-map
+PROP reserved-memory/gunyah_hyp_region@80000000/no-map
+PROP reserved-memory/hyp_mem_database_region@825a0000/no-map
+PROP reserved-memory/ipa_fw_region@98980000/no-map
+PROP reserved-memory/ipa_gsi_region@98990000/no-map
+PROP reserved-memory/llcc_lpi_region@ff800000/no-map
+PROP reserved-memory/mpss_region@8bc00000/no-map
+PROP reserved-memory/pvm_fw_region@824a0000/no-map
+PROP reserved-memory/q6_adsp_dtb_region@a1900000/no-map
+PROP reserved-memory/q6_cdsp_dtb_region@9ad00000/no-map
+PROP reserved-memory/q6_mpss_dtb_region@98900000/no-map
+PROP reserved-memory/qtee_region@d82e0000/no-map
+PROP reserved-memory/reserved_region@d8200000/no-map
+PROP reserved-memory/reserved_region@e1bb0000/no-map
+PROP reserved-memory/secdata_apss_region@81cff000/no-map
+PROP reserved-memory/smem_region@81d00000/no-map
+PROP reserved-memory/tags_region@81200000/no-map
+PROP reserved-memory/tatags_region@d8800000/no-map
+PROP reserved-memory/tme_crash_dump_region@81ca0000/no-map
+PROP reserved-memory/tme_log_region@81ce0000/no-map
+PROP reserved-memory/tz_stat_region@82700000/no-map
+PROP reserved-memory/uefi_log_region@81ce4000/no-map
+PROP reserved-memory/video_region@9899c000/no-map
+PROP reserved-memory/wlan_msa_region@a6400000/no-map
+PROP reserved-memory/wpss_region@9bb00000/no-map
+PROP reserved-memory/xbl_dtlog_region@81a00000/no-map
+PROP reserved-memory/xbl_ramdump_region@84a00000/no-map
+PROP reserved-memory/xbl_sc_region@d8000000/no-map
+PROP reserved-memory/adsp_heap_region/reusable
+PROP reserved-memory/cdsp_eva_region/reusable
+PROP reserved-memory/linux,cma/reusable
+PROP reserved-memory/mem_dump_region/reusable
+PROP reserved-memory/non_secure_display_region/reusable
+PROP reserved-memory/oem_vm_region@f7c00000/reusable
+PROP reserved-memory/qdss_apps_region@82800000/reusable
+PROP reserved-memory/qseecom_region/reusable
+PROP reserved-memory/qseecom_ta_region/reusable
+PROP reserved-memory/secure_cdsp_region/reusable
+PROP reserved-memory/trust_ui_vm_region@f3800000/reusable
+PROP reserved-memory/va_md_mem_region/reusable
+PROP reserved-memory/vm_comm_mem_region/reusable
+END

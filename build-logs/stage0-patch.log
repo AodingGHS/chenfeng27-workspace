@@ -1,0 +1,3 @@
+stage=0 control added
+1357:        panic ("NATIVE_UFS stage0: queue started hcs=%08x ba=%08x db=%08x rsr=%08x",
+STAGE0_PATCH_DONE

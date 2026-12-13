@@ -1,0 +1,11 @@
+== BootShim.S: what goes into x0 for the FD ==
+5:#if REQUIRES_KERNEL_HEADER == 1
+34:  br    x5
+
+== mu-silicium SEC: where the entry arg HOB is written ==
+
+== UniXNU menu status lines ==
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Main.c:82:  // UniXNURamDiskDxe installs it, so without this the initrd volume never gets a
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Main.c:83:  // SimpleFileSystem and payload discovery reports that no payload exists.
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Main.c:163:    // The payload returned or failed: back to the menu, without the
+BOOTSHIM_X0_DONE

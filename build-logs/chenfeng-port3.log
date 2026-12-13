@@ -1,0 +1,17 @@
+link stubs script rewritten
+== does the chenfeng board publish a kit? ==
+7:kit = "chenfeng"
+44:tool = "kits/NativePrelink/emit_prelink.py"
+=== build Thu Dec 10 20:24:09 CST 2026 ===
+rc=1
+47:unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-09-build-platform-power.log
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-09-build-platform-power.log
+-rw-r--r-- 1 sx sx 56295424 Dec 10 20:08 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+CHENFENG_PORT3_DONE Thu Dec 10 20:24:35 CST 2026

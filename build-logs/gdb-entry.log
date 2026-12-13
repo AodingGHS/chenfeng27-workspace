@@ -1,0 +1,34 @@
+===== start QEMU paused with gdbserver =====
+===== gdb: run to the kernel entry printed by DarwinBoot =====
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0x4b810488
+--- continued, waiting for entry ---
+
+Thread 1 hit Breakpoint 1, 0x000000004b810488 in ?? ()
+--- stopped ---
+pc             0x4b810488          0x4b810488
+sp             0x477d9340          0x477d9340
+x0             0x4c64c000          1281671168
+x1             0x4b810488          1266746504
+x2             0x481c8000          1209827328
+=> 0x4b810488:	b	0x4b81205c
+   0x4b81048c:	udf	#0
+   0x4b810490:	udf	#0
+   0x4b810494:	udf	#0
+   0x4b810498:	udf	#0
+   0x4b81049c:	udf	#0
+   0x4b8104a0:	udf	#0
+   0x4b8104a4:	udf	#0
+[Inferior 1 (process 1) detached]
+gdb rc=0
+===== serial tail (did the kernel banner run?) =====
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C64C000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+qemu-system-aarch64: terminating on signal 15 from pid 480 (bash)
+GDB_ENTRY_DONE Thu Dec 10 19:21:11 CST 2026

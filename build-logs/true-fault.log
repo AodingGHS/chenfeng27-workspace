@@ -1,0 +1,30 @@
+0xfffffff007a1febc -> _bzero+0x1c
+0xfffffff007a1fe00 -> _memmove+0x110
+
+== disassembly at the true fault ==
+fffffff007a1fea0 <_bzero>:
+fffffff007a1fea0:      	stp	x29, x30, [sp, #-0x10]!
+fffffff007a1fea4:      	mov	x29, sp
+fffffff007a1fea8:      	mov	x2, x1
+fffffff007a1feac:      	eor	x1, x1, x1
+fffffff007a1feb0:      	mov	x3, x0
+fffffff007a1feb4:      	cmp	x2, #0x80
+fffffff007a1feb8:      	b.lo	0xfffffff007a1ff9c <_secure_memset+0x7c>
+fffffff007a1febc:      	stp	x1, x1, [x0]
+fffffff007a1fec0:      	stp	x1, x1, [x0, #0x10]
+fffffff007a1fec4:      	stp	x1, x1, [x0, #0x20]
+fffffff007a1fec8:      	stp	x1, x1, [x0, #0x30]
+fffffff007a1fecc:      	add	x3, x0, #0x40
+fffffff007a1fed0:      	and	x3, x3, #0xffffffffffffffc0
+fffffff007a1fed4:      	add	x2, x2, x0
+fffffff007a1fed8:      	add	x4, x3, #0x40
+fffffff007a1fedc:      	subs	x2, x2, x4
+fffffff007a1fee0:      	b.ls	0xfffffff007a1fef4 <_bzero+0x54>
+fffffff007a1fee4:      	dc	zva, x3
+fffffff007a1fee8:      	add	x3, x3, #0x40
+fffffff007a1feec:      	subs	x2, x2, #0x40
+fffffff007a1fef0:      	b.hi	0xfffffff007a1fee4 <_bzero+0x44>
+fffffff007a1fef4:      	add	x3, x3, x2
+fffffff007a1fef8:      	stp	x1, x1, [x3]
+fffffff007a1fefc:      	stp	x1, x1, [x3, #0x10]
+TRUE_FAULT_DONE

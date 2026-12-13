@@ -1,0 +1,91 @@
+top keys: ['board', 'build_config', 'components', 'config_path', 'configuration', 'configuration_sources', 'configured', 'device', 'modules', 'name', 'output', 'patch_order', 'profiles', 'schema_version']
+
+== profiles
+{
+  "arch": "/home/sx/UniXNU/profiles/arch/arm64e",
+  "soc": "/mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common",
+  "os": "/home/sx/UniXNU/profiles/os/ipados-27.0.1-24A446",
+  "device": "/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27"
+}
+== board
+{
+  "arch": {
+    "name": "arm64e",
+    "page_size": 4096
+  },
+  "components": {
+    "include": [
+      "ArmDTPlatform",
+      "ArmCpu",
+      "XnuPrelink"
+    ]
+  },
+  "kernel": {
+    "config_fragments": [
+      "arch:configs/common.config",
+      "soc:configs/sm8635.config",
+      "os:configs/ipados.config"
+    ],
+    "patch_series": [
+      "arch:patches/xnu/series",
+      "soc:patches/xnu/series",
+      "os:patches/xnu/series",
+      "device:patches/xnu/series"
+    ],
+    "archives": [
+      "component:ArmDTPlatform",
+      "component:ArmCpu",
+      "build-corecrypto-14.py",
+      "build-corecrypto-14.py --namespace",
+      "build-libpthread-kernel.py",
+      "build-platform-sleep-stub.py",
+      "fileset-reference-logged.py --tree ."
+    ],
+    "prelink": {
+      "tool": "scripts/prelink-logged.py",
+      "kernel": "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf",
+      "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
+      "slide": "-0x1000000",
+      "regression_policy": "kits/chenfeng27/prelink-regression.json",
+      "early_security_init": "com.apple.driver.AppleMobileFileIntegrity=0xfffffe00092551ac",
+      "extra_args": [
+        "--fileset-reference",
+        "build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf",
+        "--allow-missing"
+      ],
+      "roots": [
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+        "com.apple.driver.AppleARMPlatform",
+        "com.apple.driver.AppleARMWatchdogTimer",
+        "com.apple.driver.AppleAudioClockLibs",
+== configuration_sources
+[
+  "/home/sx/UniXNU/profiles/arch/arm64e/profile.toml",
+  "/mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common/soc.toml",
+  "/home/sx/UniXNU/profiles/os/ipados-27.0.1-24A446/profile.toml",
+  "/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/board.toml"
+]
+
+os_profile: ipados-27.0.1-24A446
+ipsw: {
+  "url": "https://updates.cdn-apple.com/2026FallFCS/6074e110-d48d-40c2-b0e8-b611520941a3/iPad17,1,iPad17,2,iPad17,3,iPad17,4_27.0.1_24A446_Restore.ipsw",
+  "product": "iPad17,3",
+  "version": "27.0.1",
+  "build": "24A446",
+  "device_class": "j820ap",
+  "chip_id": 33090,
+  "board_id": 12,
+  "fetch": [
+    "KernelCache",
+    "DeviceTree",
+    "StaticTrustCache",
+    "Cryptex1,SystemTrustCache"
+  ]
+kernel.prelink: {
+  "tool": "scripts/prelink-logged.py",
+  "kernel": "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf",
+  "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
+  "slide": "-0x1000000",
+  "regression_policy": "kits/chenfeng27/prelink-regression.json",
+  "early_security_init": "com.apple.driver.AppleMobileFileIntegrity=0xfffff
+STATUS_SHAPE_DONE

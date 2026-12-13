@@ -1,0 +1,16 @@
+== revert the feed patch so the crypto reference stays immutable ==
+reverted
+0
+=== build (source crypto) Thu Dec 10 20:31:23 CST 2026 ===
+rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-platform-power.py
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-61bk41ir/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 ffdd6bdd862a9f690378d336f996b71d671d63ffb3bc04b4102071a737d1c142
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:31 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+=== seal the POST HMAC Thu Dec 10 20:31:56 CST 2026 ===
+Source kernel POST integrity field populated; runtime selftests are still required
+seal rc=0
+CHENFENG_SEAL_DONE Thu Dec 10 20:31:56 CST 2026

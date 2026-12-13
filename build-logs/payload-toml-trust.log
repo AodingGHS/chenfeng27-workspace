@@ -1,0 +1,47 @@
+== payload volumes files ==
+UNIXNU~1 TOM       765 1980-01-01   0:00  unixnu.toml
+KERNEL~1 MAC  56315904 1980-01-01   0:00  kernel.macho
+KERNEL~1 TRU     66289 1980-01-01   0:00  kernel.macho.trustcache
+KERNEL~1 JSO       342 1980-01-01   0:00  kernel.macho.crypto-hmac.json
+KERNEL~1 ADT     19240 1980-01-01   0:00  kernel.macho.adt
+
+== unixnu.toml inside the payload ==
+version = 1
+[boot]
+timeout = 3
+default = "xnu"
+[kits]
+autoload = false
+[[entry]]
+id = "xnu"
+title = "chenfeng first boot: UniXNU"
+type = "xnu"
+path = "Payloads/kernel.macho"
+args = "-v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1"
+[[entry]]
+id = "reset"
+title = "Restart"
+type = "action"
+action = "reset"
+[[entry]]
+id = "shutdown"
+title = "Power off"
+type = "action"
+action = "shutdown"
+
+== payload.json ==
+{
+  "kernel_sha256": "c9cf56369d3b29cc0bb168fc05a70aa4a116ef68ff4d2212751b9b14c0a67bbe",
+  "payload_kernel_sha256": "6bb5214ce4637dfe43986651ab29a48521b495dcfba0440764795ba142a74fc8",
+  "adt_sha256": "558ce9be021a1072cc85ce87a3438064a60e2f203702c864f24c44f30572b8a7",
+  "kernel_args": "-v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1",
+  "trust_cache_sha256": "63e01c03b31e1532a5581a24865490673f0b5c297b0199fe0095637c6100ef4b",
+  "gpu_addon_sha256": null,
+  "data_ramdisk_sha256": null,
+  "skip_setup": false,
+  "panic_screen": true,
+  "payload_sha256": "4647a883d4f4582db7887a196c3712110152001b98850fb891406510f7bb7ebd",
+  "payload_bytes": 67108864,
+  "hardware_tested": false
+}
+PAYLOAD_TOML_TRUST_DONE

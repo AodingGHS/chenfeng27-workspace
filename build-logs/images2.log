@@ -1,0 +1,19 @@
+===== boot image, no ramdisk Thu Dec 10 11:28:25 CST 2026 =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== ramdisk: empty; build payload or pass --ramdisk FILE to include configured boot entries
+== bootimg
+unixnu: the ARM64 image header does not describe the shim plus the firmware volume
+BOOTIMG_RC=1
+===== vendor_boot with the 64 MiB payload, relocated to 0x2000000 =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-xnu.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+VNDRBOOT_RC=0
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 11:28 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-xnu.img
+===== headers =====
+Mu-chenfeng-xnu.img MISSING
+--- vendor_boot-chenfeng-xnu.img: 100663296 bytes, magic b'VNDRBOOT'
+    header v4 page 4096 ramdisk 67108864 @ 0x2000000 dtb 950183 @ 0x1f00000
+    ramdisk head eb58904d544f4f34 fat? False
+    dtb at image offset 0x4001000 head d00dfeed
+    AVBf footer: True
+IMAGES2_DONE Thu Dec 10 11:28:27 CST 2026

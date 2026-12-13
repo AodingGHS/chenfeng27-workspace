@@ -1,0 +1,21 @@
+== 21H461 trust caches ==
+
+no trust caches fetched for 21H461
+=== payload Thu Dec 10 21:21:17 CST 2026 ===
+payload rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/make-chenfeng-adt.py --output /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x200000000 --owned-memory-size 0x200000000 --chip-id 8015 --cpu-regs 0,0x100,0x200,0x300,0x400,0x500,0x600,0x700 --psci-method smc
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+-rw-r--r-- 1 sx sx 67108864 Dec 10 21:21 /home/sx/UniXNU/out/chenfeng/payload/payload.img
+chenfeng ADT: 19280 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+qemu-system-aarch64: terminating on signal 15 from pid 6908 (bash)
+== serial tail ==
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF00427C000 pa=0x4807C000 args=0x4C0A4000 entry=0x4B224488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+IPAD_PAYLOAD_TEST_DONE Thu Dec 10 21:22:04 CST 2026

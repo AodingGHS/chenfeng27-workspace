@@ -1,0 +1,69 @@
+=== patches touching osfmk/arm64/start.s ===
+/home/sx/UniXNU/patches/xnu/apple-only-cpu-tunables.patch
+/home/sx/UniXNU/patches/xnu/architectural-timer-entry.patch
+/home/sx/UniXNU/patches/xnu/native-4k-bootstrap-capacity.patch
+/home/sx/UniXNU/patches/xnu/native-smp-secondary.patch
+
+=== exact _start text (lines 208-240) ===
+	.space	(stSize_NUM),0
+#endif
+
+	.section __DATA_CONST,__const
+	.align	3
+	.globl  EXT(ResetHandlerData)
+LEXT(ResetHandlerData)
+	.space  (rhdSize_NUM),0		// (filled with 0s)
+	.text
+
+
+/*
+ * __start trampoline is located at a position relative to LowResetVectorBase
+ * so that iBoot can compute the reset vector position to set IORVBAR using
+ * only the kernel entry point.  Reset vector = (__start & ~0xfff)
+ */
+	.align	3
+	.globl EXT(_start)
+LEXT(_start)
+	b	EXT(start_first_cpu)
+
+
+/*
+ * Provides an early-boot exception vector so that the processor will spin
+ * and preserve exception information (e.g., ELR_EL1) when early CPU bootstrap
+ * code triggers an exception. This is copied to the second physical page
+ * during CPU bootstrap (see cpu.c).
+ */
+	.align 12, 0
+	.global	EXT(LowExceptionVectorBase)
+LEXT(LowExceptionVectorBase)
+	/* EL1 SP 0 */
+	b		.
+
+=== git status of the tree (should be clean or full of patch mods) ===
+ M EXTERNAL_HEADERS/CoreEntitlements/CoreEntitlements.h
+ M SETUP/kextsymboltool/kextsymboltool.c
+ M bsd/conf/Makefile.template
+ M bsd/kern/bsd_init.c
+ M bsd/kern/kern_exec.c
+ M bsd/kern/kern_exit.c
+ M bsd/kern/kern_memorystatus_freeze.c
+ M bsd/kern/kern_priv.c
+ M bsd/kern/mach_loader.c
+ M bsd/kern/makesyscalls.sh
+ M bsd/kern/sys_work_interval.c
+ M bsd/kern/ubc_subr.c
+ M bsd/miscfs/bindfs/bind_vfsops.c
+ M bsd/miscfs/bindfs/bind_vnops.c
+ M bsd/miscfs/bindfs/bindfs.h
+ M bsd/miscfs/mockfs/mockfs_fsnode.c
+ M bsd/miscfs/mockfs/mockfs_fsnode.h
+ M bsd/miscfs/mockfs/mockfs_vfsops.c
+ M bsd/miscfs/mockfs/mockfs_vnops.c
+ M bsd/net/necp_client.c
+count:
+95
+
+=== is start.s modified in the tree? ===
+ osfmk/arm64/start.s | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+CRUMB_PROBE16_DONE

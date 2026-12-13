@@ -1,0 +1,15 @@
+312:# define KERNEL_STACK_SIZE      (4*4*4096)
+318:# define KERNEL_STACK_SIZE      (2*4*4096)
+328:# define KERNEL_STACK_SIZE      (4*4096*KERNEL_STACK_MULTIPLIER)
+KERNEL_STACK_SIZE -> 32 pages
+312:/* CHENFENG_KSTACK: the prelinked iPad kext world zeroes more than the
+313- * default 16-page kernel stack during early boot; give it 32 pages. */
+314-# define KERNEL_STACK_SIZE      (8*4*4096)
+== capture as a second repo patch ==
+15 /home/sx/UniXNU/patches/xnu/zzzz-chenfeng-kstack.patch
+=== rebuild with the bigger stack Thu Dec 10 21:56:32 CST 2026 ===
+kernel rc=0
+== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-6d5zj_4c/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 a691cc780970857c7ec63b353f06bac89aaa7d5149f9df4ae0cf39febbbda9b9
+KSTACK_PATCH_DONE Thu Dec 10 21:58:30 CST 2026

@@ -1,0 +1,71 @@
+== XNU_CRYPTO_BOOTSTRAP handling in the kernel build ==
+176-if [ "${XNU_SOURCE_PTHREAD:-0}" = 1 ] && [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ]; then
+177-  echo 'The current pthread source-link recipe requires XNU_SOURCE_CORECRYPTO14=1' >&2
+178-  exit 1
+179-fi
+180:CRYPTO_BOOTSTRAP_MODE=${XNU_CRYPTO_BOOTSTRAP:-source}
+181:if [ "$CRYPTO_BOOTSTRAP_MODE" != source ] && [ "$CRYPTO_BOOTSTRAP_MODE" != prelinked ]; then
+182:  echo 'XNU_CRYPTO_BOOTSTRAP must be source or prelinked' >&2
+183-  exit 1
+184-fi
+185-CRYPTO_OBJECT_DIR=$ROOT/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT
+186-if [ -d "$CRYPTO_OBJECT_DIR" ]; then
+187:  if [ "$(cat "$CRYPTO_OBJECT_DIR/.crypto-bootstrap-mode" 2>/dev/null || echo source)" != "$CRYPTO_BOOTSTRAP_MODE" ]; then
+188-    rm -f "$CRYPTO_OBJECT_DIR/prng_random.o"
+189-  fi
+190:  printf '%s\n' "$CRYPTO_BOOTSTRAP_MODE" > "$CRYPTO_OBJECT_DIR/.crypto-bootstrap-mode"
+191-fi
+192:if [ "$CRYPTO_BOOTSTRAP_MODE" = prelinked ]; then
+193-  # The original component must initialize through real OSKext startup.
+194-  # Only this source-provider entry is omitted; no POST or missing-provider
+195-  # failure is suppressed, and no replacement crypto callbacks are supplied.
+196-  EXTRA_MAKE_ARGS+=("prng_random.o_CFLAGS_ADD=-UXNU_SOURCE_CORECRYPTO14")
+197-else
+198-  EXTRA_MAKE_ARGS+=("prng_random.o_CFLAGS_ADD=")
+199-fi
+200-if [ "${XNU_NATIVE_AES:-0}" = 1 ]; then
+201:  if [ "$CRYPTO_BOOTSTRAP_MODE" != prelinked ] || [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ]; then
+202-    echo 'NativeAES currently requires the qualified original AES/crypto prelink closure' >&2
+203-    exit 1
+204-  fi
+205-  PERSONALITY_CFLAGS=-DXNU_NATIVE_AES=1
+206-else
+207-  PERSONALITY_CFLAGS=
+208-fi
+209-if [ "${XNU_NATIVE_VIRTIO_BLOCK:-0}" = 1 ]; then
+210-  if [ "${XNU_NATIVE_AES:-0}" != 1 ]; then
+211-    echo 'NativeVirtioBlock currently requires the qualified NativeAES/original-storage prelink baseline' >&2
+212-    exit 1
+213-  fi
+214-  PERSONALITY_CFLAGS="$PERSONALITY_CFLAGS -DXNU_NATIVE_VIRTIO_BLOCK=1"
+215-fi
+216-NATIVE_RAM_BLOCK=${XNU_NATIVE_RAM_BLOCK:-0}
+217-if [ "$NATIVE_RAM_BLOCK" != 0 ] && [ "$NATIVE_RAM_BLOCK" != 1 ]; then
+--
+284-if [ "$OWNER_ROOT_PROBE" != 0 ] && [ "$OWNER_ROOT_PROBE" != 1 ]; then
+285-  echo 'XNU_VERIFIED_ROOT_PROBE must be 0 or 1' >&2
+286-  exit 1
+287-fi
+288:if [ "$OWNER_ROOT_PROBE" = 1 ] && { [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ] || [ "${XNU_CRYPTO_BOOTSTRAP:-source}" != prelinked ]; }; then
+289-  echo 'The owner crypto probe requires the qualified original prelinked crypto provider' >&2
+290-  exit 1
+291-fi
+292-OWNER_ROOT_AUDIT=${XNU_OWNER_ROOT_AUDIT:-0}
+293-if [ "$OWNER_ROOT_AUDIT" != 0 ] && [ "$OWNER_ROOT_AUDIT" != 1 ]; then
+294-  echo 'XNU_OWNER_ROOT_AUDIT must be 0 or 1' >&2
+295-  exit 1
+296-fi
+297-# Source storage verifies its root windows with the source corecrypto adapter instead of the probe.
+298-if [ "$OWNER_ROOT_AUDIT" = 1 ] && [ "$OWNER_ROOT_PROBE" != 1 ] && [ "${XNU_SOURCE_STORAGE:-0}" != 1 ]; then
+299-  echo 'The root-binding audit requires real owner-verified block crypto' >&2
+300-  exit 1
+
+== docs mention of crypto bootstrap ==
+/home/sx/UniXNU/docs/.vitepress/device-records/nuwa.toml:232:configuration = ["2026-11-10 current candidate on 982e92e67c0e266987a786865f53e9cd120a159c plus this board/docs group: kernel_args=-v serial=3 sheng-platform-stage=5, panic_screen=true, entry_probe_reset_delay=0, old reset selectors removed. Existing ArmDTPlatform.cpp:191-208 resets immediately after registerService returns, not after six seconds; no sheng-platform-panic argument. Source prelink remains 55357440 B SHA256 da0d660f8336fa87825ec34ce1f48b653d728a6277aaf7d4b03784cf4f73c969; kernel/prelink not rebuilt. PAN and volatile fallback evidence is retained in docs/panic-fallback-host-20261110.md. Crypto correction: CONFIG_XNU_CRYPTO_BOOTSTRAP=prelinked, prng_random.o final -U XNU_SOURCE_CORECRYPTO14, no _source_corecrypto14_bootstrap in current prelink; console return does not imply a subsequent source-corecrypto EARLY_BOOT path. Mode unchanged.", "Single isolated ext4 assembly rc=0; parent-delivered independent Verifier incremental audit PASS, rc=0. Renderer 0xa0f bytes at 0xfffffff0073ee5c0, end 0xfffffff0073eefcf, unchanged boundary 0xfffffff0073eeff0, spare 0x21. Console site 0xfffffff0079993bc restored BL 0xfffffff007968f5c, no stage3/4 reset. Ordinary SP and common va_list* entries checked; manifests/hash/ramdisk/partition size match. Full evidence and local output paths: docs/stage5-panic-host-20261110.md. Previous measured candidate preserved (not rehashed by Verifier this pass). New candidate not device-tested. Historical findings/evidence below are dated snapshots, not current blockers or configuration."]
+/home/sx/UniXNU/docs/.vitepress/device-records/vermeer-qusno1.toml:163:  "configs/vermeer_defconfig also carries the kernel switches that this profile needs and the shared fragments do not supply: CONFIG_XNU_CRYPTO_BOOTSTRAP=\"source\" over the profile's \"prelinked\", because prelinked leaves OSKext.cpp calling source_corecrypto14_original and source_corecrypto14_start_once while prng_random.o no longer defines them, and the first pass links no crypto archive. CONFIG_XNU_NATIVE_ADRENO and CONFIG_XNU_NATIVE_UFS stay unset until their board inputs exist.",
+/home/sx/UniXNU/docs/.vitepress/device-records/dodge.toml:659:  "scripts/crypto_bootstrap_overlay.py",
+/home/sx/UniXNU/docs/.vitepress/device-records/raphael-aruvelut-123.toml:27:  "configs/raphael_defconfig selects CONFIG_XNU_CRYPTO_BOOTSTRAP=prelinked; a native-only --skip-prelink image therefore has no source crypto callbacks and no retained Apple crypto provider",
+/home/sx/UniXNU/docs/.vitepress/device-records/raphael-aruvelut-123.toml:570:  "Fourth root cause, and the reason the 06:46 run still shipped a kernel with no ArmDTPlatform despite archives running: every -Wl,-force_load block in build-xnu-4k-baseline.sh is indented inside 'if [ \"${XNU_SOURCE_CORECRYPTO14:-0}\" = 1 ] && [ \"$BOOTSTRAP\" = 0 ]; then' at line 606, which does not close until well past the ArmDTPlatform branch at 641-646. The soc fragment also turns XNU_SOURCE_CORECRYPTO14 off, so the archive was built at 06:47:31-06:48:04 and then simply never linked. Restoring the arch fragment's CONFIG_XNU_SOURCE_CORECRYPTO14=y admits the whole block; the corecrypto recipe that block test -f checks is build/corecrypto-2023/libcorecrypto_kernel_noasm-namespaced.a, which the second --namespace archive entry already produces, and XNU_CRYPTO_BOOTSTRAP=\"prelinked\" still strips the duplicate provider via prng_random.o_CFLAGS_ADD=-UXNU_SOURCE_CORECRYPTO14",
+/home/sx/UniXNU/docs/zh/porting/device-repository.md:379:CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+/home/sx/UniXNU/docs/porting/device-repository.md:391:CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+CRYPTO_BOOTSTRAP_DONE

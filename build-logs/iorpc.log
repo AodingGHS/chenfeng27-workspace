@@ -1,0 +1,33 @@
+== kernel image ==
+-rwxr-xr-x 1 sx sx 18082504 Dec 10 11:01 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf
+== symbol present? ==
+-- any IORPC symbols --
+0
+
+== where defined in source ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORPC.h:201:IORPCMessageFromMach(IORPCMessageMach * msg, bool reply);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/DriverKit/IORPC.h:201:IORPCMessageFromMach(IORPCMessageMach * msg, bool reply);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:112:IORPCMessageFromMachReply(IORPCMessageMach * msg);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:3058:	reply = (typeof(reply))IORPCMessageFromMachReply(machReply);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:3279:			reply = IORPCMessageFromMachReply(msgout);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:3291:			errorMsg = (typeof(errorMsg))IORPCMessageFromMachReply(msgout);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:3441:			reply = IORPCMessageFromMachReply(rpc.reply);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:3564:			message = IORPCMessageFromMachReply(mach);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/Kernel/IOUserServer.cpp:3593:IORPCMessageFromMachReply(IORPCMessageMach * msg)
+
+== guard context ==
+file: /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORPC.h
+195-#if defined(__cplusplus)
+196-extern "C"
+197-#else
+198-extern
+199-#endif
+200-IORPCMessage *
+201:IORPCMessageFromMach(IORPCMessageMach * msg, bool reply);
+202-
+203-#endif /* KERNEL */
+204-
+205-struct IORPCMessageErrorReturnContent {
+206-	IORPCMessage  hdr;
+207-	kern_return_t result;
+IORPC_DONE

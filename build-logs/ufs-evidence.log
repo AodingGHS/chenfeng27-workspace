@@ -1,0 +1,61 @@
+ufshc ufs            = None
+ufshc iommus         = 000001290000006000000000
+ufshc phys           = 000001a7
+ufshc clocks         = 0000016e000000700000016e000000070000016e0000006f0000016e0000007c0000016e000000720000016c000000040000016e0000007a0000016e000000760000016e00000078
+ufshc clock-names    = 636f72655f636c6b006275735f616767725f636c6b0069666163655f636c6b00636f72655f636c6b5f756e6970726f00636f72655f636c6b5f696365007265665f636c6b0074785f6c616e65305f73796e635f636c6b0072785f6c616e65305f73796e635f636c6b0072785f6c616e65315f73796e635f636c6b00
+ufshc resets         = 0000016e00000012
+ufshc reset-names    = 72737400
+ufshc power-domains  = None
+ufshc status         = 6f6b00
+ufshc compatible     = 71636f6d2c756673686300
+ufshc reg            = 01d840000000300001d880000000800001d900000000900001da50000000200001da400000000010
+ufshc reg-names      = 7566735f6d656d007566735f696365007566735f6963655f68776b6d006d63715f737164006d63715f767300
+ufshc interrupts     = 000000000000010900000004
+
+node apps-smmu@15000000: compatible=71636f6d2c71736d6d752d7635303000 reg=1500000000100000151fe00000000040 status=6f6b00
+node ipa_smmu_11ad: compatible=71636f6d2c6970612d736d6d752d313161642d636200 reg=None status=None
+node ipa_smmu_ap: compatible=71636f6d2c6970612d736d6d752d61702d636200 reg=None status=None
+node ipa_smmu_uc: compatible=71636f6d2c6970612d736d6d752d75632d636200 reg=None status=None
+node ipa_smmu_wlan: compatible=71636f6d2c6970612d736d6d752d776c616e2d636200 reg=None status=None
+node kgsl-smmu@3da0000: compatible=71636f6d2c71736d6d752d763530300071636f6d2c616472656e6f2d736d6d7500 reg=03da00000004000003de600000000040 status=6f6b00
+node msm_cam_smmu_cdm: compatible=71636f6d2c6d736d2d63616d2d736d6d752d636200 reg=None status=None
+node msm_cam_smmu_cre: compatible=71636f6d2c6d736d2d63616d2d736d6d752d636200 reg=None status=None
+node msm_cam_smmu_icp: compatible=71636f6d2c6d736d2d63616d2d736d6d752d636200 reg=None status=None
+node msm_cam_smmu_ife: compatible=71636f6d2c6d736d2d63616d2d736d6d752d636200 reg=None status=None
+node msm_cam_smmu_jpeg: compatible=71636f6d2c6d736d2d63616d2d736d6d752d636200 reg=None status=None
+node msm_cam_smmu_secure: compatible=71636f6d2c6d736d2d63616d2d736d6d752d636200 reg=None status=None
+node qcom,cam_smmu: compatible=71636f6d2c6d736d2d63616d2d736d6d750073696d706c652d62757300 reg=None status=6f6b00
+node qcom,qmp-aop: compatible=71636f6d2c716d702d6d626f7800 reg=None status=None
+node qcom,qmp-tme: compatible=71636f6d2c716d702d6d626f7800 reg=None status=None
+node qcom,smmu_sde_sec_cb: compatible=71636f6d2c736d6d755f7364655f73656300 reg=None status=None
+node qcom,smmu_sde_unsec_cb: compatible=71636f6d2c736d6d755f7364655f756e73656300 reg=None status=None
+node qcom,tmecom-qmp-client: compatible=71636f6d2c746d65636f6d2d716d702d636c69656e7400 reg=None status=None
+node qti,smmu-proxy: compatible=736d6d752d70726f78792d73656e64657200 reg=None status=None
+node scandump_smmu: compatible=None reg=None status=None
+node ufs_dev@ad: compatible=None reg=000000af00000001 status=None
+node ufs_phy_rx_symbol_0_clk: compatible=66697865642d636c6f636b00 reg=None status=None
+node ufs_phy_rx_symbol_1_clk: compatible=66697865642d636c6f636b00 reg=None status=None
+node ufs_phy_tx_symbol_0_clk: compatible=66697865642d636c6f636b00 reg=None status=None
+node ufshc@1d84000: compatible=71636f6d2c756673686300 reg=01d840000000300001d880000000800001d900000000900001da50000000200001da400000000010 status=6f6b00
+node ufsphy_mem@1d80000: compatible=71636f6d2c7566732d7068792d716d702d76342d636c6966667300 reg=01d8000000002000 status=6f6b00
+
+gap: {"ufshc_properties_missing": ["iommus", "phys", "clocks", "resets"], "dtsi_has_ufsphy": false, "dtsi_has_apps_smmu": false, "merged_ufs_enabled": true, "dtbo_index": 1, "base_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f"}
+exit=0
+
+=== report head ===
+{
+  "ufshc_properties_missing": [
+    "iommus",
+    "phys",
+    "clocks",
+    "resets"
+  ],
+  "dtsi_has_ufsphy": false,
+  "dtsi_has_apps_smmu": false,
+  "merged_ufs_enabled": true,
+  "dtbo_index": 1,
+  "base_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f"
+}
+ufshc reg: 01d840000000300001d880000000800001d900000000900001da50000000200001da400000000010
+ufshc interrupts: 000000000000010900000004
+UFS_EVIDENCE_DONE

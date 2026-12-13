@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+AssertionError: ('cluster-type', b'P' if performance else b'E'),
+=== kernel Fri Dec 11 09:02:12 CST 2026 ===

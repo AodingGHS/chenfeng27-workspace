@@ -1,0 +1,23 @@
+=== DarwinBoot copies ===
+-rw-r--r-- 1 sx sx 66834 Dec 10 22:51 /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+-rw-r--r-- 1 sx sx 66834 Dec 10 22:51 /home/sx/chenfeng-local/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+
+=== how build_uefi.py pulls drivers ===
+
+=== PartitionDxe / PartitionInfo in the platform ===
+/home/sx/mu-silicium/Platforms/Lenovo/9707fPkg/Include/DXE.inc:45:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Lenovo/9707fPkg/Include/APRIORI.inc:37:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Lenovo/j706fPkg/Include/DXE.inc:46:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Lenovo/j706fPkg/Include/APRIORI.inc:31:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Realme/senna_aPkg/Include/DXE.inc:39:  INF Binaries/senna_a/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Realme/senna_aPkg/Include/APRIORI.inc:42:  INF Binaries/senna_a/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Realme/bale_bPkg/Include/DXE.inc:39:  INF Binaries/bale_b/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Realme/bale_bPkg/Include/APRIORI.inc:41:  INF Binaries/bale_b/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Realme/bitraPkg/Include/DXE.inc:45:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+/home/sx/mu-silicium/Platforms/Realme/bitraPkg/Include/APRIORI.inc:39:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+
+=== UFS write support in the firmware ===
+/home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdScsi.c
+/home/sx/mu-silicium/Silicon/Samsung/SamsungPkg/Drivers/MshcDxe/MshcDxe.c
+/home/sx/mu-silicium/Silicon/Samsung/SamsungPkg/Drivers/UfsDxe/UfsDxe.c
+FASTBOOT_INSPECT_DONE

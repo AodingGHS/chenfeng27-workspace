@@ -1,0 +1,40 @@
+=== temporary-root help ===
+Best-effort userspace temporary root leases (not kernel-enforced)
+
+Usage: ksud temporary-root <COMMAND>
+
+Commands:
+  set     
+  clear   
+  status  
+  apply   Atomically save a profile and its lease under the watcher lock
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== try it ===
+Best-effort userspace temporary root leases (not kernel-enforced)
+
+Usage: ksud temporary-root <COMMAND>
+
+Commands:
+  set     
+  clear   
+  status  
+  apply   Atomically save a profile and its lease under the watcher lock
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== post-fs-data / boot-completed as root? ===
+Error: Failed to extract bin assets
+
+Caused by:
+    /data/adb/ksu/bin is not a regular directory
+
+=== check su again ===
+ls: /system/bin/su: No such file or directory
+/system/bin/sh: su: inaccessible or not found
+SUKISU_TEMP_ROOT_DONE

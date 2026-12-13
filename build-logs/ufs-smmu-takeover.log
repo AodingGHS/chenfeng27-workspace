@@ -1,0 +1,9 @@
+matching stream entries are now taken over
+57:    if (match) {
+58-      ++matches;
+59-      if (matches > 1 || mask) {
+60-        p.slot = i; p.smr = smr; p.s2cr = s2cr;
+61-        p.error = "conflicting UFS stream mapping"; return p;
+62-      }
+63-      // chenfeng: the bootloader already maps our stream (smr mask 0).  Nothing else runs at this
+UFS_SMMU_TAKEOVER_DONE

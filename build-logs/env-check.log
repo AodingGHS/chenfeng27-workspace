@@ -1,0 +1,14 @@
+=== memory ===
+               total        used        free      shared  buff/cache   available
+Mem:              11           0          10           0           0          11
+=== disk ===
+/dev/sdd       1007G  139G  817G  15% /
+tmpfs           5.9G   44K  5.9G   1% /tmp
+=== stack limit ===
+8192
+=== retry with a larger stack ===
+rc=1
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+ENV_CHECK_DONE

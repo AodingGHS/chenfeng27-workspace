@@ -1,0 +1,37 @@
+== how many FDTs are concatenated ==
+FDT magic at ['0x0', '0x740e7'] count 2
+  @0x0 totalsize 475367
+  @0x740e7 totalsize 474816
+== first 4 KiB of strings: model / compatible hints ==
+Qualcomm Technologies, Inc. Cliffs SoC
+qcom,cliffs
+qcom,cliffs-rpmh-clk
+qcom,cliffs-pdc
+qcom,cliffs-pcie-pdc
+qcom,cliffs-llcc
+qcom,sys-pm-cliffs
+qcom,cliffs-pinctrl
+qcom,cliffs-camcc
+qcom,cliffs-dispcc
+qcom,cliffs-gcc
+qcom,cliffs-gpucc
+qcom,cliffs-videocc
+qcom,cliffs-debugcc
+qcom,cliffs-wpss-pas
+qcom,cliffs-adsp-pas
+qcom,cliffs-modem-pas
+qcom,cliffs-cdsp-pas
+qcom,cliffs-qfprom
+qcom,cliffs-clk_virt
+== decompile the first FDT and pull the interesting bits ==
+first dtb -> 475367 bytes
+/tmp/fw0.dts: Warning (reg_format): /soc/funnel@109b4000/out-ports/port@0:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/tmp/fw0.dts: Warning (reg_format): /soc/funnel@10c3b000/out-ports/port@3:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/tmp/fw0.dts: Warning (reg_format): /soc/funnel@10c3b000/out-ports/port@4:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/tmp/fw0.dts: Warning (reg_format): /soc/funnel@10c3b000/out-ports/port@5:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/tmp/fw0.dts: Warning (reg_format): /soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+-- model / compatible --
+grep: /tmp/fw0.dts: No such file or directory
+-- /chosen --
+grep: /tmp/fw0.dts: No such file or directory
+FWDTB_DONE

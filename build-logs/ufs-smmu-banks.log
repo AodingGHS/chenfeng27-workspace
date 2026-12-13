@@ -1,0 +1,4 @@
+kBankAttempts: 8 -> 32
+88:  enum {kBankAttempts = 32};
+97:  for (unsigned attempt = 1; attempt < kBankAttempts; ++attempt) {
+UFS_SMMU_BANKS_DONE

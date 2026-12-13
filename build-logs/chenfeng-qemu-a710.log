@@ -1,0 +1,112 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+PC:
+$1 = 0xfffffff007276b2c
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x50b
+$2 = 0x2000000
+$3 = 0xfffffff007275e40
+$4 = 0x40
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10385 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_QEMU_A710_DONE Thu Dec 10 20:29:16 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+PC:
+$1 = 0xfffffff007276b2c
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x50b
+$2 = 0x2000000
+$3 = 0xfffffff007275e40
+$4 = 0x40
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 13724 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C64C000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_QEMU_A710_DONE Thu Dec 10 20:30:40 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff00728ab2c in ?? ()
+PC:
+$1 = 0xfffffff00728ab2c
+=> 0xfffffff00728ab2c:	wfe
+   0xfffffff00728ab30:	b	0xfffffff00728ab2c
+   0xfffffff00728ab34:	adrp	x0, 0xfffffff007055000
+   0xfffffff00728ab38:	add	x0, x0, #0xef3
+$2 = 0x2000000
+$3 = 0xfffffff007289e40
+$4 = 0x40
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 17378 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_QEMU_A710_DONE Thu Dec 10 20:32:40 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff00728ab2c in ?? ()
+PC:
+$1 = 0xfffffff00728ab2c
+=> 0xfffffff00728ab2c:	wfe
+   0xfffffff00728ab30:	b	0xfffffff00728ab2c
+   0xfffffff00728ab34:	adrp	x0, 0xfffffff007055000
+   0xfffffff00728ab38:	add	x0, x0, #0xef3
+$2 = 0x2000000
+$3 = 0xfffffff007289e40
+$4 = 0x0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10039 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_QEMU_A710_DONE Thu Dec 10 20:37:50 CST 2026

@@ -1,0 +1,16 @@
+== out ==
+total 5808
+-rwxrwxrwx 1 sx sx  509994 Dec 10 09:23 BUILD_REPORT.TXT
+-rwxrwxrwx 1 sx sx     112 Dec 10 08:55 BootShim.bin
+-rwxrwxrwx 1 sx sx      85 Dec 10 08:55 FVMAIN.Fv.map
+-rwxrwxrwx 1 sx sx 1150976 Dec 10 09:23 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 3145728 Dec 10 09:23 SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx 1136708 Dec 10 09:23 chenfeng-kernel
+== boot img header ==
+size 1150976 magic b'ANDROID!'
+kernel_size 1136708 ramdisk_size 5 header_size 1584
+kernel head b'\x1f\x8b\x08\x08\t\xff\x19k'
+== dsc/fdf integration state ==
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc:6
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/chenfeng.fdf:4
+STAGE_A_COLLECT_DONE

@@ -1,0 +1,10 @@
+== try the big one as static ==
+/tmp/chenfeng-trust.bundle 66272 bytes [2760]
+rc=0
+-rw-r--r-- 1 sx sx 66272 Dec 10 21:01 /tmp/chenfeng-trust.bundle
+
+== try both ==
+/tmp/chenfeng-trust.bundle 67764 bytes [2760, 61]
+rc=0
+-rw-r--r-- 1 sx sx 67764 Dec 10 21:01 /tmp/chenfeng-trust.bundle
+BUNDLE_TRUST2_DONE

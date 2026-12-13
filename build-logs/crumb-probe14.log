@@ -1,0 +1,39 @@
+=== CHENFENG_ env uses in UniXNU ===
+
+=== CHENFENG_ in chenfeng-local ===
+
+=== chenfeng-local/drivers tree ===
+/home/sx/chenfeng-local
+/home/sx/chenfeng-local/drivers
+/home/sx/chenfeng-local/drivers/VirtioMmioConsole
+/home/sx/chenfeng-local/drivers/ArmVirtPlatform
+/home/sx/chenfeng-local/drivers/AdrenoMetal
+/home/sx/chenfeng-local/drivers/GopFramebuffer
+/home/sx/chenfeng-local/drivers/QcomBaseband
+/home/sx/chenfeng-local/drivers/ArmCpu
+/home/sx/chenfeng-local/drivers/ArmCpu/LICENSE
+/home/sx/chenfeng-local/drivers/ArmCpu/AGENTS.md
+/home/sx/chenfeng-local/drivers/ArmCpu/Info.plist
+/home/sx/chenfeng-local/drivers/ArmCpu/tests
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpuSleep.h
+/home/sx/chenfeng-local/drivers/ArmCpu/tools
+/home/sx/chenfeng-local/drivers/ArmCpu/.git
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp
+/home/sx/chenfeng-local/drivers/ArmCpu/README.md
+/home/sx/chenfeng-local/drivers/NativeMobileDisplay
+/home/sx/chenfeng-local/drivers/AppleKeyStoreState
+/home/sx/chenfeng-local/drivers/VirtioMmioBlock
+/home/sx/chenfeng-local/drivers/DarwinBoot
+/home/sx/chenfeng-local/drivers/RamBlock
+/home/sx/chenfeng-local/drivers/Adreno740
+/home/sx/chenfeng-local/drivers/SoftwareAES
+/home/sx/chenfeng-local/drivers/ArmDTPlatform
+/home/sx/chenfeng-local/drivers/QcomGeniSpi
+/home/sx/chenfeng-local/scripts
+/home/sx/chenfeng-local/scripts/check-mobile-graphics-checkpoints.py
+/home/sx/chenfeng-local/scripts/check-metal-vulkan-probe.py
+/home/sx/chenfeng-local/scripts/make-adt.py
+
+=== audit invocation ===
+/home/sx/UniXNU/scripts/audit-amfi-pmgr-contract.py:155:out = ROOT / 'build/amfi-pmgr-contract/report.json'
+CRUMB_PROBE14_DONE

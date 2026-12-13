@@ -1,0 +1,14 @@
+== who already includes DiskIoDxe / Fat ==
+Platforms/Xiaomi/chenfengPkg/Include/APRIORI.inc:42:  INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+Platforms/Xiaomi/chenfengPkg/Include/APRIORI.inc:49:  INF FatPkg/EnhancedFatDxe/Fat.inf
+Platforms/Xiaomi/chenfengPkg/Include/DXE.inc:41:  INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+Platforms/Xiaomi/chenfengPkg/Include/DXE.inc:43:  INF FatPkg/EnhancedFatDxe/Fat.inf
+== drop DiskIoDxe from our dsc/fdf (already provided) ==
+removed from chenfeng.dsc
+removed from chenfeng.fdf
+110:  # UniXNU boot manager
+111:  INF UniXNUPkg/Application/UniXNU/UniXNU.inf
+112:  INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+113:  INF UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+115:  INF FatPkg/EnhancedFatDxe/Fat.inf
+DISKIO_DONE

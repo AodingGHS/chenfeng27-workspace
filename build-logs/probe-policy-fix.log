@@ -1,0 +1,41 @@
+board.toml: [kernel.prelink] moved below the kernel keys
+=== toml sanity via python ===
+parsed ok
+kernel keys      : ['archives', 'config_fragments', 'defconfig', 'patch_series', 'prelink']
+kernel.prelink   : {'regression_policy': 'kits/chenfeng27/prelink-regression.json'}
+firmware present : True
+# TODO: real GPT geometry. Read-only on the device before any write, never a guess.
+"first_lba" = 0
+"last_lba" = 0
+"lba_bytes" = 4096
+
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
+  "fileset-reference-logged.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["kernel"."prelink"]
+# The OS profile's policy is calibrated for another board; this board ships its own
+# copy, mounted from package/ at kits/<kit>, and grows as prelink reports sites it lacks.
+"regression_policy" = "kits/chenfeng27/prelink-regression.json"
+
+["firmware"]
+# TODO: this board boots the existing Mu-chenfeng UEFI image; no DSC/fd is built for it yet.
+"config" = "chenfeng"
+"dsc" = "Platforms/Xiaomi/chenfengPkg/chenfeng.dsc"
+"fd" = "Build/chenfengPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   3506bfc..7750ec3  HEAD -> main
+probe main: 7750ec31b0ac2582aca2d44e70dc56abb7302cd4
+PROBE_POLICY_FIX_DONE

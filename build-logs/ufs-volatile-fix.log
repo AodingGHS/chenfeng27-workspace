@@ -1,0 +1,4 @@
+wait counter uses an atomic add (volatile increment is -Werror here)
+1055:static volatile uint64_t gWaitCalls = 0;
+1060:  if (__atomic_add_fetch (&gWaitCalls, 1ULL, __ATOMIC_RELAXED) > 2000ULL) {
+UFS_VOLATILE_FIX_DONE

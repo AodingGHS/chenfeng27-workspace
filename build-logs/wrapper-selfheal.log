@@ -1,0 +1,5 @@
+patched /home/sx/UniXNU/scripts/build-native-ufs.sh
+patched /home/sx/UniXNU/out/chenfeng/tree/scripts/build-native-ufs.sh
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:19 /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+lrwxrwxrwx 1 sx sx  9 Dec 12 09:19 /home/sx/UniXNU/out/chenfeng/tree/drivers/ShengUfs -> NativeUfs
+WRAPPER_SELFHEAL_DONE

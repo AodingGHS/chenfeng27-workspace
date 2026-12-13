@@ -1,0 +1,9 @@
+added trace 0 (after map) and 1 (after DMA)
+1214:static void hostTrace (unsigned step, const char *name)
+1237:  hostTrace (0, "controller mapped");
+1277:  hostTrace (1, "DMA buffer allocated");
+1286:  hostTrace (2, "before hostStopQueue");
+1288:  hostTrace (3, "after hostStopQueue");
+1289:  hostTrace (4, "before smmuBypassStream");
+1291:  hostTrace (5, "after smmuBypassStream");
+UFS_TRACE2_PATCH_DONE

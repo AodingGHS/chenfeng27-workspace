@@ -1,0 +1,6 @@
+native-ufs-smmu-late=1 added (traces 13/14 around the late call)
+397:static uint32_t gSmmuLate = 0;   // native-ufs-smmu-late: program the stream after the queue starts
+1246:  PE_parse_boot_argn ("native-ufs-smmu-late", &gSmmuLate, sizeof (gSmmuLate));
+1312:  if (!gSmmuLate) {
+1511:  if (gSmmuLate) {
+UFS_SMMU_LATE_PATCH_DONE

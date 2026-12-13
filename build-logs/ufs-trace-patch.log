@@ -1,0 +1,8 @@
+trace points added: 2(before stop queue), 3(after), 4(before smmu), 5(after)
+=== trace calls ===
+1214:static void hostTrace (unsigned step, const char *name)
+1284:  hostTrace (2, "before hostStopQueue");
+1286:  hostTrace (3, "after hostStopQueue");
+1287:  hostTrace (4, "before smmuBypassStream");
+1289:  hostTrace (5, "after smmuBypassStream");
+UFS_TRACE_PATCH_DONE

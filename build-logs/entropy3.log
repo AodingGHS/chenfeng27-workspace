@@ -1,0 +1,47 @@
+== entropy.c: init + panics ==
+200:entropy_init(void)
+476:		panic("[entropy_provide] recipient entropy buffer is too small");
+
+== entropy_init body ==
+200:entropy_init(void)
+201-{
+202-	SHA512_Init(&entropy_data.sha512_ctx);
+203-
+204-	lck_grp_init(&entropy_data.lock_group, "entropy-data", LCK_GRP_ATTR_NULL);
+205-	lck_mtx_init(&entropy_data.mutex, &entropy_data.lock_group, LCK_ATTR_NULL);
+206-
+207-#if ENTROPY_ANALYSIS_SUPPORTED
+208-	// The below path is used only for testing. This boot arg is used
+209-	// to collect raw entropy samples for offline analysis.
+210-	uint32_t sample_count = 0;
+211-	if (__improbable(PE_parse_boot_argn(ENTROPY_ANALYSIS_BOOTARG, &sample_count, sizeof(sample_count)))) {
+212-		entropy_analysis_init(sample_count);
+213-	}
+214-#endif  // ENTROPY_ANALYSIS_SUPPORTED
+215-}
+216-
+217-void
+218-entropy_collect(void)
+219-{
+220-	// This function is called from within the interrupt handler, so
+221-	// we do not need to disable interrupts.
+222-
+223-	entropy_cpu_data_t *e = PERCPU_GET(entropy_cpu_data);
+224-
+225-	uint32_t sample_count = os_atomic_load(&e->sample_count, relaxed);
+226-
+227-	assert(sample_count <= ENTROPY_MAX_SAMPLE_COUNT);
+228-
+229-	// If the buffer is full, we return early without collecting
+230-	// entropy.
+231-	if (sample_count == ENTROPY_MAX_SAMPLE_COUNT) {
+232-		return;
+233-	}
+234-
+235-	entropy_sample_t sample = (entropy_sample_t)ml_get_timebase_entropy();
+236-	e->samples[sample_count] = sample;
+237-
+238-	// If the consumer has reset the sample count on us, the only
+239-	// consequence is a dropped sample. We effectively abort the
+240-	// entropy collection in this case.
+ENTROPY3_DONE

@@ -1,0 +1,108 @@
+== recipe installed in the device repo ==
+-rwxr-xr-x 1 sx sx 3257 Dec 10 18:28 /home/sx/UniXNU-chenfeng/scripts/make-display-archive.py
+== add it to [kernel] archives (after the other archives, before the link) ==
+archive entry added
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  "make-display-archive.py",
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+]
+
+[kernel.prelink]
+== kernel Thu Dec 10 18:28:25 CST 2026 ==
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2080 |             KT_DEFAULT);                                            \
+      |             ~~~~~~~~~~~
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:456:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  456 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1545:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1545 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+9 warnings and 65 errors generated.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-06-make-display-archive.log
+KERNEL_RC=1
+-rw-r--r-- 1 sx sx 55967744 Dec 10 11:10 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+DISPLAY_RECIPE_DONE Thu Dec 10 18:28:55 CST 2026
+== recipe installed in the device repo ==
+-rwxr-xr-x 1 sx sx 3232 Dec 10 18:30 /home/sx/UniXNU-chenfeng/scripts/make-display-archive.py
+== add it to [kernel] archives (after the other archives, before the link) ==
+already present
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  "make-display-archive.py",
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+]
+
+[kernel.prelink]
+== kernel Thu Dec 10 18:30:44 CST 2026 ==
+  "__ZN19IOMobileFramebufferC2EPK11OSMetaClass", referenced from:
+      __ZN19NativeMobileDisplayC2EPK11OSMetaClass in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayC1EPK11OSMetaClass in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZNK19NativeMobileDisplay9MetaClass5allocEv in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayC1Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayC2Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      _native_mobile_display_create in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+  "__ZN19IOMobileFramebufferD2Ev", referenced from:
+      __ZN19NativeMobileDisplayD2Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayD1Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayD0Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+  "_native_mobile_display_provider_probe", referenced from:
+      _native_mobile_graphics_client_probe in IOUserClient.cpo
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.kernel:238: /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+make[3]: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[2]: *** [/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.dir:84: build_all] Error 2
+make[2]: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[1]: *** [/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.top:524: build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make[1]: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work'
+make: *** [Makefile:234: build] Error 2
+make: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work'
+build-xnu-4k-baseline.sh: line 835: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+unixnu: bash failed (2); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+KERNEL_RC=1
+-rw-r--r-- 1 sx sx 55967744 Dec 10 11:10 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+DISPLAY_RECIPE_DONE Thu Dec 10 18:31:20 CST 2026

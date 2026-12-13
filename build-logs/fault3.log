@@ -1,0 +1,11 @@
+== physmap constants in the kernel ==
+fffffff0073f2f98 S _kvtophys
+fffffff0073f2fd4 S _kvtophys_nofail
+fffffff007169028 S _physmap_base
+fffffff007169030 S _physmap_end
+fffffff00740715c S _phystokv
+
+== is the faulting VA inside any prelinked segment? ==
+0xfffffff806c5e000 -> not in any segment
+0xfffffff20305d000 -> not in any segment
+FAULT3_DONE

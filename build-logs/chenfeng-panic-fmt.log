@@ -1,0 +1,54 @@
+panic=0xfffffff007a0c664
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic format ===
+0xfffffff007055eff:	"%s:%d Assertion failed: %s"
+=== args ===
+$1 = 0x10b
+$2 = 0xfffffff007082226
+$3 = 0x3
+$4 = 0x0
+$5 = 0xfffffff007a0c6b8
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 826 (bash)
+CHENFENG_PANIC_FMT_DONE Thu Dec 10 20:43:04 CST 2026
+panic=0xfffffff007a0c664
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic format ===
+0xfffffff003e22653:	"failed to get crypto algorithm: %d"
+=== args ===
+$1 = 0x0
+$2 = 0x35889
+$3 = 0xfffffff007896b3c
+$4 = 0x0
+$5 = 0xfffffff0046f122c
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 335 (bash)
+CHENFENG_PANIC_FMT_DONE Thu Dec 10 20:52:16 CST 2026
+panic=0xfffffff007a0c664
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic format ===
+0xfffffff003e20262:	"failed to get mix-n-match policy: %d"
+=== args ===
+$1 = 0x30003
+$2 = 0xfffffff261bb12e8
+$3 = 0xfffffff007896b3c
+$4 = 0x0
+$5 = 0xfffffff0046e9f60
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 4026 (bash)
+CHENFENG_PANIC_FMT_DONE Thu Dec 10 21:10:50 CST 2026

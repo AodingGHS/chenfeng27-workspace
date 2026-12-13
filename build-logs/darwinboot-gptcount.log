@@ -1,0 +1,12 @@
+added GPT _a/_b suffix census
+=== the census block ===
+    Print (L"DARWINBOOT: gpt %lu partition(s), %lu with _a/_b suffix\n", (UINT64)GptNames, (UINT64)AbNames);
+    if (FirstBoot != MAX_UINTN) {
+      if (!EFI_ERROR (gBS->HandleProtocol (Handles[FirstBoot], &gEfiPartitionInfoProtocolGuid, (VOID **)&Info)) &&
+          (Info != NULL)) {
+        Print (L"DARWINBOOT: e.g. %s\n", Info->Info.Gpt.PartitionName);
+      }
+    }
+  }
+  for (Index = 0; Index < Count; Index++) {
+DARWINBOOT_GPTCOUNT_DONE

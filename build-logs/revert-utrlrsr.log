@@ -1,0 +1,13 @@
+=== revert RootQueue.h to the correct UTRLRSR (0x60) usage ===
+RootQueue.h reverted to 0x60
+36:  hostWrite (0x60, 0);
+37:  if (!hostWaitRegister (0x60, 1, 0)) {
+62:  hostWrite (0x60, 1);
+63:  if (!hostWaitRegister (0x60, 1, 1) || !hostWaitRegister (0x30, 3, 3)) {
+
+=== revert adoptAndRead (0x5C -> 0x60, 0x68 -> 0x78) ===
+NativeUfs.cpp reverted
+477:  if (doorbellBefore != 0 || read32 (hc, 0x78) != 0) {
+483:  write32 (hc, 0x60, 0);            // UTRLRSR = 0: stop the firmware's request list
+492:  write32 (hc, 0x60, 1);            // UTRLRSR = 1: publish the new list
+REVERT_UTRLRSR_DONE

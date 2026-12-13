@@ -1,0 +1,33 @@
+=== stock init_boot ===
+-rwxrwxrwx 1 sx sx 8388608 Dec 14 00:39 /mnt/c/cf/sukisu/init_boot_stock.img
+04b06733122ffe78c7d23b519b876e5bf9576f7f78d718e5b1fd4728b1d31be3  /mnt/c/cf/sukisu/init_boot_stock.img
+
+=== push stock image ===
+C:\cf\sukisu\init_boot_stock.img: 1 file pushed, 0 skipped. 110.9 MB/s (8388608 bytes in 0.072s)
+-rw-rw-rw- 1 shell shell 8388608 2026-12-14 00:39 /data/local/tmp/init_boot_stock.img
+
+=== patch with ksud (init_boot, KMI android14-6.1) ===
+ ____        _    _ ____  _   _ 
+/ ___| _   _| | _(_) ___|| | | |
+\___ \| | | | |/ / \___ \| | | |
+ ___) | |_| |   <| |___) | |_| |
+|____/ \__,_|_|\_\_|____/ \___/ 
+     _   _ _ _                  
+    | | | | | |_ _ __ __ _      
+    | | | | | __| '__/ _\ |     
+    | |_| | | |_| | | (_| |     
+     \___/|_|\__|_|  \__,_|     
+- Bootdevice: /data/local/tmp/init_boot_stock.img
+- Preparing assets
+- Unpacking boot image
+- Adding KernelSU LKM
+- Repacking boot image
+- Output file is written to
+- /data/local/tmp/patched/kernelsu_patched_20261027_095051.img
+- Done!
+patch rc=0
+
+=== result ===
+total 8200
+-rw-rw-rw- 1 shell shell 8388608 2026-10-27 17:50 kernelsu_patched_20261027_095051.img
+SUKISU_PATCH_DONE

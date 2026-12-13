@@ -1,0 +1,3 @@
+native-ufs-doorbell=1 added (no MMIO read after the write)
+1557:      PE_parse_boot_argn ("native-ufs-doorbell", &doorbell, sizeof (doorbell));
+DOORBELL_PROBE_DONE

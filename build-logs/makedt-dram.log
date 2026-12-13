@@ -1,0 +1,43 @@
+== dram / memory handling in make-dt.py ==
+19:from unixnu.devicetree import node, empty_nvram_proxy, read_fdt, registers
+23:parser.add_argument('--owned-memory-size', type=lambda value: int(value, 0), help='Request a real contiguous DarwinBoot allocation through chosen/darwinboot-memory-size; 256 MiB to 4 GiB in 2 MiB steps')
+24:parser.add_argument('--dram-size', type=lambda value: int(value, 0), default=0x20000000)
+31:parser.add_argument('--data-ramdisk', action='store_true', help='Provide a writable scratch RAMDisk sidecar while keeping actual disk root matching')
+32:parser.add_argument('--ramdisk', action='store_true', help='Provide an owned memory-disk binding placeholder for the loader')
+33:parser.add_argument('--nvram-proxy', action='store_true', help='Initialize real IODTNVRAM from an empty volatile CHRP bank; no persistence controller')
+36:parser.add_argument('--osenvironment', choices=['ramdisk','recoveryos','main'], help='Explicit /chosen/osenvironment fixture; the kernel publishes it as hw.osenvironment')
+38:parser.add_argument('--trust-cache', action='store_true', help='Provide a zeroed owned TrustCache sidecar binding')
+42:if args.owned_memory_size is not None and (not 0x10000000 <= args.owned_memory_size <= 0x100000000 or args.owned_memory_size % 0x200000):
+43:    parser.error('Owned memory must be 256 MiB to 4 GiB, aligned to 2 MiB')
+57:if args.root_match_volume_uuid and (not args.virtio_mmio_fdt or args.ramdisk):
+58:    parser.error('Direct volume matching requires a real offline disk and conflicts with a RAM root')
+59:if args.data_ramdisk and (not args.root_match_volume_uuid or args.ramdisk):
+60:    parser.error('Scratch Data requires actual disk root matching and no RAM root')
+98:                    # This fixture's writable Data lives only in the owned
+99:                    # RAMDisk. Publish its actual nonpersistent lifetime via
+101:                    *([('ephemeral-storage', struct.pack('<I', 1))] if args.data_ramdisk else []),
+103:                    *([('darwinboot-memory-size', struct.pack('<Q', args.owned_memory_size))] if args.owned_memory_size else []),
+106:                    ('dram-base', struct.pack('<Q', 0x40000000)),
+107:                    ('dram-size', struct.pack('<Q', args.dram_size)),
+110:                    *(empty_nvram_proxy() if args.nvram_proxy else [])], [node('memory-map',
+111:                    [*([('RAMDisk', bytes(16))] if args.ramdisk or args.data_ramdisk else []),
+119:    *([node('options')] if args.nvram_proxy else []),
+
+== how make-dt describes the memory map ==
+107-                    ('dram-size', struct.pack('<Q', args.dram_size)),
+108-                    *([('crypto-hash-method', args.crypto_hash_method.encode() + b'\0')] if args.crypto_hash_method else []),
+109-                    *([('amfi-only-platform-code', struct.pack('<I', 1))] if args.amfi_platform_only else []),
+110:                    *(empty_nvram_proxy() if args.nvram_proxy else [])], [node('memory-map',
+111-                    [*([('RAMDisk', bytes(16))] if args.ramdisk or args.data_ramdisk else []),
+112-                     *([('TrustCache', bytes(16))] if args.trust_cache else [])]),
+113-                     *([node('manifest-properties')] if args.armvirt else [])]),
+114-    node('cpus', children=[cpu, *[node('cpu%d' % index, [('state', b'waiting\0'), ('reg', struct.pack('<I', index)),
+115-                    ('device_type', b'cpu\0'), ('compatible', b'arm,cortex-a710\0' if args.qemu_accel == 'tcg' else b'arm,armv8\0'),
+116-                    ('timebase-frequency', struct.pack('<I', timebase))]) for index in range(1, args.smp)]]),
+117-    *([node('psci', [('compatible', b'arm,psci-1.0\0'), ('method', b'hvc\0')])] if args.smp > 1 else []), node('defaults',
+118-        [('vmm-present', struct.pack('<I', 1))] if args.qemu_vmm_present else []),
+119-    *([node('options')] if args.nvram_proxy else []),
+120-    *([node('product', [('product-name', b'QEMU virt\0'),
+121-                        ('model', b'linux,dummy-virt\0')])] if args.armvirt else []),
+122-    node('arm-io', [('device_type', b'qemu-virt\0'),
+MAKEDT_DRAM_DONE

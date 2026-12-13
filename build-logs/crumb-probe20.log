@@ -1,0 +1,129 @@
+=== nm around start symbols ===
+fffffff007425000 S _LowExceptionVectorBase
+fffffff007424000 S _LowResetVectorBase
+fffffff007947334 S _PE_cpu_start
+fffffff0074cc9dc S _VFS_START
+fffffff007b61d18 s ___startup_SYSCTL_entry_sysctl__kern__scalable_counter_test_start
+fffffff007b65be8 s ___startup_SYSCTL_entry_sysctl__kern_skywalk_netif__force_ifnet_start
+fffffff007424488 S __start
+fffffff007371194 s __vm_map_clip_start
+fffffff007a184dc s _arm_init
+fffffff00718a0e0 S _arm_vm_kernelcache_phys_start
+fffffff007179138 S _avail_start
+fffffff0077d4cd0 s _bindfs_vfs_start
+fffffff0074ef52c s _bridge_start
+fffffff0073188b8 S _bt_calibration_thread_start
+fffffff0079dfaac S _ccrsa_block_start
+fffffff0079fce6c S _corecrypto_kext_start
+fffffff00741817c S _cpu_start
+fffffff0077ed888 s _csi_tcall_start
+fffffff0077f8a74 s _cuckoo_test_start
+fffffff0074e3d48 s _devfs_start
+fffffff00728eed4 S _exclaves_sensor_start
+fffffff00751ee78 s _feth_start
+fffffff007830a88 s _fsw_dp_start
+fffffff00750c40c S _ifnet_start
+fffffff007515064 S _ifp_if_start
+fffffff00769b908 S _in6_cga_start
+fffffff00769b3ac s _in6_if_up_dad_start
+fffffff0075550a4 s _ipsec_start
+fffffff0076f8ec8 S _kdebug_trace_start
+fffffff007884728 S _kern_packet_get_group_start
+fffffff0078846f8 S _kern_packet_set_group_start
+fffffff0072eaf0c S _kernel_thread_start
+fffffff007879d5c s _kpipe_loopback_start
+fffffff0073ead4c S _kptimer_start
+fffffff0077ef494 S _kr_start
+fffffff0073305b8 S _ktest_emit_start
+fffffff0073300c4 S _ktest_start
+fffffff00751cdb4 s _lo_start
+fffffff0077684e8 s _log_session_start
+fffffff0076c6e90 S _nd6_dad_start
+fffffff00744f7d4 S _nfs_interval_timer_start
+fffffff007b44f08 b _nx_netif_force_ifnet_start
+fffffff007a81978 S _perfcontrol_failsafe_thread_timer_at_start
+fffffff0075b7be0 s _pf_start
+fffffff0072b8590 S _processor_start
+fffffff0072b7fa8 S _processor_wait_for_start
+fffffff007a05d88 S _pthread_start
+fffffff0074e4340 s _routefs_start
+fffffff0073ebe20 S _serial_keyboard_start
+fffffff007804774 s _skmem_cache_reap_start
+fffffff007800838 S _skmem_cache_test_start
+fffffff00780986c s _skmem_test_start
+fffffff007b10c70 b _stackshot_last_abs_start
+fffffff00742605c S _start_first_cpu
+fffffff0071b50b8 s _sysctl__kern_scalable_counter_test_start
+fffffff0071c0190 s _sysctl__kern_skywalk_netif_force_ifnet_start
+fffffff007747a04 s _sysctl_pfz_start
+fffffff00776cfec s _sysctl_scalable_counter_test_start
+fffffff0072df7d8 S _task_get_dirty_start
+fffffff0072df7e0 S _task_set_dirty_start
+fffffff0072eb7d0 S _thread_priority_floor_start
+fffffff0072ed6cc S _thread_start
+fffffff0074df8ec s _throttle_timer_start
+fffffff0072f7d94 S _timer_start
+fffffff00754e9fc s _utun_start
+fffffff0074d7740 S _vfs_exclave_fs_start
+fffffff007aca6e8 S _virtual_space_start
+fffffff007ab75c8 S _vm_compressor_epoch_start
+fffffff00734637c S _vm_compressor_record_warmup_start
+fffffff0073699dc s _vm_map_clip_start
+fffffff0073a88d8 S _vm_pageout_internal_start
+fffffff0078dc490 S _xts_start
+fffffff007426290 s common_start
+
+=== disassembly at the page of the entry (0xfffffff007424400..0xfffffff0074244b0) ===
+
+fffffff007424400 <_reset_vector>:
+fffffff007424400: d510109f     	msr	OSLAR_EL1, xzr
+fffffff007424404: d5034fdf     	msr	DAIFSet, #0xf
+fffffff007424408: b0000000     	adrp	x0, 0xfffffff007425000 <_LowExceptionVectorBase>
+fffffff00742440c: 91000000     	add	x0, x0, #0x0
+fffffff007424410: d518c000     	msr	VBAR_EL1, x0
+fffffff007424414: d0ffeb33     	adrp	x19, 0xfffffff00718a000 <_avail_end>
+fffffff007424418: 91060273     	add	x19, x19, #0x180
+fffffff00742441c: d53800af     	mrs	x15, MPIDR_EL1
+fffffff007424420: 92403de0     	and	x0, x15, #0xffff
+fffffff007424424: f9400661     	ldr	x1, [x19, #0x8]
+fffffff007424428: 91020023     	add	x3, x1, #0x80
+fffffff00742442c: f9400035     	ldr	x21, [x1]
+fffffff007424430: b4000095     	cbz	x21, 0xfffffff007424440 <_reset_vector+0x40>
+fffffff007424434: b941baa2     	ldr	w2, [x21, #0x1b8]
+fffffff007424438: eb02001f     	cmp	x0, x2
+fffffff00742443c: 540000a0     	b.eq	0xfffffff007424450 <_reset_vector+0x50>
+fffffff007424440: 91004021     	add	x1, x1, #0x10
+fffffff007424444: eb03003f     	cmp	x1, x3
+fffffff007424448: 540001e0     	b.eq	0xfffffff007424484 <_reset_vector+0x84>
+fffffff00742444c: 17fffff8     	b	0xfffffff00742442c <_reset_vector+0x2c>
+fffffff007424450: f0ffea94     	adrp	x20, 0xfffffff007177000 <_is_iokit_subsystem+0x2f8>
+fffffff007424454: 91340294     	add	x20, x20, #0xd00
+fffffff007424458: f94056a0     	ldr	x0, [x21, #0xa8]
+fffffff00742445c: b4000140     	cbz	x0, 0xfffffff007424484 <_reset_vector+0x84>
+fffffff007424460: d0000002     	adrp	x2, 0xfffffff007426000 <_resume_idle_cpu>
+fffffff007424464: 91000042     	add	x2, x2, #0x0
+fffffff007424468: eb02001f     	cmp	x0, x2
+fffffff00742446c: 540000a0     	b.eq	0xfffffff007424480 <_reset_vector+0x80>
+fffffff007424470: d0000002     	adrp	x2, 0xfffffff007426000 <_resume_idle_cpu>
+fffffff007424474: 91003042     	add	x2, x2, #0xc
+fffffff007424478: eb02001f     	cmp	x0, x2
+fffffff00742447c: 54000041     	b.ne	0xfffffff007424484 <_reset_vector+0x84>
+fffffff007424480: d63f0000     	blr	x0
+fffffff007424484: 14000000     	b	0xfffffff007424484 <_reset_vector+0x84>
+
+fffffff007424488 <__start>:
+fffffff007424488: 140006f5     	b	0xfffffff00742605c <_start_first_cpu>
+		...
+
+=== page start 0xfffffff007424000 (LowResetVectorBase?) ===
+fffffff007424008: d503201f     	nop
+fffffff00742400c: d503201f     	nop
+fffffff007424010: d503201f     	nop
+fffffff007424014: d503201f     	nop
+fffffff007424018: d503201f     	nop
+fffffff00742401c: d503201f     	nop
+fffffff007424020: d503201f     	nop
+fffffff007424024: d503201f     	nop
+fffffff007424028: d503201f     	nop
+fffffff00742402c: d503201f     	nop
+CRUMB_PROBE20_DONE

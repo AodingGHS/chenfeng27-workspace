@@ -1,0 +1,66 @@
+== entry point / output path ==
+31:import argparse
+151:def main():
+152:    parser = argparse.ArgumentParser(description=__doc__,
+153:                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+154:    parser.add_argument('--output', type=Path,
+155:                        default=ROOT / 'build/peridot/boot/kernel.macho.adt')
+156:    parser.add_argument('--dram-size', type=lambda value: int(value, 0), default=DRAM_SIZE,
+158:    parser.add_argument('--dram-base', type=lambda value: int(value, 0), default=DRAM_BASE,
+160:    parser.add_argument('--owned-memory-size', type=lambda value: int(value, 0), default=None,
+162:    parser.add_argument('--root-match-volume-uuid', default=None,
+164:    parser.add_argument('--unique-chip-id', type=lambda value: int(value, 16), default=DEFAULT_UNIQUE_CHIP_ID,
+166:    parser.add_argument('--chip-id', type=lambda value: int(value, 16), default=DEFAULT_CHIP_ID)
+167:    parser.add_argument('--cpu-regs', default='0,0x100,0x200,0x300,0x400,0x500,0x600,0x700',
+169:    parser.add_argument('--psci-method', choices=['smc', 'hvc'], default='smc',
+171:    parser.add_argument('--packed-data-ramdisk', action='store_true',
+173:    parser.add_argument('--data-ramdisk', action='store_true',
+175:    parser.add_argument('--persistent-data', action='store_true',
+177:    parser.add_argument('--trust-cache', action='store_true', help='Zeroed TrustCache sidecar handoff placeholder')
+178:    parser.add_argument('--gpu-addon', action='store_true', help='Zeroed GpuAddon sidecar handoff placeholder')
+179:    parser.add_argument('--text-fixup', action='append', default=[],
+300:    args.output.write_bytes(tree)
+305:if __name__ == '__main__':
+
+== tail 40 ==
+                                          GIC_REDIST - ARMIO_BASE, GIC_REDIST_SIZE)),
+                      ('redistributor-stride', struct.pack('<Q', GIC_REDIST_STRIDE)),
+                      ('#redistributor-regions', struct.pack('<I', 1))]),
+        # The UFS host that ABL leaves running, and its PHY.
+        node('ufshc', [('compatible', b'qcom,ufshc\0'),
+                       ('reg', struct.pack('<2Q', UFS_HC - ARMIO_BASE, UFS_HC_SIZE))]),
+        node('ufsphy', [('compatible', b'qcom,ufs-phy-qmp-v4-cliffs\0'),
+                        ('reg', struct.pack('<2Q', UFS_PHY - ARMIO_BASE, UFS_PHY_SIZE))]),
+        # The panel of the board.  The geometry is the panel of the device
+        # (1220x2712); the iPhone X userland works in 375x812 points.
+        node('disp0', [('device_type', b'display-subsystem\0'),
+                       ('compatible', b'peridot,display\0'),
+                       ('canvas-width', struct.pack('<I', 1220)),
+                       ('canvas-height', struct.pack('<I', 2712))]),
+        # No PMU behind the watchdog of the board: the watchdog must not be
+        # used to power the panel off.
+        node('wdt', [('no-pmu', struct.pack('<I', 1))]),
+    ])
+
+    tree = node('device-tree', [
+        # hw.model / hw.machine / hw.target come from the root identity
+        # properties of the tree; libMobileGestalt prefix-matches hw.product
+        # against iPhone/iPod/iPad, so the iPhone identity needs them here.
+        ('model', identity['model']),
+        ('target-type', identity['target-type']),
+        ('target-sub-type', identity['target-sub-type']),
+        ('manufacturer', identity['manufacturer']),
+        ('compatible', identity['compatible'] + BOARD_COMPATIBLE),
+        ('#address-cells', struct.pack('<I', 2)),
+        ('#size-cells', struct.pack('<I', 2)),
+    ], [chosen, defaults, options, cpus, psci, arm_io, buttons, product])
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(tree)
+    print(f'peridot ADT: {len(tree)} bytes, dram {args.dram_base:#x}+{args.dram_size:#x}, '
+          f'{len(cpu_regs)} cores, timebase {TIMEBASE}')
+
+
+if __name__ == '__main__':
+    main()
+ADT_SCRIPT_DONE

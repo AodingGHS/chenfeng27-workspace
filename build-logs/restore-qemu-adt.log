@@ -1,0 +1,10 @@
+Synthetic QEMU DT: 2400 bytes, timebase 62500000 Hz
+total 55000
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:58 kernel.macho
+-rw-r--r-- 1 sx sx     2400 Dec 10 20:58 kernel.macho.adt
+RESTORE_QEMU_ADT_DONE
+Synthetic QEMU DT: 2400 bytes, timebase 62500000 Hz
+total 55004
+-rw-r--r-- 1 sx sx 56315904 Dec 10 21:03 kernel.macho
+-rw-r--r-- 1 sx sx     2400 Dec 10 21:03 kernel.macho.adt
+RESTORE_QEMU_ADT_DONE

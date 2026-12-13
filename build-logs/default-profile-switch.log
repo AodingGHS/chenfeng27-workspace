@@ -1,0 +1,18 @@
+os_profile -> ios-27.0.1-24A446 (local working tree)
+ M README.md
+ M board.toml
+ M profiles/os/ios-27.0.1-24A446/profile.toml
+
+=== workflow path: status with no --os ===
+os profile   : /home/sx/UniXNU-fork/profiles/os/ios-27.0.1-24A446
+output       : /home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27
+ipsw         : iPhone17,1 d93ap 24A446
+fragments    : ['arch:configs/common.config', 'soc:configs/sm8635.config', 'os:configs/ios.config']
+prelink pin  : fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95
+policy       : kits/chenfeng27/prelink-regression.json
+
+=== defconfig with no --os ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng27_defconfig -> /home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/.config
+rc=0
+DEFAULT_PROFILE_SWITCH_DONE

@@ -1,0 +1,48 @@
+== AES archive references in the kernel build script ==
+200:if [ "${XNU_NATIVE_AES:-0}" = 1 ]; then
+202:    echo 'NativeAES currently requires the qualified original AES/crypto prelink closure' >&2
+205:  PERSONALITY_CFLAGS=-DXNU_NATIVE_AES=1
+210:  if [ "${XNU_NATIVE_AES:-0}" != 1 ]; then
+211:    echo 'NativeVirtioBlock currently requires the qualified NativeAES/original-storage prelink baseline' >&2
+223:  if [ "${XNU_NATIVE_AES:-0}" != 1 ]; then
+224:    echo 'NativeRamBlock requires the qualified original storage/AES prelink closure' >&2
+697:  if [ "${XNU_NATIVE_AES:-0}" = 1 ]; then
+698:    AES_ARCHIVE=${XNU_NATIVE_AES_ARCHIVE:-$ROOT/build/software-aes/libSoftwareAES.a}
+699:    test -f "$AES_ARCHIVE"
+700:    KERNEL_EXTRA_ARCHIVES="$KERNEL_EXTRA_ARCHIVES -Wl,-force_load,$AES_ARCHIVE"
+701:    KERNEL_ARCHIVE_DEPENDENCIES="$KERNEL_ARCHIVE_DEPENDENCIES $AES_ARCHIVE"
+797:python3 - "${XNU_NATIVE_AES:-0}" "${XNU_NATIVE_AES_ARCHIVE:-$ROOT/build/software-aes/libSoftwareAES.a}" \
+813:stamp = directory / '.native-aes-link-input'
+
+== build-arm-driver.py NativeAES output dir ==
+11:parser.add_argument('component', choices=['ArmVirtPlatform', 'ArmDTPlatform', 'ArmCpu', 'NativeAES', 'NativeVirtioBlock', 'NativeRamBlock', 'NativeMobileDisplay', 'NativeVirtioConsole', 'NativeLegacyDisplay', 'NativeGOPPresenter', 'NativeOfflineGPU', 'NativeOfflineAccelerator', 'NativeIOGPUProviderProbe', 'NativeUfs', 'NativeHidInput', 'NativeKeyStoreEvents', 'NativeAdreno'])
+12-parser.add_argument('--negative-aes-kat', action='store_true', help='Isolated own-source wrong-answer refusal control; never changes original inputs')
+13-parser.add_argument('--verified-root', action='store_true', help='Authenticate all actual disk reads against an independently signed immutable policy')
+14-parser.add_argument('--verified-root-bundle', action='store_true', help='Select exactly one capacity-matching policy per device, then independently authenticate it')
+15-parser.add_argument('--negative-verified-block', action='store_true', help='Negative own-buffer control: corrupt only the completed DMA snapshot')
+16-args = parser.parse_args()
+17-if args.verified_root_bundle and not args.verified_root:
+--
+29:out = ROOT / 'build' / {'ArmVirtPlatform': 'armvirt-platform', 'ArmDTPlatform': 'armdt-platform', 'ArmCpu': 'armcpu', 'NativeAES': 'native-aes',
+30-                        'NativeVirtioBlock': 'native-virtio-block', 'NativeRamBlock': 'native-ram-block',
+31-                        'NativeMobileDisplay': 'native-mobile-display', 'NativeVirtioConsole': 'native-virtio-console',
+32-                        'NativeLegacyDisplay': 'native-legacy-display', 'NativeGOPPresenter': 'native-gop-presenter', 'NativeOfflineGPU':'native-offline-gpu','NativeOfflineAccelerator':'native-offline-accelerator','NativeIOGPUProviderProbe':'native-original-provider', 'NativeUfs':'native-ufs', 'NativeHidInput':'native-hid-input', 'NativeKeyStoreEvents':'native-keystore-events', 'NativeAdreno':'native-adreno'}[component]
+33-if args.verified_root:
+34-    out = ROOT / ('build/native-virtio-block-verified-fault' if args.negative_verified_block else 'build/native-virtio-block-verified')
+35-    if args.verified_root_bundle:
+--
+39:    if component != 'NativeAES':
+40:        parser.error('The own-source KAT control requires NativeAES')
+41-    out = ROOT / 'build/native-aes-kat-negative'
+42-    out.mkdir(parents=True, exist_ok=True)
+43-    text = source.read_text()
+44-    marker = '0x76,0x49,0xab,0xac'
+45-    if text.count(marker) != 1:
+46-        raise SystemExit('The exact own-source NIST answer was not uniquely identified')
+--
+48:    source = out / 'NativeAES.cpp'
+49-    source.write_text(text.replace(marker, '0x77,0x49,0xab,0xac'))
+50-destination = out / (component + '.o')
+51-arguments = record['arguments']
+52-command = []
+AES_PATH_DONE

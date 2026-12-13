@@ -1,0 +1,3 @@
+unused variable removed
+649:    panic ("NATIVE_UFS adopt query: value=%08x resp=%02x hcs=%08x is=%08x db=%08x rsr=%08x utrd2=%08x",
+UFS_AQ_FIX_DONE

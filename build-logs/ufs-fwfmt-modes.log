@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 57, in <module>
+AssertionError: fwfmt body
+UFS_FWFMT_MODES_DONE

@@ -1,0 +1,577 @@
+{
+  "model": "chenfeng",
+  "build": "OS3.0.310.0.WNJCNXM",
+  "slot": "_a",
+  "soc": 614,
+  "kernel": "6.1.157-android14-11-g78a0a76cd7b7-ab15497637",
+  "page_bytes": 4096,
+  "meminfo_KiB": {
+    "MemTotal": 11542188,
+    "CmaTotal": 561152,
+    "CmaFree": 54188
+  },
+  "zones_pages": {
+    "DMA32": {
+      "spanned": 0,
+      "present": 0,
+      "managed": 0,
+      "cma": 0
+    },
+    "Normal": {
+      "spanned": 11004191,
+      "present": 2958237,
+      "managed": 2885547,
+      "cma": 140288,
+      "start_pfn": 530145
+    },
+    "Movable": {
+      "spanned": 0,
+      "present": 0,
+      "managed": 0,
+      "cma": 0
+    },
+    "Device": {
+      "spanned": 0,
+      "present": 0,
+      "managed": 0,
+      "cma": 0
+    }
+  },
+  "attributes": {
+    "adsp_heap_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "adsp_mhi_region@81f00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "adspslpi_region@9d400000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "aop_cmd_db_region@81c60000": [
+      "compatible",
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "aop_config_region@81c80000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "aop_image_region@81c00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "camera_region@9b300000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "cdsp_eva_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "cdsp_region@99900000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "chipinfo_region@81cf4000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "cpucp_fw_region@d8040000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "cpusys_vm_region@80e00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "cvp_region@9919c000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "debug_kinfo_region": [
+      "alloc-ranges",
+      "name",
+      "no-map",
+      "phandle",
+      "size"
+    ],
+    "demura_region_0": [
+      "label",
+      "name",
+      "phandle",
+      "reg"
+    ],
+    "demura_region_1": [
+      "label",
+      "name",
+      "phandle",
+      "reg"
+    ],
+    "dsm_partition_1_region@86b00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "dump_display_region@816e0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "global_sync_region@82600000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "gpu_microcode_region@9899a000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "gunyah_hyp_region@80000000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "hyp_mem_database_region@825a0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "ipa_fw_region@98980000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "ipa_gsi_region@98990000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "linux,cma": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "linux,cma-default",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "llcc_lpi_region@ff800000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "mem_dump_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "mpss_region@8bc00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "non_secure_display_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "oem_vm_region@f7c00000": [
+      "alignment",
+      "compatible",
+      "name",
+      "phandle",
+      "reg",
+      "reusable"
+    ],
+    "pvm_fw_region@824a0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "q6_adsp_dtb_region@a1900000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "q6_cdsp_dtb_region@9ad00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "q6_mpss_dtb_region@98900000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "qdss_apps_region@82800000": [
+      "compatible",
+      "name",
+      "phandle",
+      "reg",
+      "reusable"
+    ],
+    "qseecom_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "qseecom_ta_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "qtee_region@d82e0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "ramoops_region": [
+      "compatible",
+      "console-size",
+      "mem-type",
+      "name",
+      "phandle",
+      "pmsg-size",
+      "reg"
+    ],
+    "reserved_region@d8200000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "reserved_region@e1bb0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "secdata_apss_region@81cff000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "secure_cdsp_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "smem_region@81d00000": [
+      "compatible",
+      "hwlocks",
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "splash_region": [
+      "label",
+      "name",
+      "phandle",
+      "reg"
+    ],
+    "tags_region@81200000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "tatags_region@d8800000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "tme_crash_dump_region@81ca0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "tme_log_region@81ce0000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "trust_ui_vm_region@f3800000": [
+      "alignment",
+      "compatible",
+      "name",
+      "phandle",
+      "reg",
+      "reusable"
+    ],
+    "tz_stat_region@82700000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "uefi_log_region@81ce4000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "va_md_mem_region": [
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "video_region@9899c000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "vm_comm_mem_region": [
+      "alignment",
+      "alloc-ranges",
+      "compatible",
+      "name",
+      "phandle",
+      "reusable",
+      "size"
+    ],
+    "wlan_msa_region@a6400000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "wpss_region@9bb00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "xbl_dtlog_region@81a00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "xbl_ramdump_region@84a00000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ],
+    "xbl_sc_region@d8000000": [
+      "name",
+      "no-map",
+      "phandle",
+      "reg"
+    ]
+  },
+  "access": [
+    "/proc/iomem unavailable",
+    "/proc/device-tree/memory/reg unavailable",
+    "/sys/devices/system/memory/block_size_bytes unavailable",
+    "/sys/firmware/fdt unavailable",
+    "/sys/firmware/efi/memmap unavailable"
+  ],
+  "cma_stock_bytes": {
+    "fixed": 184549376,
+    "dynamic": 390070272
+  },
+  "cma_matches": true,
+  "android_block_ids": [
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351
+  ],
+  "conditional_block_sizes": [
+    134217728
+  ],
+  "conditional_low_holes": [
+    {
+      "index": 18,
+      "start": "0x90000000",
+      "end_exclusive": "0x98000000",
+      "fully_inside_stock_nomap": true
+    },
+    {
+      "index": 27,
+      "start": "0xd8000000",
+      "end_exclusive": "0xe0000000",
+      "fully_inside_stock_nomap": true
+    }
+  ],
+  "normal_span": [
+    "0x816e1000",
+    "0xb00000000"
+  ],
+  "runtime_addresses_verified": false,
+  "mu_efi_verified": false,
+  "adb_sha256": "60a096e2778cc719c94c442e47cc431e97552ccdd5ebbe44215de85e2c40d51a",
+  "reference_sha256": "22ea5a53f9f8b6b98858a4d27fa6a180a7fb45671adb2f0c2fc16d15f5dc01d3"
+}

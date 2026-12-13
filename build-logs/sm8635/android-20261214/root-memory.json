@@ -1,0 +1,1113 @@
+{
+  "device": "chenfeng",
+  "build": "OS3.0.310.0.WNJCNXM",
+  "kernel": "6.1.157-android14-11-g78a0a76cd7b7-ab15497637",
+  "slot": "_a",
+  "soc": 614,
+  "page_bytes": 4096,
+  "block_bytes": 134217728,
+  "ddr_size_raw": 12,
+  "meminfo_bytes": {
+    "MemTotal": 11819200512,
+    "CmaTotal": 574619648,
+    "CmaFree": 0
+  },
+  "zone_present_bytes": 12116938752,
+  "iomem_ram_bytes": 12116934656,
+  "memory_reg": [
+    {
+      "start": "0x816e0800",
+      "end_exclusive": "0x81a00000",
+      "bytes": 3274752
+    },
+    {
+      "start": "0x81a40000",
+      "end_exclusive": "0x81c00000",
+      "bytes": 1835008
+    },
+    {
+      "start": "0x81cf5000",
+      "end_exclusive": "0x81cff000",
+      "bytes": 40960
+    },
+    {
+      "start": "0x81f20000",
+      "end_exclusive": "0x824a0000",
+      "bytes": 5767168
+    },
+    {
+      "start": "0xd8800000",
+      "end_exclusive": "0xd8800000",
+      "bytes": 0
+    },
+    {
+      "start": "0xe34b0000",
+      "end_exclusive": "0xff800000",
+      "bytes": 473235456
+    },
+    {
+      "start": "0xffb80000",
+      "end_exclusive": "0x100000000",
+      "bytes": 4718592
+    },
+    {
+      "start": "0x880000000",
+      "end_exclusive": "0x8af900000",
+      "bytes": 797966336
+    },
+    {
+      "start": "0x8b0000000",
+      "end_exclusive": "0x8b7f00000",
+      "bytes": 133169152
+    },
+    {
+      "start": "0x980000000",
+      "end_exclusive": "0xb00000000",
+      "bytes": 6442450944
+    },
+    {
+      "start": "0x8c0000000",
+      "end_exclusive": "0x980000000",
+      "bytes": 3221225472
+    },
+    {
+      "start": "0x8b8100000",
+      "end_exclusive": "0x8b9f00000",
+      "bytes": 31457280
+    },
+    {
+      "start": "0x82800000",
+      "end_exclusive": "0x84a00000",
+      "bytes": 35651584
+    },
+    {
+      "start": "0x84c00000",
+      "end_exclusive": "0x86b00000",
+      "bytes": 32505856
+    },
+    {
+      "start": "0x8a200000",
+      "end_exclusive": "0x8bc00000",
+      "bytes": 27262976
+    },
+    {
+      "start": "0x9989c000",
+      "end_exclusive": "0x99900000",
+      "bytes": 409600
+    },
+    {
+      "start": "0x9ad80000",
+      "end_exclusive": "0x9b300000",
+      "bytes": 5767168
+    },
+    {
+      "start": "0xa1980000",
+      "end_exclusive": "0xa6400000",
+      "bytes": 78118912
+    },
+    {
+      "start": "0xa7000000",
+      "end_exclusive": "0xd8000000",
+      "bytes": 822083584
+    }
+  ],
+  "cma_count": 13,
+  "zero_placeholders": [
+    "demura_region_0",
+    "demura_region_1"
+  ],
+  "rows": [
+    {
+      "name": "gunyah_hyp_region@80000000",
+      "kind": "fixed",
+      "start": "0x80000000",
+      "end_exclusive": "0x80e00000",
+      "bytes": 14680064,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV0",
+          "start": "0x80000000",
+          "end_exclusive": "0x80e00000",
+          "bytes": 14680064
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "cpusys_vm_region@80e00000",
+      "kind": "fixed",
+      "start": "0x80e00000",
+      "end_exclusive": "0x81200000",
+      "bytes": 4194304,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV0",
+          "start": "0x80e00000",
+          "end_exclusive": "0x81200000",
+          "bytes": 4194304
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "tags_region@81200000",
+      "kind": "fixed",
+      "start": "0x81200000",
+      "end_exclusive": "0x816e0000",
+      "bytes": 5111808,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV0",
+          "start": "0x81200000",
+          "end_exclusive": "0x816e0000",
+          "bytes": 5111808
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "dump_display_region@816e0000",
+      "kind": "fixed",
+      "start": "0x816e0000",
+      "end_exclusive": "0x816e0800",
+      "bytes": 2048,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV1",
+          "start": "0x816e0000",
+          "end_exclusive": "0x816e0800",
+          "bytes": 2048
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "xbl_dtlog_region@81a00000",
+      "kind": "fixed",
+      "start": "0x81a00000",
+      "end_exclusive": "0x81a40000",
+      "bytes": 262144,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "XBL_DT",
+          "start": "0x81a00000",
+          "end_exclusive": "0x81a40000",
+          "bytes": 262144
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "aop_image_region@81c00000",
+      "kind": "fixed",
+      "start": "0x81c00000",
+      "end_exclusive": "0x81c60000",
+      "bytes": 393216,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "AOP",
+          "start": "0x81c00000",
+          "end_exclusive": "0x81c60000",
+          "bytes": 393216
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "aop_cmd_db_region@81c60000",
+      "kind": "fixed",
+      "start": "0x81c60000",
+      "end_exclusive": "0x81c80000",
+      "bytes": 131072,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "AOP",
+          "start": "0x81c60000",
+          "end_exclusive": "0x81c80000",
+          "bytes": 131072
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "aop_config_region@81c80000",
+      "kind": "fixed",
+      "start": "0x81c80000",
+      "end_exclusive": "0x81ca0000",
+      "bytes": 131072,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "AOP",
+          "start": "0x81c80000",
+          "end_exclusive": "0x81ca0000",
+          "bytes": 131072
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "tme_crash_dump_region@81ca0000",
+      "kind": "fixed",
+      "start": "0x81ca0000",
+      "end_exclusive": "0x81ce0000",
+      "bytes": 262144,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "TME",
+          "start": "0x81ca0000",
+          "end_exclusive": "0x81ce0000",
+          "bytes": 262144
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "tme_log_region@81ce0000",
+      "kind": "fixed",
+      "start": "0x81ce0000",
+      "end_exclusive": "0x81ce4000",
+      "bytes": 16384,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "TME",
+          "start": "0x81ce0000",
+          "end_exclusive": "0x81ce4000",
+          "bytes": 16384
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "uefi_log_region@81ce4000",
+      "kind": "fixed",
+      "start": "0x81ce4000",
+      "end_exclusive": "0x81cf4000",
+      "bytes": 65536,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "UEFI_Log",
+          "start": "0x81ce4000",
+          "end_exclusive": "0x81cf4000",
+          "bytes": 65536
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "chipinfo_region@81cf4000",
+      "kind": "fixed",
+      "start": "0x81cf4000",
+      "end_exclusive": "0x81cf5000",
+      "bytes": 4096,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "CHIPINFO",
+          "start": "0x81cf4000",
+          "end_exclusive": "0x81cf5000",
+          "bytes": 4096
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "secdata_apss_region@81cff000",
+      "kind": "fixed",
+      "start": "0x81cff000",
+      "end_exclusive": "0x81d00000",
+      "bytes": 4096,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "SECDATA_APSS",
+          "start": "0x81cff000",
+          "end_exclusive": "0x81d00000",
+          "bytes": 4096
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "smem_region@81d00000",
+      "kind": "fixed",
+      "start": "0x81d00000",
+      "end_exclusive": "0x81f00000",
+      "bytes": 2097152,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "SMEM",
+          "start": "0x81d00000",
+          "end_exclusive": "0x81f00000",
+          "bytes": 2097152
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "adsp_mhi_region@81f00000",
+      "kind": "fixed",
+      "start": "0x81f00000",
+      "end_exclusive": "0x81f20000",
+      "bytes": 131072,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "ADSP_MHI",
+          "start": "0x81f00000",
+          "end_exclusive": "0x81f20000",
+          "bytes": 131072
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "pvm_fw_region@824a0000",
+      "kind": "fixed",
+      "start": "0x824a0000",
+      "end_exclusive": "0x825a0000",
+      "bytes": 1048576,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PvmFw",
+          "start": "0x824a0000",
+          "end_exclusive": "0x825a0000",
+          "bytes": 1048576
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "hyp_mem_database_region@825a0000",
+      "kind": "fixed",
+      "start": "0x825a0000",
+      "end_exclusive": "0x82600000",
+      "bytes": 393216,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "global_sync_region@82600000",
+      "kind": "fixed",
+      "start": "0x82600000",
+      "end_exclusive": "0x82700000",
+      "bytes": 1048576,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "tz_stat_region@82700000",
+      "kind": "fixed",
+      "start": "0x82700000",
+      "end_exclusive": "0x82800000",
+      "bytes": 1048576,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "TZ_STAT",
+          "start": "0x82700000",
+          "end_exclusive": "0x82800000",
+          "bytes": 1048576
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "qdss_apps_region@82800000",
+      "kind": "fixed",
+      "start": "0x82800000",
+      "end_exclusive": "0x84800000",
+      "bytes": 33554432,
+      "mode": "reusable",
+      "ram_bytes": 33554432,
+      "reserved_bytes": 33554432,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "xbl_ramdump_region@84a00000",
+      "kind": "fixed",
+      "start": "0x84a00000",
+      "end_exclusive": "0x84c00000",
+      "bytes": 2097152,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "dsm_partition_1_region@86b00000",
+      "kind": "fixed",
+      "start": "0x86b00000",
+      "end_exclusive": "0x8a200000",
+      "bytes": 57671680,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "mpss_region@8bc00000",
+      "kind": "fixed",
+      "start": "0x8bc00000",
+      "end_exclusive": "0x98900000",
+      "bytes": 214958080,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x8bc00000",
+          "end_exclusive": "0x98900000",
+          "bytes": 214958080
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "q6_mpss_dtb_region@98900000",
+      "kind": "fixed",
+      "start": "0x98900000",
+      "end_exclusive": "0x98980000",
+      "bytes": 524288,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x98900000",
+          "end_exclusive": "0x98980000",
+          "bytes": 524288
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "ipa_fw_region@98980000",
+      "kind": "fixed",
+      "start": "0x98980000",
+      "end_exclusive": "0x98990000",
+      "bytes": 65536,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x98980000",
+          "end_exclusive": "0x98990000",
+          "bytes": 65536
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "ipa_gsi_region@98990000",
+      "kind": "fixed",
+      "start": "0x98990000",
+      "end_exclusive": "0x9899a000",
+      "bytes": 40960,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x98990000",
+          "end_exclusive": "0x9899a000",
+          "bytes": 40960
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "gpu_microcode_region@9899a000",
+      "kind": "fixed",
+      "start": "0x9899a000",
+      "end_exclusive": "0x9899c000",
+      "bytes": 8192,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9899a000",
+          "end_exclusive": "0x9899c000",
+          "bytes": 8192
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "video_region@9899c000",
+      "kind": "fixed",
+      "start": "0x9899c000",
+      "end_exclusive": "0x9919c000",
+      "bytes": 8388608,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9899c000",
+          "end_exclusive": "0x9919c000",
+          "bytes": 8388608
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "cvp_region@9919c000",
+      "kind": "fixed",
+      "start": "0x9919c000",
+      "end_exclusive": "0x9989c000",
+      "bytes": 7340032,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9919c000",
+          "end_exclusive": "0x9989c000",
+          "bytes": 7340032
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "cdsp_region@99900000",
+      "kind": "fixed",
+      "start": "0x99900000",
+      "end_exclusive": "0x9ad00000",
+      "bytes": 20971520,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x99900000",
+          "end_exclusive": "0x9ad00000",
+          "bytes": 20971520
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "q6_cdsp_dtb_region@9ad00000",
+      "kind": "fixed",
+      "start": "0x9ad00000",
+      "end_exclusive": "0x9ad80000",
+      "bytes": 524288,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9ad00000",
+          "end_exclusive": "0x9ad80000",
+          "bytes": 524288
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "camera_region@9b300000",
+      "kind": "fixed",
+      "start": "0x9b300000",
+      "end_exclusive": "0x9bb00000",
+      "bytes": 8388608,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9b300000",
+          "end_exclusive": "0x9bb00000",
+          "bytes": 8388608
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "wpss_region@9bb00000",
+      "kind": "fixed",
+      "start": "0x9bb00000",
+      "end_exclusive": "0x9d400000",
+      "bytes": 26214400,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9bb00000",
+          "end_exclusive": "0x9d400000",
+          "bytes": 26214400
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "adspslpi_region@9d400000",
+      "kind": "fixed",
+      "start": "0x9d400000",
+      "end_exclusive": "0xa1900000",
+      "bytes": 72351744,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0x9d400000",
+          "end_exclusive": "0xa1900000",
+          "bytes": 72351744
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "q6_adsp_dtb_region@a1900000",
+      "kind": "fixed",
+      "start": "0xa1900000",
+      "end_exclusive": "0xa1980000",
+      "bytes": 524288,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "PIL_Reserved",
+          "start": "0xa1900000",
+          "end_exclusive": "0xa1980000",
+          "bytes": 524288
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "wlan_msa_region@a6400000",
+      "kind": "fixed",
+      "start": "0xa6400000",
+      "end_exclusive": "0xa7000000",
+      "bytes": 12582912,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "ramoops_region",
+      "kind": "fixed",
+      "start": "0xa7000000",
+      "end_exclusive": "0xa7400000",
+      "bytes": 4194304,
+      "mode": "unspecified",
+      "ram_bytes": 4194304,
+      "reserved_bytes": 4194304,
+      "mu": [
+        {
+          "name": "FD_Reserved",
+          "start": "0xa7000000",
+          "end_exclusive": "0xa7100000",
+          "bytes": 1048576
+        },
+        {
+          "name": "UEFI_FD",
+          "start": "0xa7100000",
+          "end_exclusive": "0xa7400000",
+          "bytes": 3145728
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "xbl_sc_region@d8000000",
+      "kind": "fixed",
+      "start": "0xd8000000",
+      "end_exclusive": "0xd8040000",
+      "bytes": 262144,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV2",
+          "start": "0xd8000000",
+          "end_exclusive": "0xd8040000",
+          "bytes": 262144
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "cpucp_fw_region@d8040000",
+      "kind": "fixed",
+      "start": "0xd8040000",
+      "end_exclusive": "0xd8200000",
+      "bytes": 1835008,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV2",
+          "start": "0xd8040000",
+          "end_exclusive": "0xd8200000",
+          "bytes": 1835008
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "reserved_region@d8200000",
+      "kind": "fixed",
+      "start": "0xd8200000",
+      "end_exclusive": "0xd82e0000",
+      "bytes": 917504,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV2",
+          "start": "0xd8200000",
+          "end_exclusive": "0xd82e0000",
+          "bytes": 917504
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "qtee_region@d82e0000",
+      "kind": "fixed",
+      "start": "0xd82e0000",
+      "end_exclusive": "0xd8800000",
+      "bytes": 5373952,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "RSRV2",
+          "start": "0xd82e0000",
+          "end_exclusive": "0xd8800000",
+          "bytes": 5373952
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "tatags_region@d8800000",
+      "kind": "fixed",
+      "start": "0xd8800000",
+      "end_exclusive": "0xe1bb0000",
+      "bytes": 154861568,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "TZApps_Reserved",
+          "start": "0xd8800000",
+          "end_exclusive": "0xe1bb0000",
+          "bytes": 154861568
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "reserved_region@e1bb0000",
+      "kind": "fixed",
+      "start": "0xe1bb0000",
+      "end_exclusive": "0xe1d40000",
+      "bytes": 1638400,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [
+        {
+          "name": "DARE_TZ_Reserved",
+          "start": "0xe1bb0000",
+          "end_exclusive": "0xe1d40000",
+          "bytes": 1638400
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "splash_region",
+      "kind": "fixed",
+      "start": "0xe3940000",
+      "end_exclusive": "0xe6440000",
+      "bytes": 45088768,
+      "mode": "unspecified",
+      "ram_bytes": 45088768,
+      "reserved_bytes": 45088768,
+      "mu": [
+        {
+          "name": "Display_Reserved",
+          "start": "0xe3940000",
+          "end_exclusive": "0xe6440000",
+          "bytes": 45088768
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "trust_ui_vm_region@f3800000",
+      "kind": "fixed",
+      "start": "0xf3800000",
+      "end_exclusive": "0xf7c00000",
+      "bytes": 71303168,
+      "mode": "reusable",
+      "ram_bytes": 71303168,
+      "reserved_bytes": 71303168,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "oem_vm_region@f7c00000",
+      "kind": "fixed",
+      "start": "0xf7c00000",
+      "end_exclusive": "0xfc800000",
+      "bytes": 79691776,
+      "mode": "reusable",
+      "ram_bytes": 79691776,
+      "reserved_bytes": 79691776,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "llcc_lpi_region@ff800000",
+      "kind": "fixed",
+      "start": "0xff800000",
+      "end_exclusive": "0xffb80000",
+      "bytes": 3670016,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 0,
+      "mu": [],
+      "focus": true
+    },
+    {
+      "name": "mem_dump_region",
+      "kind": "dynamic",
+      "start": "0xafe800000",
+      "end_exclusive": "0xb00000000",
+      "bytes": 25165824,
+      "mode": "reusable",
+      "ram_bytes": 25165824,
+      "reserved_bytes": 25165824,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "cdsp_eva_region",
+      "kind": "dynamic",
+      "start": "0xfc800000",
+      "end_exclusive": "0xfcc00000",
+      "bytes": 4194304,
+      "mode": "reusable",
+      "ram_bytes": 4194304,
+      "reserved_bytes": 4194304,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "linux,cma",
+      "kind": "dynamic",
+      "start": "0xd2c00000",
+      "end_exclusive": "0xd4c00000",
+      "bytes": 33554432,
+      "mode": "reusable",
+      "ram_bytes": 33554432,
+      "reserved_bytes": 33554432,
+      "mu": [
+        {
+          "name": "Display_Demura",
+          "start": "0xd3a00000",
+          "end_exclusive": "0xd4c00000",
+          "bytes": 18874368
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "adsp_heap_region",
+      "kind": "dynamic",
+      "start": "0xd2000000",
+      "end_exclusive": "0xd2c00000",
+      "bytes": 12582912,
+      "mode": "reusable",
+      "ram_bytes": 12582912,
+      "reserved_bytes": 12582912,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "secure_cdsp_region",
+      "kind": "dynamic",
+      "start": "0xe6c00000",
+      "end_exclusive": "0xe9400000",
+      "bytes": 41943040,
+      "mode": "reusable",
+      "ram_bytes": 41943040,
+      "reserved_bytes": 41943040,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "qseecom_region",
+      "kind": "dynamic",
+      "start": "0xfe000000",
+      "end_exclusive": "0xff800000",
+      "bytes": 25165824,
+      "mode": "reusable",
+      "ram_bytes": 25165824,
+      "reserved_bytes": 25165824,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "qseecom_ta_region",
+      "kind": "dynamic",
+      "start": "0xd4c00000",
+      "end_exclusive": "0xd8000000",
+      "bytes": 54525952,
+      "mode": "reusable",
+      "ram_bytes": 54525952,
+      "reserved_bytes": 54525952,
+      "mu": [
+        {
+          "name": "Display_Demura",
+          "start": "0xd4c00000",
+          "end_exclusive": "0xd6500000",
+          "bytes": 26214400
+        }
+      ],
+      "focus": false
+    },
+    {
+      "name": "debug_kinfo_region",
+      "kind": "dynamic",
+      "start": "0xafe7ff000",
+      "end_exclusive": "0xafe800000",
+      "bytes": 4096,
+      "mode": "no-map",
+      "ram_bytes": 0,
+      "reserved_bytes": 4096,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "non_secure_display_region",
+      "kind": "dynamic",
+      "start": "0xe9400000",
+      "end_exclusive": "0xf3800000",
+      "bytes": 171966464,
+      "mode": "reusable",
+      "ram_bytes": 171966464,
+      "reserved_bytes": 171966464,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "va_md_mem_region",
+      "kind": "dynamic",
+      "start": "0xfd000000",
+      "end_exclusive": "0xfe000000",
+      "bytes": 16777216,
+      "mode": "reusable",
+      "ram_bytes": 16777216,
+      "reserved_bytes": 16777216,
+      "mu": [],
+      "focus": false
+    },
+    {
+      "name": "vm_comm_mem_region",
+      "kind": "dynamic",
+      "start": "0xfcc00000",
+      "end_exclusive": "0xfd000000",
+      "bytes": 4194304,
+      "mode": "reusable",
+      "ram_bytes": 4194304,
+      "reserved_bytes": 4194304,
+      "mu": [],
+      "focus": false
+    }
+  ],
+  "old_window": {
+    "start": "0x8c007c000",
+    "end_exclusive": "0xac007c000",
+    "ram_bytes": 8589934592,
+    "reserved_bytes": 0,
+    "intersecting_nodes": []
+  },
+  "mu_efi_verified": false,
+  "sample_sha256": "a4c3e9138b792fe56dd168313219a86b2b6191111302c59f3c6ea5268f3f6b3c",
+  "stock_report_sha256": "22ea5a53f9f8b6b98858a4d27fa6a180a7fb45671adb2f0c2fc16d15f5dc01d3"
+}

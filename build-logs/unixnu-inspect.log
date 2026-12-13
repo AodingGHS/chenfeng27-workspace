@@ -1,0 +1,234 @@
+== devices.toml (head 120) ==
+schema_version = 2
+
+[[device]]
+name = "sheng"
+repository = "UniXNU/UniXNU-sheng"
+title = "Xiaomi Pad 6S Pro (sheng)"
+title_zh = "小米平板 6S Pro（sheng）"
+format = 2
+legacy_page = "preserve"
+soc = "SM8550"
+summary = "[Implementation and evidence by area](/devices/sheng)"
+repository_id = 1425469865
+revision = "279a5668eb4268dfbdc4f9ec607c4edb84263460"
+board = "sheng"
+os_profile = "ipados-27.0.1-24A446"
+components = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "ShengPreflight", "ShengUfs", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "Adreno740", "AdrenoMetal"]
+record_state = "available"
+
+[[device]]
+name = "a04br3"
+repository = "mouseos/UniXNU-a04br3"
+title = "Benesse TAB-A04-BR3 (a04br3)"
+title_zh = "Benesse TAB-A04-BR3（a04br3）"
+format = 1
+legacy_page = "preserve"
+soc = "MT8167"
+summary = "Home screen, four CPUs and eMMC DMA; Vulkan transfer/readback"
+repository_id = 1429969618
+revision = "a8905ba1997530ea9afb871ed999435580ea80a1"
+board = "a04br3"
+
+[[device]]
+name = "ace6"
+repository = "xiaoan919/UniXNU-ace6"
+title = "OnePlus Ace 6 PLQ110 (OP6113L1): SM8750 Sun v1, 12 GiB, AA605 panel, S3910 touch"
+title_zh = "OnePlus Ace 6 PLQ110 (OP6113L1): SM8750 Sun v1, 12 GiB, AA605 panel, S3910 touch"
+format = 2
+legacy_page = "link"
+repository_id = 1438285303
+revision = "8de1723e196dffaaf050fe6ef55bc8c1d1d37b48"
+board = "ace6"
+soc = "SM8750"
+os_profile = "ipados-17.7.11-21H461"
+components = ["BootProgress", "NativeAES", "NativeKeyStoreEvents", "NativeMobileDisplay", "NativeRamBlock", "NativeUfs", "NativeVirtioBlock", "PaganiArmCpu", "PaganiArmDTPlatform", "PaganiDarwinBoot", "Stage7Probe", "NativePrelink", "PaganiVerifiedRoot", "Sm8750Platform", "PaganiInput", "PaganiPanel", "QcomGeniSpi", "ShengPlatformPower"]
+record_state = "invalid"
+record_error = "xiaoan919/UniXNU-ace6: components without an area: ['ShengPlatformPower']"
+
+[[device]]
+name = "alioth"
+repository = "FFT-infra/UniXNU-alioth"
+title = "Redmi K40 (alioth)"
+title_zh = "Redmi K40（alioth）"
+format = 2
+legacy_page = "preserve"
+soc = "SM8250"
+summary = "Format 2 board, DTS and SM8250 shared support; kernel and image integration pending"
+repository_id = 1432549428
+revision = "e4f9243be178bb6af46feef63e8b05019cefb65b"
+board = "alioth"
+os_profile = "ipados-17.7.11-21H461"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "ShengHidInput", "VirtioMmioBlock", "RamBlock", "GopFramebuffer", "XnuPrelink", "DarwinBoot", "AppleKeyStoreState", "QcomXnuUsbDebug", "ArmSmmu4K", "Adreno650", "AdrenoPM4", "AdrenoFirmware"]
+record_state = "available"
+
+[[device]]
+name = "alioth-bangbang0822"
+repository = "bangbang0822/UniXNU-alioth"
+title = "Xiaomi Redmi K40 (alioth, M2012K11AC) (bangbang0822)"
+title_zh = "Xiaomi Redmi K40 (alioth, M2012K11AC) (bangbang0822)"
+format = 2
+legacy_page = "link"
+repository_id = 1455703331
+revision = "24b276246b62113af022a2bc2601b58ed710e31f"
+board = "alioth"
+soc = "SM8250"
+os_profile = "ipados-17.7.11-21H461"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "ShengHidInput", "VirtioMmioBlock", "RamBlock", "GopFramebuffer", "XnuPrelink", "DarwinBoot", "AppleKeyStoreState", "QcomXnuUsbDebug", "ArmSmmu4K", "Adreno650", "AdrenoPM4", "AdrenoFirmware", "Ath12kWifi"]
+record_state = "available"
+
+[[device]]
+name = "alioth-fjcx555"
+repository = "fjcx555/UniXNU-alioth"
+title = "Xiaomi Redmi K40 (alioth, M2012K11AC) (fjcx555)"
+title_zh = "Xiaomi Redmi K40 (alioth, M2012K11AC) (fjcx555)"
+format = 2
+legacy_page = "link"
+repository_id = 1433586384
+revision = "01f6b753b8a26b387b4de28f70e4475ffbdba6a0"
+board = "alioth"
+soc = "SM8250"
+os_profile = "ipados-17.7.11-21H461"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "VirtioMmioBlock", "RamBlock", "XnuPrelink", "DarwinBoot", "AppleKeyStoreState"]
+record_state = "invalid"
+record_error = "fjcx555/UniXNU-alioth: components without an area: ['AppleKeyStoreState', 'RamBlock', 'ShengUfs', 'VerifiedRoot', 'VirtioMmioBlock']"
+
+[[device]]
+name = "alioth-songchiyu"
+repository = "songchiyu/UniXNU-alioth"
+title = "Xiaomi Redmi K40 (alioth, M2012K11AC) (songchiyu)"
+title_zh = "Xiaomi Redmi K40 (alioth, M2012K11AC) (songchiyu)"
+format = 2
+legacy_page = "link"
+repository_id = 1434083614
+revision = "2c38e4c6a26e203e8b1ed2df0841e2ee3bcfc1b7"
+board = "alioth"
+soc = "SM8250"
+os_profile = "ipados-17.7.11-21H461"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "VirtioMmioBlock", "RamBlock", "XnuPrelink", "DarwinBoot", "AppleKeyStoreState"]
+record_state = "invalid"
+record_error = "songchiyu/UniXNU-alioth: components without an area: ['AppleKeyStoreState', 'RamBlock', 'ShengUfs', 'VerifiedRoot', 'VirtioMmioBlock']"
+
+[[device]]
+name = "alioth-taishang1024"
+repository = "Taishang1024/UniXNU-alioth"
+title = "Xiaomi Redmi K40 (alioth, M2012K11AC) (Taishang1024)"
+title_zh = "Xiaomi Redmi K40 (alioth, M2012K11AC) (Taishang1024)"
+format = 2
+legacy_page = "link"
+repository_id = 1441300528
+revision = "520581af69b6fc57d346b60d614756f04612823a"
+board = "alioth"
+
+== grep peridot / shennong / chenfeng ==
+devices.toml:338:soc = "SM8635"
+devices.toml:2623:soc = "SM8635"
+devices.toml:2638:soc = "SM8635"
+devices.toml:2650:soc = "SM8635"
+devices.toml:3211:name = "peridot"
+devices.toml:3212:repository = "kvfsrl/UniXNU-peridot"
+devices.toml:3213:title = "Redmi Turbo 3 / Poco F6 (peridot)"
+devices.toml:3214:title_zh = "Redmi Turbo 3 / Poco F6（peridot）"
+devices.toml:3217:soc = "SM8635"
+devices.toml:3221:board = "peridot"
+devices.toml:3224:name = "peridot-hoshikv"
+devices.toml:3225:repository = "hoshikv/UniXNU-peridot"
+devices.toml:3232:board = "peridot"
+devices.toml:3233:soc = "SM8635"
+devices.toml:3239:name = "peridot-walymt"
+devices.toml:3240:repository = "WaLymT/UniXNU-peridot"
+devices.toml:3247:board = "peridot"
+devices.toml:3248:soc = "SM8635"
+devices.toml:3254:name = "peridot-wzy114514sb"
+devices.toml:3255:repository = "wzy114514sb/UniXNU-peridot"
+devices.toml:3262:board = "peridot"
+devices.toml:3263:soc = "SM8635"
+devices.toml:3267:record_error = "wzy114514sb/UniXNU-peridot: device.name must match board.toml"
+devices.toml:4896:name = "shennong"
+devices.toml:4897:repository = "YX2748198202-lab/UniXNU-shennong"
+devices.toml:4904:board = "shennong"
+devices.toml:4911:name = "shennong-baihem"
+devices.toml:4912:repository = "baihem/UniXNU-shennong"
+devices.toml:4919:board = "shennong"
+devices.toml:4926:name = "shennong-fearless743"
+
+== templates ==
+templates
+templates/package.sh
+
+== package tree ==
+package
+package/UniXNUPkg
+package/UniXNUPkg/Application
+package/UniXNUPkg/Application/UniXNU
+package/UniXNUPkg/Library
+package/UniXNUPkg/Library/UniXNULib
+package/UniXNUPkg/Driver
+package/UniXNUPkg/Driver/UniXNUDxe
+package/UniXNUPkg/Driver/AdvancedLogDxe
+package/UniXNUPkg/Driver/UniXNURamDiskDxe
+package/UniXNUPkg/Include
+package/UniXNUPkg/Include/Protocol
+package/UniXNUPkg/Include/Library
+package/UniXNUPkg/Include/Guid
+package/UniXNUPkg/Test
+package/UniXNUPkg/Test/SampleDriver
+package/UniXNUPkg/Test/XnuTest
+package/UniXNUPkg/Test/Include
+package/UniXNUPkg/Test/Qemu
+package/UniXNUPkg/Test/HelloPayload
+package/Scripts
+
+== drivers tree ==
+drivers
+drivers/VirtioMmioConsole
+drivers/ArmVirtPlatform
+drivers/AdrenoMetal
+drivers/GopFramebuffer
+drivers/QcomBaseband
+drivers/ArmCpu
+drivers/AppleKeyStoreState
+drivers/VirtioMmioBlock
+drivers/DarwinBoot
+drivers/RamBlock
+drivers/Adreno740
+drivers/SoftwareAES
+drivers/ArmDTPlatform
+drivers/QcomGeniSpi
+
+== unixnu --help ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu [-h]
+              {defconfig,fetch,tree,build,kernel,package,firmware,payload,userdata,runtime,prelink,bootimg,vendor_boot,ipsw,status,clean,release} ...
+
+Build UniXNU, the XNU kernel and the boot image for a device repository.
+
+positional arguments:
+  {defconfig,fetch,tree,build,kernel,package,firmware,payload,userdata,runtime,prelink,bootimg,vendor_boot,ipsw,status,clean,release}
+    defconfig           select configs/NAME in the device repository
+    fetch               update module submodules, shallow-fetch git sources
+                        and write unixnu.lock
+    tree                assemble the build tree
+    build               build kernel, package and firmware
+    kernel              alias for build kernel
+    package             alias for build package
+    firmware            alias for build firmware
+    payload             alias for build payload
+    userdata            alias for build userdata
+    runtime             alias for build runtime
+    prelink             alias for build prelink
+    bootimg             pack the boot image from the firmware volume and a
+                        device tree
+    vendor_boot         replace the vendor ramdisk of a stock vendor_boot
+                        image
+    ipsw                show or extract the components of the target IPSW
+    status              show the device, configuration and where each module
+                        comes from
+    clean               remove the build output of the device (keeps fetched
+                        sources)
+    release             dependencies, patches, build steps and boot image of
+                        the device in one run, with a manifest
+
+options:
+  -h, --help            show this help message and exit
+INSPECT_DONE

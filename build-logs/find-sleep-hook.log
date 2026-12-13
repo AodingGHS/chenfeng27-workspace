@@ -1,0 +1,15 @@
+=== in the local UniXNU checkout ===
+/home/sx/UniXNU/drivers/ArmCpu/ArmCpu.cpp:65:extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));
+/home/sx/UniXNU/drivers/ArmCpu/ArmCpu.cpp:623:    if (sleep == 1 && &arm64_platform_sleep_hook && !skipGic && psciConduit (&gSleepHvc)) {
+/home/sx/UniXNU/drivers/ArmCpu/ArmCpu.cpp:625:      arm64_platform_sleep_hook = &armcpuPlatformSleep;
+/home/sx/UniXNU/drivers/ArmCpu/ArmCpu.cpp:1063:// arm64_platform_sleep_hook there instead: a core other than the boot core goes off with PSCI CPU_OFF (it comes back through CPU_ON
+/home/sx/UniXNU/drivers/ArmCpu/README.md:55:`arm64_platform_sleep_hook` and the firmware supplies the PSCI conduit. Boards
+
+=== in the sm8550 feed ===
+
+=== who references it (ArmCpu source) ===
+
+=== components that mention platform power ===
+/home/sx/UniXNU-sheng/board.toml:180:"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:ShengUfs", "component:VirtioMmioBlock", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-mockfs-fixture.py", "build-sheng-platform-power.py", "build-boot-progress.py", "build-libpthread-kernel.py", "component:Adreno740", "build-adreno740-kits.py", "build-adreno740-accelerator.py", "component:ShengHidInput", "component:AppleKeyStoreState", "build-gop-legacy-display.py"]
+/home/sx/UniXNU-sheng/board.toml:200:"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:ShengUfs", "build-sheng-source-storage.py --policy-dir scripts/policies/ipados-26.5.2-23F84", "component:VirtioMmioBlock", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-mockfs-fixture.py", "build-sheng-platform-power.py", "build-boot-progress.py", "build-libpthread-kernel.py", "component:Adreno740", "build-adreno740-kits.py", "build-adreno740-accelerator.py", "component:ShengHidInput", "component:AppleKeyStoreState", "build-gop-legacy-display.py"]
+FIND_SLEEP_HOOK_DONE

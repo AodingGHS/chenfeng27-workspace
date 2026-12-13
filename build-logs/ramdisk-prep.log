@@ -1,0 +1,40 @@
+=== image tools ===
+  mkfs.hfsplus -> missing
+  mkfs.hfs -> missing
+  mkfs.vfat -> /usr/sbin/mkfs.vfat
+  mkfs.fat -> /usr/sbin/mkfs.fat
+  genisoimage -> missing
+  newfs_hfs -> missing
+
+=== hfs packages ===
+  squashfs-tools 1:4.7.5-1
+
+=== ADT generator: /chosen handling ===
+26:The tree follows the contract of the generic ArmDTPlatform: /chosen with a
+43:# XNU come from /chosen/dram-base and /chosen/dram-size, while the memory the
+198:                        help='/chosen/root-matching: select the root by the UUID of an IOMedia (the standard source mechanism)')
+200:                        help='/chosen/unique-chip-id (8 bytes) and --chip-id (4 bytes) seed XNU IOPlatformUUID')
+209:                        help='/chosen/memory-map RAMDisk placeholder; the loader fills in the real range for a scratch Data seed')
+215:                        help='/chosen/text-fixups entry <file name>,<file offset>,<original>,<replacement> for the kernel\'s signed-text fixups')
+247:    chosen = node('chosen', [
+272:        # /chosen; this selects the algorithm only and asserts nothing about
+334:    ], [chosen, defaults, options, cpus, psci, arm_io, buttons, product])
+
+=== does the ADT have a memory-map node? ===
+  memory-map mentioned: True
+  RAMDisk mentioned     : True
+
+=== DarwinBoot: what it loads and where ===
+20:#include "PackedRamdisk.h"
+52:  UINT64  Ramdisk;
+291:AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset)
+382:    if (*RamdiskOffset != MAX_UINTN) { return FALSE; }
+383:    *RamdiskOffset = Candidate;
+413:    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset)) { return FALSE; }
+650:  UINTN         RamdiskBytes,
+659:  Layout->Ramdisk = ALIGN_VALUE (Layout->Tree + TreeSize, EFI_PAGE_SIZE);
+660:  Layout->TrustCache = Layout->Ramdisk + RamdiskBytes;
+893:  if ((Request->Ramdisk != NULL) && (Request->RamdiskSize != 0)) {
+894:    Inputs[DARWIN_INPUT_INITRD].Base = (UINT64)(UINTN)Request->Ramdisk;
+895:    Inputs[DARWIN_INPUT_INITRD].Size = Request->RamdiskSize;
+RAMDISK_PREP_DONE

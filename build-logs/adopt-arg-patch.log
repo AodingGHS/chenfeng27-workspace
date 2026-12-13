@@ -1,0 +1,5 @@
+native-ufs-adopt now accepts the list address in decimal
+1306:    uint64_t adoptArg = 0;
+1307:    PE_parse_boot_argn ("native-ufs-adopt", &adoptArg, sizeof (adoptArg));
+1308:    if (adoptArg) {
+ADOPT_ARG_PATCH_DONE

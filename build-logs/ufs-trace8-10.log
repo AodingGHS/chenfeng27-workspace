@@ -1,0 +1,16 @@
+trace semantics changed; added 8/9/10/11/12
+1222:static void hostTrace (unsigned step, const char *name)
+1245:  hostTrace (0, "controller mapped");
+1291:  hostTrace (1, "DMA buffer allocated");
+1300:  hostTrace (2, "before hostStopQueue");
+1302:  hostTrace (3, "after hostStopQueue");
+1303:  hostTrace (4, "before smmuBypassStream");
+1305:  hostTrace (5, "after smmuBypassStream");
+1492:  hostTrace (8, "before hostSlotsUpgrade");
+1494:  hostTrace (9, "after hostSlotsUpgrade");
+1496:  hostTrace (10, "after hostStartQueue");
+1499:  hostTrace (11, "before NOP OUT");
+1505:  hostTrace (12, "after NOP OUT");
+1508:  hostTrace (6, "before power mode query");
+1514:  hostTrace (7, "after power mode query");
+UFS_TRACE8_10_DONE

@@ -1,0 +1,47 @@
+Cloning into 'UniXNU-sheng'...
+== tree ==
+.
+./AGENTS.md
+./LICENSE
+./README.md
+./assets
+./assets/logo-dark.svg
+./assets/logo-light.svg
+./board.toml
+./configs
+./configs/sheng_defconfig
+./configs/sheng_ipados26_defconfig
+./configs/sheng_ipados27_defconfig
+./configs/sheng_macos_defconfig
+./drivers
+./drivers/Ath12kWifi
+./drivers/QcaBluetooth
+./drivers/QcomDwc3
+./drivers/QcomIris
+./drivers/ShengHidInput
+./drivers/ShengNovatekTouch
+./drivers/ShengPreflight
+./drivers/ShengUfs
+./dts
+./dts/sheng.dts
+./feeds.toml
+./firmware
+./firmware/README.md
+./firmware/bluetooth
+./firmware/novatek
+./firmware/wcn7850
+
+== display / gop scripts ==
+./porting.toml
+./board.toml
+./package/AppleARMBacklight.cpp
+./package/MobileDisplayProviderProbe.cpp
+./.git/index
+./scripts/check-gpu-trace.py
+./scripts/build-gop-legacy-display.py
+./scripts/check-offline-gop-presentation.py
+./scripts/build-gop-framebuffer.py
+./scripts/build-offline-metal-api.py
+
+== board.toml kernel archives ==
+SHENG_REPO_DONE

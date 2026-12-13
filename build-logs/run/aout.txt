@@ -1,0 +1,48 @@
+	ldr	x8, [x8]
+	stur	x8, [x29, #-56]
+	bl	#85992
+	mov	x19, x0
+	bl	#86008
+	adrp	x2, #33759232
+	add	x2, x2, #432
+	mov	x0, #0                          // =0x0
+	mov	x1, x19
+	bl	#86144
+	tbz	w0, #0, #556
+	adrp	x19, #-8212480
+	add	x19, x19, #3669
+	mov	x0, x19
+	mov	x1, #0                          // =0x0
+	bl	#87776
+	adrp	x8, #33759232
+	str	x0, [x8, #448]
+	bl	#-18400
+	adrp	x0, #33759232
+	add	x0, x0, #232
+	bl	#88448
+	adrp	x20, #19169280
+	str	wzr, [x20, #2508]
+	movi	v0.16b, #0
+	stp	q0, q0, [sp, #144]
+	stp	q0, q0, [sp, #112]
+	stp	q0, q0, [sp, #80]
+	stp	q0, q0, [sp, #48]
+	str	q0, [sp, #32]
+	bl	#87488
+	add	x1, sp, #32
+	bl	#87432
+	cbnz	w0, #996
+	ldrb	w8, [sp, #85]
+	cbnz	w8, #16
+	ldr	w8, [sp, #88]
+	cmp	w8, #1
+	b.ne	#12
+	mov	w8, #1                          // =0x1
+	str	w8, [x20, #2508]
+	str	wzr, [sp, #32]
+	adrp	x0, #-8212480
+	add	x0, x0, #3674
+	add	x1, sp, #32
+	mov	w2, #4                          // =0x4
+	bl	#86056
+	cbz	w0, #48

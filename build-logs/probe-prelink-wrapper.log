@@ -1,0 +1,7 @@
+wrapper compiles
+board.toml: prelink tool overridden by the logged wrapper
+kernel.prelink: {'tool': 'scripts/prelink-logged.py', 'regression_policy': 'kits/chenfeng27/prelink-regression.json'}
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   7750ec3..77f85f0  HEAD -> main
+probe main: 77f85f03c28f85389d7dc560d2d81e7339ec1535
+PROBE_PRELINK_WRAPPER_DONE

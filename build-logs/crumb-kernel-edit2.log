@@ -1,0 +1,13 @@
+cp: cannot stat '/tmp/start.s.kcrumb.orig': No such file or directory
+restored: c2a8e7be541a6a8ef685d708892b2c373526b1da71e66aebfc127137afba5a60  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+inserted 938 bytes at the front of start_first_cpu
+after: 4c8220084cc3d992058a2256cd285922881fa1841155989f8d1de2b00a13dca0  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+
+=== diff ===
+diff: /tmp/start.s.kcrumb.orig: No such file or directory
+
+=== verify the entry trampoline is pristine ===
+226:LEXT(_start)
+227-	//
+228-	// chenfeng bring-up breadcrumb #2: this is the first kernel instruction
+CRUMB_KERNEL_EDIT2_DONE

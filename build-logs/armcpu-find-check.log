@@ -1,0 +1,3 @@
+string occurrences (file offsets): ['0x11c1e45']
+  offset 0x11c1e45 -> va 0xfffffff004289e45 in __PRELINK_TEXT
+ARMCPU_FIND_CHECK_DONE

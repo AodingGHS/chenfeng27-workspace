@@ -1,0 +1,4 @@
+native-ufs-tm=1|2 added
+1525:    PE_parse_boot_argn ("native-ufs-tm", &tm, sizeof (tm));
+1537:      hostWrite (0x80, 1);                       // UTMRLRSR = 1
+UFS_TM_PATCH_DONE

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/scripts/save-xnu-patch.py", line 24, in <module>
+    tmp = Path(tempfile.mkdtemp(dir=ROOT / '.cache'))
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/tempfile.py", line 381, in mkdtemp
+    _os.mkdir(file, 0o700)
+    ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sx/UniXNU/.cache/tmpw3t0htk8'
+--- patch ---
+cat: patches/xnu/zzzz-chenfeng-kcrumb.patch: No such file or directory
+--- reverse-check on the working tree (must pass: patch is already applied) ---
+error: can't open patch 'patches/xnu/zzzz-chenfeng-kcrumb.patch': No such file or directory
+CRUMB_SAVE_PATCH_DONE

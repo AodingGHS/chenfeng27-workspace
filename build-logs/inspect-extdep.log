@@ -1,0 +1,10 @@
+extensions at /home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext
+== nuget dep source ==
+sed: can't read /home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/environment/extdeps/nuget_dependency.py: No such file or directory
+== mu_basetools / extdep json listing ==
+Linux-ARM-64
+Linux-x86
+Windows-ARM-64
+Windows-x86
+extdep_state.yaml
+Mu_Basecore/BaseTools/NugetPublishing/Mu-Nasm.config.json

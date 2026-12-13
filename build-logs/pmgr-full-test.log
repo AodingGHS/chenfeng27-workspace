@@ -1,0 +1,21 @@
+== did the real PMGR bridge build? ==
+PASS: unchanged AMFI read/OR/write and original PMGR provider dispatch
+PASS: actual target AppleT8011PMGR slots read 0xffffffff and perform no write
+Static evidence only; native platform service integration remains unresolved
+PASS: ordinary ARM64/iOS17 build; exact native and original bindings; unimplemented power slots stop
+=== payload Thu Dec 10 21:34:24 CST 2026 ===
+payload rc=1
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
+unixnu: /mnt/e/新建文件夹 (2)/out/ipad-trust.bundle is not one of the trust caches this board accepts (board.toml [payload] trust_cache_sha256)
+Synthetic QEMU DT: 2452 bytes, timebase 62500000 Hz
+qemu-system-aarch64: terminating on signal 15 from pid 21569 (bash)
+== serial tail ==
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF00427C000 pa=0x4807C000 args=0x4C0A4000 entry=0x4B224488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e amfi_get_out_of_my_way=1 cs_enforcement_disable=1 kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+PMGR_FULL_TEST_DONE Thu Dec 10 21:35:09 CST 2026

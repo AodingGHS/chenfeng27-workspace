@@ -1,0 +1,42 @@
+wrote patches/xnu/sm8635-boot-progress-context.patch 16 lines
+series updated
+# Context-only patch for the iPhone 27.0.1 (24A446) OS patch series.
+#
+# That series inserts boot-progress calls inside a `#if defined(XNU_SHENG_PMGR)` block in
+# bsd_init.c, which the SM8550 SoC series adds. SM8635 has no qualified platform-power code
+# yet, so this patch contributes only the empty guarded block from that series:
+# XNU_SHENG_PMGR is not defined for this board, therefore the block (and the calls the OS
+# patch places in it) compile to nothing. Replace it with real SM8635 power code when it
+# exists; do not enable XNU_SHENG_PMGR before then.
+
+diff --git a/bsd/kern/bsd_init.c b/bsd/kern/bsd_init.c
+index 6799ecf0..7febaca6 100644
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -776,6 +776,11 @@ bsd_init(void)
+ 	bsd_init_kprintf("calling bsd_bufferinit\n");
+ 	bsd_bufferinit();
+ 
++#if defined(XNU_SHENG_PMGR) && XNU_SHENG_PMGR
++	extern void sheng_pmgr_run(void);
++	sheng_pmgr_run();
+To https://github.com/AodingGHS/UniXNU-sm8635-common.git
+   3242d24..e1bedbd  HEAD -> main
+soc commit: e1bedbdcc8aad41e8e9674b2ead170bf068bdd24
+
+=== repin the device repository ===
+# SoC and component sources fetched by `unixnu fetch`.
+#
+# The SM8635 shared support is this workspace's own hardware description, taken from
+# the chenfeng stock FDT (see its README). WaLymT/UniXNU-sm8635-common remains the
+# reference for GPU/GMU work; this pin is the one CI builds.
+[[source]]
+kind = "soc"
+name = "sm8635"
+git = "https://github.com/AodingGHS/UniXNU-sm8635-common.git"
+commit = "e1bedbdcc8aad41e8e9674b2ead170bf068bdd24"
+
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   33936ae..559d10c  HEAD -> main
+device main: 559d10cdf6c50ab68d409b3aa61f5d7c795f6b75
+SM8635_CONTEXT_PATCH_DONE

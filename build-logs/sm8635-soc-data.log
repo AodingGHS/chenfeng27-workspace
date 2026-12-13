@@ -1,0 +1,115 @@
+=== full commit sha ===
+e5e55fc06ba1e4c03fef51c96b997b5a587053f8
+=== configs/sm8635.config ===
+# Shared SM8635 (cliffs) kernel configuration.
+#
+# Empty on purpose: no SoC-wide flag is known to be required yet. Board deltas
+# belong in the device defconfig; platform-wide flags (clocks, interconnect,
+# power domains) are added here once their platform code exists.
+
+CONFIG_XNU_ARMVIRT_PLATFORM=n
+=== dtsi head (first 60 lines) ===
+// SPDX-License-Identifier: BSD-3-Clause
+// Shared SM8635 (Qualcomm "cliffs") resources for UniXNU.
+//
+// Addresses and interrupt numbers come from the peridot stock DTS
+// (dts/vendor/peridot-stock.dts in UniXNU-peridot) and the Mu-Silicium
+// peridotPkg memory map. Nodes stay disabled here; the board DTS enables the
+// ones it wires up.
+/dts-v1/;
+
+/ {
+    compatible = "qcom,cliffs-mtp", "qcom,cliffs", "qcom,sm8635";
+    #address-cells = <2>;
+    #size-cells = <2>;
+    interrupt-parent = <&gic>;
+
+    cpus {
+        #address-cells = <2>;
+        #size-cells = <0>;
+        timebase-frequency = <19200000>;
+
+        cpu0: cpu@0 { device_type = "cpu"; compatible = "arm,cortex-a520"; reg = <0 0x000>; };
+        cpu1: cpu@1 { device_type = "cpu"; compatible = "arm,cortex-a520"; reg = <0 0x001>; };
+        cpu2: cpu@2 { device_type = "cpu"; compatible = "arm,cortex-a520"; reg = <0 0x002>; };
+        cpu3: cpu@3 { device_type = "cpu"; compatible = "arm,cortex-a720"; reg = <0 0x003>; };
+        cpu4: cpu@4 { device_type = "cpu"; compatible = "arm,cortex-a720"; reg = <0 0x004>; };
+        cpu5: cpu@5 { device_type = "cpu"; compatible = "arm,cortex-a720"; reg = <0 0x005>; };
+        cpu6: cpu@6 { device_type = "cpu"; compatible = "arm,cortex-a720"; reg = <0 0x006>; };
+        cpu7: cpu@7 { device_type = "cpu"; compatible = "arm,cortex-x4";   reg = <0 0x007>; };
+    };
+
+    psci { compatible = "arm,psci-1.0"; method = "smc"; };
+
+    soc {
+        compatible = "simple-bus";
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+
+        // GIC: distributor 0x17100000/0x10000, redistributors 0x17180000/0x200000,
+        // stride 0x40000. Identical to SM8550 here.
+        gic: interrupt-controller@17100000 {
+            compatible = "arm,gic-v3";
+            unixnu,adt-name = "intc";
+            reg = <0 0x17100000 0 0x10000>, <0 0x17180000 0 0x200000>;
+            #interrupt-cells = <4>;
+            #address-cells = <0>;
+            interrupt-controller;
+            redistributor-stride = <0 0x40000>;
+        };
+
+        // UFS: host and PHY keep SM8550's addresses; the PHY generation is
+        // cliffs (qmp-v4-cliffs) and the controller adds ICE and MCQ regions.
+        ufs: ufshc@1d84000 {
+            compatible = "qcom,ufshc";
+            unixnu,adt-name = "ufshc";
+            reg = <0 0x1d84000 0 0x3000>, <0 0x1d88000 0 0x8000>, <0 0x1d90000 0 0x9000>,
+                  <0 0x1da5000 0 0x2000>, <0 0x1da4000 0 0x10>;
+            reg-names = "ufs_mem", "ufs_ice", "ufs_ice_hwkm", "mcq_sqd", "mcq_vs";
+            interrupts = <0 0x109 4 0>;
+            iommus = <&apps_smmu 0x60 0>;
+
+=== peridot device repo (reference for the same SoC) ===
+WaLymT/UniXNU-peridot  2026-11-22T07:08:59Z
+# peridot (Redmi Turbo 3 / POCO F6) - UniXNU device repository, format 2.
+#
+# Every value below is either taken from a named source or marked TODO(verify).
+# Sources: stock DTS (dts/vendor/peridot-stock.dts), Mu-Silicium
+# Platforms/Xiaomi/peridotPkg (peridot.dsc, Library/MemoryMapLib),
+# Resources/Configs/peridot.toml, and on-device getprop.
+schema_version = 2
+
+[board]
+name = "peridot"
+soc = "SM8635"
+soc_source = "sm8635"
+description = "Redmi Turbo 3 / POCO F6"
+kit = "peridot"
+os_profile = "ipados-17.7.11-21H461"
+
+# ArmDTPlatform and ArmCpu come from the ARM64 profile. DarwinBoot and
+# XnuPrelink are required to boot. Storage, display and input components are
+# added once their board recipes exist; see the porting record for the order.
+[components]
+include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot", "ShengUfs"]
+
+[kernel]
+defconfig = "peridot_defconfig"
+config_fragments = ["arch:configs/common.config", "soc:configs/sm8635.config", "os:configs/ipados.config"]
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+# The arm64 profile lists these explicitly, and an explicit list disables the
+# automatic addition of every selected component that has a build step, so the
+# storage components have to be named here too. Keep this equal to
+# profiles/arch/arm64/profile.toml plus the two storage additions; VirtioMmioBlock
+# comes first because ShengUfs depends on it.
+archives = [
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "component:SoftwareAES",
+  "build-software-aes-bindings.py",
+  "build-mockfs-fixture.py",
+  "build-libpthread-kernel.py",
+SM8635_SOC_DATA_DONE

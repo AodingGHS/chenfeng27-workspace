@@ -1,0 +1,60 @@
+=== storage-abi include tree ===
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorage.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorageControllerCharacteristics.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorageDeviceCharacteristics.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorageProtocolCharacteristics.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IORequestsPool.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOPartitionScheme.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorageCardCharacteristics.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOUserBlockStorageDevice_kext.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOFilterScheme.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOFDiskPartitionScheme.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOGUIDPartitionScheme.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOAppleLabelScheme.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOApplePartitionScheme.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOBlockStoragePerfControlExports.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOBlockStorageDriver.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOMediaBSDClient.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOMedia.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IORequest.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/TargetConditionals.h
+
+=== sizes ===
+      1536 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IORequestsPool.h
+      1630 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOBlockStoragePerfControlExports.h
+      2258 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IORequest.h
+      4095 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/TargetConditionals.h
+      4224 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOMediaBSDClient.h
+      5436 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOUserBlockStorageDevice_kext.h
+      5572 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOAppleLabelScheme.h
+      7864 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOGUIDPartitionScheme.h
+      8577 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOFDiskPartitionScheme.h
+      9209 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorageCardCharacteristics.h
+      9766 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOApplePartitionScheme.h
+     15429 /home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOStorageDeviceCharacteristics.h
+
+=== any other copies of IOBlockStorageDevice.h ===
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKitUser/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKitUser/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/chenfeng/tree/build/storage-abi/include/IOKit/storage/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/feeds/IOStorageFamily-481af486/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/feeds/IOStorageFamily-ad2e13e0/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/feeds/xnu-0b4b910d/iokit/IOKitUser/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/qemu/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKitUser/IOBlockStorageDevice.h
+/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/iokit/IOKitUser/IOBlockStorageDevice.h
+
+=== TargetConditionals.h head ===
+/* <TargetConditionals.h> for the UniXNU kernel step on Linux (scripts/linux/prepare-xnu.py installs it).
+ *
+ * On a Mac this header comes from the iPhoneOS SDK's usr/include. xnu itself skips it under
+ * XNU_KERNEL_PRIVATE; what includes it is code built against Kernel.framework from outside xnu
+ * (libfirehose_kernel, the kext-style archives). The TARGET_OS_* values are derived from the
+ * compiler's target triple, as the SDK header does, so an arm64-apple-ios17.0 compile sees iOS.
+ * Clang predefines most TARGET_OS_* for Darwin targets itself; each one here applies only when
+ * the compiler did not.
+ */
+#ifndef __TARGETCONDITIONALS__
+#define __TARGETCONDITIONALS__
+
+STORAGE_HEADERS_CHECK_DONE

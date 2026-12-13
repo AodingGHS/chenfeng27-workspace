@@ -1,0 +1,35 @@
+#
+# Device: Xiaomi Civi 4 Pro (chenfeng), SM8635 / cliffs
+# 数值来源：boot.img / vendor_boot.img / dtbo.img 实测 + peridot 同平台参照
+#
+# Boot Shim Configs
+#
+[boot_shim]
+requires_kernel_header = true
+
+#
+# UEFI FD Configs
+# 与 peridot / aston / giulia / pong / qrd8550 相同：同平台共用一个装载地址。
+# 首启纯黑屏时第一个怀疑对象。
+#
+[uefi_fd]
+base = 0xA7100000
+size = 0x300000
+
+#
+# Android Boot Image Kernel Configs
+# append_dtb: 先 false —— Resources/DTBs/chenfeng.dtb 还没生成；
+# XenU 的 ADT 设备树就位后再打开。
+#
+[boot_image_kernel]
+kernel_compression = "gzip"
+append_dtb         = false
+
+#
+# Android Boot Image Configs
+# header v4 与 chenfeng boot.img 实测一致；os_patch_level 取 AVB 里的 2026-09-01
+#
+[boot_image]
+header_version = 4
+os_version     = "14.0.0"
+os_patch_level = "2026-09"

@@ -1,0 +1,7 @@
+/home/sx/chenfeng-local/ios27/handoff.V9wNPSJ4
+/home/sx/chenfeng-local/ios27/handoff.V9wNPSJ4/handoff.o: Mach-O 64-bit arm64e (caps: PAC00) object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+000000000000007c T _cf27Describe
+0000000000000000 T _cf27VideoFits
+PASS video bounds + CFUM fixture and ambiguous-result clearing
+PASS CFUM boot 1: EFI type 4, 16 KiB, exact boundaries
+PASS CFUM producer/consumer: padded map, unaligned ADT, range, overlap, retry, version, capacity and overflow

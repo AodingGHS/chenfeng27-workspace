@@ -1,0 +1,7 @@
+=== try --preprocess on the tool itself ===
+rc=2
+usage: availability [-h] [--macos | --macosx | --osx | --ios | --watchos |
+                    --tvos | --appletvos | --bridgeos | --driverkit |
+                    --visionos | --xros | --sets] [--av_version AV_VERSION]
+0 /tmp/av-embedded
+AVAILABILITY_EMBED_DONE

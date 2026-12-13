@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 46, in <module>
+  File "/usr/lib/python3.14/plistlib.py", line 925, in loads
+    return load(fp, fmt=fmt, dict_type=dict_type, aware_datetime=aware_datetime)
+  File "/usr/lib/python3.14/plistlib.py", line 906, in load
+    raise InvalidFileException()
+plistlib.InvalidFileException: Invalid file
+IPHONE_FILESET_INFO4_DONE

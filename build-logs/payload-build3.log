@@ -1,0 +1,32 @@
+native-ufs-root dropped (no native UFS driver in this kernel)
+== build payload Thu Dec 10 11:13:57 CST 2026 ==
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
+/home/sx/UniXNU/out/chenfeng/tree/scripts/xnu-panic-screen.c:294:10: fatal error: 'Font.h' file not found
+  294 | #include "Font.h"
+      |          ^~~~~~~~
+1 error generated.
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py", line 426, in <module>
+    main()
+    ~~~~^^
+  File "/home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py", line 409, in main
+    code, load, entry = assemble_c(ROOT / 'scripts/xnu-panic-screen.c', PANIC_CAVE, Path(tmp), kernel_names)
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py", line 201, in assemble_c
+    subprocess.run([clang, '--target=aarch64-none-elf', '-ffreestanding', '-fno-builtin', '-fno-stack-protector',
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    '-mgeneral-regs-only', '-fno-pic', '-mcmodel=tiny', '-Oz', f'-DVINFO={VINFO_VA:#x}UL',
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    *definitions, f'-I{font_dir}', '-c', source, '-o', obj], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/clang', '--target=aarch64-none-elf', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-mgeneral-regs-only', '-fno-pic', '-mcmodel=tiny', '-Oz', '-DVINFO=0xfffffff007a7e970UL', '-DMAX_MEM=0xfffffff007a80270UL', '-DPAGE_TOTAL=0xfffffff007a7e71cUL', '-DPAGE_FREE=0xfffffff007a7e6f8UL', '-I/home/sx/UniXNU/out/chenfeng/tree/uefi-sheng/Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib', '-c', PosixPath('/home/sx/UniXNU/out/chenfeng/tree/scripts/xnu-panic-screen.c'), '-o', PosixPath('/tmp/tmpfhoypy0i/panic.o')]' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/payload-patch.log
+PAYLOAD_RC=1
+/home/sx/UniXNU/out/chenfeng/kernel/kernel.json
+total 4
+drwxr-xr-x 3 sx sx 4096 Dec 10 11:13 stage
+PAYLOAD_BUILD3_DONE Thu Dec 10 11:13:59 CST 2026

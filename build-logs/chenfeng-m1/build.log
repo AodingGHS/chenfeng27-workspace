@@ -1,0 +1,12 @@
+build inputs: /home/sx/chenfeng-local/m1-check.CGAAP3we
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+kernel pass 1
+kernel pass 2
+payload
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /home/sx/chenfeng-local/m1-check.CGAAP3we/m1-check.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+FAILED line 80

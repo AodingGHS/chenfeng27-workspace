@@ -1,0 +1,43 @@
+=== whoami ===
+AodingGHS
+
+=== UniXNU-chenfeng27-probe ===
+repository already exists, pushing
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+push rc=0
+--- remote heads ---
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+--- local vs remote commit ---
+5abb565d3c6d05f66fbb6047fd3f37e81a387d5c
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+=== UniXNU-chenfeng27 ===
+https://github.com/AodingGHS/UniXNU-chenfeng27
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'origin/main'.
+create rc=0
+origin	https://github.com/AodingGHS/UniXNU-chenfeng27.git (fetch)
+origin	https://github.com/AodingGHS/UniXNU-chenfeng27.git (push)
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+push rc=0
+--- remote heads ---
+56d369de2de86884b6d7742fa09ff8a1f49b0e7a	refs/heads/main
+--- local vs remote commit ---
+56d369de2de86884b6d7742fa09ff8a1f49b0e7a
+56d369de2de86884b6d7742fa09ff8a1f49b0e7a
+
+=== repository URLs ===
+https://github.com/AodingGHS/UniXNU-chenfeng27-probe  
+https://github.com/AodingGHS/UniXNU-chenfeng27  main
+GH_CREATE_PUSH_DONE

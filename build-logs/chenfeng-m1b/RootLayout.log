@@ -1,0 +1,2 @@
+PASS: existing root image's 4096-byte manifest, OS=6077580800 SystemOS=3303014400; synthetic GPT uses recorded geometry, no full-image rehash
+PASS: GPT CRC/geometry/partition faults, manifest hashes/names/attributes/overlap/overflow, version 2 objects, 2048 bounded mutations

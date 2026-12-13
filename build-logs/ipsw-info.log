@@ -1,0 +1,73 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
+16.7.16 (20H392) d22ap  remote
+     1198453  AOP                            Firmware/AOP/aopfw-iphone10baop.im4p
+     1076329  AVE                            Firmware/ave/AppleAVE2FW_H10.im4p
+    22314023  Ap,SystemVolumeCanonicalMetadata Firmware/087-86698-044.dmg.mtree
+       13247  AppleLogo                      Firmware/all_flash/applelogo@3x~iphone.im4p
+      431747  AudioCodecFirmware             Firmware/D22_CallanFirmware.im4p
+    34132850  BasebandFirmware               Firmware/Mav17-9.00.02.Release.bbfw
+       20009  BatteryCharging0               Firmware/all_flash/batterycharging0@3x~iphone.im4p
+       89177  BatteryCharging1               Firmware/all_flash/batterycharging1@3x~iphone.im4p
+      182521  BatteryFull                    Firmware/all_flash/batteryfull@3x~iphone.im4p
+       97382  BatteryLow0                    Firmware/all_flash/batterylow0@3x~iphone.im4p
+        4436  BatteryLow1                    Firmware/all_flash/batterylow1@3x~iphone.im4p
+       20641  BatteryPlugin                  Firmware/all_flash/glyphplugin@2436~iphone-lightning.im4p
+    10485760  Cryptex1,AppOS                 087-86715-047.dmg
+         767  Cryptex1,AppTrustCache         Firmware/087-86715-047.dmg.trustcache
+         229  Cryptex1,AppVolume             Firmware/087-86715-047.dmg.root_hash
+  2743074816  Cryptex1,SystemOS              087-86593-047.dmg
+        1511  Cryptex1,SystemTrustCache      Firmware/087-86593-047.dmg.trustcache
+         229  Cryptex1,SystemVolume          Firmware/087-86593-047.dmg.root_hash
+       33719  DeviceTree                     Firmware/all_flash/DeviceTree.d22ap.im4p
+    13189145  ISP                            Firmware/isp_bni/adc-nike-d22.im4p
+    18204358  KernelCache                    kernelcache.release.iphone10b
+     1110670  LLB                            Firmware/all_flash/LLB.d22.RELEASE.im4p
+      972647  Liquid                         Firmware/all_flash/liquiddetect@2436~iphone-lightning.im4p
+     2875016  Multitouch                     Firmware/D22_Multitouch.im4p
+  4730814044  OS                             087-86698-044.dmg
+      745204  RecoveryMode                   Firmware/all_flash/recoverymode@2436~iphone-lightning.im4p
+       33719  RestoreDeviceTree              Firmware/all_flash/DeviceTree.d22ap.im4p
+    18204358  RestoreKernelCache             kernelcache.release.iphone10b
+       13247  RestoreLogo                    Firmware/all_flash/applelogo@3x~iphone.im4p
+   106954779  RestoreRamDisk                 087-86719-047.dmg
+     1407924  RestoreSEP                     Firmware/all_flash/sep-firmware.d22.RELEASE.im4p
+        5569  RestoreTrustCache              Firmware/087-86719-047.dmg.trustcache
+    42540669  SE,UpdatePayload               Firmware/SE/Stockholm4.RELEASE.sefw
+     1407924  SEP                            Firmware/all_flash/sep-firmware.d22.RELEASE.im4p
+        1666  Savage,B0-Dev-Patch            Firmware/Savage/Savage.B0-Dev.fw
+           0  Savage,B0-Dev-PatchVT          Firmware/Savage/Savage.B0-Dev.vt.fw
+        1666  Savage,B0-Prod-Patch           Firmware/Savage/Savage.B0-Prod.fw
+rc=0
+== XNU source size hint: check fetch plan ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== fetch https://github.com/apple-oss-distributions/xnu.git d8b80295118e
++ git -C /home/sx/UniXNU/out/feeds/xnu-0b4b910d fetch -q --depth 1 origin d8b80295118ef25ac3a784134bcf95cd8e88109f
+== fetch https://github.com/apple-oss-distributions/libplatform.git a00a4cc36da2
++ git -C /home/sx/UniXNU/out/feeds/libplatform-08d11127 fetch -q --depth 1 origin a00a4cc36da2110578bcf3b8eeeeb93dcc7f4e11
+== fetch https://github.com/apple-oss-distributions/libdispatch.git 30fe6a7d9453
++ git -C /home/sx/UniXNU/out/feeds/libdispatch-50d3508d fetch -q --depth 1 origin 30fe6a7d945340ce69cef121132f049e810089a5
+== fetch https://github.com/apple-oss-distributions/AvailabilityVersions.git 933f9360f1b7
++ git -C /home/sx/UniXNU/out/feeds/AvailabilityVersions-1c8ff76f fetch -q --depth 1 origin 933f9360f1b70dfbda5548386a3d65e0358b4f7d
+== fetch https://github.com/microsoft/mu_basecore.git cfb93724a06f
++ git -C /home/sx/UniXNU/out/feeds/mu_basecore-89034cbb fetch -q --depth 1 origin cfb93724a06ff86ff5ba971413368a7809ee42a5
++ git -C /home/sx/UniXNU/out/feeds/mu_basecore-89034cbb submodule update --init --depth 1 -- MdePkg/Library/BaseFdtLib/libfdt MdePkg/Library/MipiSysTLib/mipisyst BaseTools/Source/C/BrotliCompress/brotli MdeModulePkg/Library/BrotliCustomDecompressLib/brotli SecurityPkg/DeviceSecurity/SpdmLib/libspdm
+Submodule 'BaseTools/Source/C/BrotliCompress/brotli' (https://github.com/google/brotli) registered for path 'BaseTools/Source/C/BrotliCompress/brotli'
+Submodule 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli' (https://github.com/google/brotli) registered for path 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+Submodule 'MdePkg/Library/BaseFdtLib/libfdt' (https://github.com/devicetree-org/pylibfdt.git) registered for path 'MdePkg/Library/BaseFdtLib/libfdt'
+Submodule 'MdePkg/Library/MipiSysTLib/mipisyst' (https://github.com/MIPI-Alliance/public-mipi-sys-t.git) registered for path 'MdePkg/Library/MipiSysTLib/mipisyst'
+Submodule 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm' (https://github.com/DMTF/libspdm.git) registered for path 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+Cloning into '/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli'...
+Cloning into '/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'...
+Cloning into '/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Library/BaseFdtLib/libfdt'...
+Cloning into '/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Library/MipiSysTLib/mipisyst'...
+Cloning into '/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'...
+From https://github.com/google/brotli
+ * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+Submodule path 'BaseTools/Source/C/BrotliCompress/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+From https://github.com/google/brotli
+ * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+Submodule path 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+From https://github.com/devicetree-org/pylibfdt
+IPSW_INFO_DONE

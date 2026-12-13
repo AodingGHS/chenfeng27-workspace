@@ -1,0 +1,74 @@
+== before ==
+Silicium-ACPI                                                1 files
+d95abf4 Nabu: Update DSDT
+Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl       1 files
+3733e3e Disallow SSL_verify_client_post_handshake() with writes pending
+== sync urls ==
+Synchronizing submodule url for 'Binaries'
+Synchronizing submodule url for 'Common/Mu'
+Synchronizing submodule url for 'Common/Mu_OEM_Sample'
+Synchronizing submodule url for 'Mu_Basecore'
+Synchronizing submodule url for 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+Synchronizing submodule url for 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+Synchronizing submodule url for 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+Synchronizing submodule url for 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+Synchronizing submodule url for 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+Synchronizing submodule url for 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+Synchronizing submodule url for 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+Synchronizing submodule url for 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+Synchronizing submodule url for 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+Synchronizing submodule url for 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+Synchronizing submodule url for 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+Synchronizing submodule url for 'Silicium-ACPI'
+Synchronizing submodule url for 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+== update Silicium-ACPI ==
+From https://github.com/Project-Silicium/Silicium-ACPI
+ * branch            84da366b2d797b4605c19d61ebd469309c0dec89 -> FETCH_HEAD
+Submodule path 'Silicium-ACPI': checked out '84da366b2d797b4605c19d61ebd469309c0dec89'
+rc=0
+== update openssl ==
+From https://github.com/openssl/openssl
+ * branch            67b5686b4419b4cb8caa502711c41815f5279751 -> FETCH_HEAD
+Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl': checked out '67b5686b4419b4cb8caa502711c41815f5279751'
+rc=0
+== after ==
+Silicium-ACPI                                                461 files
+Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl       5788 files
+alioth
+cepheus
+citrus
+fog
+ginkgo
+ingres
+lancelot
+lavender
+lime
+lisa
+miatoll
+nabu
+nitrogen
+peridot
+pipa
+polaris
+renoir
+spes
+surya
+tapas
+SUBMODULES_DONE

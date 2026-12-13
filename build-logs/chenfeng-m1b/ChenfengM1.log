@@ -1,0 +1,4 @@
+PASS: historical kernel overlap, RAM boundaries, invalid range and overflow
+PASS: mode parser, IRQ independence, frozen time and poll cap
+PASS: live address, alignment, 32-bit limit, running, idle, fatal status, no writes
+PASS: eight slot corruptions rejected before MMIO or DMA

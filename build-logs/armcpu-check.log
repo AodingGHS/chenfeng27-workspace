@@ -1,0 +1,8 @@
+=== find AppleARMCPU ===
+
+=== the panic string ===
+
+=== file body (lines 1-160 of the first hit) ===
+file: 
+sed: can't read : No such file or directory
+ARMCPU_CHECK_DONE

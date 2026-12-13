@@ -1,0 +1,26 @@
+paniclog_append_noflush at 0xfffffff0072a1a84
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0072a1a84
+
+Thread 1 hit Breakpoint 1, 0xfffffff0072a1a84 in ?? ()
+=== panic log append #1 ===
+x0             0xfffffff00704adba  -68601729606
+x1             0x0                 0
+0xfffffff00704adba:	"panic(cpu %u caller 0x%lx): "
+
+Thread 1 hit Breakpoint 1, 0xfffffff0072a1a84 in ?? ()
+=== panic log append #2 ===
+0xfffffff00704add7:	"\n"
+
+Thread 1 hit Breakpoint 1, 0xfffffff0072a1a84 in ?? ()
+=== panic log append #3 ===
+0xfffffff00707e6ec:	"Debugger message: %.1200s\n"
+
+Thread 1 hit Breakpoint 1, 0xfffffff0072a1a84 in ?? ()
+=== panic log append #4 ===
+0xfffffff00707e788:	"Memory ID: 0x%x\n"
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 895 (bash)
+PANIC_TEXT_DONE Thu Dec 10 19:25:05 CST 2026

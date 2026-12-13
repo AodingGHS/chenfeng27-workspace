@@ -1,0 +1,12 @@
+=== disk space ===
+/dev/sdd       1007G   19G  938G   2% /
+
+=== dry run ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== userdata payload
+== ipsw: local /home/sx/UniXNU/out/ipsw/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
+== userdata: OS would be extracted from 044-76040-038.dmg (4918 MiB)
+== userdata: SystemOS would be extracted from 044-76034-038.dmg (3150 MiB)
+== userdata: dry run, nothing extracted or written
+rc=0
+USERDATA_DRYRUN_DONE

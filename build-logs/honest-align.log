@@ -1,0 +1,46 @@
+=== port the stack-shift patch and the supporting recipes ===
+board.toml: archive steps added
+"schema_version" = 2
+
+["board"]
+"name" = "chenfeng27"
+"soc" = "SM8635"
+"description" = "Xiaomi Civi 4 Pro"
+"kit" = "chenfeng27"
+"soc_source" = "sm8635"
+"os_profile" = "ipados-27.0.1-24A446"
+
+[components]
+# The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
+# from the assembled tree and the prelink step cannot run.
+include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
+
+["userdata"]
+# TODO: real GPT geometry. Read-only on the device before any write, never a guess.
+"first_lba" = 0
+"last_lba" = 0
+"lba_bytes" = 4096
+
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  # Satisfies the reused ArmCpu driver's weak arm64_platform_sleep_hook reference; a
+  # real SM8635 port must replace it with its own platform sleep glue.
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel.
+  "fileset-reference-logged.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["firmware"]
+# TODO: this board boots the existing Mu-chenfeng UEFI image; no DSC/fd is built for it yet.
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   bc55067..85b498f  HEAD -> main
+honest main: 85b498f013ed1b861f5d7e241636b7e1a7a2ea84
+HONEST_ALIGN_DONE

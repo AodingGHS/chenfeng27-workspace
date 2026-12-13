@@ -1,0 +1,20 @@
+=== chenfeng platform dir ===
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg
+
+=== DarwinBoot reference in the platform build ===
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc:106:  DarwinBootPkg/Driver/DarwinBoot.inf
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/chenfeng.fdf:117:  INF DarwinBootPkg/Driver/DarwinBoot.inf
+
+=== PartitionDxe in chenfeng's DXE list? ===
+--- /home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc
+83:  # UniXNU shared libraries
+87:  UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+101:  # UniXNU boot manager (unixnu.com/zh/porting/uefi-firmware#required-integration)
+103:  UniXNUPkg/Application/UniXNU/UniXNU.inf
+104:  UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+105:  UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+106:  DarwinBootPkg/Driver/DarwinBoot.inf
+
+=== which UFS/storage driver does chenfeng use ===
+FASTBOOT_INSPECT2_DONE

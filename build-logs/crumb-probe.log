@@ -1,0 +1,66 @@
+=== tree layout ===
+total 52
+drwxr-xr-x  9 sx sx  4096 Dec 10 22:40 .
+drwxr-xr-x  6 sx sx  4096 Dec 10 22:35 ..
+drwxr-xr-x  8 sx sx  4096 Dec 10 22:40 .cache
+drwxr-xr-x 16 sx sx  4096 Dec 10 22:40 build
+lrwxrwxrwx  1 sx sx    31 Dec 10 22:40 components.toml -> /home/sx/UniXNU/components.toml
+drwxr-xr-x  2 sx sx  4096 Dec 10 22:40 drivers
+drwxr-xr-x  2 sx sx  4096 Dec 10 22:40 kits
+lrwxrwxrwx  1 sx sx    23 Dec 10 22:40 package -> /home/sx/UniXNU/package
+drwxr-xr-x  2 sx sx  4096 Dec 10 22:40 patches
+drwxr-xr-x  2 sx sx  4096 Dec 10 22:40 refer
+drwxr-xr-x 12 sx sx 20480 Dec 10 22:40 scripts
+--- .cache ---
+total 32
+drwxr-xr-x  8 sx sx 4096 Dec 10 22:40 .
+drwxr-xr-x  9 sx sx 4096 Dec 10 22:40 ..
+drwxr-xr-x  5 sx sx 4096 Dec 10 22:36 fakeroot
+lrwxrwxrwx  1 sx sx   40 Dec 10 22:40 firmware -> /home/sx/UniXNU-chenfeng/.cache/firmware
+drwxr-xr-x 15 sx sx 4096 Dec 10 22:36 libdispatch-work
+drwxr-xr-x 13 sx sx 4096 Dec 10 22:38 libpthread-work
+drwxr-xr-x  5 sx sx 4096 Dec 10 22:36 linux
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:36 sources
+drwxr-xr-x 20 sx sx 4096 Dec 10 22:35 xnu-work
+--- build ---
+total 64
+drwxr-xr-x 16 sx sx 4096 Dec 10 22:40 .
+drwxr-xr-x  9 sx sx 4096 Dec 10 22:40 ..
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 amfi-pmgr-contract
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 armcpu
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:39 armdt-platform
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 armvirt-platform
+drwxr-xr-x  3 sx sx 4096 Dec 10 22:35 availability
+drwxr-xr-x  5 sx sx 4096 Dec 10 22:39 corecrypto-2023
+drwxr-xr-x  3 sx sx 4096 Dec 10 22:36 firehose
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:39 libpthread-kernel
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 link-stubs
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 native-virtio-console
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 sheng-platform-power
+drwxr-xr-x  3 sx sx 4096 Dec 10 22:39 storage-abi
+drwxr-xr-x  2 sx sx 4096 Dec 10 22:40 virtio-mmio-console
+drwxr-xr-x  4 sx sx 4096 Dec 10 22:36 xnu
+
+=== search for boot.h / start.s anywhere under UniXNU ===
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/System.framework/Versions/B/PrivateHeaders/pexpert/machine/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/System.framework/Versions/B/PrivateHeaders/pexpert/arm/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/System.framework/Versions/B/PrivateHeaders/pexpert/arm64/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/System.framework/Versions/B/PrivateHeaders/pexpert/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/pexpert/machine/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/pexpert/arm/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/pexpert/arm64/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/pexpert/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/pexpert/machine/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/pexpert/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+/home/sx/UniXNU/out/feeds/xnu-0b4b910d/osfmk/arm64/start.s
+/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/osfmk/arm64/start.s
+
+=== separate xnu clones? ===
+/home/sx/UniXNU
+/home/sx/UniXNU-chenfeng
+/home/sx/UniXNU-peridot
+/home/sx/UniXNU-qemu
+/home/sx/UniXNU-sheng
+/home/sx/ref-UniXNU-odin
+CRUMB_PROBE_DONE

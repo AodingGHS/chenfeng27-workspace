@@ -1,0 +1,85 @@
+=== generator: ufshc node? ===
+15:  - UFS host 0x1d84000/0x3000, UFS PHY 0x1d80000/0x2000 (ufshc@1d84000)
+66:UFS_HC = 0x01d84000
+67:UFS_HC_SIZE = 0x3000
+68:UFS_PHY = 0x01d80000
+69:UFS_PHY_SIZE = 0x2000
+308:        node('ufshc', [('compatible', b'qcom,ufshc\0'),
+309:                       ('reg', struct.pack('<2Q', UFS_HC - ARMIO_BASE, UFS_HC_SIZE))]),
+311:                        ('reg', struct.pack('<2Q', UFS_PHY - ARMIO_BASE, UFS_PHY_SIZE))]),
+
+=== the arm-io children list ===
+293:    arm_io = node('arm-io', [
+294-        ('device_type', b'arm-io\0'),
+295-        ('compatible', b'chenfeng-io\0arm-io\0'),
+296-        ('#address-cells', struct.pack('<I', 2)),
+297-        ('#size-cells', struct.pack('<I', 2)),
+298-        ('ranges', struct.pack('<QQQ', 0, ARMIO_BASE, ARMIO_SIZE)),
+299-    ], [
+300-        node('intc', [('compatible', b'arm,gic-v3'),
+301-                      ('interrupt-controller', b''),
+302-                      ('reg', struct.pack('<4Q',
+303-                                          GIC_DIST - ARMIO_BASE, GIC_DIST_SIZE,
+304-                                          GIC_REDIST - ARMIO_BASE, GIC_REDIST_SIZE)),
+305-                      ('redistributor-stride', struct.pack('<Q', GIC_REDIST_STRIDE)),
+306-                      ('#redistributor-regions', struct.pack('<I', 1))]),
+307-        # The UFS host that ABL leaves running, and its PHY.
+308-        node('ufshc', [('compatible', b'qcom,ufshc\0'),
+309-                       ('reg', struct.pack('<2Q', UFS_HC - ARMIO_BASE, UFS_HC_SIZE))]),
+310-        node('ufsphy', [('compatible', b'qcom,ufs-phy-qmp-v4-cliffs\0'),
+311-                        ('reg', struct.pack('<2Q', UFS_PHY - ARMIO_BASE, UFS_PHY_SIZE))]),
+312-        # The panel of the board.  The geometry is the panel of the device
+313-        # (1236x2750); the iPhone X userland works in 375x812 points.
+314-        node('disp0', [('device_type', b'display-subsystem\0'),
+315-                       ('compatible', b'chenfeng,display\0'),
+316-                       ('canvas-width', struct.pack('<I', 1236)),
+317-                       ('canvas-height', struct.pack('<I', 2750))]),
+318-        # No PMU behind the watchdog of the board: the watchdog must not be
+319-        # used to power the panel off.
+320-        node('wdt', [('no-pmu', struct.pack('<I', 1))]),
+321-    ])
+322-
+323-    tree = node('device-tree', [
+
+=== component selection in the kernel build ===
+12:from . import components, ipsw, patches
+113:    """Expand selected component recipes at their ordered archive positions."""
+117:    specs = {spec['id']: spec for spec in ctx.component_specs}
+119:    providers = ctx.board.get('kernel', {}).get('embedded_components', {})
+121:        raise Error('[kernel] embedded_components must map component IDs to archive commands')
+124:            raise Error(f'[kernel] embedded_components: component {identifier} is not selected')
+125:        if not isinstance(command, str) or command.startswith('component:') or entries.count(command) != 1:
+126:            raise Error(f'[kernel] embedded_components: {identifier} needs one matching archive command')
+127:        if 'component:' + identifier in entries:
+128:            raise Error(f'[kernel] embedded_components: {identifier} also has a standalone recipe')
+131:    def add_component(identifier):
+136:            raise Error(f'[kernel] archives: component {identifier} is not selected')
+
+=== board.toml [kernel] section ===
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-arm-driver.py ArmVirtPlatform",
+  "build-arm-driver.py NativeVirtioConsole",
+  "build-link-stubs.py",
+  "build-platform-power.py",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+]
+
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+UFS_STAGE3_DONE

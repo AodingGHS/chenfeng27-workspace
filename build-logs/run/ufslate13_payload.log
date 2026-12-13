@@ -1,0 +1,11 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== submodules: drivers/DarwinBoot has local changes, not updated
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== payload
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=1 native-ufs-smmu-late=1 native-ufs-trace=13 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/seal-source-crypto-kernel.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --kernel-args cpus=1 native-ufs-probe=10 native-ufs-dma=1 native-ufs-smmu-late=1 native-ufs-trace=13 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/make-chenfeng-adt.py --output /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x200000000 --owned-memory-size 0x200000000 --chip-id 8015 --cpu-regs 0,0x100,0x200,0x300,0x400,0x500,0x600,0x700 --psci-method smc --trust-cache
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image

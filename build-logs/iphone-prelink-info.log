@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/home/sx/UniXNU-fork/kits/XnuPrelink/native_prelink.py", line 19, in macho
+    raise ValueError('Only ordinary little-endian ARM64 is supported')
+ValueError: Only ordinary little-endian ARM64 is supported
+IPHONE_PRELINK_INFO_DONE

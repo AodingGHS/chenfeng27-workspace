@@ -1,0 +1,12 @@
+0xfffffff0071b46e8 -> _g_crypto_funcs + 0x0 (S)
+0xfffffff0071b4000 -> __ZTV5OSSet + 0x48 (S)
+
+== ccdigest / corecrypto init symbols ==
+fffffff0078c6228 S _SHA512_Init
+fffffff0079de428 S _ccdigest_init
+fffffff0078c60b8 S _register_crypto_functions
+fffffff0076349a8 S _tcp_cc_init
+
+== is the table referenced in code we can find ==
+0
+GLOBAL_TABLE_DONE

@@ -1,0 +1,42 @@
+lines: 114
+
+51-        // UFS: host and PHY keep SM8550's addresses; the PHY generation is
+52-        // cliffs (qmp-v4-cliffs) and the controller adds ICE and MCQ regions.
+53:        ufs: ufshc@1d84000 {
+54-            compatible = "qcom,ufshc";
+55-            unixnu,adt-name = "ufshc";
+56-            reg = <0 0x1d84000 0 0x3000>, <0 0x1d88000 0 0x8000>, <0 0x1d90000 0 0x9000>,
+57-                  <0 0x1da5000 0 0x2000>, <0 0x1da4000 0 0x10>;
+58-            reg-names = "ufs_mem", "ufs_ice", "ufs_ice_hwkm", "mcq_sqd", "mcq_vs";
+59-            interrupts = <0 0x109 4 0>;
+60:            iommus = <&apps_smmu 0x60 0>;
+61-            status = "disabled";
+62-        };
+63-
+64:        ufsphy: phy@1d80000 {
+65-            compatible = "qcom,ufs-phy-qmp-v4-cliffs";
+66:            unixnu,adt-name = "ufsphy";
+67-            reg = <0 0x1d80000 0 0x2000>;
+68-            #phy-cells = <0>;
+69-            lanes-per-direction = <2>;
+70-            status = "disabled";
+71-        };
+72-
+73-        // GPU: Adreno 735, chip id 0x43030b00, "gen7-11-0". Not an A740:
+74-        // Adreno740/AdrenoMetal do not apply without adaptation.
+75-        // Register windows follow the stock node (peridot-stock.dts:13566-13567):
+76-        // kgsl_3d0_reg_memory, rscc, cx_dbgc, cx_misc. The GPU platform kit needs
+77-        // "rscc" (the GMU sequencer block) and "cx_misc" (the TCM retention gate);
+78-        // peridot names the latter cx_misc, where SM8550 names it cx_mem.
+--
+105-
+106-        // Apps SMMU: 0x15000000. The UFS stream id is 0x60 (same as SM8550).
+107:        apps_smmu: iommu@15000000 {
+108-            compatible = "qcom,sm8635-smmu-500", "qcom,smmu-500", "arm,mmu-500";
+109-            reg = <0 0x15000000 0 0x200000>;
+110-            #iommu-cells = <2>;
+111-            status = "disabled";
+112-        };
+113-    };
+114-};
+WALYMT_DTSI_DONE

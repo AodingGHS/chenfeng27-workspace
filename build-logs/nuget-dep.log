@@ -1,0 +1,160 @@
+# @file nuget_dependency.py
+# This module implements ExternalDependency for NuGet packages.
+#
+##
+# Copyright (c) Microsoft Corporation
+#
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+"""An ExternalDependency subclass able to download from NuGet."""
+
+import logging
+import os
+import shutil
+from io import StringIO
+from typing import Optional
+
+import semantic_version
+from edk2toollib.utility_functions import GetHostInfo, RemoveTree, RunCmd
+
+from edk2toolext.bin.nuget import DownloadNuget
+from edk2toolext.environment.external_dependency import ExternalDependency
+
+
+class NugetDependency(ExternalDependency):
+    """An ExternalDependency subclass able to download from NuGet.
+
+    Attributes:
+        source (str): Source of the nuget dependency.
+        version (str): Version of the web dependency.
+
+    !!! tip
+        The attributes are what must be described in the ext_dep yaml file!
+    """
+
+    TypeString = "nuget"
+
+    # Env variable name for path to folder containing NuGet.exe
+    NUGET_ENV_VAR_NAME = "NUGET_PATH"
+
+    # Mono is required to run NuGet.exe on non-Windows platforms.
+    MONO_INSTALL_INSTRUCTIONS_URL = "https://www.mono-project.com/download/stable/#download-lin"
+
+    def __init__(self, descriptor: dict) -> None:
+        """Inits a nuget dependency based off the provided descriptor."""
+        super().__init__(descriptor)
+        self.package = descriptor.get("package", self.name)
+        self.nuget_cache_path = None
+
+    @classmethod
+    def GetNugetCmd(cls: "NugetDependency") -> list[str]:
+        """Appends mono to the command and resolves the full path of the exe for mono.
+
+        Used to add nuget support on posix platforms.
+        https://docs.microsoft.com/en-us/nuget/install-nuget-client-tools
+
+        !!! note
+            Strings returned might not be pathlike given they may be quoted
+            for use on the command line.
+
+        Returns:
+            (list): ["nuget.exe"] or ["mono", "/PATH/TO/nuget.exe"]
+            (None): none was found
+
+        Raises:
+            (RuntimeError): Mono is required to run NuGet but is not installed.
+        """
+        cmd = []
+        if GetHostInfo().os != "Windows":
+            if shutil.which("mono") is None:
+                logging.error(
+                    "Mono is required to run NuGet on non-Windows platforms but was not found on the PATH. "
+                    f"Follow the Mono install instructions at {cls.MONO_INSTALL_INSTRUCTIONS_URL} and also "
+                    "install ca-certificates-mono, which becomes available once those steps are completed."
+                )
+                raise RuntimeError(
+                    "Mono is required to run NuGet but was not found. "
+                    f"See install instructions: {cls.MONO_INSTALL_INSTRUCTIONS_URL}"
+                )
+            cmd += ["mono"]
+
+        nuget_path = os.getenv(cls.NUGET_ENV_VAR_NAME)
+        if nuget_path is not None:
+            nuget_path = os.path.join(nuget_path, "NuGet.exe")
+            if not os.path.isfile(nuget_path):
+                logging.info(f"{cls.NUGET_ENV_VAR_NAME} set, but did not exist. Attempting to download.")
+                DownloadNuget(nuget_path)
+        else:
+            nuget_path = DownloadNuget()
+
+        if not os.path.isfile(nuget_path):
+            logging.error("We weren't able to find or download NuGet!")
+            return None
+
+        # Make sure quoted string if it has spaces
+        if " " in nuget_path.strip():
+            nuget_path = '"' + nuget_path + '"'
+
+        cmd += [nuget_path]
+
+        return cmd
+
+    @staticmethod
+    def normalize_version(version: str, nuget_name: Optional[str] = "") -> str:
+        """Normalizes the version as NuGet versioning diverges from Semantic Versioning.
+
+        https://learn.microsoft.com/en-us/nuget/concepts/package-versioning#where-nugetversion-diverges-from-semantic-versioning
+
+        These cases will be handled befpre a Semantic Version Compatible" set
+        of data is passed to the Semantic Version checker.
+        """
+        # 1. NuGetVersion requires the major segment to be defined
+        if not version:
+            raise ValueError("String is empty. At least major version is required.")
+
+        # 2. NuGetVersion uses case insensitive string comparisons for
+        #    pre-release components
+        reformed_ver = version.strip().lower()
+
+        tag = None
+        parts = version.split(".")
+
+        if "-" in parts[-1]:
+            parts[-1], tag = parts[-1].split("-")
+
+        # 3. Drop leading zeroes from individual version parts
+        int_parts = tuple([0 if a == "" else int(a) for a in parts])
+
+        # 4. A maximum of 4 version segments are allowed
+        if len(int_parts) > 4:
+            raise ValueError(f"Maximum of 4 version segments allowed: '{version}'!")
+
+        # 5. Allow a fourth version segment - "Revision" normally not
+        #    allowed in Semantic versions but allowed in NuGet versions.
+        #
+        #    Version in this case is: <Major>.<Minor>.<Patch>.<Revision>
+
+        # 6. Remove trailing zeros (beyond 3 patch segment)
+        #    i.e. If Revision is zero, omit from the normalized string
+        if len(int_parts) == 4 and int_parts[3] == 0:
+            int_parts = int_parts[0:3]
+
+        # 7. Add missing trailing zeros (below 3 elements).
+        #    i.e. 1, 1.0, 1.0.0, and 1.0.0.0 are all accepted and
+        #    equal.
+        if len(int_parts) < 3:
+            int_parts = int_parts + (0,) * (3 - len(int_parts))
+
+        # 8. Reassemble the string for final semantic version validation
+        reformed_ver = ".".join((str(num) for num in int_parts))
+        if tag is not None:
+            reformed_ver += "-" + tag
+
+        # 9. Use semantic_version to further validate the version string
+        if len(int_parts) == 4:
+            nuget_ver = semantic_version.Version.coerce(reformed_ver)
+
+            # A ValueError will be raised if the version string is invalid
+            major, minor, patch, prerelease, build = semantic_version.Version.parse(str(nuget_ver))
+        else:
+            # A ValueError will be raised if the version string is invalid

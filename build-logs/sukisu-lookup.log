@@ -1,0 +1,32 @@
+=== stock images present ===
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 19:17 /mnt/e/新建文件夹 (2)/out/boot_stock.img
+-rwxrwxrwx 1 sx sx   8388608 Dec 11 19:17 /mnt/e/新建文件夹 (2)/out/init_boot_stock.img
+
+=== SukiSU-Ultra releases ===
+v3.0.0  2026-11-15T17:07:46Z
+ksud-aarch64-linux-android  8704240 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-aarch64-linux-android
+ksud-armv7-linux-androideabi  4735604 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-armv7-linux-androideabi
+ksud-riscv64-linux-android  7120128 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-riscv64-linux-android
+ksud-x86_64-linux-android  7169936 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-x86_64-linux-android
+ksuinit-aarch64  644672 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-aarch64
+ksuinit-arm  431412 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-arm
+ksuinit-riscv64  497840 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-riscv64
+ksuinit-x86_64  706776 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-x86_64
+lkm-aarch64-android12-5.10_kernelsu.ko  664080 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android12-5.10_kernelsu.ko
+lkm-aarch64-android13-5.10_kernelsu.ko  645040 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android13-5.10_kernelsu.ko
+lkm-aarch64-android13-5.15_kernelsu.ko  683032 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android13-5.15_kernelsu.ko
+lkm-aarch64-android14-5.15_kernelsu.ko  821328 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android14-5.15_kernelsu.ko
+lkm-aarch64-android14-6.1_kernelsu.ko  692984 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android14-6.1_kernelsu.ko
+lkm-aarch64-android15-6.6_kernelsu.ko  570520 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android15-6.6_kernelsu.ko
+lkm-aarch64-android16-6.12_kernelsu.ko  653664 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android16-6.12_kernelsu.ko
+lkm-aarch64-android17-6.18_kernelsu.ko  619984 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android17-6.18_kernelsu.ko
+lkm-x86_64-android12-5.10_kernelsu.ko  388648 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android12-5.10_kernelsu.ko
+lkm-x86_64-android13-5.10_kernelsu.ko  393344 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android13-5.10_kernelsu.ko
+lkm-x86_64-android13-5.15_kernelsu.ko  393320 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android13-5.15_kernelsu.ko
+lkm-x86_64-android14-5.15_kernelsu.ko  419592 bytes  https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android14-5.15_kernelsu.ko
+
+=== repository default branch + recent tags ===
+main  pushed=2026-11-17T15:22:43Z
+v3.0.0
+manager-ci
+SUKISU_LOOKUP_DONE

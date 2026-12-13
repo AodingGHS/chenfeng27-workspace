@@ -1,0 +1,13 @@
+== does Mu-Silicium create the UniXNU entry-arg HOB? ==
+./Platforms/Xiaomi/chenfengPkg/Diag/ChenfengDiagDxe.c:24:STATIC CONST EFI_GUID  mEntryArgHobGuid = {
+./Platforms/Xiaomi/chenfengPkg/Diag/ChenfengDiagDxe.c:25:  0xDAEE82E6, 0x8090, 0x4E72, { 0xBF, 0xB9, 0x78, 0xC1, 0x3C, 0xD4, 0xE3, 0x59 }
+./Platforms/Xiaomi/chenfengPkg/Diag/ChenfengDiagDxe.c:84:  Hob = GetFirstGuidHob (&mEntryArgHobGuid);
+
+== SEC sources ==
+AArch64
+Sec.c
+Sec.h
+Sec.inf
+
+== how SEC passes the FDT (grep fdt/dtb/x0) ==
+HOB_CHECK_DONE

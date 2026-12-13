@@ -1,0 +1,6 @@
+applied: global, hostContiguous, hostDmaAddress, bias stored
+1124:static uint64_t gDmaBias = 0;   // kernel physical = device address + DRAM base on this board
+1130:  if (gDmaBias && address > gDmaBias) address -= gDmaBias;
+1181:  if (gDmaBias && *phys > gDmaBias) *phys -= gDmaBias;   // the controller sees device addresses
+1297:      gDmaBias = dmaBias;
+DMA_BIAS_COMPLETE2_DONE

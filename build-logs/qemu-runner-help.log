@@ -1,0 +1,94 @@
+== run-qemu.py usage ==
+usage: run-qemu.py [-h] [--seconds SECONDS] [--every EVERY]
+                   [--display DISPLAY] [--native-user] [--os-root]
+                   [--screen SCREEN] [--shared-window MIB]
+                   [--shared-window-cache {wb,device}] [--metal]
+                   [--metal-clients METAL_CLIENTS] [--metal-verbose]
+                   [--accel {tcg,hvf}]
+
+Boot the qemu board's payload in QEMU virt (GICv3, Cortex-A710, 6 GiB, ramfb).
+Run in the build tree (out/qemu/tree) after "unixnu build package kernel
+payload". The script stages an ESP from UniXNU (as BOOTAA64.EFI), the files of
+the payload volume and DarwinBoot (scripts/build-darwinboot-efi.py), boots it,
+keeps the serial log and takes a screenshot over QMP at a fixed interval.
+Output goes to out/qemu/run/<time>/.
+
+options:
+  -h, --help            show this help message and exit
+  --seconds SECONDS     stop QEMU after this long
+  --every EVERY         seconds between screenshots
+  --display DISPLAY     none, or cocoa for a window on this Mac
+  --native-user         boot UniXNU's static test process (build-native-user-
+                        fixture.py) as launchd from mockfs on md0 and read its
+                        results before QEMU stops
+  --os-root             attach the OS disk image of the IPSW read-only as a
+                        VirtIO block device, the root of a kernel built with
+                        qemu_root_defconfig (scripts/build-os-root.py)
+  --screen SCREEN       WIDTHxHEIGHT of the screen (package/QemuRamfbPkg
+                        switches ramfb before DarwinBoot), or "firmware" for
+                        the firmware's 800x600. Keep WIDTH a multiple of 16
+                        (rows of a multiple of 64 bytes): at 1366, the
+                        12.9-inch iPad Pro's 1366x1024 points, every row of
+                        the picture lands 2-3 bytes off. 1376x1024 is the
+                        nearest such size
+  --shared-window MIB   add MIB of guest memory, shared with this Mac through
+                        RUN_DIR/shared.bin, as a second memory node after the
+                        6 GiB (guest physical 0x1c0000000); scripts/guest-
+                        ram.py maps it. The file is removed when QEMU stops
+  --shared-window-cache {wb,device}
+                        how package/SharedWindow.cpp maps the window in the
+                        guest: write-back cacheable, as this Mac maps the
+                        file, or device memory
+  --metal               give the guest a Metal device whose work runs on this
+                        Mac's GPU (package/QemuMetal): a 2 GiB window unless
+                        --shared-window says otherwise, and qemu-metal-host
+                        serving it (build-qemu-metal.py host), with its log in
+                        RUN_DIR/metal-host.log. The payload carries the plugin
+                        (build-qemu-metal.py guest)
+  --metal-clients METAL_CLIENTS
+                        with --metal, the processes besides the render server
+                        that get a device, separated by commas (at most eight
+                        at a time): the kernel grants each its connection,
+                        which its sandbox would refuse. Core Image without
+                        Metal crashes the icon service, and Settings waits on
+                        it
+  --metal-verbose       with --metal, log every request and command of the
+                        processes besides the render server (qemu-metal-host
+                        --verbose for slots 1-8)
+  --accel {tcg,hvf}     tcg emulates a Cortex-A710; hvf runs the guest on this
+                        Mac's CPU (Hypervisor.framework). The payload must be
+                        built for the same accelerator: UNIXNU_QEMU_ACCEL=hvf
+                        for hvf
+
+== make-qemu-adt.py usage ==
+usage: make-qemu-adt.py [-h] [--output OUTPUT] --dram-size DRAM_SIZE
+                        [--owned-memory-size OWNED_MEMORY_SIZE]
+                        [--root-match-volume-uuid ROOT_MATCH_VOLUME_UUID]
+                        [--unique-chip-id UNIQUE_CHIP_ID] [--chip-id CHIP_ID]
+                        [--ipad-identity] [--cpu-regs CPU_REGS]
+                        [--psci-method {smc,hvc}] [--packed-data-ramdisk]
+                        [--data-ramdisk] [--trust-cache]
+
+Generate the Apple-format device tree of the QEMU virt machine that
+scripts/run-qemu.py starts. It takes the [payload.adt] options the unixnu
+driver passes to every board tool. UniXNU's scripts/qemu-entry/make-dt.py
+describes the machine (GICv3, timer, NVRAM proxy, memory window, root
+matching, and the VirtIO MMIO windows from the device tree QEMU itself
+generates for the same machine); this script then adds what the board trees
+carry and make-dt.py does not: the platform seed and, with --ipad-identity,
+the iPad7,1 identity of the sheng and pipa trees. It removes the UFS nodes
+make-dt.py adds for UniXNU's own UFS tests, as QEMU has no UFS controller.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --dram-size DRAM_SIZE
+  --owned-memory-size OWNED_MEMORY_SIZE
+  --root-match-volume-uuid ROOT_MATCH_VOLUME_UUID
+  --unique-chip-id UNIQUE_CHIP_ID
+  --chip-id CHIP_ID
+  --ipad-identity
+  --cpu-regs CPU_REGS   Only the count is used: QEMU numbers its CPUs in
+                        Affinity0
+  --psci-method {smc,hvc}
+QEMU_RUNNER_HELP_DONE

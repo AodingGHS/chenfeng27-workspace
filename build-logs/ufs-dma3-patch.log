@@ -1,0 +1,3 @@
+added native-ufs-dma=3 (KMA_NOPAGEWAIT contiguous mapping)
+1261:  if (dmaMode == 3) {
+UFS_DMA3_PATCH_DONE

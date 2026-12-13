@@ -1,0 +1,20 @@
+== patches dir ==
+libpthread
+mesa
+xnu
+xnu-12377
+
+== patches mentioning HOB / FDT handoff / entry arg ==
+
+== any file in UniXNU mentioning DAEE82E6 ==
+./drivers/DarwinBoot/Test/test-loader-inputs.py
+./drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+./docs/devices/piano-donyanchen.md
+./docs/devices/raphael-aruvelut-123.md
+./docs/devices/odin-3364789753.md
+./docs/.vitepress/device-records/piano-donyanchen.toml
+./docs/.vitepress/device-records/raphael-aruvelut-123.toml
+./docs/.vitepress/device-records/odin-3364789753.toml
+./docs/zh/devices/piano-donyanchen.md
+./docs/zh/devices/raphael-aruvelut-123.md
+FIND_PATCH_DONE

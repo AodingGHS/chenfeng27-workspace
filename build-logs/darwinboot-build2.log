@@ -1,0 +1,25 @@
+linked UniXNUPkg
+HidInputProbe.cpp
+KeyStoreProbe.cpp
+LegacyDisplayProbe.cpp
+LinkStubs.c
+QemuMetal
+QemuRamfbPkg
+SharedWindow.cpp
+ShengPlatformPower.cpp
+TouchState.cpp
+UniXNUPkg
+== build ==
+"/home/sx/UniXNU/out/qemu/toolchain/llvm-lib"  /OUT:/home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.lib @/home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/object_files.lst
+"/home/sx/UniXNU/out/qemu/toolchain/lld-link" /OUT:/home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/DarwinBoot.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /WX /OPT:REF /OPT:ICF=10 /ALIGN:4096 /Machine:ARM64 /DLL /DRIVER /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DEBUG:GHASH /MLLVM:-exception-model=wineh /lldmap  @/home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/static_library_files.lst
+"GenFw" -e UEFI_DRIVER -o /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/DarwinBoot.dll --keepexceptiontable
+cp -p -f /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG
+cp -p -f /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBoot.efi
+cp -p -f /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/*.map /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT
+cp -p -f /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/*.pdb /home/sx/UniXNU-qemu/build/darwinboot-efi/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT
+
+- Done -
+Build end time: 20:20:30, Dec.10 2026
+Build total time: 00:00:07
+
+DARWINBOOT_BUILD2_DONE

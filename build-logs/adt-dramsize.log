@@ -1,0 +1,20 @@
+== regenerate the QEMU ADT with the guest's real DRAM size (1 GiB) ==
+Synthetic QEMU DT: 2400 bytes, timebase 62500000 Hz
+-rw-r--r-- 1 sx sx 2400 Dec 10 19:53 /home/sx/qemu-esp/EFI/UniXNU/Payloads/kernel.macho.adt
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== PC with dram-size 1 GiB ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 455 (bash)
+== serial tail ==
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+ADT_DRAMSIZE_DONE Thu Dec 10 19:53:30 CST 2026

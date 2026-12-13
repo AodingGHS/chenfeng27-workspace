@@ -1,0 +1,2 @@
+MR2 PASS: 43 MiB Demura and 18 + 25 MiB Android overlap
+PASS: padded EFI descriptors, type and runtime counts, adjacency, 64-bit span, rejection tests

@@ -1,0 +1,29 @@
+proxy=http://172.29.192.1:7890
+== clone main ==
+Cloning into 'mu-silicium'...
+Updating files:  85% (2023/2362)Updating files:  86% (2032/2362)Updating files:  87% (2055/2362)Updating files:  88% (2079/2362)Updating files:  89% (2103/2362)Updating files:  90% (2126/2362)Updating files:  91% (2150/2362)Updating files:  92% (2174/2362)Updating files:  93% (2197/2362)Updating files:  94% (2221/2362)Updating files:  95% (2244/2362)Updating files:  96% (2268/2362)Updating files:  97% (2292/2362)Updating files:  98% (2315/2362)Updating files:  99% (2339/2362)Updating files: 100% (2362/2362)Updating files: 100% (2362/2362), done.
+f00902f Bump Common/Mu_OEM_Sample from `8de23f4` to `6d85c36` (#2213)
+== .gitmodules ==
+[submodule "Binaries"]
+	path = Binaries
+	url = https://github.com/Project-Silicium/Device-Binaries.git
+[submodule "Common/Mu"]
+	path = Common/Mu
+	url = https://github.com/microsoft/mu_plus.git
+	branch = release/202608
+[submodule "Common/Mu_OEM_Sample"]
+	path = Common/Mu_OEM_Sample
+	url = https://github.com/microsoft/mu_oem_sample.git
+	branch = release/202608
+[submodule "Mu_Basecore"]
+	path = Mu_Basecore
+	url = https://github.com/microsoft/mu_basecore.git
+	branch = release/202608
+[submodule "Silicium-ACPI"]
+	path = Silicium-ACPI
+	url = https://github.com/Project-Silicium/Silicium-ACPI.git
+[submodule "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+	path = Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl
+	url = https://github.com/openssl/openssl.git
+	branch = 67b5686b4419b4cb8caa502711c41815f5279751
+== submodules ==

@@ -1,0 +1,87 @@
+=== kernel.py: component expansion ===
+            raise Error(f'{path} missing; run "sudo scripts/linux/setup-toolchain.py {toolchain}"')
+    fakeroot = ctx.tree / '.cache/fakeroot'
+    return {'PATH': os.pathsep.join([str(clt / 'bin'), str(toolchain / 'bin'), os.environ.get('PATH', '')]),
+            'LC_ALL': 'C', 'CLT_PREFIX': str(clt), 'XCTOOLCHAIN_PREFIX': str(xctoolchain),
+            'XNU_TOOLCHAIN_BIN': f'{clt / "bin"} {xctoolchain / "bin"}',
+            'UNIXNU_SDKROOT': str(fakeroot), 'UNIXNU_SDK_VERSION': '17.0',
+            'UNIXNU_PLATFORM_PATH': str(fakeroot / 'Platforms/iPhoneOS.platform'),
+            'CROSS_CLANG': str(toolchain / 'llvm/bin/clang'), 'DARWIN_TRIPLE': 'arm64-apple-ios17.0',
+            'CROSS_EXTRA_FLAGS': '-mllvm -disable-atexit-based-global-dtor-lowering',
+            'CCC_OVERRIDE_OPTIONS': '# +-Wno-missing-designated-field-initializers +-Wno-unused-but-set-global'}
+
+
+def archive_plan(ctx):
+    """Expand selected component recipes at their ordered archive positions."""
+    entries = ctx.board.get('kernel', {}).get('archives', [])
+    if ctx.schema_version == 1:
+        return [('script', entry) for entry in entries]
+    specs = {spec['id']: spec for spec in ctx.component_specs}
+    required = {name for name, spec in specs.items() if spec.get('build') and spec.get('build_stage', 'kernel') == 'kernel'}
+    providers = ctx.board.get('kernel', {}).get('embedded_components', {})
+    if not isinstance(providers, dict):
+        raise Error('[kernel] embedded_components must map component IDs to archive commands')
+    for identifier, command in providers.items():
+        if identifier not in specs:
+            raise Error(f'[kernel] embedded_components: component {identifier} is not selected')
+        if not isinstance(command, str) or command.startswith('component:') or entries.count(command) != 1:
+            raise Error(f'[kernel] embedded_components: {identifier} needs one matching archive command')
+        if 'component:' + identifier in entries:
+            raise Error(f'[kernel] embedded_components: {identifier} also has a standalone recipe')
+    result, visited = [], set()
+
+    def add_component(identifier):
+        if identifier in visited:
+            return
+        spec = specs.get(identifier)
+        if spec is None:
+            raise Error(f'[kernel] archives: component {identifier} is not selected')
+        if identifier in providers:
+            raise Error(f'[kernel] archives: {identifier} is needed before its embedded provider')
+        for dependency in spec.get('dependencies', []):
+            add_component(dependency)
+        visited.add(identifier)
+        if identifier in required:
+            result.append(('component', spec))
+
+    explicit = any(entry.startswith('component:') for entry in entries)
+    if not explicit:
+        for identifier in specs:
+            if identifier not in providers:
+                add_component(identifier)
+    for entry in entries:
+        if entry.startswith('component:'):
+            add_component(entry[len('component:'):])
+        else:
+            # The board command owns ABI binding and linking for these sources.
+            for identifier, command in providers.items():
+                if command == entry:
+                    for dependency in specs[identifier].get('dependencies', []):
+                        add_component(dependency)
+                    visited.add(identifier)
+            result.append(('script', entry))
+    missing = required - visited
+    if missing:
+        raise Error('[kernel] archives needs component entries for: ' + ', '.join(sorted(missing)))
+    return result
+
+
+def build_archives(ctx, env):
+    """Build ordered component recipes and auxiliary archives from compile records."""
+    if not ctx.need_config().get('XNU_BUILD_ARCHIVES'):
+        return
+
+=== where component_specs comes from ===
+/home/sx/UniXNU/scripts/unixnu/cli.py:283:                          'board': ctx.board, 'components': ctx.component_specs, 'modules': resolved,
+/home/sx/UniXNU/scripts/unixnu/components.py:101:    ctx.component_specs = selected(ctx, modules)
+/home/sx/UniXNU/scripts/unixnu/components.py:106:    for spec in ctx.component_specs:
+/home/sx/UniXNU/scripts/unixnu/config.py:139:        self.component_specs = []
+/home/sx/UniXNU/scripts/unixnu/kernel.py:117:    specs = {spec['id']: spec for spec in ctx.component_specs}
+/home/sx/UniXNU/scripts/unixnu/kernel.py:201:    commands += [spec['build'] for spec in ctx.component_specs if spec.get('build') and
+/home/sx/UniXNU/scripts/unixnu/kernel.py:213:    for spec in ctx.component_specs:
+/home/sx/UniXNU/scripts/unixnu/kernel.py:222:    log(f'kernel preflight: {len(ctx.component_specs)} selected components - archive inputs present')
+
+=== how components get selected ===
+20:def selected(ctx, modules=None):
+101:    ctx.component_specs = selected(ctx, modules)
+EMBEDDED_DONE

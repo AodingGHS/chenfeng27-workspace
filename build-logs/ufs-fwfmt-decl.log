@@ -1,0 +1,5 @@
+declaration added
+88:  void adoptFirmwareFormat (void);
+469:void NativeUfs::adoptFirmwareFormat (void)
+3114:      adoptFirmwareFormat ();
+UFS_FWFMT_DECL_DONE

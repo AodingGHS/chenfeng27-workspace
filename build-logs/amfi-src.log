@@ -1,0 +1,24 @@
+=== definition sites ===
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/amfi/amfi.h:270: * @function amfi_interface_register
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/amfi/amfi.h:282:amfi_interface_register(const amfi_t *mfi);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/amfi/amfi.c:8:amfi_interface_register(const amfi_t *mfi)
+
+=== the file that defines it (grep -l) ===
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/amfi/amfi.c
+
+=== body ===
+1-#include <libkern/libkern.h>
+2-#include <libkern/section_keywords.h>
+3-#include <libkern/amfi/amfi.h>
+4-
+5-SECURITY_READ_ONLY_LATE(const amfi_t *) amfi = NULL;
+6-
+7-void
+8:amfi_interface_register(const amfi_t *mfi)
+9-{
+10-	if (amfi) {
+11-		panic("AppleMobileFileIntegrity interface already set");
+12-	}
+13-	amfi = mfi;
+14-}
+AMFI_SRC_DONE

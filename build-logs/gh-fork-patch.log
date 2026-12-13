@@ -1,0 +1,15 @@
+=== clone the fork ===
+Cloning into '/home/sx/UniXNU-fork'...
+workflow patched
+=== commit ===
+91814bd ci: do not let the upstream boot-template self test block the kernel build
+46e7331 Merge pull request #366 from zus12873/perf/macos-kernel-vm-locationd-fixes
+=== push ===
+To https://github.com/AodingGHS/UniXNU.git
+ ! [remote rejected] HEAD -> main (refusing to allow an OAuth App to create or update workflow `.github/workflows/macos.yml` without `workflow` scope)
+error: failed to push some refs to 'https://github.com/AodingGHS/UniXNU.git'
+push rc=0
+=== verify remote ===
+46e733132a52b16fb92f12802cfbe244814e6f2b
+91814bd7444e04865e84fb8de97a0271f7fe783c
+GH_FORK_PATCH_DONE

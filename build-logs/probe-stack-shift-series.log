@@ -1,0 +1,10 @@
+# Device-specific XNU patches, applied after the arch, SoC and OS series.
+#
+# chenfeng-kernel-stack-shift.patch publishes unixnu_kernel_stack_shift, which XnuPrelink's
+# reviewed site for the 24A446 profile requires. Without it the prelink step rejects the build
+# and --allow-missing does not cover reviewed sites.
+chenfeng-kernel-stack-shift.patch
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   24f94f6..184c0c0  HEAD -> main
+probe main: 184c0c062a5f6d0afab56daf6457810ff038184e
+PROBE_STACK_SHIFT_SERIES_DONE

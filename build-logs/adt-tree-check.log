@@ -1,0 +1,47 @@
+ADT bytes: 20952
+/device-tree (7 props)
+  compatible: D22AP
+  /device-tree/chosen (17 props)
+    /device-tree/chosen/memory-map (1 props)
+    /device-tree/chosen/manifest-properties (1 props)
+  /device-tree/defaults (2 props)
+  /device-tree/options (0 props)
+  /device-tree/cpus (1 props)
+    /device-tree/cpus/cpu0 (17 props)
+      compatible: arm,cortex-a520
+    /device-tree/cpus/cpu1 (17 props)
+      compatible: arm,cortex-a520
+    /device-tree/cpus/cpu2 (17 props)
+      compatible: arm,cortex-a520
+    /device-tree/cpus/cpu3 (17 props)
+      compatible: arm,cortex-a720
+    /device-tree/cpus/cpu4 (17 props)
+      compatible: arm,cortex-a720
+    /device-tree/cpus/cpu5 (17 props)
+      compatible: arm,cortex-a720
+    /device-tree/cpus/cpu6 (17 props)
+      compatible: arm,cortex-a720
+    /device-tree/cpus/cpu7 (17 props)
+      compatible: arm,cortex-x4
+  /device-tree/psci (2 props)
+    compatible: arm,psci-1.0
+  /device-tree/arm-io (5 props)
+    compatible: chenfeng-io
+    /device-tree/arm-io/intc (5 props)
+      compatible: arm,gic-v3
+    /device-tree/arm-io/ufshc (2 props)
+      compatible: qcom,ufshc
+      compatible = qcom,ufshc
+      reg = 0040d800000000000030000000000000 (16 bytes)
+    /device-tree/arm-io/ufsphy (2 props)
+      compatible: qcom,ufs-phy-qmp-v4-cliffs
+      compatible = qcom,ufs-phy-qmp-v4-cliffs
+      reg = 0000d800000000000020000000000000 (16 bytes)
+    /device-tree/arm-io/disp0 (4 props)
+      compatible: chenfeng,display
+    /device-tree/arm-io/wdt (1 props)
+  /device-tree/buttons (21 props)
+    compatible: buttons
+  /device-tree/product (61 props)
+consumed: 20952 of 20952
+ADT_TREE_CHECK_DONE

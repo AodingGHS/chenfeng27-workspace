@@ -1,0 +1,50 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== submodules: drivers/DarwinBoot has local changes, not updated
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-native-ufs
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-native-ufs.sh
+linux/llvm/bin/clang-24+0x39879ca)
+#49 0x000055a43cb5ca7e clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*) (/opt/unixnu-linux/llvm/bin/clang-24+0x3986a7e)
+#50 0x000055a43cb5ae50 clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&) (/opt/unixnu-linux/llvm/bin/clang-24+0x3984e50)
+#51 0x000055a43cb4e0de clang::ParseAST(clang::Sema&, bool, bool) (/opt/unixnu-linux/llvm/bin/clang-24+0x39780de)
+#52 0x000055a43b9e0706 clang::FrontendAction::Execute() (/opt/unixnu-linux/llvm/bin/clang-24+0x280a706)
+#53 0x000055a43b955657 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/unixnu-linux/llvm/bin/clang-24+0x277f657)
+#54 0x000055a43ba9b159 clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/unixnu-linux/llvm/bin/clang-24+0x28c5159)
+#55 0x000055a439a072dd cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/unixnu-linux/llvm/bin/clang-24+0x8312dd)
+#56 0x000055a439a031c3 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) driver.cpp:0:0
+#57 0x000055a439a0572d int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) driver.cpp:0:0
+#58 0x000055a43b7910a9 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const::$_0>(long) Job.cpp:0:0
+#59 0x000055a43acf8c1e llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/unixnu-linux/llvm/bin/clang-24+0x1b22c1e)
+#60 0x000055a43b7907c4 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/opt/unixnu-linux/llvm/bin/clang-24+0x25ba7c4)
+#61 0x000055a43b752d0c clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257cd0c)
+#62 0x000055a43b7536f3 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257d6f3)
+#63 0x000055a43b773698 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/opt/unixnu-linux/llvm/bin/clang-24+0x259d698)
+#64 0x000055a439a02a44 clang_main(int, char**, llvm::ToolContext const&) (/opt/unixnu-linux/llvm/bin/clang-24+0x82ca44)
+#65 0x000055a439a125ad main (/opt/unixnu-linux/llvm/bin/clang-24+0x83c5ad)
+#66 0x0000799d7102a601 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a601)
+#67 0x0000799d7102a718 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a718)
+#68 0x000055a439a00c35 _start (/opt/unixnu-linux/llvm/bin/clang-24+0x82ac35)
+clang-24: error: clang frontend command failed due to signal (use -v to see invocation)
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+Target: arm64-apple-ios17.0.0
+Thread model: posix
+InstalledDir: /opt/unixnu-linux/llvm/bin
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-06-build-native-ufs.log

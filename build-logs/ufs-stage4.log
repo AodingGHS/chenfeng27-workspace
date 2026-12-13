@@ -1,0 +1,30 @@
+=== board.toml: add the UFS recipe to the kernel archives ===
+added build-arm-driver.py ShengUfs
+=== ADT: zero CPU values ===
+ADT zeroed
+=== board.toml: cpus=1, panic screen, no probe ===
+
+=== pass 1 Fri Dec 11 02:25:44 CST 2026 ===
+pass1 rc=1
+                           {ArmVirtPlatform,ArmDTPlatform,ArmCpu,NativeAES,NativeVirtioBlock,NativeRamBlock,NativeMobileDisplay,NativeVirtioConsole,NativeLegacyDisplay,NativeGOPPresenter,NativeOfflineGPU,NativeOfflineAccelerator,NativeIOGPUProviderProbe,NativeUfs,NativeHidInput,NativeKeyStoreEvents,NativeAdreno}
+build-arm-driver.py: error: argument component: invalid choice: 'ShengUfs' (choose from ArmVirtPlatform, ArmDTPlatform, ArmCpu, NativeAES, NativeVirtioBlock, NativeRamBlock, NativeMobileDisplay, NativeVirtioConsole, NativeLegacyDisplay, NativeGOPPresenter, NativeOfflineGPU, NativeOfflineAccelerator, NativeIOGPUProviderProbe, NativeUfs, NativeHidInput, NativeKeyStoreEvents, NativeAdreno)
+unixnu: python3 failed (2); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-06-build-arm-driver.log
+20:+ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ShengUfs
+24:                           {ArmVirtPlatform,ArmDTPlatform,ArmCpu,NativeAES,NativeVirtioBlock,NativeRamBlock,NativeMobileDisplay,NativeVirtioConsole,NativeLegacyDisplay,NativeGOPPresenter,NativeOfflineGPU,NativeOfflineAccelerator,NativeIOGPUProviderProbe,NativeUfs,NativeHidInput,NativeKeyStoreEvents,NativeAdreno}
+25:build-arm-driver.py: error: argument component: invalid choice: 'ShengUfs' (choose from ArmVirtPlatform, ArmDTPlatform, ArmCpu, NativeAES, NativeVirtioBlock, NativeRamBlock, NativeMobileDisplay, NativeVirtioConsole, NativeLegacyDisplay, NativeGOPPresenter, NativeOfflineGPU, NativeOfflineAccelerator, NativeIOGPUProviderProbe, NativeUfs, NativeHidInput, NativeKeyStoreEvents, NativeAdreno)
+
+=== pass 2 Fri Dec 11 02:26:16 CST 2026 ===
+pass2 rc=1
+25:build-arm-driver.py: error: argument component: invalid choice: 'ShengUfs' (choose from ArmVirtPlatform, ArmDTPlatform, ArmCpu, NativeAES, NativeVirtioBlock, NativeRamBlock, NativeMobileDisplay, NativeVirtioConsole, NativeLegacyDisplay, NativeGOPPresenter, NativeOfflineGPU, NativeOfflineAccelerator, NativeIOGPUProviderProbe, NativeUfs, NativeHidInput, NativeKeyStoreEvents, NativeAdreno)
+
+=== payload + vendor_boot Fri Dec 11 02:26:46 CST 2026 ===
+payload rc=1
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== payload
+unixnu: kernel not found: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho; run "unixnu build kernel" or pass --kernel FILE
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+4bffa0533433b2a9b37bd793c5caa3a4960c3ad3cc85e1f867f0b52182aded2f  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs.img
+
+=== revert generator + kernel_args (keep the UFS archives entry) ===
+UFS_STAGE4_DONE Fri Dec 11 02:26:49 CST 2026

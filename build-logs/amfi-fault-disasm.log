@@ -1,0 +1,49 @@
+fffffff004ab4b00: ldr	x8, [x8]                                
+fffffff004ab4b04: stur	x8, [x29, #-56]                        
+fffffff004ab4b08: bl	#85992                                   
+fffffff004ab4b0c: mov	x19, x0                                 
+fffffff004ab4b10: bl	#86008                                   
+fffffff004ab4b14: adrp	x2, #33759232                          
+fffffff004ab4b18: add	x2, x2, #432                            
+fffffff004ab4b1c: mov	x0, #0                          // =0x0 
+fffffff004ab4b20: mov	x1, x19                                 
+fffffff004ab4b24: bl	#86144                                   
+fffffff004ab4b28: tbz	w0, #0, #556                            
+fffffff004ab4b2c: adrp	x19, #-8212480                         
+fffffff004ab4b30: add	x19, x19, #3669                         
+fffffff004ab4b34: mov	x0, x19                                 
+fffffff004ab4b38: mov	x1, #0                          // =0x0 
+fffffff004ab4b3c: bl	#87776                                   
+fffffff004ab4b40: adrp	x8, #33759232                          
+fffffff004ab4b44: str	x0, [x8, #448]                          
+fffffff004ab4b48: bl	#-18400                                  
+fffffff004ab4b4c: adrp	x0, #33759232                          
+fffffff004ab4b50: add	x0, x0, #232                            
+fffffff004ab4b54: bl	#88448                                   
+fffffff004ab4b58: adrp	x20, #19169280                         
+fffffff004ab4b5c: str	wzr, [x20, #2508]                          <== fault pc
+fffffff004ab4b60: movi	v0.16b, #0                             
+fffffff004ab4b64: stp	q0, q0, [sp, #144]                      
+fffffff004ab4b68: stp	q0, q0, [sp, #112]                      
+fffffff004ab4b6c: stp	q0, q0, [sp, #80]                       
+fffffff004ab4b70: stp	q0, q0, [sp, #48]                       
+fffffff004ab4b74: str	q0, [sp, #32]                           
+fffffff004ab4b78: bl	#87488                                   
+fffffff004ab4b7c: add	x1, sp, #32                             
+fffffff004ab4b80: bl	#87432                                   
+fffffff004ab4b84: cbnz	w0, #996                               
+fffffff004ab4b88: ldrb	w8, [sp, #85]                          
+fffffff004ab4b8c: cbnz	w8, #16                                
+fffffff004ab4b90: ldr	w8, [sp, #88]                           
+fffffff004ab4b94: cmp	w8, #1                                  
+fffffff004ab4b98: b.ne	#12                                    
+fffffff004ab4b9c: mov	w8, #1                          // =0x1 
+fffffff004ab4ba0: str	w8, [x20, #2508]                        
+fffffff004ab4ba4: str	wzr, [sp, #32]                          
+fffffff004ab4ba8: adrp	x0, #-8212480                          
+fffffff004ab4bac: add	x0, x0, #3674                           
+fffffff004ab4bb0: add	x1, sp, #32                             
+fffffff004ab4bb4: mov	w2, #4                          // =0x4 
+fffffff004ab4bb8: bl	#86056                                   
+fffffff004ab4bbc: cbz	w0, #48                                 
+AMFI_FAULT_DISASM_DONE

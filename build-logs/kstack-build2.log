@@ -1,0 +1,12 @@
+== force tree re-assembly so the kstack patch joins the series ==
+tree removed
+=== kernel Thu Dec 10 21:58:38 CST 2026 ===
+kernel rc=0
+28:clang: error: linker command failed with exit code 1 (use -v to see invocation)
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-v7tdgkpy/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 cbd5c47a32b8f063300554863bfc00b17dcf6fc39093138cab9c499d4a6a171c
+== confirm the kstack patch landed ==
+1
+=== payload Thu Dec 10 22:02:13 CST 2026 ===
+payload rc=0
+KSTACK_BUILD2_DONE Thu Dec 10 22:02:14 CST 2026

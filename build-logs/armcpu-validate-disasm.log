@@ -1,0 +1,8 @@
+===== panic site around 0xfffffff0059bcfa0 =====
+
+/home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed:	file format mach-o arm64
+
+===== _validateConfiguration around 0xfffffff005986a80 =====
+
+/home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed:	file format mach-o arm64
+ARMCPU_VALIDATE_DISASM_DONE

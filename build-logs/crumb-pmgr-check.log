@@ -1,0 +1,40 @@
+/mnt/e/新建文件夹 (2)/scripts/crumb-pmgr-check.sh: line 8: /tmp/kcrumb2-k1.log: No such file or directory
+======== /tmp/kcrumb2-k1.log ( lines) ========
+grep: /tmp/kcrumb2-k1.log: No such file or directory
+/mnt/e/新建文件夹 (2)/scripts/crumb-pmgr-check.sh: line 8: /tmp/kcrumb2-k2.log: No such file or directory
+======== /tmp/kcrumb2-k2.log ( lines) ========
+grep: /tmp/kcrumb2-k2.log: No such file or directory
+
+=== libShengPlatformPower.a now ===
+total 784
+-rw-r--r-- 1 sx sx     57 Dec 10 23:06 FirstPassStub.c
+-rw-r--r-- 1 sx sx    376 Dec 10 23:06 FirstPassStub.o
+-rw-r--r-- 1 sx sx   7889 Dec 10 23:06 GuardedPMGRSlots.inc
+-rw-r--r-- 1 sx sx   5369 Dec 10 23:06 OriginalPMGRABI.h
+-rw-r--r-- 1 sx sx 252761 Dec 10 23:06 ShengPlatformPower.late.o
+-rw-r--r-- 1 sx sx 252888 Dec 10 23:06 ShengPlatformPower.o
+-rw-r--r-- 1 sx sx    844 Dec 10 23:06 build-report.json
+-rw-r--r-- 1 sx sx 254936 Dec 10 23:06 libShengPlatformPower.a
+-rw-r--r-- 1 sx sx    704 Dec 10 23:06 original-bindings.S
+-rw-r--r-- 1 sx sx    688 Dec 10 23:06 original-bindings.o
+
+=== build-report.json mode/source ===
+{
+  "source_sha256": "cf9abdfff931390a6d72162d92ba1c32544cde989cfecfabe06e2ee7a809efce",
+  "archive_sha256": "e6216721bdcb81c9c15e4dafafd7d3502d17303058d596944d08a10241e6a0a3",
+  "bindings": {
+    "__ZN9ApplePMGRC2EPK11OSMetaClass": "0xfffffff0049f003c",
+    "__ZN9ApplePMGRD2Ev": "0xfffffff0049f019c",
+    "__ZN9ApplePMGR10gMetaClassE": "0xfffffff006adf490",
+    "__ZN9ApplePMGR7readAonEv": "0xfffffff004a20fbc",
+    "__ZN9ApplePMGR8writeAonEy": "0xfffffff004a20fc4",
+    "_sheng_original_pmgr_nub_create": "0xfffffff004a22568",
+    "_sheng_original_pmgr_nub_read": "0xfffffff004a24adc",
+    "_sheng_original_pmgr_nub_write": "0xfffffff004a230ec"
+  },
+  "virtual_entries": 340,
+  "mode": "opt-in lifecycle/publication/refusal instrument; not a functional power backend",
+  "runtime_qualified": false,
+  "original_executable_modified": false
+}
+CRUMB_PMGR_CHECK_DONE

@@ -1,0 +1,10 @@
+archives updated
+defconfig updated
+script compiles
+board.toml:28:  "build-platform-sleep-stub.py",
+configs/chenfeng27_defconfig:14:# arm64_platform_sleep_hook, which the reused SM8550 ArmCpu driver needs.
+configs/chenfeng27_defconfig:15:CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/platform-sleep-stub/libPlatformSleepStub.a"
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   6318e71..0c0f98c  HEAD -> main
+probe main: 0c0f98cd0e1f31ba9eb959d0eadaea1c87ef95d0
+PROBE_SLEEP_STUB_DONE

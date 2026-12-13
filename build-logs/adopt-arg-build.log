@@ -1,0 +1,11 @@
+=== kernel with the adopt address argument Sun Dec 13 00:05:24 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+b5ec975e1571efe7a801f7e3cd9b00d3468c3911d8188c62c70b94641a4980e0  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload adoptaddr-v2: native-ufs-adopt=3257864192 native-ufs-nois=1 native-ufs-panic=1 ===
+payload rc=0
+== kernel args: cpus=1 pmgr=2 native-ufs-root=1 native-ufs-dma=1 native-ufs-wait=3 native-ufs-dma-bias=34359738368 native-ufs-adopt=3257864192 native-ufs-nois=1 native-ufs-panic=1 -v serial=3 debug=0x
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptaddr-v2.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+7985fc310089e7a37054a17050331200affc5eb2259ba876dc9c068b110c13cd  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptaddr-v2.img
+ADOPT_ADDR_BUILD_DONE Sun Dec 13 00:06:46 CST 2026

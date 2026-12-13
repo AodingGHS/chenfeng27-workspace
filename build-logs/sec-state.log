@@ -1,0 +1,8 @@
+== ModuleEntryPoint.S ==
+== Helper.S ==
+54:ASM_FUNC (SecCleanInvalidateDataCacheAll)
+== Sec.c ==
+== Sec.inf ==
+== dec ==
+13:  gSiliciumEntryArgHobGuid            = { 0xDAEE82E6, 0x8090, 0x4E72, { 0xBF, 0xB9, 0x78, 0xC1, 0x3C, 0xD4, 0xE3, 0x59 } }
+SEC_STATE_DONE

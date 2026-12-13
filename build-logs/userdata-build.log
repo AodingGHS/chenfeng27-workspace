@@ -1,0 +1,22 @@
+=== build userdata Fri Dec 11 12:21:48 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== userdata payload
+== ipsw: local /home/sx/UniXNU/out/ipsw/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
+== ipsw: extracting OS (044-76040-038.dmg, 4918 MiB)
+== ipsw: OS - 100.0% - 4918.5/4918.5 MiB - 591.7 MiB/s - elapsed 8s - ETA 0s
+== ipsw: extracting Cryptex1,SystemOS (044-76034-038.dmg, 3150 MiB)
+== ipsw: Cryptex1,SystemOS - 75.9% - 2392.0/3150.0 MiB - 239.0 MiB/s - elapsed 10s - ETA 3s
+== ipsw: Cryptex1,SystemOS - 100.0% - 3150.0/3150.0 MiB - 237.3 MiB/s - elapsed 13s - ETA 0s
+== userdata: image 9382658048 bytes (8.74 GiB) in a partition of 243970621440 bytes
+== userdata: OS from 044-76040-038.dmg
+== userdata: SystemOS from 044-76034-038.dmg
+== userdata: OS 6077580800 bytes at 0x100000 sha256 e5634d04a8ac35f024845f583394e0a35deb26a04cb0c00286a8674e25a9a4f2
+== userdata: SystemOS 3303014400 bytes at 0x16a600000 sha256 b4908cde41d23e6bc05e6af51a2c9eeb00cf0f863a6a18b1600c96a3fd70414f
+== userdata: /home/sx/UniXNU/out/chenfeng/userdata/userdata-root.img
+== flash it yourself with: fastboot flash userdata /home/sx/UniXNU/out/chenfeng/userdata/userdata-root.img
+rc=0
+=== outputs ===
+/home/sx/UniXNU/out/chenfeng/userdata
+/home/sx/UniXNU/out/chenfeng/userdata/userdata-root.json
+/home/sx/UniXNU/out/chenfeng/userdata/userdata-root.img
+USERDATA_BUILD_DONE Fri Dec 11 12:22:51 CST 2026

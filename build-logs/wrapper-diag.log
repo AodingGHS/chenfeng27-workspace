@@ -1,0 +1,16 @@
+=== objects before ===
+total 28
+-rw-r--r-- 1 sx sx 18019 09:05 compile.log
+-rw-r--r-- 1 sx sx  7862 09:05 compile-command.json
+
+=== run the wrapper ===
+rc=1
+=== objects after ===
+total 12
+-rw-r--r-- 1 sx sx  144 09:09 compile.log
+-rw-r--r-- 1 sx sx 7862 09:09 compile-command.json
+
+=== first error in the log ===
+1:clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp'
+2:clang-24: error: no input files
+WRAPPER_DIAG_DONE

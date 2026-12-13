@@ -1,0 +1,95 @@
+=== odin ufs files ===
+total 184
+-rw-r--r-- 1 sx sx   3387 Dec 10 10:35 GccUfs.h
+-rw-r--r-- 1 sx sx    780 Dec 10 10:35 Info.plist
+-rw-r--r-- 1 sx sx   1320 Dec 10 10:35 LICENSE
+-rw-r--r-- 1 sx sx 110554 Dec 10 10:35 NativeUfs.cpp
+-rw-r--r-- 1 sx sx   3047 Dec 10 10:35 README.md
+-rw-r--r-- 1 sx sx  14563 Dec 10 10:35 RootCommands.h
+-rw-r--r-- 1 sx sx   3186 Dec 10 10:35 RootDiagnostics.h
+-rw-r--r-- 1 sx sx   9902 Dec 10 10:35 RootLayout.h
+-rw-r--r-- 1 sx sx   3225 Dec 10 10:35 RootPublication.h
+-rw-r--r-- 1 sx sx   2044 Dec 10 10:35 RootQueue.h
+-rw-r--r-- 1 sx sx    213 Dec 10 10:35 RootTransportLayout.h
+-rw-r--r-- 1 sx sx   2765 Dec 10 10:35 RootWindowRead.h
+-rw-r--r-- 1 sx sx   5786 Dec 10 10:35 SmmuTakeover.h
+-rw-r--r-- 1 sx sx   1110 Dec 10 10:35 TransferPoll.h
+
+=== personalities / matching ===
+3:// native-ufs-probe=1 is present. This is a register probe, not a storage driver.
+56:volatile uint32_t native_ufs_probe_calls = 0;
+57:volatile uint32_t native_ufs_matched = 0;
+58:volatile uint32_t native_ufs_probe_requested = 0;
+59:volatile uint32_t native_ufs_mapped = 0;
+60:volatile uint32_t native_ufs_status = 0;
+62:volatile uint32_t native_ufs_root_step = 0;
+63:const char *volatile native_ufs_root_failure = nullptr;
+64:volatile uint32_t native_ufs_cap = 0;
+65:volatile uint32_t native_ufs_version = 0;
+66:volatile uint32_t native_ufs_hcs = 0;
+67:volatile uint32_t native_ufs_hce = 0;
+68:volatile uint32_t native_ufs_utrl_ready = 0;
+69:volatile uint32_t native_ufs_uic_status = 0;
+70:volatile uint32_t native_ufs_uic_result = 0;
+122:  native_ufs_probe_calls = native_ufs_probe_calls + 1;
+127:    native_ufs_matched = 1;
+133:  OSObject *property = provider->getProperty ("compatible");
+139:    match = text && contains (text, data->getLength (), "qcom,sm8550-ufshc");
+142:    match = text && contains (text, string->getLength (), "qcom,sm8550-ufshc");
+
+=== Info.plist? ===
+/home/sx/ref-UniXNU-odin/package/ufs/Info.plist
+
+=== a local driver's layout (RamBlock) ===
+total 84
+-rw-r--r-- 1 sx sx  2139 Dec 10 10:10 AGENTS.md
+-rw-r--r-- 1 sx sx  4507 Dec 10 10:10 DirectDisk.h
+-rw-r--r-- 1 sx sx  2673 Dec 10 10:10 LICENSE
+-rw-r--r-- 1 sx sx 39516 Dec 10 10:10 NativeRamBlock.cpp
+-rw-r--r-- 1 sx sx 11736 Dec 10 10:10 PersistOverlay.h
+-rw-r--r-- 1 sx sx  1523 Dec 10 10:10 README.md
+-rw-r--r-- 1 sx sx  3933 Dec 10 10:10 SeedDisk.h
+-rw-r--r-- 1 sx sx  2662 Dec 10 10:10 SparseDisk.h
+drwxr-xr-x 2 sx sx  4096 Dec 10 10:10 Test
+
+=== how a local driver is declared ===
+# Agent instructions
+
+## Responsibility
+
+Maintain RAM-backed block device and sparse seed storage.
+
+## Required reading
+
+1. Read this repository's README and [component documentation](https://unixnu.com/drivers/ram-block).
+2. Read the [component catalog](https://unixnu.com/reference/components) and selected SoC and OS profiles in UniXNU.
+3. Read the relevant implementation and its build entry point before editing.
+4. For ports, read the [porting overview](https://unixnu.com/porting/), [repository specification](https://unixnu.com/porting/device-repository), and [device-tree specification](https://unixnu.com/porting/device-tree).
+5. For kernel work, read XNU sources, the selected patch series, and [patch reference](https://unixnu.com/xnu/patch-reference).
+6. For image assembly, read [prelink](https://unixnu.com/concepts/prelink), [payload](https://unixnu.com/concepts/payload), and [UEFI firmware](https://unixnu.com/porting/uefi-firmware) pages on the UniXNU site.
+7. For migration, read the [migration guide](https://unixnu.com/porting/migration).
+
+## Component selection
+
+Search the catalog and existing implementations before adding a capability.
+Select dependencies by interface, hardware scope, OS ABI, and board inputs.
+Keep shared controller operations in their component or SoC repository.
+Keep device configuration in the device repository.
+
+Use `RamBlock` for the repository, catalog ID, checkout, and build references.
+Preserve source filenames, runtime classes, bundle names, exported symbols, and
+protocol identifiers recorded in the catalog.
+
+## Build and verification
+
+Run `build-arm-driver.py RamBlock` from the resolved build tree after kernel preparation.
+Read [building](https://unixnu.com/building) and [bring-up](https://unixnu.com/porting/bring-up).
+Run applicable existing checks and report the commands, results, source
+revisions, and required inputs. Report hardware observations separately from
+build results, with the device and OS profile.
+
+## Documentation
+
+Maintain this README and the relevant English and Chinese pages in UniXNU.
+Use concise language describing current interfaces and behavior.
+UFS_SURVEY_DONE

@@ -1,0 +1,53 @@
+﻿#endif
+#endif
+	if (dynamic_memory_begin > VM_MAX_KERNEL_ADDRESS) {
+		panic("Unsupported memory configuration %lx", mem_size);
+	}
+
+	boot_tte = (tt_entry_t *)&bootstrap_pagetables;
+	boot_ttep = kvtophys((vm_offset_t)boot_tte);
+
+#if DEVELOPMENT || DEBUG
+	/* Sanity check - assert that BOOTSTRAP_TABLE_SIZE is sufficiently-large to
+	 * hold our bootstrap mappings for any possible slide */
+	size_t bytes_mapped = dynamic_memory_begin - gVirtBase;
+	size_t l1_entries = 1 + ((bytes_mapped + ARM_TT_L1_SIZE - 1) / ARM_TT_L1_SIZE);
+	/* 1 L1 each for V=P and KVA, plus 1 page for each L2 */
+	size_t pages_used = 2 * (l1_entries + 1);
+	if (pages_used > BOOTSTRAP_TABLE_SIZE) {
+		panic("BOOTSTRAP_TABLE_SIZE too small for memory config");
+	}
+#endif
+
+	/*
+	 *  TTBR0 L1, TTBR0 L2 - 1:1 bootstrap mapping.
+	 *  TTBR1 L1, TTBR1 L2 - kernel mapping
+	 */
+
+=== 845-870 ===
+	pmap_paddr_t l3_ptp_phys = 0;
+	pt_entry_t *l3_ptp_virt = NULL;
+	pt_entry_t *ptep = NULL;
+
+	addr = ((vm_offset_t)&bootstrap_instructions) & ~ARM_PGMASK;
+	paddr = kvtophys(addr);
+
+	/*
+	 * Grab references to the V=P page tables, and allocate an L3 page.
+	 */
+	l1_ptp_phys = kvtophys((vm_offset_t)&bootstrap_pagetables);
+	l1_ptp_virt = (tt_entry_t *)phystokv(l1_ptp_phys);
+	tte1 = &l1_ptp_virt[L1_TABLE_INDEX(paddr)];
+
+	l2_ptp_virt = L2_TABLE_VA(tte1);
+	l2_ptp_phys = (*tte1) & ARM_TTE_TABLE_MASK;
+	tte2 = &l2_ptp_virt[L2_TABLE_INDEX(paddr)];
+
+	l3_ptp_virt = (pt_entry_t *)alloc_ptpage(TRUE);
+	l3_ptp_phys = kvtophys((vm_offset_t)l3_ptp_virt);
+	ptep = &l3_ptp_virt[L3_TABLE_INDEX(paddr)];
+
+	/*
+	 * Replace the large V=P mapping with a mapping that provides only the
+	 * mappings needed to turn on the MMU.
+	 */

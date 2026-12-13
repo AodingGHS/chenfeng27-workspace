@@ -1,0 +1,3 @@
+native-ufs-info=1 added
+1340:    PE_parse_boot_argn ("native-ufs-info", &info, sizeof (info));
+INFO_PATCH_DONE

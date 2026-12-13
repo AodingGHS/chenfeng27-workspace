@@ -1,0 +1,13 @@
+total 55088
+-rw-r--r-- 1 sx sx 56315904 Dec 10 21:03 kernel.macho
+-rw-r--r-- 1 sx sx    19240 Dec 10 21:03 kernel.macho.adt
+-rw-r--r-- 1 sx sx    67764 Dec 10 21:03 kernel.macho.trustcache
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 989 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1167
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:03 /home/sx/cf-panic.ppm
+CF_SCREEN2_DONE

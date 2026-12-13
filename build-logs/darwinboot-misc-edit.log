@@ -1,0 +1,13 @@
+DarwinBoot.c patched: misc/bootonce-bootloader arming
+
+=== the call sites ===
+65:STATIC VOID DarwinArmFastboot (VOID);
+1425:    DarwinArmFastboot ();
+1426:      DarwinArmFastboot ();
+1440:    DarwinArmFastboot ();
+1441:      DarwinArmFastboot ();
+1474:DarwinArmFastboot (
+
+=== sha256 ===
+f1581e059eed9ec3ecd4bf6be1d89259d199a423d0f9705f977d56ce8ef01386  /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+DARWINBOOT_MISC_EDIT_DONE

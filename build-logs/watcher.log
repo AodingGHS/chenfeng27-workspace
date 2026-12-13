@@ -1,0 +1,12 @@
+===== watcher start Thu Dec 10 10:32:55 CST 2026 =====
+toolchain ready after 330 s
+lzfse: missing
+CommandLineTools
+XcodeDefault.xctoolchain
+bin
+include
+lib
+llvm
+===== stage C =====
+===== images =====
+===== watcher done Thu Dec 10 10:37:59 CST 2026 =====

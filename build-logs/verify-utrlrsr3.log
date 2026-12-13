@@ -1,0 +1,16 @@
+=== boot args present in the binary (proves this build carries the probes) ===
+native-ufs-dma-bias
+native-ufs-doorbell
+native-ufs-pwr-sweep
+native-ufs-regdump
+native-ufs-reset
+
+=== stores to 0x5c / 92 across the whole kernel (may take a minute) ===
+2125275
+7057:fffffff007266ba8: b9005f68     	str	w8, [x27, #0x5c]
+152719:fffffff0072f08d0: b9005f60     	str	w0, [x27, #0x5c]
+186199:fffffff007310040: b9005e88     	str	w8, [x20, #0x5c]
+219710:fffffff00732fef4: b9005e88     	str	w8, [x20, #0x5c]
+269587:fffffff00735f6b8: b9005e74     	str	w20, [x19, #0x5c]
+372171:fffffff0073c26d0: b9005e80     	str	w0, [x20, #0x5c]
+VERIFY_UTRLRSR3_DONE

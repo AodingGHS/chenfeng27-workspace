@@ -1,0 +1,14 @@
+chip-id                          at 567
+chip-rev                         at -1
+board-id                         at -1
+unique-chip-id                   at 560
+security-domain                  at -1
+certificate-security-mode        at 768
+certificate-production-status    at 688
+AMNM                             at 9588
+manifest-properties              at 9568
+amfi-only-platform-code          at 1028
+crypto-hash-method               at 980
+
+chip-ish tokens: ['baseband-chipset', 'chip-id', 'unique-chip-id', 'wifi-chipset']
+ADT_KEYS_DONE

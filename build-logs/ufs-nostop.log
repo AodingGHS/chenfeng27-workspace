@@ -1,0 +1,4 @@
+native-ufs-nostop=1 added
+505:  // native-ufs-nostop: leave the firmware's request list running. Only the UTRD in slot 0 is
+508:  PE_parse_boot_argn ("native-ufs-nostop", &noStop, sizeof (noStop));
+UFS_NOSTOP_DONE

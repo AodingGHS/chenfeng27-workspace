@@ -1,0 +1,10 @@
+== installed? ==
+qemu-system-aarch64: MISSING
+== apt candidates ==
+qemu-system-arm:
+  Candidate: 1:10.2.1+ds-1ubuntu3.4
+qemu-efi-aarch64:
+  Candidate: 2025.11-3ubuntu7.4
+== disk ==
+/dev/sdd       1007G  9.2G  947G   1% /
+QEMU_CHECK_DONE

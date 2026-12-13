@@ -1,0 +1,189 @@
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 492 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 20:50 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 4049 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 20:51 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 3998 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 20:53 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 932 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:02 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 569 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:07 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 3976 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:10 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 7237 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:14 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 7320 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1296
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:16 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 11233 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1296
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:18 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 7205 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1296
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:22 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 7286 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:24 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 10874 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:25 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 14455 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:27 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 18037 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:29 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 18124 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:31 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 18271 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:33 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 22090 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:36 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 39659 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 21:52 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 45856 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 22:03 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 39691 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 22:12 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE
+qemu started
+{"return": {}}
+qemu: qemu-system-aarch64: terminating on signal 15 from pid 14260 (python3)
+
+screendump: /home/sx/cf-panic.ppm 1440015
+serial: 1346
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 22:18 /home/sx/cf-panic.ppm
+CF_SCREEN_DONE

@@ -1,0 +1,33 @@
+  cpus {
+    max_cpus               len=4  08000000
+    cpu0 {
+      state                  len=8  72756e6e696e6700
+      reg                    len=4  00000000
+      reg-private            len=8  0000000000000000
+      device_type            len=4  63707500
+      compatible             len=16  61726d2c636f727465782d6135323000
+      timebase-frequency     len=4  00f82401
+      cpu-id                 len=4  00000000
+      cluster-type           len=1  45
+      l2-cache-id            len=4  00000000
+      l3-cache-id            len=4  00000000
+      l2-cache-size          len=4  00002000
+      l3-cache-size          len=4  00000000
+      l2-access-penalty      len=4  1e000000
+      no-aic-ipi-required    len=4  01000000
+    cpu7 {
+      state                  len=8  77616974696e6700
+      reg                    len=4  00070000
+      reg-private            len=8  0000000000000000
+      device_type            len=4  63707500
+      compatible             len=14  61726d2c636f727465782d783400
+      timebase-frequency     len=4  00f82401
+      cpu-id                 len=4  07000000
+      cluster-type           len=1  50
+      l2-cache-id            len=4  07000000
+      l3-cache-id            len=4  00000000
+      l2-cache-size          len=4  00002000
+      l3-cache-size          len=4  00000000
+      l2-access-penalty      len=4  1e000000
+      no-aic-ipi-required    len=4  01000000
+ADT_PARSE2_DONE

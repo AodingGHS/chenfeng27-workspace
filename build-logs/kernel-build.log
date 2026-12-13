@@ -1,0 +1,45 @@
+===== pin the real kernelcache hash =====
+pin set
+44:kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+===== build kernel Thu Dec 10 10:41:18 CST 2026 =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== fetch https://github.com/apple-oss-distributions/libpthread.git c0e60fb5ecfc
++ git -C /home/sx/UniXNU/out/feeds/libpthread-67dc7894 fetch -q --depth 1 origin c0e60fb5ecfc54cf379c261d3f9572cc22ded891
+== fetch https://github.com/ONLYA/corecrypto-2023.git 11fba65b12d8
++ git -C /home/sx/UniXNU/out/feeds/corecrypto-2023-5ef10490 fetch -q --depth 1 origin 11fba65b12d8830630e248dfa8344caf8b065f26
+== fetch https://github.com/apple-oss-distributions/IOStorageFamily.git e45fbe30a787
++ git -C /home/sx/UniXNU/out/feeds/IOStorageFamily-ad2e13e0 fetch -q --depth 1 origin e45fbe30a7879e0b16e26dddb78538f1b00e0bff
+== tree /home/sx/UniXNU/out/chenfeng/tree
+unixnu: Build inputs missing:
+  /home/sx/UniXNU/out/chenfeng/tree/scripts/build-native-adreno-kits.py
+  /home/sx/UniXNU/out/chenfeng/tree/scripts/build-native-legacy-display.py
+
+real	0m18.438s
+user	0m1.869s
+sys	0m1.165s
+KERNEL_RC=1
+===== done Thu Dec 10 10:41:36 CST 2026 =====
+736M	/home/sx/UniXNU/out
+===== pin the real kernelcache hash =====
+pin set
+37:kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+===== build kernel Thu Dec 10 10:47:27 CST 2026 =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+Restored 0 omitted public headers from Apple; blob hashes verified
+build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+
+real	0m1.864s
+user	0m0.713s
+sys	0m0.470s
+KERNEL_RC=1
+===== done Thu Dec 10 10:47:29 CST 2026 =====
+1.5G	/home/sx/UniXNU/out

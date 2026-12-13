@@ -1,0 +1,19 @@
+== remove untracked files the patch series wants to create ==
+Removing iokit/DriverKit/crypto/sha2.h
+Removing iokit/DriverKit/macro_help.h
+Removing iokit/DriverKit/queue_implementation.h
+Removing iokit/DriverKit/safe_allocation.h
+Removing osfmk/kern/boot_progress.h
+ M EXTERNAL_HEADERS/CoreEntitlements/CoreEntitlements.h
+ M bsd/conf/Makefile.template
+ M bsd/kern/bsd_init.c
+ M bsd/kern/kern_exec.c
+ M bsd/kern/kern_memorystatus_freeze.c
+=== rebuild Thu Dec 10 21:42:54 CST 2026 ===
+kernel rc=1
+11:clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c'
+12:clang-24: error: no input files
+clang-24: error: no input files
+
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-01-build-libpthread-kernel.log
+CLEAN_AND_BUILD_DONE Thu Dec 10 21:42:57 CST 2026

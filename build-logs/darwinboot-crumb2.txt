@@ -1,0 +1,55 @@
+﻿STATIC VOID
+DarwinBreadcrumb (
+  UINT64 FrameBuffer,
+  UINT64 Stride,
+  UINT64 Depth
+  )
+{
+  //
+  // Paint a magenta block in the top-left corner and leave it there. It is the
+  // last thing this loader draws before the kernel takes over, so seeing it on
+  // the panel proves the hand-off happened even when the kernel dies silently.
+  //
+  if ((FrameBuffer != 0) && (Depth == 32) && (Stride >= 2048)) {
+    volatile UINT32 *Screen = (volatile UINT32 *)(UINTN)FrameBuffer;
+    UINTN            Row;
+    UINTN            Column;
+    for (Row = 0; Row < 64; Row++) {
+      for (Column = 0; Column < 512; Column++) {
+        Screen[(Row * (Stride / 4)) + Column] = 0x00FF00FF;
+      }
+    }
+  }
+}
+
+STATIC UNIXNU_LOADER_PROTOCOL mLoader = { UNIXNU_LOADER_REVISION, Boot };
+
+STATIC
+EFI_STATUS
+EFIAPI
+Unload (EFI_HANDLE ImageHandle)
+{
+  return gBS->UninstallMultipleProtocolInterfaces (ImageHandle, &gUniXNULoaderProtocolGuid, &mLoader, NULL);
+}
+
+EFI_STATUS
+EFIAPI
+DarwinBootEntry (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
+{
+  EFI_LOADED_IMAGE_PROTOCOL *Loaded;
+  EFI_STATUS               Status;
+  VOID                     *Existing;
+
+  (VOID)SystemTable;
+  Status = gBS->LocateProtocol (&gUniXNULoaderProtocolGuid, NULL, &Existing);
+  if (!EFI_ERROR (Status)) { return EFI_ALREADY_STARTED; }
+  Status = gBS->HandleProtocol (ImageHandle, &gEfiLoadedImageProtocolGuid, (VOID **)&Loaded);
+  if (EFI_ERROR (Status)) { return Status; }
+  mImage = ImageHandle;
+  Status = gBS->InstallMultipleProtocolInterfaces (&ImageHandle, &gUniXNULoaderProtocolGuid, &mLoader, NULL);
+  if (!EFI_ERROR (Status)) {
+    Loaded->Unload = Unload;
+    Print (L"DARWINBOOT: loader v2 installed EL%u\n", (UINT32)(DarwinCurrentEl () >> 2));
+  }
+  return Status;
+}

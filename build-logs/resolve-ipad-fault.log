@@ -1,0 +1,5 @@
+0xfffffff004a92820 -> com.apple.security.AppleImage4 __TEXT_EXEC + 0x6820
+0xfffffff004a9e08c -> com.apple.security.AppleImage4 __TEXT_EXEC + 0x1208c
+0xfffffff005cf83e8 -> com.apple.security.AppleImage4 __DATA_CONST + 0x88a8
+0xfffffff00707055c -> outside every prelinked extent (native kernel)
+RESOLVE_IPAD_FAULT_DONE

@@ -1,0 +1,23 @@
+=== build outputs ===
+/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/Entry.obj
+/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.obj
+/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi
+/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/AutoGen.obj
+/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/DarwinBoot.dll
+/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/DarwinBoot.efi
+
+=== strings in the driver binary ===
+--- /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi (42496 bytes)
+Ybootonce-bootloader
+--- /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/DarwinBoot.dll (42496 bytes)
+Ybootonce-bootloader
+--- /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG/DarwinBoot.efi (42496 bytes)
+Ybootonce-bootloader
+
+=== is the FD updated? ===
+-rw-r--r-- 1 sx sx 1155072 Dec 11 00:09 /home/sx/mu-silicium/Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 1155072 Dec 10 22:47 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb.img
+-rwxrwxrwx 1 sx sx 1155072 Dec 11 00:09 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fastboot.img
+31b49122ad069b6739d146a1f3b4ee9abd4428af86ac11e0be80e4764e9bd170  /home/sx/mu-silicium/Mu-chenfeng.img
+e6f811d899b38190483372058f56bc505740cb93dbee003f698ba127820ac081  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb.img
+DARWINBOOT_VERIFY_DONE

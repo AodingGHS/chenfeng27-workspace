@@ -1,0 +1,10 @@
+patched 2 remaining site(s)
+3
+=== kernel Thu Dec 10 21:26:40 CST 2026 ===
+kernel rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-8wia_jp6/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 022fcb6ab1753dc4c139f14d77408bf3b7db97c51ed933eaa74913dfa4099cbe
+=== payload Thu Dec 10 21:27:16 CST 2026 ===
+payload rc=0
+ESP updated
+TRUSTCACHE_AMFI_PATCH2_DONE Thu Dec 10 21:27:18 CST 2026

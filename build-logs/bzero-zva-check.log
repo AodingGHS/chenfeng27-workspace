@@ -1,0 +1,27 @@
+== remaining dc zva in bzero.s ==
+79:0:  // CHENFENG_NO_ZVA: 'dc zva' takes a level-3 permission fault on the
+131:0:  stnp    x1, x1, [x3]
+150:0:  str     x1,     [x3],#8
+
+== the compiled bzero bytes ==
+fffffff007a1fec0:      	stp	x1, x1, [x0, #0x10]
+fffffff007a1fec4:      	stp	x1, x1, [x0, #0x20]
+fffffff007a1fec8:      	stp	x1, x1, [x0, #0x30]
+fffffff007a1fecc:      	add	x3, x0, #0x40
+fffffff007a1fed0:      	and	x3, x3, #0xffffffffffffffc0
+fffffff007a1fed4:      	add	x2, x2, x0
+fffffff007a1fed8:      	add	x4, x3, #0x40
+fffffff007a1fedc:      	subs	x2, x2, x4
+fffffff007a1fee0:      	b.ls	0xfffffff007a1ff00 <_bzero+0x60>
+fffffff007a1fee4:      	stp	x1, x1, [x3]
+fffffff007a1fee8:      	stp	x1, x1, [x3, #0x10]
+fffffff007a1feec:      	stp	x1, x1, [x3, #0x20]
+fffffff007a1fef0:      	stp	x1, x1, [x3, #0x30]
+fffffff007a1fef4:      	add	x3, x3, #0x40
+fffffff007a1fef8:      	subs	x2, x2, #0x40
+fffffff007a1fefc:      	b.hi	0xfffffff007a1fee4 <_bzero+0x44>
+fffffff007a1ff00:      	add	x3, x3, x2
+fffffff007a1ff04:      	stp	x1, x1, [x3]
+fffffff007a1ff08:      	stp	x1, x1, [x3, #0x10]
+fffffff007a1ff0c:      	stp	x1, x1, [x3, #0x20]
+BZERO_ZVA_CHECK_DONE

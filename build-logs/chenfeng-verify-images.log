@@ -1,0 +1,39 @@
+== payload volume ==
+ Volume in drive : is CHENFENG   
+ Volume Serial Number is 5348-4E47
+Directory for ::/
+
+EFI          <DIR>     1980-01-01   0:00 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+UNIXNU       <DIR>     1980-01-01   0:00  UniXNU
+        3 files                   0 bytes
+
+Directory for ::/EFI/UniXNU
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+UNIXNU~1 TOM       765 1980-01-01   0:00  unixnu.toml
+PAYLOADS     <DIR>     1980-01-01   0:00  Payloads
+        4 files                 765 bytes
+
+Directory for ::/EFI/UniXNU/Payloads
+
+.            <DIR>     1980-01-01   0:00 
+
+== kernel inside the payload ==
+-rw-r--r-- 1 sx sx    19188 Dec 10 20:34 /tmp/verify-k.adt
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:34 /tmp/verify-k.macho
+ac29aa16c86a02c61e5011a862bfdc61
+
+== vendor_boot header ==
+magic b'VNDRBOOT' version 4
+page size 4096
+kernel_addr 0x6564697604000000
+ramdisk_addr 0x34363a6266763d6f
+tags_addr 0x70622c3030347830
+CHENFENG_VERIFY_IMAGES_DONE

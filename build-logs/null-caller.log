@@ -1,0 +1,27 @@
+0xfffffff0079ec6bc -> _cckprng_generate+0x1c
+0xfffffff0079ec6a0 -> _cckprng_generate+0x0
+
+== instructions around the NULL call ==
+fffffff0079ec698:      	add	sp, sp, #0x70
+fffffff0079ec69c:      	ret
+
+fffffff0079ec6a0 <_cckprng_generate>:
+fffffff0079ec6a0:      	stp	x29, x30, [sp, #-0x10]!
+fffffff0079ec6a4:      	mov	x29, sp
+fffffff0079ec6a8:      	mov	x1, x2
+fffffff0079ec6ac:      	ldr	x8, [x0, #0xa80]
+fffffff0079ec6b0:      	add	x0, x0, #0xa80
+fffffff0079ec6b4:      	mov	x2, x3
+fffffff0079ec6b8:      	blr	x8
+fffffff0079ec6bc:      	cbnz	w0, 0xfffffff0079ec6c8 <_cckprng_generate+0x28>
+fffffff0079ec6c0:      	ldp	x29, x30, [sp], #0x10
+fffffff0079ec6c4:      	ret
+fffffff0079ec6c8:      	adrp	x0, 0xfffffff007140000 <__ZL21__CFPLDataEncodeTable+0x22470>
+fffffff0079ec6cc:      	add	x0, x0, #0x330
+fffffff0079ec6d0:      	bl	0xfffffff007a1dfa0 <_cc14_cc_abort>
+
+fffffff0079ec6d4 <_ccec_sign_msg_ws>:
+fffffff0079ec6d4:      	sub	sp, sp, #0x90
+fffffff0079ec6d8:      	stp	x24, x23, [sp, #0x50]
+fffffff0079ec6dc:      	stp	x22, x21, [sp, #0x60]
+NULL_CALLER_DONE

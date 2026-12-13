@@ -1,0 +1,6 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== submodules: drivers/DarwinBoot has local changes, not updated
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== payload
+unixnu: kernel not found: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho; run "unixnu build kernel" or pass --kernel FILE

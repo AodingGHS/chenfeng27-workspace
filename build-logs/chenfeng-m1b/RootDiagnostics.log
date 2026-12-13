@@ -1,0 +1,12 @@
+UFS ROOT FAILURE: transport timeout fixture
+stage=NOP OUT result=e00002d6
+HC cap=00000000 ver=00000000 hcs=00000000 hce=00000000 db=00000000 is=00000000
+DMA=8ca774000 UTRL=8ca774000 SMMU smr=80000060 s2cr=0000007f cbar=00010000 sctlr=00000000
+CMD n=1 type=00 op=00 lun=00 ocs=0f rsp=00000000 scsi=ffff power=00
+PROTOCOL reject=6 residual=4096 sense=062900 SMMU slot=4294967295 id1=0
+QUEUE rsr=0 ahit=0 polls=100001 dbSeen=0 isSeen=0 isBefore=0 contiguous=22000
+FAULT global=0->0 syn=0 cb=0->0 syn=0 far=8cb5e9000 id2=0 cba2r=0
+UIC pa=00000000 dl=00000000 net=00000000 tr=00000000 dme=80000001
+GPT/read lba=0 userdata=0..0 magic=00000000 00000000 manifest=4294967295
+WINDOWS found=0 prepared=0 published=0 bytes=0 policies=0 verify=ffffffff
+IO reads=0 failures=0 pubPhase=5 window=1

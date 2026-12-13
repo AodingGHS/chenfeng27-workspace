@@ -1,0 +1,18 @@
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   f668c00..5a888c9  HEAD -> main
+honest main: 5a888c9657476908d15bbb057e816e106ce59598
+
+=== run the checks ===
+--- ios27/check_sm8635.py
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
++ /usr/bin/dtc -I dts -O dtb -o /tmp/tmpwem2rj22/chenfeng27/ipados-27.0.1-24A446/chenfeng27/device-tree/hardware.dtb -i /mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common/dts /mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/dts/chenfeng27.dts
+{"cpu_groups": [[0, 256, 512], [768, 1024, 1280, 1536], [1792]], "enabled": ["cpu@0"], "hz": 19200000, "exports": ["intc", "timer"], "arm_io_window": ["0x17000000", "0x1000000"], "gic": [["0x17100000", "0x10000"], ["0x17180000", "0x200000"]], "stock_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f", "unixnu": "fdac5e3742354504e6513ee7e94b4a91f5b3e49f", "profile": "ipados-27.0.1-24A446", "ipsw": "iPad17,3", "planned_patch_count": 80, "sm8635_config": true, "negative_tests": 2, "payload_tested": false}
+exit=0
+--- ios27/check_iphone.py
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
++ /usr/bin/dtc -I dts -O dtb -o /tmp/tmpq7_vkv_n/chenfeng27/ios-27.0.1-24A446/chenfeng27/device-tree/hardware.dtb -i /mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common/dts /mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/dts/chenfeng27.dts
+{"cpu_groups": [[0, 256, 512], [768, 1024, 1280, 1536], [1792]], "enabled": ["cpu@0"], "hz": 19200000, "exports": ["intc", "timer"], "arm_io_window": ["0x17000000", "0x1000000"], "gic": [["0x17100000", "0x10000"], ["0x17180000", "0x200000"]], "stock_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f", "unixnu": "fdac5e3742354504e6513ee7e94b4a91f5b3e49f", "profile": "ios-27.0.1-24A446", "ipsw": "iPhone17,1", "planned_patch_count": 80, "sm8635_config": true, "negative_tests": 2, "payload_tested": false, "device_class": "d93ap", "build": "24A446", "arch": "arm64e", "kernelcache_sha256": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95", "manifest_verified": ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"], "identity_negative_tests": 4, "kernel_built": false, "prelink_verified": false}
+exit=0
+RESTORE_BOARD_DTS_DONE

@@ -1,0 +1,17 @@
+roots trimmed to ARMPlatform + apfs + corecrypto (AMFI/PMGR stay untouched originals)
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.filesystems.apfs",
+  "com.apple.kec.corecrypto",
+]
+=== build with the real PMGR bridge, trimmed roots Thu Dec 10 20:46:36 CST 2026 ===
+rc=1
+1:Original executable differs: com.apple.driver.AppleMobileFileIntegrity
+4:    print(run(['python3', ROOT / 'scripts/audit-amfi-pmgr-contract.py', '--candidate', reference], text=True), end='')
+15:    raise CalledProcessError(retcode, process.args,
+17:subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-09-build-platform-power.log
+PMGR_AUDIT_2_DONE Thu Dec 10 20:47:03 CST 2026

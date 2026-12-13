@@ -1,0 +1,9 @@
+=== dtbo format ===
+entry 0: offset=0x0 magic=0xd7b7ab1e size=757415
+total entries: 0
+
+=== decompile every overlay and collect UFS nodes ===
+overlays decoded: 0
+
+=== show the UFS-related sections of the matching overlays ===
+UFS_DTBO_DONE

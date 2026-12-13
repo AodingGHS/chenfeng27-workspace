@@ -1,0 +1,10 @@
+139:        cluster-type        1 byte    'E' or 'P'
+173:            ('cluster-type', struct.pack('<I', 0)),
+140:        l2-cache-id         4 bytes
+176:            ('l2-cache-id', struct.pack('<I', 0)),
+142:        l2-cache-size       4 bytes
+178:            ('l2-cache-size', struct.pack('<I', 0)),
+138:        l2-access-penalty   4 bytes
+180:            ('l2-access-penalty', struct.pack('<I', 0)),
+---- context ----
+def cpu_nodes(cpu_regs):

@@ -1,0 +1,31 @@
+== STARTUP usage / startup.h ==
+104:#include <kern/startup.h>
+1465:STARTUP(TUNABLES, STARTUP_RANK_MIDDLE, parse_bsd_args);
+
+== first includes ==
+1:#include <kern/boot_progress.h>
+83:#include <sys/param.h>
+84:#include <sys/filedesc.h>
+85:#include <sys/kernel.h>
+86:#include <sys/mount_internal.h>
+87:#include <sys/proc_internal.h>
+88:#include <sys/kauth.h>
+89:#include <sys/systm.h>
+90:#include <sys/vnode_internal.h>
+91:#include <sys/conf.h>
+92:#include <sys/buf_internal.h>
+93:#include <sys/user.h>
+94:#include <sys/time.h>
+95:#include <sys/systm.h>
+96:#include <sys/mman.h>
+98:#include <security/audit/audit.h>
+100:#include <sys/malloc.h>
+101:#include <sys/dkstat.h>
+102:#include <sys/codesign.h>
+104:#include <kern/startup.h>
+105:#include <kern/thread.h>
+106:#include <kern/task.h>
+107:#include <kern/ast.h>
+108:#include <kern/zalloc.h>
+109:#include <kern/ux_handler.h>            /* for ux_handler_setup() */
+BSD_INIT_INCLUDES_DONE

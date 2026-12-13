@@ -1,0 +1,15 @@
+== allow-missing wiring ==
+scripts/unixnu/kernel.py:322:    """An experimental allow-missing build may improve, but cannot add gaps."""
+kits/XnuPrelink/emit_prelink.py:320:    parser.add_argument('--allow-missing', action='store_true',
+kits/XnuPrelink/emit_prelink.py:369:        stub_symbol = '_unixnu_fileset_unmapped' if args.allow_missing else None
+kits/XnuPrelink/emit_prelink.py:376:        write_candidate(image, report, args.output, args.output.with_suffix('.json'), args.allow_missing)
+kits/XnuPrelink/emit_prelink.py:378:    if args.fileset_map or args.fileset_reference or args.allow_missing:
+kits/XnuPrelink/emit_prelink.py:379:        parser.error('--fileset-map, --fileset-reference and --allow-missing require an MH_FILESET input')
+kits/XnuPrelink/fileset_emit.py:763:def write_candidate(image, report, output, report_path, allow_missing=False):
+kits/XnuPrelink/fileset_emit.py:766:    if report['missing'] and not allow_missing:
+kits/XnuPrelink/fileset_emit.py:772:    report['allow_missing'] = allow_missing
+kits/XnuPrelink/fileset_emit.py:788:    parser.add_argument('--allow-missing', action='store_true', help='emit an incomplete experimental image')
+kits/XnuPrelink/fileset_emit.py:804:                    args.allow_missing)
+
+== prelink invocation builder ==
+ALLOW_MISSING_DONE

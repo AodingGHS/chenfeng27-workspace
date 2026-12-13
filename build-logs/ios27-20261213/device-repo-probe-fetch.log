@@ -1,0 +1,50 @@
+=== probe defconfig with proxy ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== fetch https://github.com/UniXNU/UniXNU-sm8550-common.git 2dc650ca76ae
++ git -C /home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3 fetch -q --depth 1 origin 2dc650ca76ae38715cd0712e60a44b14fe251745
+== configuration chenfeng27_defconfig -> /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/.config
+exit=0
+
+=== status ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+{
+  "schema_version": 2,
+  "device": "/mnt/e/\u65b0\u5efa\u6587\u4ef6\u5939 (2)/device-repos/UniXNU-chenfeng27-probe",
+  "name": "chenfeng27",
+  "output": "/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27",
+  "configuration": "chenfeng27_defconfig",
+  "build_config": null,
+  "config_path": "/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/.config",
+  "configured": true,
+  "profiles": {
+    "arch": "/home/sx/UniXNU/profiles/arch/arm64e",
+    "soc": "/home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3",
+    "os": "/home/sx/UniXNU/profiles/os/ipados-27.0.1-24A446",
+    "device": "/mnt/e/\u65b0\u5efa\u6587\u4ef6\u5939 (2)/device-repos/UniXNU-chenfeng27-probe"
+  },
+  "configuration_sources": [
+    "/home/sx/UniXNU/profiles/arch/arm64e/profile.toml",
+    "/home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/soc.toml",
+    "/home/sx/UniXNU/profiles/os/ipados-27.0.1-24A446/profile.toml",
+    "/mnt/e/\u65b0\u5efa\u6587\u4ef6\u5939 (2)/device-repos/UniXNU-chenfeng27-probe/board.toml"
+  ],
+  "board": {
+    "arch": {
+      "name": "arm64e",
+      "page_size": 4096
+    },
+    "components": {
+      "include": [
+        "ArmCpu",
+        "ArmDTPlatform",
+        "Adreno740",
+        "AdrenoMetal"
+      ]
+    },
+    "kernel": {
+      "config_fragments": [
+        "arch:configs/common.config",
+        "os:configs/ipados.config"
+      ],
+exit=0
+DEVICE_REPO_PROBE_FETCH_DONE

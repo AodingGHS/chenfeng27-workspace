@@ -1,0 +1,12 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== strings of the assert arguments ===
+/tmp/gdb-assert.cmd:7: Error in sourced command file:
+Invalid argument syntax
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 337 (bash)
+ASSERT_STRINGS_DONE Thu Dec 10 20:43:34 CST 2026

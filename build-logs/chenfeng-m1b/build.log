@@ -1,0 +1,13 @@
+build inputs: /home/sx/chenfeng-local/m1-check.uBQf20mn
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+kernel pass 1
+kernel pass 2
+payload
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /home/sx/chenfeng-local/m1-check.uBQf20mn/m1-check.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+23497af0a7607b574f2e830153fea06c61e9d04d438bd62f8eb2606c28f3768b kernel.macho
+31c0e04992e77706ca5936f6880d980bdf351dad1df93c08fe3c358e700061e9 payload.img
+a233b7b35c2c48a67eed7897436c1240babd24af4da61f05caee4aee27cbcd02 vendor_boot-chenfeng-m1b-check.img
+PASS header v4, ramdisk address, exact payload, diagnostic arguments, kernel markers, output readback
+PASS M1 diagnostic build

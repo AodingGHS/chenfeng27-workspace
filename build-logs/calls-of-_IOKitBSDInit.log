@@ -1,0 +1,4 @@
+=== calls inside _IOKitBSDInit ===
+fffffff00799aa1c: 97fdf40c     	bl	0xfffffff007917a4c <__ZN9IOService15publishResourceEPKcP8OSObject>
+fffffff00799aa34: 97e59426     	bl	0xfffffff0072ffacc <_thread_call_allocate_with_options>
+CALLS_OF_SYMBOL_DONE

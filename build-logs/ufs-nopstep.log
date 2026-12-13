@@ -1,0 +1,5 @@
+nop steps 1/2/3 added
+253:    panic ("NATIVE_UFS nop 1: entry is=%08x hcs=%08x db=%08x hce=%08x ba=%08x %08x",
+259:  if (nopStep == 2) panic ("NATIVE_UFS nop 2: ucd cleared db=%08x is=%08x", read32 (gHost.hc, 0x58), read32 (gHost.hc, 0x20));
+263:  if (nopStep == 3) panic ("NATIVE_UFS nop 3: submitted result=%x ocs=%x is=%08x db=%08x", result, ocs,
+UFS_NOPSTEP_DONE

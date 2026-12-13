@@ -1,0 +1,23 @@
+== where the pin is checked ==
+scripts/unixnu/ipsw.py:392:    pin = spec.get('kernelcache_sha256')
+scripts/unixnu/ipsw.py:423:        raise Error(f'the kernelcache of this IPSW does not match the pin of board.toml (sha256 {pin})')
+scripts/unixnu/kernel.py:362:    wanted = spec.get('kernelcache_sha256')
+scripts/unixnu/kernel.py:388:                if policy['kernelcache_sha256'] != sha256_file(cache):
+
+== code around the check ==
+file: scripts/unixnu/ipsw.py
+411-        arm64 = [s for s in slices if s[0] == 0x0100000c]
+412-        if len(arm64) != 1:
+413-            raise Error('expected exactly one arm64 slice in the kernelcache')
+414-        _, _, offset, size, _ = arm64[0]
+415-        fat = fat[offset:offset + size]
+416-    packed.unlink()
+417-    raw.unlink()
+418-    if fat[:4] != b'\xcf\xfa\xed\xfe':
+419-        raise Error('the decompressed kernelcache is not a 64-bit Mach-O')
+420-    out.write_bytes(fat)
+421-    if pin and sha256_file(out) != pin:
+422-        out.unlink()
+423:        raise Error(f'the kernelcache of this IPSW does not match the pin of board.toml (sha256 {pin})')
+424-    return out
+PIN_CHECK_DONE

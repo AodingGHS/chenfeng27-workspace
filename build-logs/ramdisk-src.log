@@ -1,0 +1,49 @@
+== FrameBufferSerialPortLib present? ==
+FrameBufferSerialPortLib
+
+== RamDiskDxe: where does it get the initrd ==
+2:  Publish the FAT initrd from a Mu-Silicium FDT handoff as a read-only block device.
+11:#include <Library/FdtLib.h>
+12:#include <Library/HobLib.h>
+19:// Mu-Silicium SEC stores the incoming x0 value in this HOB as a UINT64.
+20:STATIC CONST EFI_GUID mEntryArgHobGuid = {
+32:    return Fdt64ToCpu (ReadUnaligned64 (Data));
+35:  return Fdt32ToCpu (ReadUnaligned32 (Data));
+213:PublishInitrd (
+214:  IN CONST VOID  *Fdt
+227:  Chosen = FdtPathOffset (Fdt, "/chosen");
+229:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
+233:  StartProp = FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength);
+234:  EndProp   = FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength);
+238:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
+245:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty initrd 0x%lx-0x%lx\n", Start, End));
+282:  // The bootloader does not always end the initrd on a sector boundary: the
+286:  // the initrd, and the volume is read-only.
+290:    DEBUG ((DEBUG_WARN, "UNIXNURAMDISK: initrd 0x%lx-0x%lx rounded to 0x%lx bytes\n", Start, End, Rounded));
+314:  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: initrd block device 0x%lx size 0x%lx %r\n", Start, End - Start, Status));
+324:  EFI_HOB_GUID_TYPE  *Hob;
+327:  Hob = GetFirstGuidHob (&mEntryArgHobGuid);
+328:  if (Hob == NULL) {
+329:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no entry argument HOB\n"));
+333:  if (GET_GUID_HOB_DATA_SIZE (Hob) < sizeof (UINT64)) {
+337:  Dtb = ReadUnaligned64 ((CONST UINT64 *)GET_GUID_HOB_DATA (Hob));
+338:  if ((Dtb == 0) || ((Dtb & 3) != 0) || (FdtCheckHeader ((VOID *)(UINTN)Dtb) != 0)) {
+343:  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
+345:  PublishInitrd ((VOID *)(UINTN)Dtb);
+
+== its log lines ==
+229:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
+238:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
+245:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty initrd 0x%lx-0x%lx\n", Start, End));
+260:      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: invalid packed geometry\n"));
+265:      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: decompressor %r\n", Status));
+274:      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: first packed chunk %r\n", Status));
+277:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: packed %lu decoded %lu chunks %u\n",
+290:    DEBUG ((DEBUG_WARN, "UNIXNURAMDISK: initrd 0x%lx-0x%lx rounded to 0x%lx bytes\n", Start, End, Rounded));
+314:  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: initrd block device 0x%lx size 0x%lx %r\n", Start, End - Start, Status));
+329:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no entry argument HOB\n"));
+339:    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: x0 0x%lx is not a device tree\n", Dtb));
+343:  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
+
+== menu payload status line source ==
+RAMDISK_SRC_DONE

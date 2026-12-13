@@ -1,0 +1,24 @@
+comma fixed
+== syntax check ==
+py_compile OK
+== packages ==
+    Scopes = ('chenfeng', 'gcc_aarch64_linux', 'edk2-build')
+    WorkspaceRoot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    PackagesPath = (
+        "Platforms/Xiaomi",
+        "Common/Mu",
+        "Common/Mu_OEM_Sample",
+        "Mu_Basecore",
+        "Silicon/Qualcomm",
+        "Silicon/Silicium",
+        "Silicium-ACPI",
+        "Silicium-ACPI/Platforms/Xiaomi",
+        "Silicium-ACPI/Silicon/Qualcomm",
+        # UniXNU: boot manager app/drivers (package/) and DarwinBoot (drivers/DarwinBoot)
+        os.path.abspath(os.environ.get("UNIXNU_REPO", os.path.expanduser("~/UniXNU")) + "/package"),
+        os.path.abspath(os.environ.get("UNIXNU_REPO", os.path.expanduser("~/UniXNU")) + "/drivers/DarwinBoot"),
+    )
+
+# ####################################################################################### #
+#                         Configuration for Update & Setup                                #
+FIX_DONE

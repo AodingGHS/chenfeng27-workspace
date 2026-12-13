@@ -1,0 +1,19 @@
+== chenfeng board: trust cache / ipsw fetch ==
+18:fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]
+56:  "com.apple.kext.CoreTrust",
+96:trust_cache_sha256 = []
+
+== qemu board for comparison ==
+22:fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]
+78:  "com.apple.kext.CoreTrust",
+95:trust_cache_sha256 = [
+
+== ipsw cache contents ==
+-rw-r--r-- 1 sx sx     1511 Dec 10 10:39 087-86593-047.dmg.trustcache
+-rw-r--r-- 1 sx sx      218 Dec 10 10:39 087-86593-047.dmg.trustcache.json
+-rw-r--r-- 1 sx sx    66289 Dec 10 10:39 087-86698-044.dmg.trustcache
+-rw-r--r-- 1 sx sx      210 Dec 10 10:39 087-86698-044.dmg.trustcache.json
+
+== does the payload ADT carry a TrustCache memory-map entry? ==
+/home/sx/qemu-esp/EFI/UniXNU/Payloads/kernel.macho.adt 2400 TrustCache: -1 RAMDisk: -1
+TRUSTCACHE_CHECK_DONE

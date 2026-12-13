@@ -1,0 +1,5 @@
+IDR2 read moved in front of the stream reprogramming
+396:static uint32_t gSmmuIdr2 = 0;   // read before the stream is reprogrammed; later reads can stall
+407:  if (!gSmmuIdr2) gSmmuIdr2 = read32 (smmu, 0x28);
+1486:    const uint32_t idr2 = gSmmuIdr2;
+UFS_IDR2_CACHE_DONE

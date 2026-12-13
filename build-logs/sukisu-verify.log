@@ -1,0 +1,19 @@
+=== wait for Android ===
+boot_completed=1
+slot=_a
+kernel=Linux localhost 6.1.157-android14-11-g78a0a76cd7b7-ab15497637 #1 SMP PREEMPT Tue May 26 16:06:02 UTC 2026 aarch64 Toybox
+
+=== kernelsu module loaded? ===
+kernelsu 569344 0 - Live 0x0000000000000000 (O)
+kernelsu              569344  0 
+
+=== su present? ===
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+
+=== try root through ksud ===
+ksud 3.0.0 (uapi: 6)
+error: unrecognized subcommand 'get-su-path'
+
+  tip: a similar subcommand exists: 'boot-patch'
+/system/bin/sh: su: inaccessible or not found
+SUKISU_VERIFY_DONE

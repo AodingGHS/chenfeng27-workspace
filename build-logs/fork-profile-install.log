@@ -1,0 +1,31 @@
+=== source ===
+/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/profiles/os/ios-27.0.1-24A446/configs/ios.config
+/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/profiles/os/ios-27.0.1-24A446/patches/xnu/series
+/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/profiles/os/ios-27.0.1-24A446/profile.toml
+
+=== installed ===
+/home/sx/UniXNU-fork/profiles/os/ios-27.0.1-24A446/configs/ios.config
+/home/sx/UniXNU-fork/profiles/os/ios-27.0.1-24A446/patches/xnu/series
+/home/sx/UniXNU-fork/profiles/os/ios-27.0.1-24A446/profile.toml
+
+=== fork status (must stay local) ===
+?? profiles/os/ios-27.0.1-24A446/
+
+=== resolve target with the fork's own profile (no temp mount) ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: --os ios-27.0.1-24A446: expected one of ipados-17.7.11-21H461, ipados-26.5.2-23F84, ipados-27.0.1-24A446, macos-27.3-26C5035r or 17, 26, 27, macos-27
+defconfig rc=0
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    raw = sys.stdin.read(); data = json.loads(raw[raw.find("{"):])
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+FORK_PROFILE_INSTALL_DONE

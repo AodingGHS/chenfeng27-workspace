@@ -1,0 +1,11 @@
+guard installed
+=== local run ===
+----------------------------------------------------------------------
+Ran 13 tests in 0.166s
+
+OK
+
+To https://github.com/AodingGHS/UniXNU.git
+   daab1c6..60d33e5  HEAD -> main
+fork main: 60d33e5298622a0eab6dd729642c95d2b1b5c2bf
+GH_FIX4_DONE

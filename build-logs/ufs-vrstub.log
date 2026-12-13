@@ -1,0 +1,4 @@
+permissive VerifiedRoot stub added
+116:  return VR_OK;
+129:  return VR_OK;
+UFS_VRSTUB_DONE

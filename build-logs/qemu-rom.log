@@ -1,0 +1,19 @@
+== where efi-virtio.rom lives ==
+ipxe - PXE boot firmware
+ipxe-qemu - PXE boot firmware - ROM images for qemu
+ipxe-qemu-256k-compat-efi-roms - PXE boot firmware - Compat EFI ROM images for qemu
+grub-ipxe - Network booting using iPXE
+shoelaces - automated server bootstrapping
+/usr/share/qemu/qboot.rom
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 51807 files and directories currently installed.)
+Preparing to unpack .../ipxe-qemu_1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2_all.deb ...
+Unpacking ipxe-qemu (1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2) ...
+Setting up ipxe-qemu (1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2) ...
+rc=0
+/usr/share/qemu/efi-e1000.rom
+/usr/share/qemu/efi-e1000e.rom
+/usr/share/qemu/efi-eepro100.rom
+/usr/share/qemu/efi-ne2k_pci.rom
+/usr/share/qemu/efi-pcnet.rom
+/usr/share/qemu/efi-virtio.rom
+QEMU_ROM_DONE

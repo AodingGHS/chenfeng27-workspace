@@ -1,0 +1,35 @@
+config_fragments already include the SoC fragment
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   35fc5b3..5f8bc81  HEAD -> main
+honest main: 5f8bc8175113ea3a1817774d1907c56273d8499e
+
+=== board.toml kernel section ===
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  # Satisfies the reused ArmCpu driver's weak arm64_platform_sleep_hook reference; a
+  # real SM8635 port must replace it with its own platform sleep glue.
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel.
+  "fileset-reference-logged.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "soc:configs/sm8635.config", "os:configs/ipados.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["firmware"]
+=== feeds.toml ===
+# SoC and component sources fetched by `unixnu fetch`.
+#
+# The SM8635 shared support lives under its author's account, not the UniXNU
+# organisation: https://github.com/WaLymT/UniXNU-sm8635-common (checked 2026-12-13).
+[[source]]
+kind = "soc"
+name = "sm8635"
+git = "https://github.com/WaLymT/UniXNU-sm8635-common.git"
+commit = "e5e55fc06ba1e4c03fef51c96b997b5a587053f8"
+HONEST_SM8635_INTEGRATE_DONE

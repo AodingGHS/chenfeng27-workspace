@@ -1,0 +1,15 @@
+=== kernel with native-ufs-pristine Sat Dec 12 10:29:13 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+436b620062d2ea53049fc684fa9436a0660133a530670dcb05ae9af427a9e6d6  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload pristine: native-ufs-pristine=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pristine.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+1bfd820b3733905fa846e5ee6a1454813e3f98ec8b0a54bd3d49baf2ca4c3e8e  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pristine.img
+
+=== payload ring: native-ufs-ring=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+2075f2aa8c7d8a0eaecff889a5fb8968f2000cb0bca628525d7fe9ae6cee0584  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring.img
+PRISTINE_BUILD_DONE Sat Dec 12 10:30:42 CST 2026

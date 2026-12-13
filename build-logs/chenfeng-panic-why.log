@@ -1,0 +1,75 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic ===
+$1 = 0xfffffff007088495
+$2 = 0xfffffff0078db198
+0xfffffff0078db198:	""
+$3 = 0x1
+$4 = 0x96000005604003c4
+$5 = 0x40
+$6 = 0xfffffffbf208f4e8
+$7 = 0xfffffffbf208f4e0
+$8 = 0xfffffffbf208f4dc
+--- lr ---
+$9 = 0xfffffff007a189f4
+--- frames ---
+$10 = 0xfffffff007422890
+$11 = 0xfffffff0074215d8
+$12 = 0xfffffff007a17924
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 336 (bash)
+CHENFENG_PANIC_WHY_DONE Thu Dec 10 20:33:43 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic ===
+$1 = 0xfffffff007140dc2
+$2 = 0x3375d9d00040004
+0x3375d9d00040004:	<error: Cannot access memory at address 0x3375d9d00040004>
+$3 = 0x0
+$4 = 0xfffffffbf94317c0
+$5 = 0xfffffff06b94f6b8
+$6 = 0x100000000
+$7 = 0x74736f705f7473
+$8 = 0x0
+--- lr ---
+$9 = 0xfffffff0079fd92c
+--- frames ---
+$10 = 0xfffffff0073f870c
+$11 = 0xfffffff007a10898
+$12 = 0xfffffff0072d4648
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10083 (bash)
+CHENFENG_PANIC_WHY_DONE Thu Dec 10 20:38:05 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic ===
+$1 = 0xfffffff007055eff
+$2 = 0x10b
+0x10b:	<error: Cannot access memory at address 0x10b>
+$3 = 0xfffffff007082226
+$4 = 0x3
+$5 = 0x0
+$6 = 0x100000000
+$7 = 0x434952454e4547
+$8 = 0x0
+--- lr ---
+$9 = 0xfffffff007a0c6b8
+--- frames ---
+$10 = 0xfffffff0073f8238
+$11 = 0xfffffff0079fd854
+$12 = 0xfffffff0073f870c
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 771 (bash)
+CHENFENG_PANIC_WHY_DONE Thu Dec 10 20:42:39 CST 2026

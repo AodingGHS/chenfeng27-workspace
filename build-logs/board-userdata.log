@@ -1,0 +1,6 @@
+added [userdata] geometry: 59563140 blocks x 4096 = 243970621440 bytes
+146:[userdata]
+147-first_lba = 0
+148-last_lba = 59563139
+149-lba_bytes = 4096
+BOARD_USERDATA_DONE

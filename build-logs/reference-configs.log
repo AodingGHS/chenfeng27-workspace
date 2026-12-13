@@ -1,0 +1,20 @@
+== reference configs shipped with UniXNU ==
+
+== does a qemu/virt device config exist? ==
+877:summary = "iPadOS 17 home screen; Metal widgets and icons; keychain and Bluetooth; virtio-net works"
+3737:name = "qemu"
+3738:repository = "xVanTuring/UniXNU-qemu"
+3739:title = "QEMU virt"
+3740:title_zh = "QEMU virt"
+3743:soc = "QEMU virt"
+3747:board = "qemu"
+ls: cannot access 'Resources/Configs': No such file or directory
+no qemu config
+
+== crypto/random-related config keys in the schema ==
+
+== our defconfig crypto lines ==
+9:CONFIG_XNU_SOURCE_CORECRYPTO14=y
+13:CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+15:# link stops on the missing crypto archive.
+REFERENCE_CONFIGS_DONE

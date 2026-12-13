@@ -1,0 +1,24 @@
+== where owned-memory-size comes from ==
+scripts/unixnu/devicetree.py:319:    if options.get('owned_memory_size'):
+scripts/unixnu/devicetree.py:320:        size = int(str(options['owned_memory_size']), 0)
+scripts/unixnu/payload.py:227:        for key, flag in (('owned_memory_size', '--owned-memory-size'), ('root_match_volume_uuid', '--root-match-volume-uuid'),
+
+== the default it uses ==
+221-        dtb = compile_hardware(ctx)
+222-        (payloads / 'kernel.macho.adt').write_bytes(generate(
+223-            dtb, ctx.board, unique_chip_id=seed, data=bool(data), trust=bool(trust), addon=bool(addon),
+224-            root_policies=bool(policies)))
+225-    else:
+226-        command = ['python3', ctx.tree / adt['tool'], '--output', payloads / 'kernel.macho.adt', '--dram-size', str(spec['dram_size'])]
+227:        for key, flag in (('owned_memory_size', '--owned-memory-size'), ('root_match_volume_uuid', '--root-match-volume-uuid'),
+228-                          ('chip_id', '--chip-id'), ('cpu_regs', '--cpu-regs'), ('psci_method', '--psci-method')):
+229-            if adt.get(key) is not None:
+230-                command += [flag, str(adt[key])]
+231-        if seed:
+232-            command += ['--unique-chip-id', seed]
+233-        if data:
+234-            command.append('--packed-data-ramdisk' if adt.get('packed_data_ramdisk') else '--data-ramdisk')
+235-        if trust:
+236-            command.append('--trust-cache')
+237-        if addon:
+OWNED_MEMORY_DONE

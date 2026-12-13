@@ -1,0 +1,3 @@
+UIC DME_LINK_STARTUP opcode: 0x16 -> 0x07
+1554:    const int started = hostUic (0x07, 0, 0, 0, &code, &value);              // DME_LINK_STARTUP (UIC opcode 0x07)
+UFS_LINKUP_OPCODE_DONE

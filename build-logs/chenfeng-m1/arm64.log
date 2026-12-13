@@ -1,0 +1,208 @@
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:39:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOTypes.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/system.h:36:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/thread.h:98:
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/vm/vm_kern.h:629:2: warning: missing field 'kmg_type_hash' initializer [-Wmissing-designated-field-initializers]
+  629 |         };
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/vm/vm_kern.h:698:2: warning: missing field 'kmg_type_hash' initializer [-Wmissing-designated-field-initializers]
+  698 |         };
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:980:2: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+  980 |         IOOverrideTypedOperators(T);
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:946:2: note: expanded from macro 'IOOverrideTypedOperators'
+  946 |         __IOOverrideTypedOperators(type)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:865:17: note: expanded from macro '__IOOverrideTypedOperators'
+  865 |                 return IOMallocType(type);                        \
+      |                        ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:330:9: note: expanded from macro 'IOMallocType'
+  330 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:980:2: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:946:2: note: expanded from macro 'IOOverrideTypedOperators'
+  946 |         __IOOverrideTypedOperators(type)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:869:10: note: expanded from macro '__IOOverrideTypedOperators'
+  869 |                 IOFreeType(mem, type);                            \
+      |                 ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:336:9: note: expanded from macro 'IOFreeType'
+  336 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:985:2: warning: missing field 'kt_stats' initializer [-Wmissing-designated-field-initializers]
+  985 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:949:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+  949 |         __IOOverrideTypedArrayOperators(type);                     \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:875:2: note: expanded from macro '__IOOverrideTypedArrayOperators'
+  875 |         __IOTypedOperatorNewArrayImpl(type, count)   \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:828:17: note: expanded from macro '__IOTypedOperatorNewArrayImpl'
+  828 |                 static KALLOC_TYPE_VAR_DEFINE(kt_view_var,                 \
+      |                        ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd/sys/cdefs.h:116:26: note: expanded from macro '__CONCAT'
+  116 | #define __CONCAT(x, y)   x ## y
+      |                          ^
+<scratch space>:725:1: note: expanded from here
+  725 | KALLOC_TYPE_VAR_DEFINE_4
+      | ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1577:2: note: expanded from macro 'KALLOC_TYPE_VAR_DEFINE_4'
+ 1577 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:985:2: warning: missing field 'kt_stats' initializer [-Wmissing-designated-field-initializers]
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:949:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+  949 |         __IOOverrideTypedArrayOperators(type);                     \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:877:2: note: expanded from macro '__IOOverrideTypedArrayOperators'
+  877 |         __IOTypedOperatorDeleteArrayImpl(type, ptr)  \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:847:17: note: expanded from macro '__IOTypedOperatorDeleteArrayImpl'
+  847 |                 static KALLOC_TYPE_VAR_DEFINE(kt_view_var,            \
+      |                        ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd/sys/cdefs.h:116:26: note: expanded from macro '__CONCAT'
+  116 | #define __CONCAT(x, y)   x ## y
+      |                          ^
+<scratch space>:749:1: note: expanded from here
+  749 | KALLOC_TYPE_VAR_DEFINE_4
+      | ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1577:2: note: expanded from macro 'KALLOC_TYPE_VAR_DEFINE_4'
+ 1577 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:985:2: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:950:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+  950 |         __IOOverrideTypedOperators(type)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:865:17: note: expanded from macro '__IOOverrideTypedOperators'
+  865 |                 return IOMallocType(type);                        \
+      |                        ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:330:9: note: expanded from macro 'IOMallocType'
+  330 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:985:2: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:950:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+  950 |         __IOOverrideTypedOperators(type)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:869:10: note: expanded from macro '__IOOverrideTypedOperators'
+  869 |                 IOFreeType(mem, type);                            \
+      |                 ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:336:9: note: expanded from macro 'IOFreeType'
+  336 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:471:10: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+  471 |                 data = IOMallocType(T);
+      |                        ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:330:9: note: expanded from macro 'IOMallocType'
+  330 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+In file included from /mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:4:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSContainers.h:46:
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSValueObject.h:486:2: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+  486 |         IOFreeType(data, T);
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:336:9: note: expanded from macro 'IOFreeType'
+  336 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+/mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:98:1: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+   98 | OSDefineMetaClassAndStructors (NativeUfs, IOService)
+      | ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:456:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  456 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+/mnt/e/新建文件夹 (2)/chenfeng-m1/NativeUfs/NativeUfs.cpp:2784:1: warning: missing field 'kt_zshared' initializer [-Wmissing-designated-field-initializers]
+ 2784 | OSDefineMetaClassAndStructors (NativeUfsBlock, IOBlockStorageDevice)
+      | ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:456:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  456 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1549:2: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1549 |         } };                                                            \
+      |         ^
+12 warnings generated.
+PASS ARM64 M1 object

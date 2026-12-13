@@ -1,0 +1,23 @@
+Source kernel POST integrity field populated; runtime selftests are still required
+sealed unpatched kernel in the ESP
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff00728ab2c in ?? ()
+PC:
+$1 = 0xfffffff00728ab2c
+=> 0xfffffff00728ab2c:	wfe
+   0xfffffff00728ab30:	b	0xfffffff00728ab2c
+   0xfffffff00728ab34:	adrp	x0, 0xfffffff007055000
+   0xfffffff00728ab38:	add	x0, x0, #0xef3
+$2 = 0x2000000
+$3 = 0xfffffff007289e40
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 724 (bash)
+== serial tail ==
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+NOPATCH_SEAL_TEST_DONE Thu Dec 10 20:42:23 CST 2026

@@ -1,0 +1,4 @@
+7ee99d0fd7f9df39a34ae17bc1e1320315812cf382468d4494609e8b85ee7067 kernel.macho
+11e66927e73dd7605f7ab55df054267caa950259c9e2e96209c276075b620e18 payload.img
+bcba8dc1f8cb8e298e8260fa170538d065e7c3694a8144d541ec1055156ff5e3 vendor_boot-chenfeng-m1-check.img
+PASS header v4, ramdisk address, exact payload, diagnostic arguments, kernel markers, output readback

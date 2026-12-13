@@ -1,0 +1,28 @@
+== where the POST panic string lives ==
+
+== corecrypto source dirs ==
+/home/sx/UniXNU/out/chenfeng/tree/build/corecrypto-2023/include
+/home/sx/UniXNU/out/chenfeng/tree/build/corecrypto-2023
+
+== ccpost entry points in the kernel image ==
+fffffff0079fba48 S _ccec_generate_scalar_fips_retry
+fffffff0079fb948 S _ccec_generate_scalar_fips_retry_ws
+fffffff0079f34f4 S _ccn_random_bits_fips
+fffffff0079f4418 S _ccrng_ecfips_test_init
+fffffff0079f4450 s _ecfips_test_generate
+fffffff0079e2794 S _fips_allowed
+fffffff0079e2d88 S _fips_allowed_drbg_
+fffffff0079e259c S _fips_allowed_mode_
+fffffff0079d7998 S _fipspost_get_hmac
+fffffff0079d4878 S _fipspost_post
+fffffff007b422a0 b _fipspost_post.corecrypto_kext_pmach_header
+fffffff0079d7d6c S _fipspost_post_aes_cbc
+fffffff0079dc1ac S _fipspost_post_aes_ccm
+fffffff0079e3748 S _fipspost_post_aes_cmac
+fffffff0079d7f14 S _fipspost_post_aes_ecb
+fffffff0079d80ac S _fipspost_post_aes_gcm
+fffffff0079d8284 S _fipspost_post_aes_xts
+fffffff0079d842c S _fipspost_post_drbg_ctr
+fffffff007b422b0 b _fipspost_post_drbg_ctr.df_ctx
+fffffff007b424d0 b _fipspost_post_drbg_ctr.info
+FIPS_POST_DONE

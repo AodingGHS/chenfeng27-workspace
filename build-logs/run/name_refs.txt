@@ -1,0 +1,11 @@
+reg 0xfffffff0059864e8 0xfffffff005986d44 0xfffffff00598a134 0xfffffff00598c3dc 0xfffffff00598cfec 0xfffffff00598f4d8 0xfffffff00598f550 0xfffffff00599cb74 0xfffffff0059a3f88 0xfffffff0059a76fc
+reg-private 0xfffffff00598654c
+l2-access-penalty 0xfffffff005986598
+cluster-type 0xfffffff0059865b4
+l2-cache-id 0xfffffff005986640
+l3-cache-id 0xfffffff005986654
+l2-cache-size 0xfffffff005986668
+l3-cache-size 0xfffffff00598667c
+no-aic-ipi-required 0xfffffff0059866a0
+cpu-id 0xfffffff005986d28
+interrupts 0xfffffff005986e14 0xfffffff0059871ec

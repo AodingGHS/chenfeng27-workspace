@@ -1,0 +1,27 @@
+== chenfeng .config archive-related ==
+9:CONFIG_XNU_SOURCE_CORECRYPTO14=y
+14:# Without this the static-library recipes in [kernel] archives never run and the
+15:# link stops on the missing crypto archive.
+16:CONFIG_XNU_BUILD_ARCHIVES=y
+
+== qemu .config archive-related ==
+2:# interrupt, timer and platform expert path, the source corecrypto and pthread providers and NativeAES, enough to reach
+8:# NATIVE_LEGACY_DISPLAY (its archive carries the sheng board probes), NATIVE_RAM_BLOCK (no Data yet) and
+13:CONFIG_XNU_SOURCE_CORECRYPTO14=y
+17:CONFIG_XNU_NATIVE_AES=y
+29:CONFIG_XNU_EXTRA_LD_ARCHIVES="{tree}/build/link-stubs/libLinkStubs.a"
+
+== how the driver reads archives (source) ==
+
+== board schema versions ==
+/home/sx/UniXNU/scripts/check-unixnu.py:100:        ctx.schema_version = 2
+/home/sx/UniXNU/scripts/porting-record.py:60:    need(record.get('schema_version') == 1, f'{label}: schema_version must be 1')
+/home/sx/UniXNU/scripts/porting-record.py:215:    if registry.get('schema_version') == 2:
+/home/sx/UniXNU/scripts/porting-record.py:222:    need(registry.get('schema_version') == 1, 'device registry schema_version must be 1')
+/home/sx/UniXNU/scripts/sync-devices.py:143:    return {'schema_version': 2, 'device': entries}
+/home/sx/UniXNU/scripts/sync-devices.py:148:    if registry.get('schema_version') == 1:
+/home/sx/UniXNU/scripts/sync-devices.py:150:    if registry.get('schema_version') != 2:
+/home/sx/UniXNU/scripts/sync-devices.py:151:        raise ValueError('device registry schema_version must be 2')
+/home/sx/UniXNU/scripts/sync-devices.py:156:    lines = ['schema_version = 2', '']
+/home/sx/UniXNU/scripts/sync-devices.py:203:    entry['format'] = 2 if board.get('schema_version') == 2 else 1
+ARCHIVE_CONFIG_DONE

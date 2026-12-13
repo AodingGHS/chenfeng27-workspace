@@ -1,0 +1,85 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8d8
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8d8 in ?? ()
+=== system registers at panic ===
+$1 = 0x96000005
+$2 = 0xfffffff0078c6238
+$3 = 0x40
+$4 = 0x600003c4
+pc             0xfffffff0079cc8d8  0xfffffff0079cc8d8
+lr             0xfffffff0079d8c64  -68591711132
+sp             0xfffffffa9fac3410  0xfffffffa9fac3410
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 478 (bash)
+SYSREG_DONE Thu Dec 10 19:31:49 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8f0
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8f0 in ?? ()
+=== system registers at panic ===
+$1 = 0x9600004f
+$2 = 0xfffffff0079ded64
+$3 = 0xfffffff806c5e000
+$4 = 0x20000204
+pc             0xfffffff0079cc8f0  0xfffffff0079cc8f0
+lr             0xfffffff0046f122c  -68645088724
+sp             0xfffffff7f845b950  0xfffffff7f845b950
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 8895 (bash)
+SYSREG_DONE Thu Dec 10 19:49:01 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8f0
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8f0 in ?? ()
+=== system registers at panic ===
+$1 = 0x9600004f
+$2 = 0xfffffff0079ded64
+$3 = 0xfffffff20305d000
+$4 = 0x20000204
+pc             0xfffffff0079cc8f0  0xfffffff0079cc8f0
+lr             0xfffffff0046f122c  -68645088724
+sp             0xfffffff0939f7950  0xfffffff0939f7950
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 12267 (bash)
+SYSREG_DONE Thu Dec 10 19:52:20 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8f0
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8f0 in ?? ()
+=== system registers at panic ===
+$1 = 0x86000005
+$2 = 0x0
+$3 = 0x0
+$4 = 0x800003c4
+pc             0xfffffff0079cc8f0  0xfffffff0079cc8f0
+lr             0xfffffff0079d8c7c  -68591711108
+sp             0xfffffffa9283b840  0xfffffffa9283b840
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 476 (bash)
+SYSREG_DONE Thu Dec 10 20:03:50 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0cf40
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0cf40 in ?? ()
+=== system registers at panic ===
+$1 = 0x2000000
+$2 = 0xfffffff007a18c64
+$3 = 0x0
+$4 = 0x800003c4
+pc             0xfffffff007a0cf40  0xfffffff007a0cf40
+lr             0xfffffff007422de0  -68597699104
+sp             0xfffffff007bcba60  0xfffffff007bcba60
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 341 (bash)
+SYSREG_DONE Thu Dec 10 21:38:54 CST 2026

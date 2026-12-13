@@ -1,0 +1,23 @@
+=== ADT zero values ===
+ADT zeroed
+
+=== board.toml: cpus=1 + reset before bsd_init ===
+probe: reset before _bsd_init in _kernel_bootstrap_thread
+panic_screen = false
+entry_probe_reset_delay = 10
+entry_probe_reset_after = "_bsd_init"
+entry_probe_reset_in = "_kernel_bootstrap_thread"
+entry_probe_reset_before = true   # reset at the call site, before bsd_init runs
+  "cpus=1",
+
+=== payload Fri Dec 11 01:35:00 CST 2026 ===
+payload rc=0
+7:+ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --reset-delay 10 --reset-after _bsd_init --in _kernel_bootstrap_thread --occurrence 1 --reset-before
+
+=== vendor_boot Fri Dec 11 01:35:01 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-bsd.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+23401156cfb12b0693f3d275254316e5707f6f2283112aaae15c23ae4f1d2030  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-bsd.img
+
+=== revert board.toml + generator ===
+BSD_PROBE_BUILD_DONE Fri Dec 11 01:35:04 CST 2026

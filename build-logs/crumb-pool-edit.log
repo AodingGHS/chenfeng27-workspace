@@ -1,0 +1,23 @@
+pmap.h: BOOTSTRAP_TABLE_SIZE 16 -> 34 pages
+start.s: white D crumb in Lbootstrap_tables_exhausted
+
+=== patches ===
+wrote patches/xnu/zzzz-chenfeng-bootpt.patch (22 lines)
+wrote patches/xnu/zzzz-chenfeng-kcrumb.patch (75 lines)
+--- zzzz-chenfeng-bootpt: 22 lines
+    reverse-check OK
+--- zzzz-chenfeng-kcrumb: 75 lines
+    reverse-check OK
+
+=== the four crumb sites ===
+465:	.macro CHENFENG_CRUMB args, row, lo, hi
+499:	CHENFENG_CRUMB x0, 64, 0xff00, 0x0000		// A: green, first instruction
+658:	CHENFENG_CRUMB x20, 256, 0xffff, 0x00ff	// D: white, bootstrap table pool exhausted
+665:	CHENFENG_CRUMB x20, 128, 0xff00, 0x00ff	// B: yellow, bootstrap tables built
+801:	CHENFENG_CRUMB x20, 192, 0x0000, 0x00ff	// C: red, just before the MMU goes on
+
+=== pmap capacity ===
+117:#define BOOTSTRAP_TABLE_SIZE (ARM_PGBYTES * 34)
+126:#define BOOTSTRAP_TABLE_SIZE (ARM_PGBYTES * 34)
+128:#define BOOTSTRAP_TABLE_SIZE (ARM_PGBYTES * 8)
+CRUMB_POOL_EDIT_DONE

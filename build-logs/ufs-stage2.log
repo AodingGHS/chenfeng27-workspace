@@ -1,0 +1,38 @@
+=== 1. how the driver matches ===
+139:    match = text && contains (text, data->getLength (), "qcom,sm8550-ufshc");
+142:    match = text && contains (text, string->getLength (), "qcom,sm8550-ufshc");
+
+=== 2. patch the compatible match ===
+match now accepts qcom,ufshc
+139:    match = text && (contains (text, data->getLength (), "qcom,ufshc") ||
+143:    match = text && (contains (text, string->getLength (), "qcom,ufshc") ||
+
+=== 3. does the generator already know about ufs? ===
+15:  - UFS host 0x1d84000/0x3000, UFS PHY 0x1d80000/0x2000 (ufshc@1d84000)
+16:  - the /arm-io window covers the APSS block that holds the GIC and the UFS
+53:# the GIC (0x17100000) and the UFS host (0x01d84000) are both inside it and
+66:UFS_HC = 0x01d84000
+67:UFS_HC_SIZE = 0x3000
+68:UFS_PHY = 0x01d80000
+
+=== 4. components.toml: NativeUfs entry ===
+136:source_files = ["NativeUfs.cpp"]
+137:runtime_identifiers = ["NativeUfs", "NativeUfs.cpp", "org.blu-sharky.NativeUfs"]
+138-build_stage = "kernel"
+139-build = ["build-arm-driver.py", "ShengUfs"]
+140-outputs = ["build/sheng-ufs/libShengUfs.a"]
+141:legacy_name = "NativeUfs"
+142:legacy_outputs = { "build/native-ufs/libNativeUfs.a" = "build/sheng-ufs/libShengUfs.a" }
+143-
+144-[[component]]
+145-id = "ShengHidInput"
+146-repository_id = 1426849181
+147-kind = "driver"
+148-function = "sheng touch input through IOHIDDevice"
+149-scope = "board"
+150-repository = "https://github.com/UniXNU/ShengHidInput.git"
+151-revision = "114061452959a547aaa08f9ca5aa54033394ca2f"
+152-path = "drivers/ShengHidInput"
+
+=== 5. how the payload picks drivers ===
+UFS_STAGE2_DONE

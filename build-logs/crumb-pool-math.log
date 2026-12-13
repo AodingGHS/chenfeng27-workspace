@@ -1,0 +1,14 @@
+physBase            = 0x8c007c000
+virtBase            = 0xfffffff00427c000
+slide               = 0x2d88000 (45 MiB)
+mach header pa      = 0x8c2e04000
+memSize             = 0x200000000 (8 GiB)
+mapped bytes        = 0x1fd278000
+2 MiB entries       = 4073
+V=P  : 8 L2 tables, first table 489 entries, sizes [489, 512, 512, 512, 512, 512, 512, 512]
+KVA  : 9 L2 tables, first table 479 entries, sizes [479, 512, 512, 512, 512, 512, 512, 512, 10]
+pages needed        = 2 roots + 8 + 9 = 19
+pool with 16 pages  = 16 -> EXHAUSTED
+pool with 34 pages  = 34 -> fits
+arm_vm_init bound   = 2*(l1_entries+1) = 2*(9+1) = 20
+CRUMB_POOL_MATH_DONE

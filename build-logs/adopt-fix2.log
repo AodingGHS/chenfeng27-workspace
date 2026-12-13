@@ -1,0 +1,3 @@
+adopt: all slot pointers set explicitly
+1331:    // adopt fix: every descriptor pointer is set explicitly here.  The UTRDs live in the
+ADOPT_FIX2_DONE

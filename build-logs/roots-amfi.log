@@ -1,0 +1,38 @@
+roots include AMFI now
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+slide = "-0x1000000"
+early_security_init = "com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0"
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.driver.AppleMobileFileIntegrity",
+  "com.apple.filesystems.apfs",
+]
+
+[firmware]
+== rebuild Thu Dec 10 11:08:00 CST 2026 ==
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.filesystems.apfs --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-b0dl_qqu/kernel.macho
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 388, in <module>
+    main()
+    ~~~~^^
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 380, in main
+    image, report = emit(native_data, original_data, args.root, args.slide, initializers)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 153, in emit
+    raise ValueError('Early security initializer outside original module code')
+ValueError: Early security initializer outside original module code
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/prelink.log
+KERNEL_RC=1
+total 0
+ROOTS_AMFI_DONE Thu Dec 10 11:08:37 CST 2026

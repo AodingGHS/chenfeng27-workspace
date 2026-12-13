@@ -1,0 +1,32 @@
+=== board.toml: select the ShengUfs component ===
+added [components] include = ["ShengUfs"]
+]
+
+[components]
+include = ["ShengUfs"]
+=== ADT: zero CPU values ===
+ADT zeroed
+=== board.toml: cpus=1 + panic screen ===
+
+=== pass 1 Fri Dec 11 02:37:00 CST 2026 ===
+pass1 rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-69vzd6ku/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 3bd1a4c3ab5c53df96cd085f64a6023c4c1bcc22d549a6e621512b8ff7e4ffb1
+5:== kernel preflight: 0 selected components - archive inputs present
+  bundle id in kernel : 0
+  qcom,ufshc in kernel: 0
+
+=== pass 2 Fri Dec 11 02:37:40 CST 2026 ===
+pass2 rc=0
+1e925626850f22656a8fdc9c0fec31ab782dc4ce3e1392f208be4a2db96a2dd9  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+  bundle id in kernel : 0
+  qcom,ufshc in kernel: 0
+
+=== payload + vendor_boot Fri Dec 11 02:38:19 CST 2026 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+f4fd9e5590f3281f0921d74d8ef019af012396f69cebbdb0955b6cfb44f6c7b7  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs.img
+
+=== revert generator only (keep [components] and cpus=1 out of the board?) ===
+cpus=1 removed; [components] kept for the next session
+UFS_STAGE7_DONE Fri Dec 11 02:38:23 CST 2026

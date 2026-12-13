@@ -1,0 +1,6 @@
+adoptFirmwareFormat added (native-ufs-fwfmt=1)
+467:// own running request list. native-ufs-fwfmt=1.
+468:void NativeUfs::adoptFirmwareFormat (void)
+3111:    PE_parse_boot_argn ("native-ufs-fwfmt", &fwfmt, sizeof (fwfmt));
+3113:      adoptFirmwareFormat ();
+UFS_FWFMT_DONE

@@ -1,0 +1,4 @@
+882a309ca96bc5e5fc91a9bb3ce5111e34c58facf0937493033a2a1f2e5db99b kernel.macho
+99be883e6744bfc489b8969174e31cedf1025469494a003839f8975d4df36614 payload.img
+4f12d7bdf41eb5e702896e1f717e9e3f5853785de47e20a0a479b8f760e8da25 vendor_boot-chenfeng-handoff-check.img
+PASS header v4, ramdisk address, exact payload, diagnostic arguments, kernel markers, output readback

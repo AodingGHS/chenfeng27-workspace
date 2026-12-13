@@ -1,0 +1,18 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff0074245d0 in ?? ()
+== where are we? ==
+$1 = 0xfffffff0074245d0
+== amfi pointer ==
+$2 = 0x0
+== sheng_pmgr observation ==
+$3 = 0x0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 523 (bash)
+== serial tail ==
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF00427C000 pa=0x4807C000 args=0x4C0B4000 entry=0x4B224488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e amfi_get_out_of_my_way=1 cs_enforcement_disable=1 kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+AMFI_PMGR_BREAK_DONE Thu Dec 10 21:39:53 CST 2026

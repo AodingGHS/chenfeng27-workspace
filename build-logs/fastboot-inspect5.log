@@ -1,0 +1,16 @@
+=== DarwinBoot.inf location ===
+
+=== PartitionInfo header ===
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Protocol/PartitionInfo.h
+64:extern EFI_GUID  gEfiPartitionInfoProtocolGuid;
+
+=== storage drivers in chenfeng includes ===
+46:  INF Binaries/peridot/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
+
+=== UfsDxe WriteBlocks? ===
+--- /home/sx/mu-silicium/Silicon/Samsung/SamsungPkg/Drivers/UfsDxe/UfsDxe.c
+1325:UfsReadBlocks (
+1350:UfsWriteBlocks (
+1623:    Dev->BlockIo.ReadBlocks = UfsReadBlocks;
+1624:    Dev->BlockIo.WriteBlocks = UfsWriteBlocks;
+FASTBOOT_INSPECT5_DONE

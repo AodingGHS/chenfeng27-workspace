@@ -1,0 +1,73 @@
+=== build kernel (probe) Sun Dec 13 10:18:43 CST 2026 ===
+== kernel: patch zzyb-native-cryptex-os-view.patch
+== kernel: patch arm64e-threaded-starts.patch
+== kernel: patch native-security-init.patch
+== kernel: patch trustcache-runtime-layout.patch
+== kernel: patch fileset-unmapped-call.patch
+== kernel: patch native-4k-block-split.patch
+== kernel: patch native-modload-lock-order.patch
+== kernel: patch native-union-readdir-eof.patch
+== kernel: patch arm64-ccidx-cache-info.patch
+== kernel: patch arm64-pmap-remove-batch.patch
+== kernel: patch arm64e-workloop-active-eventsource.patch
+== kernel: patch arm64-hotpath-cache-idle.patch
+== kernel: patch arm64-memorystatus-idle-warn.patch
+== kernel: patch arm64-ui-critical-tg-ageout.patch
+== kernel: patch sheng-platform-power.patch
+== kernel: patch native-smp-secondary.patch
+== kernel: patch zzz-boot-progress.patch
+== kernel: patch darwin26-syscalls.patch
+== kernel: patch darwin26-kpi.patch
+== kernel: patch darwin26-shared-region.patch
++ python3 /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/scripts/prepare-xnu-source.py
+GitHub directory API limited - using Apple xnu-12377.121.6 archive for iokit/DriverKit
+Fetching public headers - Apple xnu-12377.121.6 archive
+GitHub directory API limited - using Apple xnu-12377.121.6 archive for iokit/DriverKit/crypto
+GitHub directory API limited - using Apple xnu-8796.101.5 archive for EXTERNAL_HEADERS/TrustCache
+Fetching public headers - Apple xnu-8796.101.5 archive
+Restored 5 omitted public headers from Apple; blob hashes verified
+== kernel: bootstrap pass for compile records and kernel headers
++ bash /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/scripts/build-xnu-4k-baseline.sh
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+In file included from .cache/libdispatch-work/src/firehose/firehose_buffer.c:22:
+In file included from /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/PrivateHeaders/mach/vm_statistics.h:70:
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Headers/Availability.h:192:19: warning: public framework header includes private framework header 'AvailabilityInternalPrivate.h' [-Wframework-include-private-from-public]
+  192 | #if __has_include(<AvailabilityInternalPrivate.h>)
+      |                   ^
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Headers/Availability.h:193:12: warning: public framework header includes private framework header 'AvailabilityInternalPrivate.h' [-Wframework-include-private-from-public]
+  193 |   #include <AvailabilityInternalPrivate.h>
+      |            ^
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Headers/Availability.h:311:19: warning: public framework header includes private framework header 'AvailabilityProhibitedInternal.h' [-Wframework-include-private-from-public]
+  311 | #if __has_include(<AvailabilityProhibitedInternal.h>)
+      |                   ^
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Headers/Availability.h:312:12: warning: public framework header includes private framework header 'AvailabilityProhibitedInternal.h' [-Wframework-include-private-from-public]
+  312 |   #include <AvailabilityProhibitedInternal.h>
+      |            ^
+In file included from .cache/libdispatch-work/src/firehose/firehose_buffer.c:90:
+In file included from /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/PrivateHeaders/sys/param.h:115:
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/PrivateHeaders/sys/ucred.h:164:20: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+  164 |         struct label    * OS_PTRAUTH_SIGNED_PTR_AUTH_NULL("ucred.cr_label") cr_label;     /* MAC label */
+      |                           ^
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/PrivateHeaders/os/base.h:355:47: note: expanded from macro 'OS_PTRAUTH_SIGNED_PTR_AUTH_NULL'
+  355 | #define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type), "authenticates-null-values")
+      |                                               ^
+4 warnings and 1 error generated.
+build-xnu-4k-baseline.sh: line 156: bash scripts/build-firehose.sh failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/logs/kernel-bootstrap.log
+exit=0
+=== output tree ===
+logs
+tree
+xnu-inputs.json
+xnu-patches.list
+=== logs ===
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/logs/kernel-bootstrap.log
+=== first error lines ===
+--- /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/logs/kernel-bootstrap.log
+4716:/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/PrivateHeaders/sys/ucred.h:164:20: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+DEVICE_REPO_PROBE_BUILD_DONE Sun Dec 13 10:19:06 CST 2026

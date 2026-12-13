@@ -1,0 +1,20 @@
+=== full build Thu Dec 10 20:13:49 CST 2026 ===
+rc=1
+== archive steps ==
+== failures ==
+10:build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+11:unixnu: bash failed (1); full log: /home/sx/UniXNU/out/qemu/logs/kernel.log
+== tail ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/qemu/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/prepare-storage-headers.py
++ bash /home/sx/UniXNU/out/qemu/tree/scripts/build-xnu-4k-baseline.sh
+Restored 0 omitted public headers from Apple; blob hashes verified
+build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/qemu/logs/kernel.log
+== result files ==
+QEMU_REF_BUILD2_DONE Thu Dec 10 20:13:51 CST 2026

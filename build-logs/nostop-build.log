@@ -1,0 +1,15 @@
+=== kernel with native-ufs-nostop Sat Dec 12 18:55:42 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+402f2eca4ef51442566b290f0ea6fe9bcc747267b675a08e786d2cb9a33dcdaa  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload nostop: native-ufs-nostop=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nostop.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+43f039293fa0988464ba899b9b93285ee8264269b8efb314f7a1732720a6d509  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nostop.img
+
+=== payload nostopls: native-ufs-nostop=1 native-ufs-linkstart=2 native-ufs-tm=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nostopls.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+abdbbe8d74e227b9cdfe2f208f8ec2f1219e2d4081db734471b43ddf1d96e383  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nostopls.img
+NOSTOP_BUILD_DONE Sat Dec 12 18:57:17 CST 2026

@@ -1,0 +1,24 @@
+== chenfeng IPSW cache ==
+total 49868
+-rw-r--r-- 1 sx sx     1511 Dec 10 10:39 087-86593-047.dmg.trustcache
+-rw-r--r-- 1 sx sx      218 Dec 10 10:39 087-86593-047.dmg.trustcache.json
+-rw-r--r-- 1 sx sx    66289 Dec 10 10:39 087-86698-044.dmg.trustcache
+-rw-r--r-- 1 sx sx      210 Dec 10 10:39 087-86698-044.dmg.trustcache.json
+-rw-r--r-- 1 sx sx    33719 Dec 10 10:39 DeviceTree.d22ap.im4p
+-rw-r--r-- 1 sx sx      207 Dec 10 10:39 DeviceTree.d22ap.im4p.json
+-rw-r--r-- 1 sx sx 50937856 Dec 10 10:39 kernelcache.decompressed
+
+== platform-power script's original kernelcache path ==
+23:ORIGINAL_KERNELCACHE_SHA256 = 'f18b4df865405f2a287b84977d7aca745e056d656d9fc9df1662970ce2969de7'
+61:original = ROOT / '.cache/firmware/kernelcache.macho/kernelcache.release.ipad7.decompressed'
+64:              if hashlib.sha256(path.read_bytes()).hexdigest() == ORIGINAL_KERNELCACHE_SHA256]
+
+== audit tool usage ==
+usage: audit-amfi-pmgr-contract.py [-h] [--candidate CANDIDATE]
+
+Audit the unchanged target AMFI -> PMGR boundary; no hardware access.
+
+options:
+  -h, --help            show this help message and exit
+  --candidate CANDIDATE
+PMGR_REAL_1_DONE

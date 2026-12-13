@@ -1,0 +1,3 @@
+native-ufs-stage=1|2 added
+1351:    PE_parse_boot_argn ("native-ufs-stage", &stage, sizeof (stage));
+STAGE_PATCH_DONE

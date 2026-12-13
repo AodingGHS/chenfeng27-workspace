@@ -1,0 +1,11 @@
+windows added to [userdata]
+146:[userdata]
+147-first_lba = 0
+148-last_lba = 59563139
+149-lba_bytes = 4096
+150-# The OS disk images this board's root layout carries (same windows as the OS profile).
+151-windows = [
+152-  { name = "OS", component = "OS" },
+153-  { name = "SystemOS", component = "Cryptex1,SystemOS", optional = true },
+154-]
+BOARD_WINDOWS_DONE

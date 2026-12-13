@@ -1,0 +1,23 @@
+=== git proxy config ===
+url.https://mirrors.tuna.tsinghua.edu.cn/git/AOSP.insteadof https://android.googlesource.com
+
+=== fetch pinned commit ===
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+fetch rc=0
+
+=== checkout ===
+error: pathspec 'FETCH_HEAD' did not match any file(s) known to git
+fatal: your current branch 'master' does not have any commits yet
+
+=== tree ===
+total 12
+drwxr-xr-x  3 sx sx 4096 Dec 13 09:25 .
+drwxr-xr-x 32 sx sx 4096 Dec 13 09:59 ..
+drwxr-xr-x  6 sx sx 4096 Dec 13 10:00 .git
+
+=== Makefile head ===
+AV_FETCH_DONE

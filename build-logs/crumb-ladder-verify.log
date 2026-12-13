@@ -1,0 +1,72 @@
+=== symbols ===
+fffffff00742605c S _start_first_cpu
+
+=== crumb prologues in the built object ===
+A  mov x9, x0  : 1 hit(s) at file offsets ['0x42205c']
+B/C mov x9, x20 : 2 hit(s) at file offsets ['0x4222e4', '0x4223f0']
+
+=== sites in the payload image ===
+A: 1 hit(s) in payload.img at ['0x52305c']
+B/C: 2 hit(s) in payload.img at ['0x5232e4', '0x5233f0']
+stage-1 cave paint at ['0x521500']
+   entry word 1400001e (branch: True)
+
+=== disassembly around each crumb ===
+
+fffffff00742605c <_start_first_cpu>:
+fffffff00742605c: aa0003e9     	mov	x9, x0
+fffffff007426060: f940152a     	ldr	x10, [x9, #0x28]
+fffffff007426064: b400028a     	cbz	x10, 0xfffffff0074260b4 <_start_first_cpu+0x58>
+fffffff007426068: f940292b     	ldr	x11, [x9, #0x50]
+--- B site ---
+
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff00742605c <_start_first_cpu>:
+fffffff007426300: f9401d2c     	ldr	x12, [x9, #0x38]
+fffffff007426304: f120019f     	cmp	x12, #0x800
+fffffff007426308: 540001a3     	b.lo	0xfffffff00742633c <_start_first_cpu+0x2e0>
+fffffff00742630c: d280100d     	mov	x13, #0x80      ; =128
+fffffff007426310: d280080e     	mov	x14, #0x40      ; =64
+fffffff007426314: 529fe00f     	mov	w15, #0xff00    ; =65280
+fffffff007426318: 72a01fef     	movk	w15, #0xff, lsl #16
+fffffff00742631c: 9b0c29b0     	madd	x16, x13, x12, x10
+fffffff007426320: d2802011     	mov	x17, #0x100     ; =256
+fffffff007426324: 28813e0f     	stp	w15, w15, [x16], #0x8
+fffffff007426328: f1000631     	subs	x17, x17, #0x1
+fffffff00742632c: 54ffffc1     	b.ne	0xfffffff007426324 <_start_first_cpu+0x2c8>
+fffffff007426330: 910005ad     	add	x13, x13, #0x1
+fffffff007426334: f10005ce     	subs	x14, x14, #0x1
+fffffff007426338: 54ffff21     	b.ne	0xfffffff00742631c <_start_first_cpu+0x2c0>
+fffffff00742633c: 14000001     	b	0xfffffff007426340 <common_start>
+
+fffffff007426340 <common_start>:
+fffffff007426340: b0ffea80     	adrp	x0, 0xfffffff007177000 <_is_iokit_subsystem+0x2f8>
+fffffff007426344: 9132c000     	add	x0, x0, #0xcb0
+fffffff007426348: f9400001     	ldr	x1, [x0]
+fffffff00742634c: d5182041     	msr	TCR_EL1, x1
+fffffff007426350: 9240bf20     	and	x0, x25, #0xffffffffffff
+fffffff007426354: aa1e03f3     	mov	x19, x30
+fffffff007426358: 9400115d     	bl	0xfffffff00742a8cc <_set_mmu_ttb>
+fffffff00742635c: aa1303fe     	mov	x30, x19
+fffffff007426360: 91400720     	add	x0, x25, #0x1, lsl #12 ; =0x1000
+fffffff007426364: 9240bc00     	and	x0, x0, #0xffffffffffff
+fffffff007426368: d5182020     	msr	TTBR1_EL1, x0
+fffffff00742636c: aa1f03e0     	mov	x0, xzr
+fffffff007426370: d2801fe1     	mov	x1, #0xff       ; =255
+fffffff007426374: aa010000     	orr	x0, x0, x1
+fffffff007426378: d2800001     	mov	x1, #0x0        ; =0
+fffffff00742637c: aa010000     	orr	x0, x0, x1
+fffffff007426380: d2a01761     	mov	x1, #0xbb0000   ; =12255232
+fffffff007426384: aa010000     	orr	x0, x0, x1
+fffffff007426388: d2888001     	mov	x1, #0x4400     ; =17408
+fffffff00742638c: aa010000     	orr	x0, x0, x1
+fffffff007426390: d2c01fe1     	mov	x1, #0xff00000000 ; =1095216660480
+fffffff007426394: aa010000     	orr	x0, x0, x1
+fffffff007426398: d2e18001     	mov	x1, #0xc00000000000000 ; =864691128455135232
+fffffff00742639c: aa010000     	orr	x0, x0, x1
+fffffff0074263a0: d2c08001     	mov	x1, #0x40000000000 ; =4398046511104
+fffffff0074263a4: aa010000     	orr	x0, x0, x1
+fffffff0074263a8: d2e00101     	mov	x1, #0x8000000000000 ; =2251799813685248
+fffffff0074263ac: aa010000     	orr	x0, x0, x1
+CRUMB_LADDER_VERIFY_DONE

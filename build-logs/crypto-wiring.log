@@ -1,0 +1,16 @@
+== who assigns g_crypto_funcs / provides crypto_functions_t ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/netinet/flow_divert.c:568:	if (g_crypto_funcs == NULL || group->token_key == NULL) {
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/register_crypto.c:35:SECURITY_READ_ONLY_LATE(crypto_functions_t) g_crypto_funcs = NULL;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/register_crypto.c:44:	g_crypto_funcs = funcs;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/register_crypto.c
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/crypto/crypto_internal.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/crypto/register_crypto.h
+
+== the corecrypto recipe: what it builds and whether it injects registration ==
+
+== does the kernel call any crypto init during bsd_init? ==
+
+== the bootstrap switch values in our config ==
+9:CONFIG_XNU_SOURCE_CORECRYPTO14=y
+13:CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+CRYPTO_WIRING_DONE

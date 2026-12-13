@@ -1,0 +1,16 @@
+=== sync the local driver into the tree ===
+
+=== step 1: build-arm-driver.py NativeUfs ===
+step1 rc=1
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+
+=== step 2: the wrapper ===
+step2 rc=1
+0
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+-rw-r--r-- 1 sx sx 872984 Dec 11 20:25 /home/sx/UniXNU/out/chenfeng/tree/build/sheng-ufs/libShengUfs.a
+DRIVER_COMPILE_PROBE_DONE

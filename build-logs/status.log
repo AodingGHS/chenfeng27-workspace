@@ -1,0 +1,104 @@
+===== Thu Dec 10 10:22:21 CST 2026 =====
+-- load / cpu --
+ 10:22:21 up 6 min,  2 users,  load average: 15.62, 8.50, 3.47
+-- toolchain processes --
+16
+442 python3 scripts/linux/setup-toolchain.py /opt/unixnu-linux
+-- toolchain dir --
+4.0K	/opt/unixnu-linux
+-- toolchain log tail --
+=== start Thu Dec 10 10:16:22 CST 2026 ===
+user=root uid=0
+TargetConditionals.h
+cc
+clang
+clang++
+codesign
+gm4
+iig-port-darwin-target.patch
+install
+llvm-xnu-builtin-type.patch
+plutil
+=== setup-toolchain.py (prefix /opt/unixnu-linux) ===
+
+-- disk --
+/dev/sdd       1007G   11G  945G   2% /
+STATUS_DONE
+===== Thu Dec 10 10:23:05 CST 2026 =====
+-- load / cpu --
+ 10:23:05 up 6 min,  2 users,  load average: 15.82, 9.55, 4.07
+-- toolchain processes --
+16
+442 python3 scripts/linux/setup-toolchain.py /opt/unixnu-linux
+-- toolchain dir --
+4.0K	/opt/unixnu-linux
+-- toolchain log tail --
+=== start Thu Dec 10 10:16:22 CST 2026 ===
+user=root uid=0
+TargetConditionals.h
+cc
+clang
+clang++
+codesign
+gm4
+iig-port-darwin-target.patch
+install
+llvm-xnu-builtin-type.patch
+plutil
+=== setup-toolchain.py (prefix /opt/unixnu-linux) ===
+
+-- disk --
+/dev/sdd       1007G   11G  945G   2% /
+STATUS_DONE
+===== Thu Dec 10 10:27:48 CST 2026 =====
+-- load / cpu --
+ 10:27:48 up 11 min,  2 users,  load average: 16.07, 13.55, 7.22
+-- toolchain processes --
+16
+442 python3 scripts/linux/setup-toolchain.py /opt/unixnu-linux
+-- toolchain dir --
+4.0K	/opt/unixnu-linux
+-- toolchain log tail --
+=== start Thu Dec 10 10:16:22 CST 2026 ===
+user=root uid=0
+TargetConditionals.h
+cc
+clang
+clang++
+codesign
+gm4
+iig-port-darwin-target.patch
+install
+llvm-xnu-builtin-type.patch
+plutil
+=== setup-toolchain.py (prefix /opt/unixnu-linux) ===
+
+-- disk --
+/dev/sdd       1007G   12G  945G   2% /
+STATUS_DONE
+===== Thu Dec 10 10:30:31 CST 2026 =====
+-- load / cpu --
+ 10:30:31 up 14 min,  2 users,  load average: 16.14, 14.67, 8.68
+-- toolchain processes --
+16
+442 python3 scripts/linux/setup-toolchain.py /opt/unixnu-linux
+-- toolchain dir --
+4.0K	/opt/unixnu-linux
+-- toolchain log tail --
+=== start Thu Dec 10 10:16:22 CST 2026 ===
+user=root uid=0
+TargetConditionals.h
+cc
+clang
+clang++
+codesign
+gm4
+iig-port-darwin-target.patch
+install
+llvm-xnu-builtin-type.patch
+plutil
+=== setup-toolchain.py (prefix /opt/unixnu-linux) ===
+
+-- disk --
+/dev/sdd       1007G   12G  945G   2% /
+STATUS_DONE

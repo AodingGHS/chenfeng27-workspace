@@ -1,0 +1,32 @@
+pc   0xfffffff00731e1c8 = _zone_create_ext +0x610
+lr   0xfffffff00731e0d4 = _zone_create_ext +0x51c
+far  0xfffffff007172f9c = _zone_security_array +0x34
+x28  0xfffffff00731e0c8 = _zone_create_ext +0x510
+
+=== disassembly around pc ===
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf:	file format mach-o arm64
+
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff00731dbb8 <_zone_create_ext>:
+fffffff00731e1a0: 321a0108     	orr	w8, w8, #0x40
+fffffff00731e1a4: b9003ea8     	str	w8, [x21, #0x3c]
+fffffff00731e1a8: 1400001c     	b	0xfffffff00731e218 <_zone_create_ext+0x660>
+fffffff00731e1ac: b7e82eb3     	tbnz	x19, #0x3d, 0xfffffff00731e780 <_zone_create_ext+0xbc8>
+fffffff00731e1b0: b7e03013     	tbnz	x19, #0x3c, 0xfffffff00731e7b0 <_zone_create_ext+0xbf8>
+fffffff00731e1b4: 12003f69     	and	w9, w27, #0xffff
+fffffff00731e1b8: 7100393f     	cmp	w9, #0xe
+fffffff00731e1bc: 54002742     	b.hs	0xfffffff00731e6a4 <_zone_create_ext+0xaec>
+fffffff00731e1c0: 92403f69     	and	x9, x27, #0xffff
+fffffff00731e1c4: 5280002a     	mov	w10, #0x1       ; =1
+fffffff00731e1c8: 3900030a     	strb	w10, [x24]
+fffffff00731e1cc: 12003e8b     	and	w11, w20, #0xffff
+fffffff00731e1d0: b0fff2ac     	adrp	x12, 0xfffffff007173000 <_zone_security_array+0x98>
+fffffff00731e1d4: 912d018c     	add	x12, x12, #0xb40
+fffffff00731e1d8: 8b090d89     	add	x9, x12, x9, lsl #3
+fffffff00731e1dc: 29002d28     	stp	w8, w11, [x9]
+fffffff00731e1e0: f0fff2c8     	adrp	x8, 0xfffffff007179000 <_gT0Sz>
+fffffff00731e1e4: d503201f     	nop
+fffffff00731e1e8: b9412108     	ldr	w8, [x8, #0x120]
+fffffff00731e1ec: 1ac82148     	lsl	w8, w10, w8
+FAULT3_RESOLVE_DONE

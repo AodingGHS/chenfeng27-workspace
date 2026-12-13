@@ -1,0 +1,38 @@
+words: 36   instructions: 36
+fffffff005986d00: cmp	w27, #2
+fffffff005986d04: mov	w9, #12                         // =0xc
+fffffff005986d08: mov	w8, #8                          // =0x8
+fffffff005986d0c: csel	w8, w8, w9, lo
+fffffff005986d10: str	x8, [sp, #48]
+fffffff005986d14: ldr	x23, [sp, #80]
+fffffff005986d18: cbnz	x26, #56
+fffffff005986d1c: ldr	x8, [x28]
+fffffff005986d20: ldr	x8, [x8, #280]
+fffffff005986d24: mov	x0, x28
+fffffff005986d28: adrp	x22, #-7323648
+fffffff005986d2c: add	x22, x22, #272
+fffffff005986d30: mov	x1, x22
+fffffff005986d34: blr	x8
+fffffff005986d38: mov	x1, x23
+fffffff005986d3c: bl	#226216
+fffffff005986d40: cmp	x0, #0
+fffffff005986d44: adrp	x8, #-7327744
+fffffff005986d48: add	x8, x8, #3533
+fffffff005986d4c: csel	x26, x8, x22, eq
+fffffff005986d50: ldr	x8, [x28]
+fffffff005986d54: ldr	x8, [x8, #280]
+fffffff005986d58: mov	x0, x28
+fffffff005986d5c: mov	x1, x26
+fffffff005986d60: blr	x8
+fffffff005986d64: mov	x1, x23
+fffffff005986d68: bl	#226172
+fffffff005986d6c: mov	x25, x0
+fffffff005986d70: ldr	x8, [x0]
+fffffff005986d74: ldr	x8, [x8, #160]
+fffffff005986d78: blr	x8
+fffffff005986d7c: cmp	w0, #4
+fffffff005986d80: b.eq	#60
+fffffff005986d84: ldr	x8, [x25]
+fffffff005986d88: ldr	x8, [x8, #160]
+fffffff005986d8c: mov	x0, x25
+DISAS_DONE

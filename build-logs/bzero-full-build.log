@@ -1,0 +1,19 @@
+== force tree re-assembly so all three patches join the series ==
+tree removed
+zzzz-chenfeng-bringup.patch
+zzzz-chenfeng-bzero.patch
+zzzz-chenfeng-kstack.patch
+=== kernel Thu Dec 10 22:07:24 CST 2026 ===
+kernel rc=0
+28:clang: error: linker command failed with exit code 1 (use -v to see invocation)
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-b3mt4m60/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 8b7c1c043ff8551e5e86851ce9461fa183e3a75e033dbeffef14d1374707711d
+== confirm all patches landed ==
+  CHENFENG_NO_ZVA -> 1 file(s)
+  CHENFENG_ENTROPY_ORDER -> 1 file(s)
+  CHENFENG_PMGR_EARLY -> 1 file(s)
+  CHENFENG_KSTACK -> 1 file(s)
+  CHENFENG_NO_AMFI -> 1 file(s)
+=== payload Thu Dec 10 22:10:47 CST 2026 ===
+payload rc=0
+BZERO_FULL_BUILD_DONE Thu Dec 10 22:10:48 CST 2026

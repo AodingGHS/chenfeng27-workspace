@@ -1,0 +1,44 @@
+== docs mention of DAEE82E6 (odin) ==
+221-def gb(t):
+222-    p = t.split('-'); return struct.pack('&lt;IHH', int(p[0],16), int(p[1],16), int(p[2],16)) + bytes.fromhex(p[3]+p[4])
+223-fv = pathlib.Path('../Mu-Silicium/Build/odinPkg/DEBUG_CLANGPDB/FV/FVMAIN.Fv').read_bytes()
+224-for n, g in (('UniXNURamDiskDxe','75CA63AD-FBAE-4A06-92A0-F937C671251D'), ('DarwinBoot','1B64AF87-8415-4B57-9B16-680D70913B9F')):
+225-    print(n, fv.count(gb(g)))
+226-EOF; ls Mu-Silicium/Build/odinPkg/DEBUG_CLANGPDB/FV/Ffs | grep -ci unixnu</code>. Revision: `9e3f7aa0e99c8074cbff86001158a4cee1308460`.
+227:- `source`: [the second half of the handoff was missing in the shared tree, not in odinPkg: UniXNURamDiskDxe takes the FDT address from a GUID HOB 0xDAEE82E6-8090-4E72-BFB9-78C13CD4E359 that upstream Mu-Silicium's SEC never builds \(grep -rni EntryArg over Silicon/Silicium, Common/Mu and Common/Mu\_OEM\_Sample returns nothing, and SiliciumPkg.dec declares only the token space\), so the driver can only print no entry argument HOB. sheng's SEC supplies it - ModuleEntryPoint.S stores x0 in a .quad slot in the entry section, Sec.c publishes it with BuildGuidDataHob after PlatformPeim\(\), the FD/stack maintenance becomes WriteBackInvalidateDataCacheRange because a plain invalidate can discard that very store, and SecCleanInvalidateDataCacheAll plus msr SPSel, \#1 handle the caches and stack select ABL leaves. Its Exception.S, Sec.h and ArchSec.c are byte-identical to this checkout's, so the delta is reviewable rather than a fork; the per-constructor DEBUG calls, CheckHobList and the split constructor list were left out because they print to a serial port this board cannot read](https://github.com/UniXNU/uefi-sheng/tree/66421cb7bb5694843aec8de1ca3d1de4c20cca38/Silicon/Silicium/SiliciumPkg/Sec)
+228-- `host`: [the patch is carried in uefi-odin/Resources/Patches/Sec-EntryArg.patch and applied by a seventh preflight entry, because \[firmware\] patches is aimed at the edk2 checkout \(git -C edk2 apply\) while these files live in the Mu-Silicium one. Both paths were exercised - fresh apply after git checkout -- of the five files, and the already-applied branch, each ending with the tree diff compared byte-for-byte against the patch and the four anchors \(str x0,\[x1\], BuildGuidDataHob, Sec.inf \[Guids\], the .dec declaration\) re-read from the source. The firmware build then runs it as preflight entry six of seven and rebuilds; the HOB GUID's 16 bytes sit in the FD at 0xcb78, which is gSiliciumEntryArgHobGuid's address in Sec.map, and Sec.map also carries SecCleanInvalidateDataCacheAll at 0x75000 and gSecEntryArg0 at 0x790b8](https://github.com/3364789753/UniXNU-odin/blob/78ef1d70cea4d58a342c680fd9674683e0165870/scripts/apply-odin-sec-patch.py)
+229-  Command: <code>UNIXNU_UEFI=../Mu-Silicium python3.13 scripts/apply-odin-sec-patch.py --check-only; git -C ../Mu-Silicium checkout -- &lt;the five SEC files&gt;; UNIXNU_UEFI=../Mu-Silicium python3.13 scripts/apply-odin-sec-patch.py; ./unixnu firmware -D ../UniXNU-odin --uefi ../Mu-Silicium -j 8; python3 - &lt;&lt;'EOF' # read the FD, not the sources
+230-import pathlib
+231-fd = pathlib.Path('../Mu-Silicium/Build/odinPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd').read_bytes()
+232-print(hex(fd.find(bytes.fromhex('e682eeda9080724ebfb978c13cd4e359'))))
+233-EOF</code>. Revision: `9e3f7aa0e99c8074cbff86001158a4cee1308460`.
+234-- `host`: [the bring-up trace now reports the handoff instead of leaving it inferred: the FD is still 0x200000 with the HOB GUID at 0xcb78, the GUID appears twice in FVMAIN \(UniXNURamDiskDxe's static copy plus this reader\), fdt handoff:/memory map:/FREE-MEMORY all occur in the volume and sysmem occurs zero times - the entry line no longer prints PcdSystemMemorySize, which this board never sets. Two API corrections came out of the build itself: GetMemoryMap is the five-argument form \(MapKey, DescriptorSize, DescriptorVersion\) and NEXT\_MEMORY\_DESCRIPTOR lives in UefiLib, so the walk uses the returned descriptor stride rather than sizeof \(EFI\_MEMORY\_DESCRIPTOR\). Repacked after this rebuild: /tmp/odin-payload-v8.img 85536768 bytes \(sha256 272cfd59…\), /tmp/odin-fd-v8.img 1650688 \(235b5178…\), FD e8ba59ce…](https://github.com/qine233/uefi-odin/commit/eb6b80045f27d4838236295ccfcdcfecfedf8ebe)
+235-  Command: <code>./unixnu firmware -D ../UniXNU-odin --uefi ../Mu-Silicium -j 8; python3 - &lt;&lt;'EOF' # the instrument shipped, and the unset PCD stopped being printed
+236-import pathlib
+237-fv = pathlib.Path('../Mu-Silicium/Build/odinPkg/DEBUG_CLANGPDB/FV/FVMAIN.Fv').read_bytes()
+238-fd = pathlib.Path('../Mu-Silicium/Build/odinPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd').read_bytes()
+239-g = bytes.fromhex('e682eeda9080724ebfb978c13cd4e359')
+
+== DarwinBoot.c usage ==
+708-  *Count = DarwinWindowExclusions (Map, MapSize, Stride, Address, WindowSize, Table, Capacity, &Excluded);
+709-  Args->MemorySizeActual = WindowSize - Excluded;
+710-  return TRUE;
+711-}
+712-
+713-// The entry argument the firmware's SEC phase keeps from the first-stage boot loader: the address of that
+714-// loader's device tree, as a 64-bit value in this GUID extension HOB.
+715-STATIC CONST EFI_GUID mEntryArgumentHobGuid = {
+716:  0xDAEE82E6, 0x8090, 0x4E72, { 0xBF, 0xB9, 0x78, 0xC1, 0x3C, 0xD4, 0xE3, 0x59 }
+717-};
+718-
+719-// Where the loader's inputs lie (LoaderInputs.h). The initrd is the caller's buffer. The payload RAM disk is
+720-// the range the first-stage loader's device tree names, rounded up to whole sectors as the firmware's block
+721-// device publishes it; it counts as verified when the boot volume's block device has exactly that size and
+722-// reads its first and last sector from that memory, which is touched only once the size matches.
+723-STATIC
+724-BOOLEAN
+725-DarwinIsReadableRamType (UINT32 Type)
+726-{
+727-  return (Type == EfiReservedMemoryType) ||
+728-         (Type == EfiLoaderCode) || (Type == EfiLoaderData) ||
+HANDOFF_DOCS_DONE

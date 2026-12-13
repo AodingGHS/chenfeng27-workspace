@@ -1,0 +1,7 @@
+RootCommands.h: gNoRead added
+NativeUfs.cpp: native-ufs-noread parsed
+/home/sx/chenfeng-local/drivers/NativeUfs/RootCommands.h:51:static unsigned gNoRead = 0;
+/home/sx/chenfeng-local/drivers/NativeUfs/RootCommands.h:60:    if (gNoRead) return 0U;                  // fall through to the OCS check instead
+/home/sx/chenfeng-local/drivers/NativeUfs/RootCommands.h:65:  uint32_t interrupt () { return (gNoIS || gNoRead) ? 0U : read32 (gHost.hc, 0x20); }
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1665:  PE_parse_boot_argn ("native-ufs-noread", &gNoRead, sizeof (gNoRead));
+NOREAD_PATCH_DONE

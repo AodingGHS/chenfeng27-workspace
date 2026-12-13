@@ -1,0 +1,34 @@
+CMakeLists.txt
+Makefile
+README.md
+availability
+availability.dsl
+availability.pl
+build_compare.py
+templates
+unifdef_command.sh
+
+=== copy the DSL next to the tool ===
+total 64
+-rwxr-xr-x 1 sx sx 24685 Dec 13 10:00 availability
+-rw-r--r-- 1 sx sx 15031 Dec 13 10:01 availability.dsl
+-rwxr-xr-x 1 sx sx    81 Dec 13 10:00 availability.pl
+-rw-r--r-- 1 sx sx   435 Dec 13 10:00 ios-versions.txt
+-rw-r--r-- 1 sx sx   435 Dec 13 10:00 macos-versions.txt
+-rw-r--r-- 1 sx sx   435 Dec 13 10:00 sets.yaml
+drwxr-xr-x 2 sx sx  4096 Dec 13 10:00 templates
+
+=== run again ===
+2.0 2.1 2.2 3.0 3.1 3.2 4.0 4.1 4.2 4.3 5.0 5.1 6.0 6.1 7.0 7.1 8.0 8.1 8.2 8.3 8.4 9.0 9.1 9.2 9.3 10.0 10.1 10.2 10.3 11.0 11.1 11.2 11.3 11.4 12.0 12.1 12.2 12.3 12.4 13.0 13.1 13.2 13.3 13.4 13.5 
+ios tokens: 76
+last ios: 17.3
+sets lines: 284
+ macos: "14.3"
+ tvos: "17.3"
+ visionos: "1.0"
+ watchos: "10.3"
+
+62bd918c5a58cd5853cfd10af5469530ab464f6a4dc6fe3a917fcc22701305fd  ~/chenfeng-local/ios27/availability-157.2/availability
+1d09c3e8d7c6b69fa8d5aa7645cc024075f9d1de097cf28c105524314c67fa65  ~/chenfeng-local/ios27/availability-157.2/availability.dsl
+6b141f045093528669d8896614c3c12490aca0714745d00886a0b7a26f83e562  ~/chenfeng-local/ios27/availability-157.2/ios-versions.txt
+AVAILABILITY_1572B_DONE

@@ -1,0 +1,58 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== submodules: drivers/DarwinBoot has local changes, not updated
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-component:NativeUfs
++ component:NativeUfs
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/./unixnu", line 19, in <module>
+    main()
+    ~~~~^^
+  File "/home/sx/UniXNU/scripts/unixnu/cli.py", line 376, in main
+    {'defconfig': cmd_defconfig, 'fetch': cmd_fetch, 'tree': lambda c: prepare(c), 'build': cmd_build,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'bootimg': cmd_bootimg, 'vendor_boot': cmd_vendor_boot, 'ipsw': cmd_ipsw, 'status': cmd_status,
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'clean': cmd_clean, 'release': cmd_release}[args.command](ctx)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/sx/UniXNU/scripts/unixnu/cli.py", line 194, in cmd_build
+    adreno_abi = kernel.build(ctx, modules) if 'kernel' in steps else None
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/sx/UniXNU/scripts/unixnu/kernel.py", line 288, in build
+    build_archives(ctx, env)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/sx/UniXNU/scripts/unixnu/kernel.py", line 189, in build_archives
+    run(parts, cwd=ctx.tree, env=env, log_file=ctx.logs / f'{label}.log')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sx/UniXNU/scripts/unixnu/util.py", line 61, in run
+    result = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'component:NativeUfs'

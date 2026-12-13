@@ -1,0 +1,22 @@
+=== ADT zero values ===
+ADT zeroed
+=== board.toml: RAMDisk placeholder + rd=md0 ===
+data_ramdisk on, rd=md0 added
+95:panic_screen = true
+100:  "rd=md0",
+130:packed_data_ramdisk = false
+131:data_ramdisk = true
+
+=== payload Fri Dec 11 02:10:51 CST 2026 ===
+payload rc=0
+
+=== does the ADT carry the placeholder? ===
+  adt missing
+
+=== vendor_boot Fri Dec 11 02:10:54 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+6ac17c85560e9534a6b0bcdcaa11e429755f01f4ce37fc6cdeb82cf6b3bb4c89  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot.img
+
+=== revert board.toml + generator ===
+MDROOT_BUILD_DONE Fri Dec 11 02:10:56 CST 2026

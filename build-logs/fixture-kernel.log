@@ -1,0 +1,25 @@
+fixture kernel: /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf
+-rwxr-xr-x 1 sx sx 18103856 Dec 10 19:51 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf
+payload now the raw XNU image (no Apple kernelcache prelink):
+total 17684
+-rw-r--r-- 1 sx sx 18103856 Dec 10 20:03 kernel.macho
+-rw-r--r-- 1 sx sx     2400 Dec 10 19:53 kernel.macho.adt
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+PC with the raw fixture kernel:
+$1 = 0xfffffff007276b2c
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 334 (bash)
+== serial tail ==
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF007004000 pa=0x48004000 args=0x49218000 entry=0x48410488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+FIXTURE_KERNEL_DONE Thu Dec 10 20:03:30 CST 2026

@@ -1,0 +1,15 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a1fea0
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a1fea0 in ?? ()
+=== page-aligned large bzero ===
+$1 = 0xfffffff011f08000
+$2 = 0x14b000
+$3 = 0xfffffff0074114ec
+$4 = 0xfffffff007bcbcf0
+$5 = 0xfffffff0073fdd48
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 489 (bash)
+BZERO_PAGEALIGNED_DONE Thu Dec 10 22:05:03 CST 2026

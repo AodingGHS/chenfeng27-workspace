@@ -1,0 +1,36 @@
+patched SHA512_Init/Update/Final with a NULL guard
+107:		/* CHENFENG_NO_CRYPTO_FUNCS: entropy_init() runs before the
+108-		 * corecrypto kext registers its function table, so the first
+109-		 * SHA512 calls have no dispatch table. Do nothing instead of
+110-		 * dereferencing NULL; the real table arrives with the kext. */
+111-		return;
+112-	}
+113-	di = g_crypto_funcs->ccsha512_di;
+--
+128:		/* CHENFENG_NO_CRYPTO_FUNCS: entropy_init() runs before the
+129-		 * corecrypto kext registers its function table, so the first
+130-		 * SHA512 calls have no dispatch table. Do nothing instead of
+131-		 * dereferencing NULL; the real table arrives with the kext. */
+132-		return;
+133-	}
+134-	di = g_crypto_funcs->ccsha512_di;
+--
+144:		/* CHENFENG_NO_CRYPTO_FUNCS: entropy_init() runs before the
+145-		 * corecrypto kext registers its function table, so the first
+146-		 * SHA512 calls have no dispatch table. Do nothing instead of
+147-		 * dereferencing NULL; the real table arrives with the kext. */
+== rebuild kernel Thu Dec 10 19:47:31 CST 2026 ==
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
+== kernel: archive-07-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py NativeVirtioConsole
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-n31kvig6/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 d4c33b62d162f68551b7632a913d2de04f7503678e7071ade3e59fc630a82694
+KERNEL_RC=0
+-rw-r--r-- 1 sx sx 55963648 Dec 10 19:48 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+ESP updated
+SHA2_PATCH_DONE Thu Dec 10 19:48:03 CST 2026

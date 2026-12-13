@@ -1,0 +1,18 @@
+=== symlinks / dirs in the workspace root ===
+
+=== Include/DXE.inc: disk drivers ===
+41:  INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+42:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+43:  INF FatPkg/EnhancedFatDxe/Fat.inf
+44:  INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
+
+=== Include/APRIORI.inc ===
+42:  INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+43:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+44:  INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
+49:  INF FatPkg/EnhancedFatDxe/Fat.inf
+
+=== the FDF drivers list around the disk entries ===
+
+=== where the build found DarwinBootPkg ===
+FASTBOOT_INSPECT4_DONE

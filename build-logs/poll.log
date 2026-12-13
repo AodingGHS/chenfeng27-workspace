@@ -1,0 +1,32 @@
+===== Thu Dec 10 10:36:59 CST 2026 =====
+clang procs: 8
+toolchain tree:
+CommandLineTools
+llvm
+lzfse: missing
+disk: /dev/sdd       1007G  8.1G  948G   1% /
+watcher:
+===== watcher start Thu Dec 10 10:32:55 CST 2026 =====
+defconfig:
+POLL_DONE
+===== Thu Dec 10 10:39:09 CST 2026 =====
+clang procs: 0
+0
+toolchain tree:
+CommandLineTools
+XcodeDefault.xctoolchain
+bin
+include
+lib
+llvm
+lzfse: missing
+disk: /dev/sdd       1007G  8.0G  948G   1% /
+watcher:
+lib
+llvm
+===== stage C =====
+===== images =====
+===== watcher done Thu Dec 10 10:37:59 CST 2026 =====
+defconfig:
+chenfeng_defconfig
+POLL_DONE

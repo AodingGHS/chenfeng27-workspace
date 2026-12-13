@@ -1,0 +1,118 @@
+== kernel.py 60-170 ==
+        for key, variable in (('os_volume_uuid', 'XNU_OWNER_ROOT_VOLUME_UUID'),
+                              ('systemos_volume_uuid', 'XNU_OWNER_CACHE_VOLUME_UUID'),
+                              ('app_volume_uuid', 'XNU_OWNER_APP_VOLUME_UUID'),
+                              ('os_image_sha256', 'UNIXNU_ROOT_OS_SHA256'),
+                              ('systemos_image_sha256', 'UNIXNU_ROOT_SYSTEMOS_SHA256'),
+                              ('app_image_sha256', 'UNIXNU_ROOT_APP_SHA256')):
+            if root.get(key):
+                env[variable] = root[key]
+        if root.get('os_volume_uuid'):
+            env['UNIXNU_ROOT_OS_UUID'] = root['os_volume_uuid']
+        if root.get('systemos_volume_uuid'):
+            env['UNIXNU_ROOT_SYSTEMOS_UUID'] = root['systemos_volume_uuid']
+        if root.get('app_volume_uuid'):
+            env['UNIXNU_ROOT_APP_UUID'] = root['app_volume_uuid']
+        env['UNIXNU_IPSW_BUILD'] = ctx.board.get('ipsw', {}).get('build', '')
+        env['UNIXNU_XNU_ARCH'] = load_toml(ctx.profile_roots['arch'] / 'profile.toml').get('arch', {}).get('name', 'arm64')
+    return env
+
+
+def toolchain_path(path=None):
+    """PATH with the Homebrew LLVM and LLD first, as the archive builders expect."""
+    extra = [d for d in ('/opt/homebrew/opt/llvm/bin', '/opt/homebrew/opt/lld/bin', '/usr/local/opt/llvm/bin', '/usr/local/opt/lld/bin')
+             if Path(d).is_dir()]
+    return os.pathsep.join(extra + [path if path is not None else os.environ.get('PATH', '')])
+
+
+def linux_env(ctx):
+    """Environment of the kernel step on a Linux host, with the toolchain of scripts/linux/setup-toolchain.py.
+
+    The xcrun shim answers every --sdk query with the fakeroot this build makes. The target is plain arm64 for
+    iOS 17, so the clang wrapper adds only the flag that keeps C++ static destructors in __mod_term_func.
+    CCC_OVERRIDE_OPTIONS (read by the clang driver itself, so also by the archive builders that replay xnu's
+    compile records) turns off two warnings that upstream clang has and Apple clang does not; the builders compile
+    with -Werror.
+    """
+    toolchain = Path(os.environ.get('UNIXNU_TOOLCHAIN', '/opt/unixnu-linux'))
+    clt, xctoolchain = toolchain / 'CommandLineTools/usr', toolchain / 'XcodeDefault.xctoolchain/usr'
+    for path in (toolchain / 'llvm/bin/clang', clt / 'bin/ld', clt / 'bin/xnu-host-cc', clt / 'libexec/migcom',
+                 xctoolchain / 'bin/iig', Path('/usr/bin/xcrun'), toolchain / 'bin/lzfse'):
+        if not path.exists():
+            raise Error(f'{path} missing; run "sudo scripts/linux/setup-toolchain.py {toolchain}"')
+    fakeroot = ctx.tree / '.cache/fakeroot'
+    return {'PATH': os.pathsep.join([str(clt / 'bin'), str(toolchain / 'bin'), os.environ.get('PATH', '')]),
+            'LC_ALL': 'C', 'CLT_PREFIX': str(clt), 'XCTOOLCHAIN_PREFIX': str(xctoolchain),
+            'XNU_TOOLCHAIN_BIN': f'{clt / "bin"} {xctoolchain / "bin"}',
+            'UNIXNU_SDKROOT': str(fakeroot), 'UNIXNU_SDK_VERSION': '17.0',
+            'UNIXNU_PLATFORM_PATH': str(fakeroot / 'Platforms/iPhoneOS.platform'),
+            'CROSS_CLANG': str(toolchain / 'llvm/bin/clang'), 'DARWIN_TRIPLE': 'arm64-apple-ios17.0',
+            'CROSS_EXTRA_FLAGS': '-mllvm -disable-atexit-based-global-dtor-lowering',
+            'CCC_OVERRIDE_OPTIONS': '# +-Wno-missing-designated-field-initializers +-Wno-unused-but-set-global'}
+
+
+def archive_plan(ctx):
+    """Expand selected component recipes at their ordered archive positions."""
+    entries = ctx.board.get('kernel', {}).get('archives', [])
+    if ctx.schema_version == 1:
+        return [('script', entry) for entry in entries]
+    specs = {spec['id']: spec for spec in ctx.component_specs}
+    required = {name for name, spec in specs.items() if spec.get('build') and spec.get('build_stage', 'kernel') == 'kernel'}
+    providers = ctx.board.get('kernel', {}).get('embedded_components', {})
+    if not isinstance(providers, dict):
+        raise Error('[kernel] embedded_components must map component IDs to archive commands')
+    for identifier, command in providers.items():
+        if identifier not in specs:
+            raise Error(f'[kernel] embedded_components: component {identifier} is not selected')
+        if not isinstance(command, str) or command.startswith('component:') or entries.count(command) != 1:
+            raise Error(f'[kernel] embedded_components: {identifier} needs one matching archive command')
+        if 'component:' + identifier in entries:
+            raise Error(f'[kernel] embedded_components: {identifier} also has a standalone recipe')
+    result, visited = [], set()
+
+    def add_component(identifier):
+        if identifier in visited:
+            return
+        spec = specs.get(identifier)
+        if spec is None:
+            raise Error(f'[kernel] archives: component {identifier} is not selected')
+        if identifier in providers:
+            raise Error(f'[kernel] archives: {identifier} is needed before its embedded provider')
+        for dependency in spec.get('dependencies', []):
+            add_component(dependency)
+        visited.add(identifier)
+        if identifier in required:
+            result.append(('component', spec))
+
+    explicit = any(entry.startswith('component:') for entry in entries)
+    if not explicit:
+        for identifier in specs:
+            if identifier not in providers:
+                add_component(identifier)
+    for entry in entries:
+        if entry.startswith('component:'):
+            add_component(entry[len('component:'):])
+        else:
+            # The board command owns ABI binding and linking for these sources.
+            for identifier, command in providers.items():
+                if command == entry:
+                    for dependency in specs[identifier].get('dependencies', []):
+                        add_component(dependency)
+                    visited.add(identifier)
+            result.append(('script', entry))
+    missing = required - visited
+    if missing:
+        raise Error('[kernel] archives needs component entries for: ' + ', '.join(sorted(missing)))
+    return result
+
+
+def build_archives(ctx, env):
+    """Build ordered component recipes and auxiliary archives from compile records."""
+    if not ctx.need_config().get('XNU_BUILD_ARCHIVES'):
+        return
+
+== SDK references in kernel.py ==
+89:    The xcrun shim answers every --sdk query with the fakeroot this build makes. The target is plain arm64 for
+105:            'UNIXNU_SDKROOT': str(fakeroot), 'UNIXNU_SDK_VERSION': '17.0',
+254:        tool('xcodebuild', 'the kernel step builds with the Xcode iphoneos SDK')
+KERNEL_PY_DONE

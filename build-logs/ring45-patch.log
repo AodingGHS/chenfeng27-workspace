@@ -1,0 +1,4 @@
+ring=4 (doorbell-only wait) and ring=5 (settle + IS read) added
+1379:        panic ("NATIVE_UFS ring4: dbAfter=%u waits=%u (doorbell only)", dbNow, wait);
+1385:        panic ("NATIVE_UFS ring5: is=%08x (doorbell + IS read)", isNow);
+RING45_PATCH_DONE

@@ -1,0 +1,7 @@
+magic=0x1eabb7d7 total=2811104000 header=536870912 entry_size=536870912 count=33554432 entries_offset=536870912 page=1048576 version=0
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+AssertionError: not a Qualcomm dtbo
+
+=== UFS-related sections ===
+UFS_DTBO2_DONE

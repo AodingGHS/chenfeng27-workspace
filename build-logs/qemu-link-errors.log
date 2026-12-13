@@ -1,0 +1,83 @@
+== undefined symbols in the qemu kernel link ==
+46:  "_arm64_platform_sleep_hook", referenced from:
+48:ld: symbol(s) not found for architecture arm64
+
+== kernel.log head ==
+Restored 0 omitted public headers from Apple; blob hashes verified
+make: Entering directory '/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work'
+sysctl: cannot stat /proc/sys/hw/physicalcpu: No such file or directory
+sysctl: cannot stat /proc/sys/hw/logicalcpu: No such file or directory
+make: sw_vers: No such file or directory
+make[1]: Entering directory '/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work'
+sysctl: cannot stat /proc/sys/hw/memsize: No such file or directory
+make[2]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/san'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/bsd'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/setsegname'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/kextsymboltool'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/san/coverage'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/san/memory'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/decomment'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/config'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/installfile'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/replacecontents'
+make[4]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/bsd/sys'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/kextsymboltool'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/decomment'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/san/memory'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/san/coverage'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/installfile'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/setsegname'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/config'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP/replacecontents'
+make[3]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/san'
+make[4]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/bsd/sys'
+make[3]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/SETUP'
+make[3]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/bsd'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj'
+make[3]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj'
+make[2]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj'
+make[2]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[2]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/bsd'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+make[3]: Entering directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/security'
+
+== archive step tails ==
+-- archive-01-build-corecrypto-14.log
+529 kernel C sources; 0 failures
+Internal unregistered provider archive: libcorecrypto_kernel_noasm.a
+External names absent from kernel: ['_read_random', '_register_and_init_prng']
+Globals shared with kernel: 63; initialization and intact selftests are still required
+-- archive-02-build-corecrypto-14.log
+529 kernel C sources; 0 failures
+Internal unregistered provider archive: libcorecrypto_kernel_noasm-namespaced.a
+External names absent from kernel: ['_read_random', '_register_and_init_prng']
+Globals shared with kernel: 0; initialization and intact selftests are still required
+-- archive-03-build-arm-driver.log
+ArmDTPlatform: -Werror build and actual ARM64/iOS 17 object audit passed
+-- archive-04-build-arm-driver.log
+ArmCpu: -Werror build and actual ARM64/iOS 17 object audit passed
+-- archive-05-build-arm-driver.log
+NativeAES: -Werror build and actual ARM64/iOS 17 object audit passed
+-- archive-06-build-native-aes-bindings.log
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['xcrun', 'ar', 'rcs', PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/libSoftwareAES.a'), PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/NativeAES.o'), PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/original-bindings.o')]' returned non-zero exit status 1.
+-- archive-06-build-software-aes.log
+PASS: native AES bound with the recorded original-kernelcache addresses
+-- archive-07-build-libpthread-kernel.log
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Matching libpthread: 3 real C sources + bootstrap, ARM64/iOS 17 audit, no unavailable kernel names
+-- archive-08-build-mockfs-fixture.log
+3 XNU mockfs sources compiled (typed-allocation correction retained); ordinary ARM64 / iOS 17 audited
+Offline minimal-root fixture only; not an APFS driver or iPadOS filesystem
+-- archive-09-build-link-stubs.log
+/home/sx/UniXNU/out/qemu/tree/build/link-stubs/libLinkStubs.a
+-- archive-10-build-platform-power.log
+PMGR bridge: no reference kernel yet; linked a no-op sheng_pmgr_run. Build the kernel again to link the bridge.
+QEMU_LINK_ERRORS_DONE

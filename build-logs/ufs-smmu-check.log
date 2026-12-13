@@ -1,0 +1,18 @@
+=== apps_smmu node ===
+--- /soc/qti,smmu-proxy ---
+smmu-proxy-sender
+--- /soc/kgsl-smmu@3da0000 ---
+qcom,qsmmu-v500 qcom,adreno-smmu
+3da0000 40000 3de6000 40
+2
+--- /soc/apps-smmu@15000000 ---
+qcom,qsmmu-v500
+15000000 100000 151fe000 40
+2
+
+=== ufshc: iommus / interconnects / power-domains ===
+  iommus = 129 60 0
+  interconnects = 1a1 30 188 200 1a2 2 1a3 222
+
+=== driver's expectations ===
+UFS_SMMU_CHECK_DONE

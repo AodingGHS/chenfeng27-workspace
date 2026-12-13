@@ -1,0 +1,6 @@
+== component ids and their defconfig switches ==
+ArmCpu                   config=None build=['build-arm-driver.py', 'ArmCpu'] stage=kernel deps=[]
+ArmDTPlatform            config=None build=['build-arm-driver.py', 'ArmDTPlatform'] stage=kernel deps=[]
+DarwinBoot               config=None build=[] stage=firmware deps=[]
+XnuPrelink               config=None build=[] stage=prelink deps=[]
+COMPONENTS_DONE

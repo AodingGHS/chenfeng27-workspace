@@ -1,0 +1,27 @@
+DARWIN_FASTBOOT_WRITE -> 1
+66:#ifndef DARWIN_FASTBOOT_WRITE
+69:#define DARWIN_FASTBOOT_WRITE 1
+1520:           (UINT64)BlockIo->Media->LastBlock + 1, (UINT64)BlockIo->Media->BlockSize, DARWIN_FASTBOOT_WRITE);
+1521:#if !DARWIN_FASTBOOT_WRITE
+
+=== the write path ===
+    Print (L"DARWINBOOT: misc found, %lu blocks of %lu bytes, write=%d\n",
+           (UINT64)BlockIo->Media->LastBlock + 1, (UINT64)BlockIo->Media->BlockSize, DARWIN_FASTBOOT_WRITE);
+#if !DARWIN_FASTBOOT_WRITE
+    break;
+#endif
+    Size   = BlockIo->Media->BlockSize;
+    Sector = AllocatePool (Size);
+    if (Sector == NULL) {
+      break;
+    }
+    ZeroMem (Sector, Size);
+    CopyMem (Sector, Command, sizeof (Command));
+    Status = BlockIo->WriteBlocks (BlockIo, BlockIo->Media->MediaId, 0, Size, Sector);
+    if (!EFI_ERROR (Status)) {
+      Status = BlockIo->FlushBlocks (BlockIo);
+    }
+    FreePool (Sector);
+    Print (L"DARWINBOOT: misc %s bootonce-bootloader; resets land in fastboot\n",
+           EFI_ERROR (Status) ? L"refused" : L"armed");
+DARWINBOOT_ARM_ENABLE_DONE

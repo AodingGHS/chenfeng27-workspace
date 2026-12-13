@@ -1,0 +1,20 @@
+== strings in uncompressed FVMAIN.Fv ==
+FVMAIN.Fv size 6430720
+Xiaomi Civi 4 Pro        utf16=   0  ascii=   2
+chenfeng                 utf16=   0  ascii=  18
+Civi_4_Pro_chenfeng      utf16=   0  ascii=   1
+peridot                  utf16=   0  ascii=  16
+Poco F6                  utf16=   0  ascii=   0
+== PCD lines in BUILD_REPORT.TXT ==
+35: *P PcdFrameBufferDelay                         :  FIXED   (UINT32) = 0x2710 (10000)
+278: *P PcdFrameBufferColorDepth                    :  FIXED    (UINT8) = 0x20 (32)
+280: *P PcdFrameBufferHeight                        :  FIXED   (UINT32) = 0xABE (2750)
+282: *P PcdFrameBufferWidth                         :  FIXED   (UINT32) = 0x4D4 (1236)
+296: *P PcdSmbiosSystemBoardModel                   :  FIXED    (VOID*) = "Xiaomi Civi 4 Pro"
+298: *P PcdSmbiosSystemManufacturer                 :  FIXED    (VOID*) = "Xiaomi"
+300: *P PcdSmbiosSystemModel                        :  FIXED    (VOID*) = "Xiaomi Civi 4 Pro"
+302: *P PcdSmbiosSystemRetailModel                  :  FIXED    (VOID*) = "chenfeng"
+304: *P PcdSmbiosSystemRetailSku                    :  FIXED    (VOID*) = "Civi_4_Pro_chenfeng"
+535: *M PcdSmbiosSystemManufacturer                 :  FIXED    (VOID*) = "Xiaomi"
+537: *M PcdSmbiosSystemModel                        :  FIXED    (VOID*) = "Xiaomi Civi 4 Pro"
+3912: *M PcdFrameBufferColorDepth                    :  FIXED    (UINT8) = 0x20 (32)

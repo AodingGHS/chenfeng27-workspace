@@ -1,0 +1,3 @@
+linkstart=2 (continue after startup) added
+1602:      if (linkstart == 1) panic ("NATIVE_UFS linkstart: code=%x is=%08x ulss=%u loops=%u\n"
+LINKSTART2_PATCH_DONE

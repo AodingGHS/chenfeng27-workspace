@@ -1,0 +1,5 @@
+== entropy_init source and its panic path ==
+
+
+== panic strings in random.c ==
+ENTROPY_DONE

@@ -1,0 +1,27 @@
+# Huge / binary inputs: not code, not for audit.
+/chenfeng-ota_full-*.zip
+/out/
+/build-cache/
+/logs-shots/
+/context-from-phone/
+/device-repos/
+/ios27/inputs/
+/ios27/__pycache__/
+/payload/payload.img
+*.img
+*.dtb
+*.macho
+*.ko
+*.apk
+*.ipsw
+*.ipa
+*.bin
+*.fd
+*.efi
+*.a
+*.pyc
+*.zip
+*.7z
+*.tgz
+*.tar
+*.tar.gz

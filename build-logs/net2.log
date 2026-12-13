@@ -1,0 +1,9 @@
+https://github.com/                           curl: (28) Operation timed out after 12002 milliseconds with 0 bytes received
+000 12.002766s
+FAIL
+https://codeload.github.com/                  301 0.494939s
+https://raw.githubusercontent.com/            301 0.568642s
+https://objects.githubusercontent.com/        404 0.682204s
+--- git ls-remote (direct) ---
+--- root check ---
+user as root: no

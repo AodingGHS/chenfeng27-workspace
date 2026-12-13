@@ -1,0 +1,35 @@
+=== chenfeng.dsc includes ===
+36:!include PalawanPkg/PalawanPkg.dsc.inc
+
+=== chenfeng.fdf includes ===
+84:  !include Include/APRIORI.inc
+85:  !include Include/DXE.inc
+86:  !include Include/RAW.inc
+119:  !include QcomPkg/Extra.fdf.inc
+147:  !include SiliciumPkg/Common.fdf.inc
+
+=== where is DarwinBootPkg ===
+total 1444
+drwxr-xr-x 79 sx sx    4096 Dec 10 08:43 Binaries
+drwxr-xr-x  2 sx sx    4096 Dec 10 22:51 BootShim
+drwxr-xr-x  3 sx sx    4096 Dec 10 22:51 Build
+-rwxr-xr-x  1 sx sx    3718 Dec 10 08:43 Building.md
+drwxr-xr-x  4 sx sx    4096 Dec 10 08:43 Common
+drwxr-xr-x  3 sx sx    4096 Dec 10 08:52 Conf
+-rw-r--r--  1 sx sx    1884 Dec 10 08:43 LICENSE
+-rw-r--r--  1 sx sx 1155072 Dec 10 22:51 Mu-chenfeng.img
+drwxr-xr-x 30 sx sx    4096 Dec 10 08:43 Mu_Basecore
+drwxr-xr-x 14 sx sx    4096 Dec 10 08:43 Platforms
+-rw-r--r--  1 sx sx    1793 Dec 10 08:43 README.md
+drwxr-xr-x  7 sx sx    4096 Dec 10 09:27 Resources
+drwxr-xr-x  6 sx sx    4096 Dec 10 08:45 Silicium-ACPI
+drwxr-xr-x  7 sx sx    4096 Dec 10 08:43 Silicon
+-rw-r--r--  1 sx sx  237065 Dec 10 08:43 Status.md
+-rwxr-xr-x  1 sx sx    2145 Dec 10 08:43 build_active_devices.sh
+-rwxr-xr-x  1 sx sx   17312 Dec 10 08:43 build_uefi.py
+-rw-r--r--  1 sx sx     586 Dec 10 08:43 pip-requirements.txt
+-rwxr-xr-x  1 sx sx    2611 Dec 10 08:43 setup_env.sh
+
+=== disk drivers in the FDF (grep Disk/Fat/Partition/Ufs) ===
+/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc:107:  FatPkg/EnhancedFatDxe/Fat.inf
+FASTBOOT_INSPECT3_DONE

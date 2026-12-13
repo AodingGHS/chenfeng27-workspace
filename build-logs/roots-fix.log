@@ -1,0 +1,30 @@
+===== prelink roots back to peridot's set (drop AMFI: we have no native AMFI, so listing it replaced the original one) =====
+roots -> AppleARMPlatform + apfs
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+slide = "-0x1000000"
+# early_security_init dropped for the first boot: its pinned address is
+# inside peridot's kernelcache layout and the prelink step rejects it here.
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.filesystems.apfs",
+]
+
+[firmware]
+===== rebuild kernel Thu Dec 10 19:39:48 CST 2026 =====
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
+== kernel: archive-07-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py NativeVirtioConsole
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+Restored 0 omitted public headers from Apple; blob hashes verified
+ArmCpu bring-up requires the real source provider and a real platform driver
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+KERNEL_RC=1
+-rw-r--r-- 1 sx sx 55988224 Dec 10 19:06 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+ESP payload updated
+ROOTS_FIX_DONE Thu Dec 10 19:40:15 CST 2026

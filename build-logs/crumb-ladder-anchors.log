@@ -1,0 +1,36 @@
+=== C site and the MMU enable ===
+
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf:	file format mach-o arm64
+
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff007426340 <common_start>:
+fffffff0074263f0: aa1403e9     	mov	x9, x20
+fffffff0074263f4: f940152a     	ldr	x10, [x9, #0x28]
+fffffff0074263f8: b400028a     	cbz	x10, 0xfffffff007426448 <common_start+0x108>
+fffffff0074263fc: f940292b     	ldr	x11, [x9, #0x50]
+fffffff007426400: 12001d6b     	and	w11, w11, #0xff
+fffffff007426404: 7100817f     	cmp	w11, #0x20
+fffffff007426408: 54000201     	b.ne	0xfffffff007426448 <common_start+0x108>
+fffffff00742640c: f9401d2c     	ldr	x12, [x9, #0x38]
+fffffff007426410: f120019f     	cmp	x12, #0x800
+fffffff007426414: 540001a3     	b.lo	0xfffffff007426448 <common_start+0x108>
+fffffff007426418: d280180d     	mov	x13, #0xc0      ; =192
+fffffff00742641c: d280080e     	mov	x14, #0x40      ; =64
+fffffff007426420: 5280000f     	mov	w15, #0x0       ; =0
+fffffff007426424: 72a01fef     	movk	w15, #0xff, lsl #16
+fffffff007426428: 9b0c29b0     	madd	x16, x13, x12, x10
+fffffff00742642c: d2802011     	mov	x17, #0x100     ; =256
+fffffff007426430: 28813e0f     	stp	w15, w15, [x16], #0x8
+fffffff007426434: f1000631     	subs	x17, x17, #0x1
+fffffff007426438: 54ffffc1     	b.ne	0xfffffff007426430 <common_start+0xf0>
+fffffff00742643c: 910005ad     	add	x13, x13, #0x1
+
+=== mmu enable address ===
+fffffff007426458: d5181000     	msr	SCTLR_EL1, x0
+
+=== hashes ===
+2bf210c547ed3b4b9110e7f72525809abca02ebfa61ccb5644c4d2dcbe8354c1  /home/sx/UniXNU/out/chenfeng/payload/payload.img
+9fe713651371a6adaca9e4d8025f525b3038028db9c905cf57f124e3f7f73592  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ladder.img
+e6f811d899b38190483372058f56bc505740cb93dbee003f698ba127820ac081  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb.img
+CRUMB_LADDER_ANCHORS_DONE

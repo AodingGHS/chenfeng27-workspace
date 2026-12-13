@@ -1,0 +1,174 @@
+=== audit-amfi-pmgr-contract.py ===
+#!/usr/bin/env python3
+"""Audit the unchanged target AMFI -> PMGR boundary; no hardware access."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'kits/XnuPrelink'))
+from native_prelink import backed_offset, exports, macho
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--candidate', type=Path, default=ROOT /
+                    'build/xnu-prelink/native-owner-ufs-rootauth3-candidate.macho')
+args = parser.parse_args()
+if not args.candidate.exists():
+    # Build products are pruned: a later candidate built from the same original kernelcache carries the same original
+    # AppleMobileFileIntegrity/ApplePMGR instructions; the instruction contracts below are checked against it.
+    later = sorted((ROOT / 'build/xnu-prelink').glob('native-owner-ufs-cpu-desktop-*-candidate.macho'), key=lambda f: f.stat().st_mtime)
+    require(later, 'No reference candidate available')
+    args.candidate = later[-1]
+data = args.candidate.read_bytes()
+plan = json.loads(args.candidate.with_suffix('.json').read_text())
+meta = macho(data)
+symbols = exports(data, meta)
+
+
+def read(va, size):
+    at = backed_offset(meta['segments'], va, size, len(data))
+    return data[at:at + size]
+
+
+def words(va, expected):
+    require(struct.unpack('<' + 'I' * len(expected), read(va, 4 * len(expected))) ==
+            expected, f'Instruction contract changed at {va:#x}')
+
+
+def pointer(va):
+    return struct.unpack('<Q', read(va, 8))[0]
+
+
+hashes = {
+    'com.apple.driver.AppleMobileFileIntegrity':
+        'a1088aaabc259418ed503d08df29b6146470b8c962696c688122a1f60a141db6',
+    'com.apple.driver.ApplePMGR':
+        '2c433279d004803b7ef02948e550ad6b77aa3f84b02a06a357e00fa738310a99',
+}
+for module, digest in hashes.items():
+    extent, = [e for e in plan['extents'] if e['module'] == module and
+               e['segment'] == '__TEXT_EXEC']
+    require(hashlib.sha256(read(extent['va'], extent['size'])).hexdigest() ==
+            plan['original_executable_sha256'][module] == digest,
+            f'Original executable differs: {module}')
+
+# Check actual indirect imports, rather than treating a diagnostic string as an ABI.
+for slot, name in (
+    (0xfffffff005cfad48, '__ZN9IOService15serviceMatchingEPKcP12OSDictionary'),
+    (0xfffffff005cfad50, '__ZN9IOService22waitForMatchingServiceEP12OSDictionaryy'),
+    (0xfffffff005cfac68, '__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass'),
+):
+    require(name in symbols.get(pointer(slot), []), 'Native IOKit import differs')
+require(read(0xfffffff0042dde02, 13) == b'ApplePMGRNub\0', 'Matching class differs')
+require(pointer(0xfffffff005cfac08) == 0xfffffff004a24adc and
+        pointer(0xfffffff005cfac10) == 0xfffffff004a230ec, 'PMGR imports differ')
+
+# AMFI: read, OR bit 2, write. The imported methods dispatch through the
+# provider stored at nub+0x88; the slots belong to that provider, not the nub.
+words(0xfffffff004aaeb40, (0x94006c46, 0x321e0015, 0xaa1403e0,
+                         0xaa1503e1, 0x94006c45))
+words(0xfffffff004a24adc, (0xf9404400, 0xb4000080, 0xf9400008,
+                         0xf9450101, 0xd61f0020, 0x12800000, 0xd65f03c0))
+words(0xfffffff004a230ec, (0xf9404400, 0xb4000080, 0xf9400008,
+                         0xf9450502, 0xd61f0040, 0xd65f03c0))
+
+
+def constructor_vptr(reader, pc):
+    first, second, store = struct.unpack('<3I', reader(pc, 12))
+    require(first & 0x9f00001f == 0x90000008 and
+            second & 0xffc003ff == 0x91000108 and store == 0xf9000008,
+            'Constructor must form x8 with ADRP/ADD and store it at this+0')
+    imm = ((first >> 5) & 0x7ffff) << 2 | ((first >> 29) & 3)
+    if imm & (1 << 20):
+        imm -= 1 << 21
+    return (pc & ~4095) + (imm << 12) + ((second >> 10) & 4095)
+
+
+base_vptr = constructor_vptr(read, 0xfffffff0049f0058)
+require(base_vptr == 0xfffffff005ce26d8 and
+        struct.unpack('<2Q', read(base_vptr + 320 * 8, 16)) ==
+        (0xfffffff004a20fbc, 0xfffffff004a20fc4), 'Base provider slots differ')
+words(0xfffffff004a20fbc, (0x12800000, 0xd65f03c0, 0xd65f03c0))
+
+# The target-specific driver is inspected in the original supplied cache; it
+# is not in this native candidate. Do not infer hardware semantics from its name.
+original = (ROOT / '.cache/firmware/kernelcache.macho/kernelcache.release.ipad7.decompressed').read_bytes()
+original_meta = macho(original)
+
+
+def original_read(va, size):
+    at = backed_offset(original_meta['segments'], va, size, len(original))
+    return original[at:at + size]
+
+
+header = backed_offset(original_meta['segments'], 0xfffffff00584f680, 32, len(original))
+target = macho(original, header)
+target_hashes = {
+    '__TEXT': 'bd4be83b7c24b18d4796be180e8bdaf96a2a4670407e85101164c991cd9d408c',
+    '__TEXT_EXEC': '59d36c869db750dcde3ec1ab87d26619beef7c12d929d674e0b3d38357ad5b22',
+    '__DATA_CONST': '429c542da926dfa6376ba1dc6e622f2a3cb6afa3c0bfade43d4954c2c63a2a07',
+}
+for name, digest in target_hashes.items():
+    segment, = [s for s in target['segments'] if s['name'] == name]
+    require(hashlib.sha256(original_read(segment['va'], segment['filesize'])).hexdigest() == digest,
+            f'Target AppleT8011PMGR {name} differs')
+require(original_read(0xfffffff005852125, 15) == b'AppleT8011PMGR\0', 'Target class name differs')
+target_vptr = constructor_vptr(original_read, 0xfffffff006a55fb0)
+require(target_vptr == 0xfffffff006f9da90, 'Target constructor vptr differs')
+target_slots = struct.unpack('<2Q', original_read(target_vptr + 320 * 8, 16))
+require(target_slots == (0xfffffff006a577e8, 0xfffffff006a577f0), 'Target PMGR slots differ')
+require(struct.unpack('<2I', original_read(target_slots[0], 8)) == (0x12800000, 0xd65f03c0) and
+        struct.unpack('<I', original_read(target_slots[1], 4)) == (0xd65f03c0,),
+        'Target must return 0xffffffff on read and immediately return on write')
+
+report = {
+    'evidence': 'static analysis of original executable bytes and rebound imports',
+    'original_executable_sha256': hashes,
+    'service_class': 'ApplePMGRNub', 'provider_field_offset': '0x88',
+    'provider_read_vtable_byte_offset': '0xa00', 'provider_read_slot': 320,
+    'provider_write_vtable_byte_offset': '0xa08', 'provider_write_slot': 321,
+    'amfi_value_update': '32-bit read result OR 0x4, then passed to write',
+    'null_provider': 'read returns 0xffffffff; write returns without an operation',
+    'target_provider': {
+        'class': 'AppleT8011PMGR', 'original_segment_sha256': target_hashes,
+        'constructor_vptr': hex(target_vptr), 'slot_targets': [hex(v) for v in target_slots],
+        'read': 'returns 0xffffffff', 'write': 'returns immediately without MMIO',
+        'runtime_invocation_observed': False,
+        'included_in_native_candidate': 'com.apple.driver.AppleT8011PMGR' in plan['components'],
+    },
+    'limitations': [
+        'Target constant-read/no-op-write behavior is static evidence, not runtime service qualification',
+        'No Snapdragon provider lifecycle, service matching or platform power operations qualified',
+        'The PMGRAON log is not an independent latch readback',
+        'No replacement nub, MMIO access, VM declaration or security bypass installed',
+        'No QEMU execution or hardware observation is produced by this audit',
+    ],
+}
+out = ROOT / 'build/amfi-pmgr-contract/report.json'
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(report, indent=2) + '\n')
+print('PASS: unchanged AMFI read/OR/write and original PMGR provider dispatch')
+print('PASS: actual target AppleT8011PMGR slots read 0xffffffff and perform no write')
+print('Static evidence only; native platform service integration remains unresolved')
+
+=== where it is invoked ===
+/home/sx/UniXNU/docs/.vitepress/device-records/piano-donyanchen.toml:17:findings = ["With the root-auth panic short-circuited the root mounts and the next stop is lock_rw.c:1400, 'Taking non-sleepable RW lock with preemption enabled', on one CPU as well as eight and with or without the rd argument - so it is not SMP and not rd, it is simply the first DEBUG_LOCKS assertion the boot reaches once mounting succeeds. The workflow now builds target = RELEASE, which compiles that assertion out; if the boot then hangs somewhere instead of panicking, the same lock is still the suspect and needs its caller resolved from the kernel symbol table.", "A kernel patch that rewrites bsd_init.c has to run between two build passes: the XNU sources under .cache/xnu-work are unpacked by 'unixnu build kernel' itself, not by the tree step, so a patch step placed before the first build finds no bsd_init.c at all (find returns nothing, the grep loop stays silent, and the run still succeeds with the old code). The kernel step now builds once with the result ignored, applies prepare-xnu-root-auth.py, deletes the stale bsd_init.o and builds again.", "The sealed-root gate is short-circuited in the kernel instead of being dodged with rd=md0: scripts/prepare-xnu-root-auth.py rewrites the root-auth panic in bsd_init.c to a no-op. rd=md0-ufs did get past that panic, but the rd argument also changes the root-device lookup and the next stop was lock_rw.c:1400 on one CPU as well as eight, so it was not an SMP problem.", "Eight CPUs are not usable yet: with cpus=8 and sheng-smp=1 the sealed-root gate passes but XNU panics in lock_rw.c:1400 ('Taking non-sleepable RW lock with preemption enabled'), which is a DEBUG-kernel assertion that single-CPU boots never reach. cpus stays 1 until the SMP path is fixed; rd=md0-ufs is what got past bsd_init.c:1101.", "bsd_init.c:1101 refuses a root that is not sealed unless bsd_rooted_ramdisk() says otherwise, and that only looks at the rd boot argument (prefix md0). UniXNU's fuxi port hit the same wall and uses rd=md0-ramblock; this board now passes rd=md0-ufs, which still leaves IOFindBSDRoot on the UUID match because the md path needs exactly three characters. root-unverified=1 is a macOS-only switch and had no effect here.", "The root mounts but XNU refuses it: bsd_init.c:1101 panics with 'rootvp not authenticated after mounting'. The ipados image carries no SSV signature, so the kernel needs root-unverified=1 to skip the authenticated-root check; board.toml now passes it.", "UFS reads on the device now: after DME_HIBERNATE_EXIT (the firmware parks the link there), START STOP UNIT on the UFS Device well-known LU 0xD0 for level 4, the device wakes from bCurrentPowerMode 0x33 (UFS-PowerDown) to 0x11 (Active) and every command completes - L0 reports last=03d3f1ff with 4096-byte blocks, INQUIRY returns 'SKhynix HN8T171E', and the GPT header reads back 'EFI PART'. board.toml now boots with native-ufs-root=1 (was native-ufs-probe=4) against the ipados window at LBA 55778816.", "The firmware can read the UFS partition (its UFSDxe installs two DiskIo handles and the payload is read from ipados at 12 GiB), but the kernel reaches the controller with the UniPro link at Gear 0 and zero lanes, so the doorbell is never fetched: 'pmc ok=0 gear tx/rx=0/0 lanes=0/0'. HCS stays 0x10f, so the controller is up and the PHY is what went away on hand-over. scripts/prepare-shengufs-phy-power.py reports GCC_UFS_PHY_GDSCR and GCC_UFS_MEM_PHY_GDSCR (0x77004, 0x9e000) and brings them up with SM8750's votable layout (SW_OVERRIDE bit2, PWR_ON bit16).", "The firmware trains the UFS link itself: the memory log prints 'Successfully Enabled UFS Cache Coherency' and UFSDxe.efi then installs two DiskIo handles, so the board already has working storage before the payload starts. scripts/prepare-shengufs-host-reset.py was the wrong fix for the earlier doorbell symptom: its DME_RESET tears that trained link down and DME_LINKSTARTUP cannot retrain it, which is the panic 'pmc ok=0 gear tx/rx=0/0 lanes=0/0'. The workflow no longer runs it, so the kernel adopts the firmware's link as ShengUfs was written to.", "The kernel step runs as two passes. configs/piano_bootstrap_defconfig builds a kernel without the sheng PMGR binder and stages it as build/xnu-prelink/native-owner-ufs-rootauth3-candidate.macho, because build-sheng-platform-power.py refuses to start without a reference candidate ('No reference candidate available').", "The PMGR binder is listed in [kernel].archives, which the bootstrap pass also reads, so the candidate step removes that line from board.toml with python (macOS sed -i treats the next argument as the suffix), builds, and restores the file.", "build-sheng-platform-power.py compiles $TREE/kits/sheng/ShengPlatformPower.cpp, while the board ships the source at package/ShengPlatformPower.cpp; the defconfig step now copies it into both out/.../piano/tree/kits/sheng and out/.../piano_bootstrap/tree/kits/sheng.", "audit-amfi-pmgr-contract.py reads tree/.cache/firmware/kernelcache.macho/kernelcache.release.ipad7.decompressed, so the candidate step copies out/ipsw/21H461/kernelcache.decompressed there.", "The UEFI checkout is read-only, and its piano.dsc lacks the UniXNULib mapping (error 4000), so patches/uefi/piano-dsc-unixnulib.patch is applied in the prep step with the two-level uefi/uefi/pianoPkg/piano.dsc path.", "patches/xnu/series on the SoC side already carries sheng-platform-power.patch; adding it to the device series applies it twice and fails at bsd_init.c:688.", "The device release is driven by scripts/package.sh, which only resolves [package] unixnu from board.toml and hands everything else to the pinned UniXNU checkout.", "The payload cannot travel in the boot image: a vendor ABL refuses a ramdisk that large, so the bootimg step is invoked with --ramdisk none and boot.img is the UEFI firmware plus the device tree only (3162112 bytes). The payload is handed over USB instead, and the boot manager waits for it; that wait used gBS->Stall, which is a busy wait on the metronome and dispatches no event notify, so the 5 ms FbPoll timer that reads the fastboot endpoint never ran and nothing could ever be staged. PianoFastbootWaitPayload now pumps FbPoll by hand with the periodic timer cancelled.", "The board exposes only volume up (SCAN_LEFT), volume down (SCAN_RIGHT) and power (Enter), while the UniXNU menu navigated on SCAN_UP/SCAN_DOWN and treated SCAN_RIGHT as boot the selected entry. A volume press could therefore not move the highlight and the first press booted the selected entry. patches/unixnu-menu-volume-keys.patch accepts SCAN_LEFT as up and SCAN_RIGHT as down and stops treating SCAN_RIGHT as boot; power still sends Enter.", "ShengUfs hardcodes its GCC offsets in GccUfs.h and declares SM8550 clocks as a board dependency, so no ufshc nodes in piano.dts can make it work. The rest of the driver is portable: it never programs the PHY, the SMMU helper scans the stream-match table, and the root layout is parsed from the payload. scripts/prepare-shengufs-gcc.py moves the eight offsets that differ to their SM8750 values, in both the fetched feed and the assembled tree.", "CONFIG_XNU_NATIVE_LEGACY_DISPLAY stays off. Enabling it makes bsd_init.c and the mobile graphics client call native_legacy_display_probe, which only kits/sheng/LegacyDisplayProbe.cpp defines; this board ships no such file and the kernel link fails with that symbol undefined.", "The SMMU keeps the previous OS's stream entry for the UFS host. The ShengUfs probe (native-ufs-probe=7) reads scr0=00250405 idr0=4c017e7f idr1=50000053 and SID 0x60 matched to SMR[1]=80000060 / S2CR[1]=00000001, so the block is present, the geometry (64 pages, 83 banks, 0x93000 bytes) fits the window, and the refusal is that the stream is already pointed at a translating context bank left over from Android. scripts/prepare-shengufs-smmu-takeover.py lets the planner keep that exclusive entry and makes the writer invalidate SMR before it rewrites S2CR (the arm_smmu_write_sme order), and the refusal panic now prints idr0/idr1/idr2/scr0.", "The SMMU window was too small for this part: the runtime IDR1 read is 0x60000053, so NUMPAGENDXB 6 puts the context-bank array at 0x80000 and CB82 ends at 0xD3000, past the kit's 0xD0000 budget; the same value also decides the planner's geometry guard, which is why the xnu entry panicked before any SMR was read. scripts/prepare-shengufs-smmu-takeover.py now widens both mapPhys calls (bypass and context-bank survey), the survey guard and the planner guard to 0x200000, and keeps the exclusive-stream take-over.", "out/feeds carries two SmmuTakeover.h files: the ShengUfs driver's own copy and the SM8750 platform kit's refactored one, which passes the window in as mapBytes. A grep self-check over every file with that name fails on the second, so the takeover script now verifies the files it rewrote (no old string left) and the workflow step greps only the ShengUfs feed.", "With the window widened the xnu entry no longer panics on geometry: the board resets a few seconds after the handoff, which is a different failure from the parked panic screen seen before. A temporary probe (scripts/prepare-shengufs-smmu-probe.py) panics right after smmuBypassStream returns, to separate a context-bank write that resets the SoC from a later hang that the watchdog ends.", "The SM8750 SMMU support is not in ShengUfs's own tree: it lives in the SoC kit behind NATIVE_UFS_SM8750 (kUfsSmmuMapBytes 0x100000, matching sm8750.dtsi's reg = <0 0x15000000 0 0x100000>; Piano's device tree was trimmed to 0x1000). scripts/prepare-shengufs-smmu-upstream.py installs that planner into the ShengUfs feed with the define forced, accepts any exclusive stream entry because piano's Android leaves SID 0x60 on bank 1 with S2CR 0x1 (PKX110 leaves 0), and keeps SMR-before-S2CR ordering. This supersedes the local takeover/window patches.", "The kernel boots to IOKitBSDInit and panics with 'Failed to mount root device': the UFS path works, but no iPadOS disk is attached. The root image cannot go at the start of userdata (that is Android's /data), so the driver gains a window mode (native-ufs-window-lba/-blocks) that reads the manifest at an arbitrary contiguous block run, and .github/workflows/userdata-image.yml builds the raw image in CI (IPSW decode needs git and Apple's CDN, neither of which the build host can reach) in ~1.9 GiB parts."]
+/home/sx/UniXNU/docs/.vitepress/device-records/piano-donyanchen.toml:182:paths = ["package/ShengPlatformPower.cpp", "scripts/build-sheng-platform-power.py", "scripts/audit-amfi-pmgr-contract.py"]
+/home/sx/UniXNU/docs/.vitepress/device-records/fuxi-chipppppppps.toml:207:findings = ["Panel rails vci 3.0 V, vddio 1.8 V and vddd 1.5 V are off while the screen is off; the touch rails stay on.", "Without a PMGR the boot panics with 'AMFI: No PMGR?' at ConfigurationSettings.cpp:235 (2026-11-02, the first stage 4 image): AMFI, prelinked unchanged, waits for an ApplePMGRNub service from a thread call. Stage 3 images never showed it because the touch probe panics first, within a second of bsd_init.", "What AMFI does with the nub (UniXNU scripts/audit-amfi-pmgr-contract.py, checked in this kernel by ci/check-pmgr-bridge.py): it reads through the nub, ORs in bit 2 and writes the value back; the nub dispatches to the provider at nub+0x88, slots 320 and 321, and ApplePMGR's own implementations return 0xffffffff and do nothing, as the iPad's AppleT8011PMGR does. No power hardware is involved.", "UniXNU-sheng's build script checks the provider table against a prelinked candidate left by an earlier local build, which a fresh CI tree lacks (Kerfand published such a kernel as a release asset, which this repository does not do: it holds Apple's kernelcache). scripts/build-fuxi-platform-power.py keeps every object check and binds slots 320 and 321 to the audited addresses; ci/check-pmgr-bridge.py checks the provider table, the instruction contract and the bsd_init call in the kernel that ships.", "On the device the bridge satisfies AMFI (484a650, image p1-pmgr, no touch probe): the boot passes the old panic and ends in the root device wait (60 s in the source, not measured) with Failed to mount root device, the expected end for a payload without a root volume. No unimplemented-operation panic appeared on the way."]
+/home/sx/UniXNU/docs/.vitepress/device-records/sirius-yooglery.toml:425:  "The next blocker is AMFI: 'AMFI: No PMGR?' @ConfigurationSettings.cpp:235. The unchanged target AMFI finds the PMGR through IOService::serviceMatching(\"ApplePMGRNub\") + waitForMatchingService, then reads the provider at nub+0x88 and calls its readAon/writeAon slots (OR bit 2). The original classes are ApplePMGR (storage 0x4b8a8) and ApplePMGRNub (0x740); UniXNU/scripts/audit-amfi-pmgr-contract.py pins the exact instructions. amfi_get_out_of_my_way=1 does not skip the check. Two routes remain: instantiate the original classes the way UniXNU-sheng does (OSKextLoadKextWithIdentifier + a generated OriginalPMGRABI.h + a published nub), or patch the AMFI block in the prelinked kernel.",
+/home/sx/UniXNU/docs/.vitepress/device-records/sirius-dddqmmx.toml:469:  "The next blocker is AMFI: 'AMFI: No PMGR?' @ConfigurationSettings.cpp:235. The unchanged target AMFI finds the PMGR through IOService::serviceMatching(\"ApplePMGRNub\") + waitForMatchingService, then reads the provider at nub+0x88 and calls its readAon/writeAon slots (OR bit 2). The original classes are ApplePMGR (storage 0x4b8a8) and ApplePMGRNub (0x740); UniXNU/scripts/audit-amfi-pmgr-contract.py pins the exact instructions. amfi_get_out_of_my_way=1 does not skip the check. Two routes remain: instantiate the original classes the way UniXNU-sheng does (OSKextLoadKextWithIdentifier + a generated OriginalPMGRABI.h + a published nub), or patch the AMFI block in the prelinked kernel.",
+/home/sx/UniXNU/docs/.vitepress/device-records/sirius-huajifruit.toml:595:  "The next blocker is AMFI: 'AMFI: No PMGR?' @ConfigurationSettings.cpp:235. The unchanged target AMFI finds the PMGR through IOService::serviceMatching(\"ApplePMGRNub\") + waitForMatchingService, then reads the provider at nub+0x88 and calls its readAon/writeAon slots (OR bit 2). The original classes are ApplePMGR (storage 0x4b8a8) and ApplePMGRNub (0x740); UniXNU/scripts/audit-amfi-pmgr-contract.py pins the exact instructions. amfi_get_out_of_my_way=1 does not skip the check. Two routes remain: instantiate the original classes the way UniXNU-sheng does (OSKextLoadKextWithIdentifier + a generated OriginalPMGRABI.h + a published nub), or patch the AMFI block in the prelinked kernel.",
+/home/sx/UniXNU/docs/.vitepress/device-records/fuxi-kashewaro.toml:207:findings = ["Panel rails vci 3.0 V, vddio 1.8 V and vddd 1.5 V are off while the screen is off; the touch rails stay on.", "Without a PMGR the boot panics with 'AMFI: No PMGR?' at ConfigurationSettings.cpp:235 (2026-11-02, the first stage 4 image): AMFI, prelinked unchanged, waits for an ApplePMGRNub service from a thread call. Stage 3 images never showed it because the touch probe panics first, within a second of bsd_init.", "What AMFI does with the nub (UniXNU scripts/audit-amfi-pmgr-contract.py, checked in this kernel by ci/check-pmgr-bridge.py): it reads through the nub, ORs in bit 2 and writes the value back; the nub dispatches to the provider at nub+0x88, slots 320 and 321, and ApplePMGR's own implementations return 0xffffffff and do nothing, as the iPad's AppleT8011PMGR does. No power hardware is involved.", "UniXNU-sheng's build script checks the provider table against a prelinked candidate left by an earlier local build, which a fresh CI tree lacks (Kerfand published such a kernel as a release asset, which this repository does not do: it holds Apple's kernelcache). scripts/build-fuxi-platform-power.py keeps every object check and binds slots 320 and 321 to the audited addresses; ci/check-pmgr-bridge.py checks the provider table, the instruction contract and the bsd_init call in the kernel that ships.", "On the device the bridge satisfies AMFI (484a650, image p1-pmgr, no touch probe): the boot passes the old panic and ends in the root device wait (60 s in the source, not measured) with Failed to mount root device, the expected end for a payload without a root volume. No unimplemented-operation panic appeared on the way."]
+/home/sx/UniXNU/docs/.vitepress/device-records/sirius.toml:440:  "The next blocker is AMFI: 'AMFI: No PMGR?' @ConfigurationSettings.cpp:235. The unchanged target AMFI finds the PMGR through IOService::serviceMatching(\"ApplePMGRNub\") + waitForMatchingService, then reads the provider at nub+0x88 and calls its readAon/writeAon slots (OR bit 2). The original classes are ApplePMGR (storage 0x4b8a8) and ApplePMGRNub (0x740); UniXNU/scripts/audit-amfi-pmgr-contract.py pins the exact instructions. amfi_get_out_of_my_way=1 does not skip the check. Two routes remain: instantiate the original classes the way UniXNU-sheng does (OSKextLoadKextWithIdentifier + a generated OriginalPMGRABI.h + a published nub), or patch the AMFI block in the prelinked kernel.",
+/home/sx/UniXNU/docs/.vitepress/device-records/fuxi-oddlylabs.toml:207:findings = ["Panel rails vci 3.0 V, vddio 1.8 V and vddd 1.5 V are off while the screen is off; the touch rails stay on.", "Without a PMGR the boot panics with 'AMFI: No PMGR?' at ConfigurationSettings.cpp:235 (2026-11-02, the first stage 4 image): AMFI, prelinked unchanged, waits for an ApplePMGRNub service from a thread call. Stage 3 images never showed it because the touch probe panics first, within a second of bsd_init.", "What AMFI does with the nub (UniXNU scripts/audit-amfi-pmgr-contract.py, checked in this kernel by ci/check-pmgr-bridge.py): it reads through the nub, ORs in bit 2 and writes the value back; the nub dispatches to the provider at nub+0x88, slots 320 and 321, and ApplePMGR's own implementations return 0xffffffff and do nothing, as the iPad's AppleT8011PMGR does. No power hardware is involved.", "UniXNU-sheng's build script checks the provider table against a prelinked candidate left by an earlier local build, which a fresh CI tree lacks (Kerfand published such a kernel as a release asset, which this repository does not do: it holds Apple's kernelcache). scripts/build-fuxi-platform-power.py keeps every object check and binds slots 320 and 321 to the audited addresses; ci/check-pmgr-bridge.py checks the provider table, the instruction contract and the bsd_init call in the kernel that ships.", "On the device the bridge satisfies AMFI (484a650, image p1-pmgr, no touch probe): the boot passes the old panic and ends in the root device wait (60 s in the source, not measured) with Failed to mount root device, the expected end for a payload without a root volume. No unimplemented-operation panic appeared on the way."]
+/home/sx/UniXNU/docs/.vitepress/device-records/fuxi-xrc111.toml:219:findings = ["Panel rails vci 3.0 V, vddio 1.8 V and vddd 1.5 V are off while the screen is off; the touch rails stay on.", "Without a PMGR the boot panics with 'AMFI: No PMGR?' at ConfigurationSettings.cpp:235 (2026-11-02, the first stage 4 image): AMFI, prelinked unchanged, waits for an ApplePMGRNub service from a thread call. Stage 3 images never showed it because the touch probe panics first, within a second of bsd_init.", "What AMFI does with the nub (UniXNU scripts/audit-amfi-pmgr-contract.py, checked in this kernel by ci/check-pmgr-bridge.py): it reads through the nub, ORs in bit 2 and writes the value back; the nub dispatches to the provider at nub+0x88, slots 320 and 321, and ApplePMGR's own implementations return 0xffffffff and do nothing, as the iPad's AppleT8011PMGR does. No power hardware is involved.", "UniXNU-sheng's build script checks the provider table against a prelinked candidate left by an earlier local build, which a fresh CI tree lacks (Kerfand published such a kernel as a release asset, which this repository does not do: it holds Apple's kernelcache). scripts/build-fuxi-platform-power.py keeps every object check and binds slots 320 and 321 to the audited addresses; ci/check-pmgr-bridge.py checks the provider table, the instruction contract and the bsd_init call in the kernel that ships.", "On the device the bridge satisfies AMFI (484a650, image p1-pmgr, no touch probe): the boot passes the old panic and ends in the root device wait (60 s in the source, not measured) with Failed to mount root device, the expected end for a payload without a root volume. No unimplemented-operation panic appeared on the way."]
+CRUMB_PROBE13_DONE

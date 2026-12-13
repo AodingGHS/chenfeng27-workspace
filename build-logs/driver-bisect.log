@@ -1,0 +1,7 @@
+=== A: current file ===
+current rc=1
+=== B: pre-uic file ===
+preuic rc=1
+=== C: pre-round2 (before F1/F2) ===
+preround2 rc=1
+DRIVER_BISECT_DONE

@@ -1,0 +1,27 @@
+===== payload artifacts =====
+-- payload volume size --
+/home/sx/UniXNU/out/chenfeng/payload
+/home/sx/UniXNU/out/chenfeng/tree/scripts/unixnu/payload.py
+/home/sx/UniXNU/out/feeds/xnu-0b4b910d/tests/icmp_fragmented_payload.c
+===== boot image (no ramdisk: payload lives in vendor_boot) =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: the firmware needs a Mu-Silicium checkout: --uefi DIR (or UNIXNU_UEFI)
+BOOTIMG_RC=1
+===== vendor_boot with the built payload =====
+payload.img: 
+===== images done =====
+-rwxrwxrwx 1 sx sx       112 Dec 10 08:55 BootShim.bin
+-rwxrwxrwx 1 sx sx        85 Dec 10 08:55 FVMAIN.Fv.map
+-rwxrwxrwx 1 sx sx  18042880 Dec 10 09:33 Mu-chenfeng-debug.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 10 10:05 Mu-chenfeng-diag.img
+-rwxrwxrwx 1 sx sx  17928192 Dec 10 09:51 Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx   1150976 Dec 10 09:23 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:48 SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:33 SILICIUM_UEFI_debug.fd
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:43 SILICIUM_UEFI_diag.fd
+-rwxrwxrwx 1 sx sx    950183 Dec 10 10:18 chenfeng-firmware.dtb
+-rwxrwxrwx 1 sx sx   1136708 Dec 10 09:23 chenfeng-kernel
+-rwxrwxrwx 1 sx sx  16777216 Dec 10 09:28 chenfeng-payload.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:04 vendor_boot-chenfeng.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:02 vendor_boot.img
+-rwxrwxrwx 1 sx sx       409 Dec 10 10:04 vendor_boot.json

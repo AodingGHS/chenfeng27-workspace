@@ -1,0 +1,5 @@
+upstream rc=1
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+UPSTREAM_COMPILE_DONE

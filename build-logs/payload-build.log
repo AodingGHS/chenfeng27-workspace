@@ -1,0 +1,40 @@
+== 1. build a FAT16 payload volume ==
+-- minfo --
+sectors per track: 32
+bootsector information
+sector size: 512 bytes
+cluster size: 4 sectors
+reserved (boot) sectors: 1
+fats: 2
+small size: 16384 sectors
+sectors per fat: 12
+== 2. put the config on it ==
+-- listing --
+ Volume in drive : is UNIXNURD   
+ Volume Serial Number is 786C-6473
+Directory for ::/
+
+EFI          <DIR>     2026-12-10   9:27 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     2026-12-10   9:27 
+..           <DIR>     2026-12-10   9:27 
+UNIXNU       <DIR>     2026-12-10   9:27  UniXNU
+== 3. use it as the boot image ramdisk ==
+-rw-r--r-- 1 sx sx 8388608 Dec 10 09:27 Resources/ramdisk
+-rw-r--r-- 1 sx sx       5 Dec 10 09:27 Resources/ramdisk.empty
+== 4. repack boot image ==
+CRITICAL - Copying Symbols to flat directory
+INFO - Writing BuildToolsReports to /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/BUILD_TOOLS_REPORT
+PROGRESS - End time: 2026-12-10 09:27:31.946957	 Total time Elapsed: 0:00:09
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+rc=0
+-rw-r--r-- 1 sx sx 9535488 Dec 10 09:27 Mu-chenfeng.img
+== 5. header check ==
+file 9535488 kernel_size 1136708 ramdisk_size 8388608 header_size 1584
+ramdisk at 1142784 first bytes eb3c904d544f4f343034390002040100
+PAYLOAD_BUILD_DONE

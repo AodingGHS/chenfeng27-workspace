@@ -1,0 +1,480 @@
+META
+chenfeng
+OS3.0.310.0.WNJCNXM
+_a
+614
+4096
+6.1.157-android14-11-g78a0a76cd7b7-ab15497637
+1
+2000
+MEMINFO
+MemTotal:       11542188 kB
+CmaTotal:         561152 kB
+CmaFree:           23264 kB
+ZONES
+Node 0, zone    DMA32
+        spanned  0
+        present  0
+        managed  0
+        cma      0
+Node 0, zone   Normal
+        spanned  11004191
+        present  2958237
+        managed  2885547
+        cma      140288
+  start_pfn:           530145
+Node 0, zone  Movable
+        spanned  0
+        present  0
+        managed  0
+        cma      0
+Node 0, zone   Device
+        spanned  0
+        present  0
+        managed  0
+        cma      0
+BLOCKS
+memory16
+memory17
+memory19
+memory20
+memory21
+memory22
+memory23
+memory24
+memory25
+memory26
+memory272
+memory273
+memory274
+memory275
+memory276
+memory277
+memory278
+memory279
+memory28
+memory280
+memory281
+memory282
+memory283
+memory284
+memory285
+memory286
+memory287
+memory288
+memory289
+memory29
+memory290
+memory291
+memory292
+memory293
+memory294
+memory295
+memory296
+memory297
+memory298
+memory299
+memory30
+memory300
+memory301
+memory302
+memory303
+memory304
+memory305
+memory306
+memory307
+memory308
+memory309
+memory31
+memory310
+memory311
+memory312
+memory313
+memory314
+memory315
+memory316
+memory317
+memory318
+memory319
+memory320
+memory321
+memory322
+memory323
+memory324
+memory325
+memory326
+memory327
+memory328
+memory329
+memory330
+memory331
+memory332
+memory333
+memory334
+memory335
+memory336
+memory337
+memory338
+memory339
+memory340
+memory341
+memory342
+memory343
+memory344
+memory345
+memory346
+memory347
+memory348
+memory349
+memory350
+memory351
+ACCESS
+/proc/iomem unavailable
+/proc/device-tree/memory/reg unavailable
+/sys/devices/system/memory/block_size_bytes unavailable
+/sys/firmware/fdt unavailable
+/sys/firmware/efi/memmap unavailable
+NODES
+NODE adsp_heap_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE adsp_mhi_region@81f00000
+name
+no-map
+phandle
+reg
+NODE adspslpi_region@9d400000
+name
+no-map
+phandle
+reg
+NODE aop_cmd_db_region@81c60000
+compatible
+name
+no-map
+phandle
+reg
+NODE aop_config_region@81c80000
+name
+no-map
+phandle
+reg
+NODE aop_image_region@81c00000
+name
+no-map
+phandle
+reg
+NODE camera_region@9b300000
+name
+no-map
+phandle
+reg
+NODE cdsp_eva_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE cdsp_region@99900000
+name
+no-map
+phandle
+reg
+NODE chipinfo_region@81cf4000
+name
+no-map
+phandle
+reg
+NODE cpucp_fw_region@d8040000
+name
+no-map
+phandle
+reg
+NODE cpusys_vm_region@80e00000
+name
+no-map
+phandle
+reg
+NODE cvp_region@9919c000
+name
+no-map
+phandle
+reg
+NODE debug_kinfo_region
+alloc-ranges
+name
+no-map
+phandle
+size
+NODE demura_region_0
+label
+name
+phandle
+reg
+NODE demura_region_1
+label
+name
+phandle
+reg
+NODE dsm_partition_1_region@86b00000
+name
+no-map
+phandle
+reg
+NODE dump_display_region@816e0000
+name
+no-map
+phandle
+reg
+NODE global_sync_region@82600000
+name
+no-map
+phandle
+reg
+NODE gpu_microcode_region@9899a000
+name
+no-map
+phandle
+reg
+NODE gunyah_hyp_region@80000000
+name
+no-map
+phandle
+reg
+NODE hyp_mem_database_region@825a0000
+name
+no-map
+phandle
+reg
+NODE ipa_fw_region@98980000
+name
+no-map
+phandle
+reg
+NODE ipa_gsi_region@98990000
+name
+no-map
+phandle
+reg
+NODE linux,cma
+alignment
+alloc-ranges
+compatible
+linux,cma-default
+name
+phandle
+reusable
+size
+NODE llcc_lpi_region@ff800000
+name
+no-map
+phandle
+reg
+NODE mem_dump_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE mpss_region@8bc00000
+name
+no-map
+phandle
+reg
+NODE non_secure_display_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE oem_vm_region@f7c00000
+alignment
+compatible
+name
+phandle
+reg
+reusable
+NODE pvm_fw_region@824a0000
+name
+no-map
+phandle
+reg
+NODE q6_adsp_dtb_region@a1900000
+name
+no-map
+phandle
+reg
+NODE q6_cdsp_dtb_region@9ad00000
+name
+no-map
+phandle
+reg
+NODE q6_mpss_dtb_region@98900000
+name
+no-map
+phandle
+reg
+NODE qdss_apps_region@82800000
+compatible
+name
+phandle
+reg
+reusable
+NODE qseecom_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE qseecom_ta_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE qtee_region@d82e0000
+name
+no-map
+phandle
+reg
+NODE ramoops_region
+compatible
+console-size
+mem-type
+name
+phandle
+pmsg-size
+reg
+NODE reserved_region@d8200000
+name
+no-map
+phandle
+reg
+NODE reserved_region@e1bb0000
+name
+no-map
+phandle
+reg
+NODE secdata_apss_region@81cff000
+name
+no-map
+phandle
+reg
+NODE secure_cdsp_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE smem_region@81d00000
+compatible
+hwlocks
+name
+no-map
+phandle
+reg
+NODE splash_region
+label
+name
+phandle
+reg
+NODE tags_region@81200000
+name
+no-map
+phandle
+reg
+NODE tatags_region@d8800000
+name
+no-map
+phandle
+reg
+NODE tme_crash_dump_region@81ca0000
+name
+no-map
+phandle
+reg
+NODE tme_log_region@81ce0000
+name
+no-map
+phandle
+reg
+NODE trust_ui_vm_region@f3800000
+alignment
+compatible
+name
+phandle
+reg
+reusable
+NODE tz_stat_region@82700000
+name
+no-map
+phandle
+reg
+NODE uefi_log_region@81ce4000
+name
+no-map
+phandle
+reg
+NODE va_md_mem_region
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE video_region@9899c000
+name
+no-map
+phandle
+reg
+NODE vm_comm_mem_region
+alignment
+alloc-ranges
+compatible
+name
+phandle
+reusable
+size
+NODE wlan_msa_region@a6400000
+name
+no-map
+phandle
+reg
+NODE wpss_region@9bb00000
+name
+no-map
+phandle
+reg
+NODE xbl_dtlog_region@81a00000
+name
+no-map
+phandle
+reg
+NODE xbl_ramdump_region@84a00000
+name
+no-map
+phandle
+reg
+NODE xbl_sc_region@d8000000
+name
+no-map
+phandle
+reg
+END

@@ -1,0 +1,24 @@
+=== compile a real kernel TU that uses OS_PTRAUTH_SIGNED_PTR_AUTH_NULL (arm64e) ===
+In file included from /tmp/ptrauth-tu.gediq2/t.cpp:1:
+In file included from /home/sx/chenfeng-local/ios27/xnu/bsd/sys/ucred.h:82:
+In file included from /home/sx/chenfeng-local/ios27/xnu/bsd/sys/queue.h:63:
+In file included from /home/sx/chenfeng-local/ios27/xnu/osfmk/kern/debug.h:32:
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kcdata.h:243:10: fatal error: 'string.h' file not found
+  243 | #include <string.h>
+      |          ^~~~~~~~~~
+1 error generated.
+rc=0
+
+=== same file with the 3-argument compatibility patch in a copy of the two headers ===
+In file included from /tmp/ptrauth-tu.gediq2/t.cpp:1:
+In file included from /tmp/ptrauth-tu.gediq2/xnu-patched/bsd/sys/ucred.h:82:
+In file included from /tmp/ptrauth-tu.gediq2/xnu-patched/bsd/sys/queue.h:63:
+In file included from /tmp/ptrauth-tu.gediq2/xnu-patched/osfmk/kern/debug.h:32:
+/tmp/ptrauth-tu.gediq2/xnu-patched/osfmk/kern/kcdata.h:243:10: fatal error: 'string.h' file not found
+  243 | #include <string.h>
+      |          ^~~~~~~~~~
+1 error generated.
+rc=0
+
+temp dir: /tmp/ptrauth-tu.gediq2
+PTRAUTH_REAL_TU_DONE

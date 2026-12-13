@@ -1,0 +1,32 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== submodules: drivers/DarwinBoot has local changes, not updated
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-native-ufs
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-native-ufs.sh
+== kernel: archive-07-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
+== kernel: archive-08-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py NativeVirtioConsole
+== kernel: archive-09-build-link-stubs
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-link-stubs.py
+== kernel: archive-10-build-platform-power
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-platform-power.py
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-ek7y7bu7/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 b13f0a8cd5a6f60a2ecf83696664a0e42e64a8a0bb823c8840611d2bbd27c35a

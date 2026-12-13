@@ -1,0 +1,11 @@
+  0xfffffff0079d8c64 -> _panic_with_thread_kernel_state + 0x19c  (S)
+  0xfffffff0079d7b98 -> _entropy_init + 0x20  (s)
+  0xfffffff0079f1238 -> _entropy_data + 0x0  (d)
+  0xfffffff007276b2c -> _handle_debugger_trap + 0x78c  (S)
+  0xfffffff0072a1a84 -> _paniclog_append_noflush + 0x0  (S)
+
+== strings at the data-looking addresses ==
+0xfffffff00707d58c
+0xfffffff007049936
+0xfffffff0078c6238
+RESOLVE_DONE

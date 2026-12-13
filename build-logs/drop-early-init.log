@@ -1,0 +1,46 @@
+== how early_security_init is passed ==
+scripts/unixnu/kernel.py:371:    if spec.get('early_security_init'):
+scripts/unixnu/kernel.py:372:        command += ['--early-security-init', spec['early_security_init']]
+
+== drop it in board.toml ==
+early_security_init removed
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+slide = "-0x1000000"
+# early_security_init dropped for the first boot: its pinned address is
+# inside peridot's kernelcache layout and the prelink step rejects it here.
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.driver.AppleMobileFileIntegrity",
+  "com.apple.filesystems.apfs",
+]
+
+[firmware]
+== rebuild Thu Dec 10 11:09:59 CST 2026 ==
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-6pt1z0ll/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 813f0c5f3896462f13f794650b34d5c8573aee2980becb12f4f84c626e0d2095
+KERNEL_RC=0
+total 61164
+-rw-r--r-- 1 sx sx  6661247 Dec 10 11:10 kernel.json
+-rw-r--r-- 1 sx sx 55967744 Dec 10 11:10 kernel.macho
+DROP_EARLY_DONE Thu Dec 10 11:10:37 CST 2026

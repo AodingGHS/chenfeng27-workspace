@@ -1,0 +1,20 @@
+=== kernel with native-ufs-hibexit Sat Dec 12 10:31:28 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+4e33f08bfb6576b991a5b80e099093e2abc5efabbfb17cfb38f1315cdb4214df  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload hibe: native-ufs-hibexit=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-hibe.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+3e17f5f0f83e976a4b8d357d841b0d99c0c8ea1edf5957771d5fe161346a11b4  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-hibe.img
+
+=== payload hibe2: native-ufs-hibexit=2 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-hibe2.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+7f43641456bc2ec55885bc801a51fbb19c2a04da2c7dce3fa99473f48346961e  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-hibe2.img
+
+=== payload pristine: native-ufs-pristine=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pristine.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+e56a9753ead6e9ca5ea68bce0f7965dd2b25a75aa7721f329ed15acacbca5c53  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pristine.img
+HIBEXIT_BUILD_DONE Sat Dec 12 10:33:01 CST 2026

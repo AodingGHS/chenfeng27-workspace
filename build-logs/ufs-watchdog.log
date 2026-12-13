@@ -1,0 +1,10 @@
+watchdog added: reports gLastStep after 15 s
+450:static void ufsWatchdog (void *, wait_result_t)
+453:  panic ("NATIVE_UFS watchdog: last step %u (0xffffffff = none recorded)", gLastStep);
+456:static void startWatchdog (void)
+459:  if (kernel_thread_start (ufsWatchdog, nullptr, &thread) == KERN_SUCCESS) {
+466:  startWatchdog ();
+1244:static volatile unsigned gLastStep = 0xffffffffU;
+1247:  gLastStep = step;
+2978:    startWatchdog ();
+UFS_WATCHDOG_DONE

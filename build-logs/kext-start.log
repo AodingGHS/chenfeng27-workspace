@@ -1,0 +1,16 @@
+corecrypto kmod_start: 0xfffffff0046d892c
+register_crypto_functions: 0xfffffff0078c60b8
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0046d892c
+Hardware assisted breakpoint 2 at 0xfffffff0078c60b8
+
+Thread 1 hit Breakpoint 1, 0xfffffff0046d892c in ?? ()
+=== stop 1 ===
+pc             0xfffffff0046d892c  0xfffffff0046d892c
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+qemu-system-aarch64: terminating on signal 15 from pid 5536 (bash)
+KEXT_START_DONE Thu Dec 10 19:44:24 CST 2026

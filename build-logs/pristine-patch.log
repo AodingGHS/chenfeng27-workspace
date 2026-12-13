@@ -1,0 +1,3 @@
+native-ufs-pristine=1 added
+1376:    PE_parse_boot_argn ("native-ufs-pristine", &pristine, sizeof (pristine));
+PRISTINE_PATCH_DONE

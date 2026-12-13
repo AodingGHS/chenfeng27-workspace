@@ -1,0 +1,11 @@
+board repointed to the iPad 17.7.11 kernelcache (experiment)
+11:url = "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw"
+46:kernelcache_sha256 = "f18b4df865405f2a287b84977d7aca745e056d656d9fc9df1662970ce2969de7"
+=== kernel with the iPad kernelcache Thu Dec 10 21:19:56 CST 2026 ===
+kernel rc=1
+28:== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
+29:unixnu: this IPSW is 17.7.11 (21H461) for iPad7,1, iPad7,2, iPad7,3, iPad7,4; the board expects 16.7.16 (20H392) for iPhone10,3
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
+unixnu: this IPSW is 17.7.11 (21H461) for iPad7,1, iPad7,2, iPad7,3, iPad7,4; the board expects 16.7.16 (20H392) for iPhone10,3
+IPAD_KERNELCACHE_TRY_DONE Thu Dec 10 21:20:29 CST 2026

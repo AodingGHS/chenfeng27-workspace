@@ -1,0 +1,165 @@
+            # A ValueError will be raised if the version string is invalid
+            nuget_ver = semantic_version.Version(reformed_ver)
+            major, minor, patch, prerelease, build = tuple(nuget_ver)
+
+        logging.info(
+            f"NuGet version parts:\n"
+            f"  Major Version: {major}\n"
+            f"  Minor Version: {minor}\n"
+            f"  Patch Version: {patch}\n"
+            f"  Pre-Release Version {prerelease}\n"
+            f"  Revision (Build) Version: {build}"
+        )
+
+        return reformed_ver
+
+    def _fetch_from_nuget_cache(self, package_name: str) -> bool:
+        result = False
+
+        #
+        # We still need to use Nuget to figure out where the
+        # "global-packages" cache is on this machine.
+        #
+        if self.nuget_cache_path is None:
+            cmd = NugetDependency.GetNugetCmd()
+            cmd += ["locals", "global-packages", "-list"]
+            return_buffer = StringIO()
+            if RunCmd(cmd[0], " ".join(cmd[1:]), outstream=return_buffer) == 0:
+                # Seek to the beginning of the output buffer and capture the output.
+                return_buffer.seek(0)
+                return_string = return_buffer.read()
+                self.nuget_cache_path = return_string.strip().replace("global-packages: ", "")
+
+        if self.nuget_cache_path is None:
+            logging.info("Nuget was unable to provide global packages cache location.")
+            return False
+        #
+        # If the path couldn't be found, we can't do anything else.
+        #
+        if not os.path.isdir(self.nuget_cache_path):
+            logging.info("Could not determine Nuget global packages cache location.")
+            return False
+
+        #
+        # Now, try to locate our actual cache path
+        nuget_version = self.version
+        try:
+            nuget_version = NugetDependency.normalize_version(self.version)
+        except ValueError:
+            logging.error(f"NuGet dependency {self.package} has an invalid version string: {self.version}")
+
+        cache_search_path = os.path.join(self.nuget_cache_path, package_name.lower(), nuget_version)
+        inner_cache_search_path = os.path.join(cache_search_path, package_name)
+        if os.path.isdir(cache_search_path):
+            # If we found a cache for this version, let's use it.
+            if os.path.isdir(inner_cache_search_path):
+                logging.info(self.nuget_cache_path)
+                logging.info("Local Cache found for Nuget package '%s'. Skipping fetch.", package_name)
+                shutil.copytree(inner_cache_search_path, self.contents_dir)
+                result = True
+            # If this cache doesn't match our heuristic, let's warn the user.
+            else:
+                logging.warning(
+                    "Local Cache found for Nuget package '%s', but could not find contents. Malformed?", package_name
+                )
+
+        return result
+
+    def __str__(self) -> str:
+        """Return a string representation."""
+        return f"NugetDependecy: {self.package}@{self.version}"
+
+    def _attempt_nuget_install(self, install_dir: str, non_interactive: Optional[bool] = True) -> None:
+        #
+        # fetch the contents of the package.
+        #
+        package_name = self.package
+        cmd = NugetDependency.GetNugetCmd()
+        cmd += ["install", package_name]
+        cmd += ["-Source", self.source]
+        cmd += ["-ExcludeVersion"]
+        if non_interactive:
+            cmd += ["-NonInteractive"]
+        cmd += ["-Version", self.version]
+        cmd += ["-Verbosity", "detailed"]
+        cmd += ["-OutputDirectory", '"' + install_dir + '"']
+        # make sure to capture our output
+        output_stream = StringIO()
+        ret = RunCmd(cmd[0], " ".join(cmd[1:]), outstream=output_stream)
+        output_stream.seek(0)  # return the start of the stream
+        # check if we found credential providers
+        found_cred_provider = False
+        is_unauthorized = False
+        for out_line in output_stream:
+            line = out_line.strip()
+            if line.startswith(("CredentialProvider", "[CredentialProvider")):
+                found_cred_provider = True
+            if line.endswith("as a credential provider plugin."):
+                found_cred_provider = True
+            if "401 (Unauthorized)" in line:
+                is_unauthorized = True
+        # if we fail, then we should retry if we have credential providers
+        # we currently steal command input so if we don't have cred providers, we hang
+        # this gives cred providers a chance to prompt for input since they don't use stdin
+        if ret != 0:
+            # If we're in non interactive and we have a credential provider
+            if non_interactive and found_cred_provider:  # we should be interactive next time
+                self._attempt_nuget_install(install_dir, False)
+            else:
+                # Only provide this error message if they are not using a credential provider, but receive a 401 error
+                if is_unauthorized and not found_cred_provider:
+                    logging.warning(
+                        "[Nuget] A package requires credentials, but you do not have a credential provider installed."
+                    )
+                    logging.warning(
+                        "[Nuget] Please install a credential provider and try again or run the following "
+                        "command in your terminal to install the package manually:"
+                    )
+                    logging.warning(f"[{' '.join(cmd).replace(' -NonInteractive', '')}]")
+                raise RuntimeError(f"[Nuget] We failed to install this version {self.version} of {package_name}")
+
+    def fetch(self) -> None:
+        """Fetches the dependency using internal state from the init."""
+        package_name = self.package
+
+        # First, check the global cache to see if it's present.
+        if super().fetch():
+            return
+
+        #
+        # Before trying anything with Nuget feeds,
+        # check to see whether the package is already in
+        # our local cache. If it is, we avoid a lot of
+        # time and network cost by copying it directly.
+        #
+        if self._fetch_from_nuget_cache(package_name):
+            self.copy_to_global_cache(self.contents_dir)
+            # We successfully found the package in the cache.
+            # The published path may change now that the package has been unpacked.
+            # Bail.
+            self.update_state_file()
+            self.published_path = self.compute_published_path()
+            return
+
+        #
+        # If we are still here, the package wasn't in the cache.
+        # We need to ask Nuget to find it.
+        #
+        temp_directory = self.get_temp_dir()
+        self._attempt_nuget_install(temp_directory)
+
+        #
+        # Next, copy the contents of the package to the
+        # final resting place.
+        #
+        # Depending on packaging, the package content will be in one of two
+        # possible locations:
+        # 1. temp_directory\package_name\package_name\
+        # 2. temp_directory\package_name\
+        #
+        source_dir = os.path.join(temp_directory, package_name, package_name)
+        if not os.path.isdir(source_dir):
+== where is mu_nasm declared? ==
+./Mu_Basecore/BaseTools/NugetPublishing/Mu-Nasm.config.json:2:    "name": "mu_nasm", 
+./Mu_Basecore/BaseTools/Bin/nasm_ext_dep.yaml:14:  "name": "mu_nasm",
+== extdep files at platform/conf ==

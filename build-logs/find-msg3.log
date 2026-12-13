@@ -1,0 +1,10 @@
+== binary-safe search (whole tree, skip Build + openssl) ==
+== same search inside the built FD ==
+0
+== which module? search Ffs dir for the string ==
+== modules in the FV that look like boot manager ==
+50670071-478f-4be7-ad13-8754f379c62fMsBootPolicy
+6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe
+B8E62775-BB0A-43f0-A843-5BE8B14F8CCDBootGraphicsResourceTableDxe
+EEC25BDC-67F2-4D95-B1D5-F81B2039D11DBootManagerMenuApp
+FIND3_DONE

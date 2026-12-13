@@ -1,0 +1,5 @@
+helper inserted before STATIC Boot; marker check added
+982:RebootToFastboot (
+1172:      Print (L"DARWINBOOT: fastboot marker present\n");
+1173:      RebootToFastboot ();
+DARWINBOOT_FASTBOOT2_DONE

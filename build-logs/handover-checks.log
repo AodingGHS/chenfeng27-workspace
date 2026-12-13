@@ -1,0 +1,40 @@
+=== 1) selection test (new) ===
+exit=0
+workflow_default_is_target: True
+negative: ['same-version wrong firmware: rejected (SelectionError)', 'missing OS profile: rejected (SelectionError)', 'mismatched prelink policy: rejected (SelectionError)']
+
+=== 2) unittest discover ios27 ===
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 3.007s
+
+OK
+
+=== 3) check_ci_identity.py (historical iPad log; 1 expected) ===
+    "build_inputs": true
+  },
+  "log_matches_target": false,
+  "prelink_verified": false
+}
+
+exit=1
+
+=== 4) check_adt_memory.py ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
++ /usr/bin/dtc -I dts -O dtb -o /tmp/tmpg51bc5ds/chenfeng27/ios-27.0.1-24A446/chenfeng27/device-tree/hardware.dtb -i /mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common/dts /mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/dts/chenfeng27.dts
+{"cpu_groups": [[0, 256, 512], [768, 1024, 1280, 1536], [1792]], "enabled": ["cpu@0"], "hz": 19200000, "exports": ["intc", "timer"], "arm_io_window": ["0x17000000", "0x1000000"], "gic": [["0x17100000", "0x10000"], ["0x17180000", "0x200000"]], "stock_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f", "unixnu": "fdac5e3742354504e6513ee7e94b4a91f5b3e49f", "profile": "ios-27.0.1-24A446", "ipsw": "iPhone17,1", "planned_patch_count": 81, "sm8635_config": true, "negative_tests": 2, "payload_tested": false, "prelink_verified": false, "kernel_built": false, "strict_profile_passed": false}
+{'darwinboot-memory-size': {'source': [], 'patches': []}, 'darwinboot-memory-excluded': {'source': [], 'patches': []}, 'darwinboot-memory-outside': {'source': [], 'patches': []}, 'darwinboot-memory-outside-kept': {'source': [], 'patches': []}, 'darwinboot-loader-inputs': {'source': [], 'patches': []}}
+exit=0
+
+=== 5) check_iphone.py (strict check; blocked expected) ===
+    result.update(validate(ctx.board, config))
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/新建文件夹 (2)/ios27/check_iphone.py", line 47, in validate
+    validate_identity(board, pin)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/e/新建文件夹 (2)/ios27/check_iphone.py", line 31, in validate_identity
+    raise ValueError("kernel identity or prelink settings changed")
+ValueError: kernel identity or prelink settings changed
+exit=1
+HANDOVER_CHECKS_DONE

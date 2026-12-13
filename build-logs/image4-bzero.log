@@ -1,0 +1,11 @@
+bzero=0xfffffff0079ded20 image4_start=0xfffffff0046f94d4
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079ded20
+=== waiting for a bzero from AppleImage4 ===
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+qemu-system-aarch64: terminating on signal 15 from pid 338 (bash)
+IMAGE4_BZERO_DONE Thu Dec 10 19:58:00 CST 2026

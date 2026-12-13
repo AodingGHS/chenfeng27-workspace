@@ -1,0 +1,12 @@
+===== refresh the ESP kernel =====
+-rw-r--r-- 1 sx sx 55988224 Dec 10 19:06 /home/sx/qemu-esp/EFI/UniXNU/Payloads/kernel.macho
+===== does QEMU accept a virtio-mmio serial device? =====
+qemu-system-aarch64: terminating on signal 15 from pid 3609 (timeout)
+probe rc=0
+===== boot with the virtio console socket captured =====
+qemu stderr: qemu-system-aarch64: terminating on signal 15 from pid 3617 (python3)
+
+virtio-console bytes: 0
+===== serial (firmware + UniXNU + DarwinBoot) =====
+UEFI firmware (version 2025.11-3ubuntu7.4 built at 12:58:05 on Oct  8 2026)
+VIRTCONSOLE_RUN_DONE Thu Dec 10 19:08:04 CST 2026

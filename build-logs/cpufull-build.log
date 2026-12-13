@@ -1,0 +1,15 @@
+=== ADT for this build Thu Dec 10 23:45:09 CST 2026 ===
+chenfeng ADT: 20952 bytes, dram 0x80000000+0x200000000, 8 cores, timebase 19200000
+
+=== payload Thu Dec 10 23:45:09 CST 2026 ===
+payload rc=0
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+payload kernel sha256: a6896d3e9500150769e1aaf1ff0582f3d5721dce075bc63f30fd084d85986b87
+
+=== vendor_boot Thu Dec 10 23:45:11 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpufull.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+df7435027aad1bac4f21aa2a575631fda8da1ead15ab85e526d74e14bc6a8634  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpufull.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:45 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpufull.img
+CPUFULL_BUILD_DONE Thu Dec 10 23:45:13 CST 2026

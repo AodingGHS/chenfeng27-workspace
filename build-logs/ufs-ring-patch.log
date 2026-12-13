@@ -1,0 +1,3 @@
+native-ufs-ring=1 added
+1314:    PE_parse_boot_argn ("native-ufs-ring", &ring, sizeof (ring));
+UFS_RING_PATCH_DONE

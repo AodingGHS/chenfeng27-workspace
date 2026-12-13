@@ -1,0 +1,5 @@
+gLastStep moved above its first user
+52:static volatile unsigned gLastStep = 0xffffffffU;   // last hostTrace step, for the watchdog
+454:  panic ("NATIVE_UFS watchdog: last step %u (0xffffffff = none recorded)", gLastStep);
+1247:  gLastStep = step;
+UFS_WATCHDOG_FIX_DONE

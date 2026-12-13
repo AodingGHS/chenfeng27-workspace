@@ -1,0 +1,17 @@
+gateway: 172.29.192.1
+--- proxy http://172.29.192.1:7890 ---
+curl: (28) Connection timed out after 15002 milliseconds
+  github 000 15.002461s
+  FAIL
+--- proxy socks5h://172.29.192.1:7890 ---
+curl: (28) Connection timed out after 15002 milliseconds
+  github 000 15.002736s
+  FAIL
+--- proxy http://127.0.0.1:7890 ---
+curl: (7) Failed to connect to github.com port 443 via 127.0.0.1 after 0 ms: Could not connect to server
+  github 000 0.000098s
+  FAIL
+--- dns ---
+20.205.243.166  github.com
+--- direct with host resolution ---
+  direct 200 0.399813s

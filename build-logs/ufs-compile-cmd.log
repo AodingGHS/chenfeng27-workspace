@@ -1,0 +1,5 @@
+exists: True
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+AttributeError: 'list' object has no attribute 'get'
+UFS_COMPILE_CMD_DONE

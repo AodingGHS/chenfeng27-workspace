@@ -1,0 +1,26 @@
+0xfffffff007413fa4 -> _halt_all_cpus + 0x34
+
+== disassembly around the halt ==
+fffffff007413f88:      	add	x8, x8, #0x8ae
+fffffff007413f8c:      	adrp	x9, 0xfffffff00707d000 <___doprnt.digits+0x2c36f>
+fffffff007413f90:      	add	x9, x9, #0x8a1
+fffffff007413f94:      	csel	x0, x9, x8, ne
+fffffff007413f98:      	bl	0xfffffff0072a0830 <_printf>
+fffffff007413f9c:      	mov	x0, x19
+fffffff007413fa0:      	bl	0xfffffff007930ddc <_PEHaltRestart>
+fffffff007413fa4:      	b	0xfffffff007413fa4 <_halt_all_cpus+0x34>
+
+fffffff007413fa8 <_halt_cpu>:
+fffffff007413fa8:      	stp	x29, x30, [sp, #-0x10]!
+fffffff007413fac:      	mov	x29, sp
+fffffff007413fb0:      	mov	w0, #0x0        ; =0
+fffffff007413fb4:      	bl	0xfffffff007413f70 <_halt_all_cpus>
+
+fffffff007413fb8 <_machine_signal_idle>:
+fffffff007413fb8:      	stp	x20, x19, [sp, #-0x20]!
+fffffff007413fbc:      	stp	x29, x30, [sp, #0x10]
+fffffff007413fc0:      	add	x29, sp, #0x10
+fffffff007413fc4:      	mov	x19, x0
+fffffff007413fc8:      	bl	0xfffffff007405250 <_processor_to_cpu_datap>
+fffffff007413fcc:      	mov	w1, #0x0        ; =0
+CHENFENG_HALT_DONE

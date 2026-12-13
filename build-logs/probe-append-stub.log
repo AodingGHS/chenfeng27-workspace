@@ -1,0 +1,36 @@
+board.toml: ArmCpu restored, stub archive step re-added
+defconfig: CONFIG_XNU_ARMCPU=y
+stub script compiles
+# The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
+# from the assembled tree and the prelink step cannot run.
+# ArmCpu stays selected, as the arch profile expects it. Its weak reference to
+# arm64_platform_sleep_hook is satisfied by appending a one-symbol object to its own archive
+# (scripts/build-platform-sleep-stub.py), which both links already include.
+include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
+
+["userdata"]
+# TODO: real GPT geometry. Read-only on the device before any write, never a guess.
+"first_lba" = 0
+"last_lba" = 0
+"lba_bytes" = 4096
+
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
+  "fileset-reference-logged.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["firmware"]
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   350cbf1..24f94f6  HEAD -> main
+probe main: 24f94f600b3ba736536ffbd65d1027260639d98a
+PROBE_APPEND_STUB_DONE

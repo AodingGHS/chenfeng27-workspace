@@ -1,0 +1,4 @@
+/tmp/gdb-i4f.cmd:3: Error in sourced command file:
+could not connect: Connection timed out.
+qemu-system-aarch64: terminating on signal 15 from pid 22137 (bash)
+IMAGE4_FAULT_CODE_DONE Thu Dec 10 21:37:38 CST 2026

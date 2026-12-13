@@ -1,0 +1,6 @@
+=== nearest symbols ===
+pc  0xfffffff0078ecf58 ->  +0xfffffff0078ecf58
+far 0xfffffff0071d5718 ->  +0xfffffff0071d5718
+
+=== segments (for context) ===
+FAULT2_SYMBOLS_DONE

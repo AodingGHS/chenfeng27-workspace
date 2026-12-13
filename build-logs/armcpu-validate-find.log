@@ -1,0 +1,4 @@
+bool AppleARMCPU::_validateConfiguration()              off=0xa5df7f va=0xfffffff005289f7f __PRELINK_TEXT
+Actual CPU count (%d) greater than max (                off=0xa5e01c va=0xfffffff00528a01c __PRELINK_TEXT
+
+ARMCPU_VALIDATE_FIND_DONE

@@ -1,0 +1,22 @@
+=== candidate property names in the table ===
+  0xfffffff005289dcd  reg
+  0xfffffff005289dd1  reg-private
+  0xfffffff005289ddd  l2-access-penalty
+  0xfffffff005289def  cluster-type
+  0xfffffff005289dfc  l2-cache-id
+  0xfffffff005289e08  l3-cache-id
+  0xfffffff005289e14  l2-cache-size
+  0xfffffff005289e22  l3-cache-size
+  0xfffffff005289e30  no-aic-ipi-required
+
+=== pointer search: is there a {name, size} table? ===
+  l2-cache-id          no 8-byte pointer found
+  l3-cache-id          no 8-byte pointer found
+  l2-cache-size        no 8-byte pointer found
+  l3-cache-size        no 8-byte pointer found
+  no-aic-ipi-required  no 8-byte pointer found
+  reg                  no 8-byte pointer found
+  reg-private          no 8-byte pointer found
+  l2-access-penalty    no 8-byte pointer found
+  cluster-type         no 8-byte pointer found
+ARMCPU_PROP_TABLE_DONE

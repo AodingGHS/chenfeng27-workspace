@@ -1,0 +1,65 @@
+=== unixnu launcher ===
+#!/usr/bin/env python3
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+sys.path.insert(0, str(root / 'scripts'))
+# Child output includes tools that bypass the driver's log helper. Keep machine
+# output and redirected streams untouched; the pipe also prevents recursion.
+if (sys.stdout.isatty() and sys.stderr.isatty() and '--json' not in sys.argv
+        and not os.environ.get('NO_COLOR') and os.environ.get('TERM') != 'dumb'):
+    spec = importlib.util.spec_from_file_location('unixnu_build_log', root / 'scripts/build-log.py')
+    output = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(output)
+    sys.exit(output.relay([sys.executable, str(root / 'unixnu'), *sys.argv[1:]], None, True))
+from unixnu.cli import main
+
+main()
+
+=== grep xnu-work in the driver ===
+./tests/codesign/test_text_fixup.py:4:Usage: python3 tests/codesign/test_text_fixup.py --source TREE/.cache/xnu-work/bsd/kern/ubc_subr.c
+./out/chenfeng/tree/scripts/build-sheng-source-drivers.py:124:    extra = ['-I', str(tree / '.cache/xnu-work/osfmk')]
+./out/chenfeng/tree/scripts/build-mockfs-fixture.py:16:    source = ROOT / '.cache/xnu-work/bsd/miscfs/mockfs' / (name + '.c')
+./out/chenfeng/tree/scripts/build-arm-driver.py:68:                '-Wno-unnecessary-virtual-specifier', '-I', str(ROOT / '.cache/xnu-work/osfmk')])
+./out/chenfeng/tree/scripts/check-native-data-mount-path.py:8:s=(root/'.cache/xnu-work/bsd/kern/kern_exec.c').read_text();start=s.index('static int\nnative_owner_data_prepare(');end=s.index('\n#endif',s.index('\ndone:',start))
+./out/chenfeng/tree/scripts/build-libpthread-kernel.py:107:compile_one(ROOT / '.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c', OUT / 'source_pthread_bootstrap.o')
+./out/chenfeng/tree/scripts/build-sheng-source-storage.py:191:                '-I', str(ROOT / 'drivers/VirtioMmioBlock'), '-I', str(tree / '.cache/xnu-work/osfmk')]
+./out/chenfeng/tree/scripts/build-fileset-release-reference.py:92:        'source': tree_hash(root / '.cache/xnu-work'),
+./out/chenfeng/tree/scripts/build-fileset-release-reference.py:113:        shutil.copytree(root/'.cache/xnu-work', source, symlinks=True,
+./out/chenfeng/tree/scripts/linux/prepare-xnu.py:18:XNU = ROOT / '.cache/xnu-work'
+./out/chenfeng/tree/scripts/relocate-xnu-cache.py:37:    for root in (tree / '.cache/xnu-work', tree / '.cache/fakeroot', tree / 'build/xnu'):
+./out/chenfeng/tree/scripts/build-adreno740-accelerator.py:80:        '-I', str(ROOT / '.cache/xnu-work/osfmk')]
+./out/chenfeng/tree/scripts/audit-aes-interface.py:86:header = (ROOT / '.cache/xnu-work/libkern/libkern/c++/OSMetaClass.h').read_text()
+./out/chenfeng/tree/scripts/test-fileset-reference.py:29:            files = ['.cache/xnu-work/osfmk/arm64/sleh.c',
+./out/chenfeng/tree/scripts/test-fileset-reference.py:30:                     '.cache/xnu-work/config/Private.exports',
+./out/chenfeng/tree/scripts/test-fileset-reference.py:31:                     '.cache/xnu-work/config/Private.arm64.exports',
+./out/chenfeng/tree/scripts/audit-native-cache-slide.py:23:working = (ROOT / '.cache/xnu-work/osfmk/vm/vm_shared_region.c').read_text()
+./out/chenfeng/tree/scripts/prepare-xnu-source.py:18:DESTINATION = Path('.cache/xnu-work/iokit/DriverKit')
+./out/chenfeng/tree/scripts/prepare-xnu-source.py:121:        trust_destination = Path('.cache/xnu-work/EXTERNAL_HEADERS/TrustCache')
+./out/chenfeng/tree/scripts/audit-storage-interface.py:47:command += ['-I', str(out / 'include'), '-I', str(ROOT / '.cache/xnu-work/osfmk'),
+
+=== grep patch application (patches/xnu) ===
+./tests/macos/test_macos27_fairplay.py:11:PATCH = PROFILE_DIR / 'patches/xnu-12377/macos-vmm-present-proc-filter.patch'
+./tests/macos/test_macos27_fairplay.py:22:            for line in (PROFILE_DIR / 'patches/xnu/series').read_text().splitlines()
+./out/chenfeng/tree/scripts/appsync/test.py:88:    patch = (device / 'patches/xnu-12377/sheng-appsync-user-trust.patch').read_text()
+./out/chenfeng/tree/scripts/unixnu/payload.py:243:        # Fixups of signed text (patches/xnu/native-text-fixup.patch) travel in /chosen/text-fixups, outside the 1000-byte command line.
+./out/chenfeng/tree/scripts/save-xnu-patch.py:5:files only, written to patches/xnu/NAME. zzz-boot-progress.patch must be reversed in the working tree first (the build
+./out/chenfeng/tree/scripts/save-xnu-patch.py:16:earlier = [p for p in sorted((ROOT / 'patches/xnu').glob('*.patch')) if p.name < name]
+./out/chenfeng/tree/scripts/save-xnu-patch.py:42:(ROOT / 'patches/xnu' / name).write_text(diff)
+./out/chenfeng/tree/scripts/save-xnu-patch.py:43:print('wrote patches/xnu/%s (%d lines)' % (name, len(diff.splitlines())))
+./out/qemu/tree/scripts/appsync/test.py:88:    patch = (device / 'patches/xnu-12377/sheng-appsync-user-trust.patch').read_text()
+./out/qemu/tree/scripts/unixnu/payload.py:243:        # Fixups of signed text (patches/xnu/native-text-fixup.patch) travel in /chosen/text-fixups, outside the 1000-byte command line.
+./out/qemu/tree/scripts/save-xnu-patch.py:5:files only, written to patches/xnu/NAME. zzz-boot-progress.patch must be reversed in the working tree first (the build
+./out/qemu/tree/scripts/save-xnu-patch.py:16:earlier = [p for p in sorted((ROOT / 'patches/xnu').glob('*.patch')) if p.name < name]
+./out/qemu/tree/scripts/save-xnu-patch.py:42:(ROOT / 'patches/xnu' / name).write_text(diff)
+./out/qemu/tree/scripts/save-xnu-patch.py:43:print('wrote patches/xnu/%s (%d lines)' % (name, len(diff.splitlines())))
+./scripts/appsync/test.py:88:    patch = (device / 'patches/xnu-12377/sheng-appsync-user-trust.patch').read_text()
+./scripts/unixnu/payload.py:243:        # Fixups of signed text (patches/xnu/native-text-fixup.patch) travel in /chosen/text-fixups, outside the 1000-byte command line.
+./scripts/save-xnu-patch.py:5:files only, written to patches/xnu/NAME. zzz-boot-progress.patch must be reversed in the working tree first (the build
+./scripts/save-xnu-patch.py:16:earlier = [p for p in sorted((ROOT / 'patches/xnu').glob('*.patch')) if p.name < name]
+./scripts/save-xnu-patch.py:42:(ROOT / 'patches/xnu' / name).write_text(diff)
+./scripts/save-xnu-patch.py:43:print('wrote patches/xnu/%s (%d lines)' % (name, len(diff.splitlines())))
+CRUMB_PROBE8_DONE

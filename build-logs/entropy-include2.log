@@ -1,0 +1,11 @@
+switched to crypto_internal.h
+40:#include <libkern/crypto/crypto_internal.h>
+=== rebuild Thu Dec 10 20:36:35 CST 2026 ===
+rc=0
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-6_dwgopu/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 08bc6454f2c611fcc6432719b13bd7cc8fbff68be8b3dc7b8962900169905ffd
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:37 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+ESP updated
+ENTROPY_INCLUDE2_DONE Thu Dec 10 20:37:07 CST 2026

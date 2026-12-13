@@ -1,0 +1,7 @@
+== firmware paths the runner probes ==
+grep: /root/UniXNU-qemu/scripts/run-qemu.py: No such file or directory
+
+symlinked AAVMF as edk2-aarch64
+lrwxrwxrwx 1 root root 30 Dec 10 20:17 /usr/share/qemu/edk2-aarch64-code.fd -> /usr/share/AAVMF/AAVMF_CODE.fd
+lrwxrwxrwx 1 root root 30 Dec 10 20:17 /usr/share/qemu/edk2-aarch64-vars.fd -> /usr/share/AAVMF/AAVMF_VARS.fd
+QEMU_FW_LINK_DONE

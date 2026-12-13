@@ -1,0 +1,16 @@
+include dirs:
+  OK   .
+  OK   /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/iokit
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libkern
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/pexpert
+  MISS  /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libsa
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/security
+  OK   /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/san
+  OK   /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS
+  OK   /home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/usr/local/include/kernel
+  OK   /home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot/usr/local/include
+  OK   /home/sx/UniXNU/out/chenfeng/tree/.cache/fakeroot//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/platform
+INCLUDE_DIRS_DONE

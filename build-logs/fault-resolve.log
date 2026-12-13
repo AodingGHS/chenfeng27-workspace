@@ -1,0 +1,13 @@
+=== extent containing pc ===
+  module   : com.apple.driver.ApplePMGR
+  segment  : __TEXT_EXEC
+  extent   : 0xfffffff0049f0000 .. 0xfffffff004a326bc (offset 0x1ab5c)
+
+=== nearest symbols <= pc ===
+  0xfffffff0049f003c (+0x1ab20)  __ZN9ApplePMGRC2EPK11OSMetaClass
+  0xfffffff0049f019c (+0x1a9c0)  __ZN9ApplePMGRD2Ev
+
+=== nearest symbols around +8 (lr) ===
+  0xfffffff0049f003c (+0x1ab1c)  __ZN9ApplePMGRC2EPK11OSMetaClass
+  0xfffffff0049f019c (+0x1a9bc)  __ZN9ApplePMGRD2Ev
+FAULT_RESOLVE_DONE

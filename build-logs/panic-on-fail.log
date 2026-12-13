@@ -1,0 +1,7 @@
+native-ufs-panic=1 added (bring-up, layout and manifest failures panic)
+1126:static unsigned gPanicOnFail = 0;   // native-ufs-panic: turn a silent bring-up failure into a panic
+1575:  PE_parse_boot_argn ("native-ufs-panic", &gPanicOnFail, sizeof (gPanicOnFail));
+3555:    if (gPanicOnFail) panic ("NATIVE_UFS bringup failed: %s", why);
+3563:    if (gPanicOnFail) panic ("NATIVE_UFS root layout failed: %s", layout ? why : "allocation");
+3572:    if (gPanicOnFail) panic ("NATIVE_UFS root manifest rejected: status=%u magic=%08x %08x",
+PANIC_ON_FAIL_DONE

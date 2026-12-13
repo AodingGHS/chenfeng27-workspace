@@ -1,0 +1,21 @@
+ADT zeroed
+=== kernel Fri Dec 11 07:18:09 CST 2026 ===
+pass1 rc=1
+pass2 rc=1
+22:/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm/pmap/pmap.h:83:9: error: 'NBBY' macro redefined [-Werror,-Wmacro-redefined]
+253dd5525466b187de7735de7ec8900fc259ce69f78a9efe98e51a3fe58520f1  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== ufsdma3: native-ufs-dma=3 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=3 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-re
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma3.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+5fa1396cecbb7713e1902225c50a1c8fdd21c3101e516380bd218fca41a37758  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma3.img
+
+=== ufsdma3t1: native-ufs-dma=3 native-ufs-trace=1 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=3 native-ufs-trace=1 -v serial=3 debug=0x14e kt_fixed_zones=12
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma3t1.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+83f5e5bd498b611ef0af2960ebef43a5a7e165912e14558bc20900fe0fb63fae  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma3t1.img
+
+=== revert board.toml + generator ===
+UFS_DMA3_BUILD_DONE Fri Dec 11 07:19:19 CST 2026

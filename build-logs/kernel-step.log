@@ -1,0 +1,27 @@
+== where the driver lives ==
+scripts/add-gpu-plugin-data.py
+scripts/addon-add-dir.py
+scripts/analyze-corecrypto-edges.py
+scripts/analyze-metal-prime.py
+scripts/audit-aes-interface.py
+scripts/audit-amfi-pmgr-contract.py
+scripts/audit-fork-branches.py
+scripts/audit-image4-ignition.py
+scripts/audit-metal-api-surface.py
+scripts/audit-mobile-graphics-legacy.py
+scripts/audit-mobile-graphics-userclient.py
+scripts/audit-native-cache-slide.py
+scripts/audit-storage-interface.py
+scripts/audit-target-accelerator-base.py
+scripts/audit-target-air-inputs.py
+scripts/audit-target-cache-leaf.py
+scripts/audit-target-display-query.py
+scripts/audit-target-dyld-cache.py
+scripts/audit-target-iogpu-client-contract.py
+scripts/audit-target-iogpu-provider.py
+scripts/check-unixnu.py
+== kernel step: what it requires ==
+driver file: scripts/run-local-kernel.py
+18:        parser.error('pass unixnu build arguments after --')
+19:    subprocess.run([str(ROOT / 'unixnu'), *arguments, '--kernel-sdk', str(args.sdk.resolve()),
+KERNEL_STEP_DONE

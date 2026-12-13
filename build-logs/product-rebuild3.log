@@ -1,0 +1,6 @@
+=== kernel with --skip-preflight Thu Dec 10 22:15:27 CST 2026 ===
+kernel rc=1
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
+unixnu: no Erase build identity for d22ap in this IPSW
+PRODUCT_REBUILD3_DONE Thu Dec 10 22:16:01 CST 2026

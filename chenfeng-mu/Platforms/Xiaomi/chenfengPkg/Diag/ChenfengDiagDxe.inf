@@ -1,0 +1,39 @@
+## @file
+#  chenfeng 诊断驱动：把 x0 设备树与 /chosen initrd 信息打到屏幕。
+#  输出走 SerialPortWrite（平台映射到 FrameBufferSerialPortLib）。
+#
+#  SPDX-License-Identifier: BSD-2-Clause
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = ChenfengDiagDxe
+  FILE_GUID                      = 7A3C1E52-9B44-4D0E-9C1A-3F5B2D7E8A11
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = ChenfengDiagEntry
+
+[Sources]
+  ChenfengDiagDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  FdtLib
+  HobLib
+  PrintLib
+  SerialPortLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid    ## CONSUMES
+  gEfiSimpleTextOutProtocolGuid     ## CONSUMES
+
+[Depex]
+  gEfiGraphicsOutputProtocolGuid AND gEfiSimpleTextOutProtocolGuid

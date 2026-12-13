@@ -1,0 +1,5 @@
+-rw-r--r-- 1 sx sx 201326592 Dec 10 20:17 /home/sx/UniXNU/out/qemu/payload/payload.img
+no qemu payload trustcache
+
+== ipsw fetch handling of trustcache ==
+QEMU_TRUSTCACHE_INSPECT_DONE

@@ -1,0 +1,4 @@
+switched to kvtophys
+11:#include <arm/pmap/pmap.h>
+1268:      pmap_paddr_t pa = kvtophys (kva);
+UFS_DMA3_FIX_DONE

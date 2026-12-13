@@ -1,0 +1,6 @@
+added traces 20/21/22/23
+1313:  hostTrace (20, "smmu virtual address");
+1481:  hostTrace (21, "before context bank computation");
+1491:    hostTrace (22, "before DMA limit");
+1501:  hostTrace (23, "before slot upgrade marker");
+UFS_TRACE20_DONE

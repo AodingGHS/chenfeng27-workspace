@@ -1,0 +1,14 @@
+roots -> ARMPlatform + apfs + corecrypto (no AMFI/Image4/CoreTrust/PMGR)
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.filesystems.apfs",
+  "com.apple.kec.corecrypto",
+]
+=== kernel Thu Dec 10 21:08:32 CST 2026 ===
+kernel rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-yurnh5j3/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 2188276db9acb5c9c84bef2a65478bb42d9d651de39f9073d8dd30770494e7c8
+=== payload Thu Dec 10 21:09:06 CST 2026 ===
+payload rc=0
+-rw-r--r-- 1 sx sx 67108864 Dec 10 21:09 /home/sx/UniXNU/out/chenfeng/payload/payload.img
+MINIMAL_ROOTS_DONE Thu Dec 10 21:09:08 CST 2026

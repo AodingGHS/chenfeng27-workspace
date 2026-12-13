@@ -1,0 +1,34 @@
+== files ==
+AGENTS.md
+DarwinBootPkg
+LICENSE
+README.md
+Test
+
+== search for the refusal message ==
+/home/sx/UniXNU/drivers/DarwinBoot/Test/Validation.c:135:  Print (L"DARWINBOOT-VALIDATION: 33 rejected requests; firmware retained PASS\n");
+/home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c:1012:    Print (L"DARWINBOOT: unsupported inputs or exception level; firmware retained\n");
+/home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c:1449:  Print (L"DARWINBOOT: boot refused: %r; firmware retained\n", Status);
+
+== trust cache handling ==
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:62:        memory = node('memory-map', [('TrustCache', value)])
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:68:        node('memory-map', [('RAMDisk', bytes(16)), ('TrustCache', bytes(16))])])])
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:73:                   'missing-trustcache': trust_tree(bytes(16)),
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:74:                   'orphan-trustcache': empty_tree,
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:75:                   'stale-trustcache': trust_tree(struct.pack('<QQ', 0x1000, 56)),
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:76:                   'duplicate-trustcache': trust_tree(bytes(16), duplicate=True),
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:78:                      ('bad-trustcache-version', 'bad-trustcache-count',
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:79:                       'bad-trustcache-offset', 'bad-trustcache-order')}}
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:91:    trustcache = struct.pack('<2I', 1, 8) + module
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:92:    trust_variants = {name: trustcache for name in ('kernel', 'orphan-trustcache', 'stale-trustcache',
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:93:                      'duplicate-trustcache', 'bad-trustcache-version', 'bad-trustcache-count', 'bad-trustcache-offset')}
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:94:    for name, offset, value in [('bad-trustcache-version', 8, 3), ('bad-trustcache-count', 28, 0xffffffff),
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:95:                               ('bad-trustcache-offset', 4, 0xfffffff0)]:
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:96:        modified = bytearray(trustcache)
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:99:    unordered = bytearray(trustcache + bytes([0x10]) * 20 + bytes([2, 0, 0, 0]))
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:101:    trust_variants['bad-trustcache-order'] = unordered
+/home/sx/UniXNU/drivers/DarwinBoot/Test/make-fixtures.py:117:        sidecar = path.with_suffix('.macho.trustcache')
+/home/sx/UniXNU/drivers/DarwinBoot/Test/Kernel.S:109:  // Independent owned TrustCache binding: exact 56 bytes and zero padding.
+/home/sx/UniXNU/drivers/DarwinBoot/Test/Kernel.S:185:  .asciz "DARWINBOOT-FIXTURE: boot_args, RAMDisk, TrustCache, zero-fill and MMU-off entry PASS\n"
+/home/sx/UniXNU/drivers/DarwinBoot/Test/test-adt-window.py:11:parser = source[source.index('STATIC\nBOOLEAN\nAdtNode ('):source.index('STATIC\nBOOLEAN\nValidTrustCaches')]
+DARWINBOOT_SOURCE_DONE

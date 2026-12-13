@@ -1,0 +1,19 @@
+boot args updated
+21:args = "-v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1"
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+PC after amfi/cs boot args:
+$1 = 0xfffffff007276b2c
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 335 (bash)
+== serial tail ==
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+BOOTARGS_CS_DONE Thu Dec 10 20:02:42 CST 2026

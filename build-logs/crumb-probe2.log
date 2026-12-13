@@ -1,0 +1,153 @@
+=== xnu-work top ===
+APPLE_LICENSE
+EXTERNAL_HEADERS
+Makefile
+README.md
+SETUP
+bsd
+config
+doc
+iokit
+libkdd
+libkern
+libsa
+libsyscall
+makedefs
+osfmk
+pexpert
+san
+security
+tests
+tools
+
+=== pexpert headers in xnu-work ===
+
+=== boot.h candidates in xnu-work ===
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/pexpert/pexpert/i386/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/pexpert/pexpert/machine/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/pexpert/pexpert/arm/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/pexpert/pexpert/arm64/boot.h
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/pexpert/pexpert/boot.h
+
+=== start.s: first 120 lines ===
+/*
+ * Copyright (c) 2007-2022 Apple Inc. All rights reserved.
+ *
+ * @APPLE_OSREFERENCE_LICENSE_HEADER_START@
+ *
+ * This file contains Original Code and/or Modifications of Original Code
+ * as defined in and that are subject to the Apple Public Source License
+ * Version 2.0 (the 'License'). You may not use this file except in
+ * compliance with the License. The rights granted to you under the License
+ * may not be used to create, or enable the creation or redistribution of,
+ * unlawful or unlicensed copies of an Apple operating system, or to
+ * circumvent, violate, or enable the circumvention or violation of, any
+ * terms of an Apple operating system software license agreement.
+ *
+ * Please obtain a copy of the License at
+ * http://www.opensource.apple.com/apsl/ and read it before using this file.
+ *
+ * The Original Code and all software distributed under the License are
+ * distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+ * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+ * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE, QUIET ENJOYMENT OR NON-INFRINGEMENT.
+ * Please see the License for the specific language governing rights and
+ * limitations under the License.
+ *
+ * @APPLE_OSREFERENCE_LICENSE_HEADER_END@
+ */
+#include "assym.s"
+#include <arm64/asm.h>
+#include <arm64/proc_reg.h>
+#include <arm64/machine_machdep.h>
+#include <arm64/proc_reg.h>
+#include <pexpert/arm64/board_config.h>
+#include <mach_assert.h>
+#include <machine/asm.h>
+#if defined(APPLE_ARM64_ARCH_FAMILY)
+#include <arm64/tunables/tunables.s>
+#endif
+#include <arm64/exception_asm.h>
+
+#if __ARM_KERNEL_PROTECT__
+#include <arm/pmap.h>
+#endif /* __ARM_KERNEL_PROTECT__ */
+
+
+
+.macro MSR_VBAR_EL1_X0
+#if defined(KERNEL_INTEGRITY_KTRR)
+	mov	x1, lr
+	bl		EXT(pinst_set_vbar)
+	mov	lr, x1
+#else
+	msr		VBAR_EL1, x0
+#endif
+.endmacro
+
+.macro MSR_TCR_EL1_X1
+#if defined(KERNEL_INTEGRITY_KTRR)
+	mov		x0, x1
+	mov		x1, lr
+	bl		EXT(pinst_set_tcr)
+	mov		lr, x1
+#else
+	msr		TCR_EL1, x1
+#endif
+.endmacro
+
+.macro MSR_TTBR1_EL1_X0
+#if defined(KERNEL_INTEGRITY_KTRR)
+	mov		x1, lr
+	bl		EXT(pinst_set_ttbr1)
+	mov		lr, x1
+#else
+	msr		TTBR1_EL1, x0
+#endif
+.endmacro
+
+.macro MSR_SCTLR_EL1_X0
+#if defined(KERNEL_INTEGRITY_KTRR)
+	mov		x1, lr
+
+	// This may abort, do so on SP1
+	bl		EXT(pinst_spsel_1)
+
+	bl		EXT(pinst_set_sctlr)
+	msr		SPSel, #0									// Back to SP0
+	mov		lr, x1
+#else
+	msr		SCTLR_EL1, x0
+#endif /* defined(KERNEL_INTEGRITY_KTRR) */
+.endmacro
+
+/*
+ * Checks the reset handler for global and CPU-specific reset-assist functions,
+ * then jumps to the reset handler with boot args and cpu data. This is copied
+ * to the first physical page during CPU bootstrap (see cpu.c).
+ *
+ * Variables:
+ *	x19 - Reset handler data pointer
+ *	x20 - Boot args pointer
+ *	x21 - CPU data pointer
+ */
+	.text
+	.align 12
+	.globl EXT(LowResetVectorBase)
+LEXT(LowResetVectorBase)
+	/*
+	 * On reset, both RVBAR_EL1 and VBAR_EL1 point here.  SPSel.SP is 1,
+	 * so on reset the CPU will jump to offset 0x0 and on exceptions
+	 * the CPU will jump to offset 0x200, 0x280, 0x300, or 0x380.
+	 * In order for both the reset vector and exception vectors to
+	 * coexist in the same space, the reset code is moved to the end
+	 * of the exception vector area.
+	 */
+	b		EXT(reset_vector)
+
+	/* EL1 SP1: These vectors trap errors during early startup on non-boot CPUs. */
+	.align	9
+	b		.
+	.align	7
+CRUMB_PROBE2_DONE

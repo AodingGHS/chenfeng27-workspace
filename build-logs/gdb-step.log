@@ -1,0 +1,48 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0x4b810488
+
+Thread 1 hit Breakpoint 1, 0x000000004b810488 in ?? ()
+=== at kernel entry ===
+pc             0x4b810488          0x4b810488
+sp             0x477d9340          0x477d9340
+x0             0x4c64c000          1281671168
+=> 0x4b810488:	b	0x4b81205c
+   0x4b81048c:	udf	#0
+   0x4b810490:	udf	#0
+   0x4b810494:	udf	#0
+Hardware assisted breakpoint 2 at 0x4b81205c
+
+Thread 1 hit Breakpoint 2, 0x000000004b81205c in ?? ()
+=== after the entry branch (trampoline) ===
+pc             0x4b81205c          0x4b81205c
+sp             0x477d9340          0x477d9340
+=> 0x4b81205c:	msr	oslar_el1, xzr
+   0x4b812060:	msr	daifset, #0xf
+   0x4b812064:	mov	x20, x0
+   0x4b812068:	mov	x21, #0x0                   	// #0
+   0x4b81206c:	adrp	x0, 0x4b811000
+   0x4b812070:	add	x0, x0, #0x0
+   0x4b812074:	msr	vbar_el1, x0
+   0x4b812078:	ldr	x22, [x20, #8]
+0x000000004b812060 in ?? ()
+0x000000004b812064 in ?? ()
+0x000000004b812068 in ?? ()
+0x000000004b81206c in ?? ()
+0x000000004b812070 in ?? ()
+=== after 5 single steps ===
+pc             0x4b812070          0x4b812070
+sp             0x477d9340          0x477d9340
+x0             0x4b811000          1266749440
+x1             0x4b810488          1266746504
+=> 0x4b812070:	add	x0, x0, #0x0
+   0x4b812074:	msr	vbar_el1, x0
+   0x4b812078:	ldr	x22, [x20, #8]
+   0x4b81207c:	ldr	x23, [x20, #16]
+   0x4b812080:	ldr	x24, [x20, #24]
+   0x4b812084:	adrp	x25, 0x4b56a000
+[Inferior 1 (process 1) detached]
+gdb rc=0
+qemu-system-aarch64: terminating on signal 15 from pid 519 (bash)
+GDB_STEP_DONE Thu Dec 10 19:21:35 CST 2026

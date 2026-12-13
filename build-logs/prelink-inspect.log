@@ -1,0 +1,43 @@
+keys: ['abi_qualified', 'bindings', 'candidate_bytes', 'candidate_sha256', 'coalesced_segments', 'codeless_components', 'components', 'early_security_initializers', 'extents', 'images_modified', 'instruction_relocation_complete', 'kernel_interfaces', 'known_inline_data', 'loadable', 'module_entrypoints', 'native_sha256', 'original_executable_sha256', 'original_sha256', 'output', 'pc_relative_encodings_preserved', 'pointer_counts', 'register_dataflow_qualified', 'runtime_qualified', 'slide', 'source_inputs_modified', 'sparse_index']
+
+components: list 11
+    com.apple.driver.AppleARMPlatform
+    com.apple.driver.AppleEffaceableStorage
+    com.apple.filesystems.apfs
+    com.apple.iokit.CoreAnalyticsFamily
+    com.apple.iokit.IOCryptoAcceleratorFamily
+    com.apple.iokit.IOReportFamily
+
+images_modified: bool -
+
+codeless_components: list 0
+
+loadable: bool -
+
+bindings sample: [
+ {
+  "site": 18446744005106136392,
+  "target": 18446744005115144080,
+  "new_site": 18446744005089359176,
+  "new_target": 18446744005116867308,
+  "kind": "kernel",
+  "module": "com.apple.filesystems.apfs"
+ },
+ {
+  "site": 18446744005103894112,
+  "target": 18446744005115108404,
+  "new_site": 18446744005087116896,
+  "new_target": 18446744005116834344,
+  "kind": "kernel",
+  "module": "com.apple.driver.AppleARMPlatform"
+ },
+ {
+  "site": 18446744005118049288,
+  "target": 18446744005071866089,
+  "new_site": 18446744005101272072,
+  "new_target": 18446744005055088873,
+  "kind": "component",
+  "module
+
+extents sample: [{'module': 'com.apple.iokit.IOSlowAdaptiveClockingFamily', 'segment': '__TEXT', 'va': 18446744005054883328, 'size': 3173}, {'module': 'com.apple.iokit.IOStorageFamily', 'segment': '__TEXT', 'va': 18446744005054886528, 'size': 8128}, {'module': 'com.apple.iokit.IOReportFamily', 'segment': '__TEXT', 
+PRELINK_INSPECT_DONE

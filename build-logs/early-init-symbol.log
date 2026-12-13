@@ -1,0 +1,14 @@
+== is the qemu hook inside its native kernel __TEXT? ==
+  
+file mach-o 
+  
+  
+Name VMA 
+__const fffffff007005c60 
+__cstring fffffff007041d1c 
+__os_log fffffff007131f80 
+
+== nearest symbols in the qemu kernel around the hook ==
+before: 0xfffffff004a814e0 __ZN16IOAESAccelerator17createSpecialKeysEv offset 0x33600
+after : 0xfffffff006ae52d0 __ZN16IOAESAccelerator10gMetaClassE
+EARLY_INIT_SYMBOL_DONE

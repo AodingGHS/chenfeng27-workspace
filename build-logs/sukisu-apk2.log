@@ -1,0 +1,11 @@
+=== packages ===
+package:com.sukisu.nova
+pkg=com.sukisu.nova
+=== launch ===
+Events injected: 1
+## Network stats: elapsed time=52ms (0ms mobile, 0ms wifi, 52ms not connected)
+=== on screen (top activity) ===
+=== su ===
+ls: /system/bin/su: No such file or directory
+/system/bin/sh: su: inaccessible or not found
+SUKISU_APK2_DONE

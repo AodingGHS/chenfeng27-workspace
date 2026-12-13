@@ -1,0 +1,50 @@
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:38 /tmp/sealed-kernel.macho
+ac29aa16c86a02c61e5011a862bfdc61
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff0074245d0 in ?? ()
+PC:
+$1 = 0xfffffff0074245d0
+=> 0xfffffff0074245d0:	wfe
+   0xfffffff0074245d4:	b	0xfffffff0074245d0
+   0xfffffff0074245d8:	sub	sp, sp, #0x70
+   0xfffffff0074245dc:	stp	x28, x27, [sp, #32]
+$2 = 0x96000005
+$3 = 0xfffffff0078db198
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10128 (bash)
+== serial tail ==
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_SEALED_QEMU_DONE Thu Dec 10 20:38:58 CST 2026
+-rw-r--r-- 1 sx sx 56315904 Dec 10 20:39 /tmp/sealed-kernel.macho
+ff8f9eb10d8742c59568c3e1fb028753
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff0074245d0 in ?? ()
+PC:
+$1 = 0xfffffff0074245d0
+=> 0xfffffff0074245d0:	wfe
+   0xfffffff0074245d4:	b	0xfffffff0074245d0
+   0xfffffff0074245d8:	sub	sp, sp, #0x70
+   0xfffffff0074245dc:	stp	x28, x27, [sp, #32]
+$2 = 0x0
+$3 = 0x477e8f3c
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10451 (bash)
+== serial tail ==
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_SEALED_QEMU_DONE Thu Dec 10 20:39:55 CST 2026

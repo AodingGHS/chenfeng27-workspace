@@ -1,0 +1,162 @@
+/usr/bin/dtc
+=== build-logs/sm8635/hardware.dtb (2248 bytes) ===
+--- /tmp/sm8635-recovered.dts (122 lines) ---
+/dts-v1/;
+
+/ {
+	compatible = "xiaomi,chenfeng", "qcom,sm8635";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	interrupt-parent = <0x01>;
+	model = "Xiaomi Civi 4 Pro";
+
+	cpus {
+		#address-cells = <0x02>;
+		#size-cells = <0x00>;
+		timebase-frequency = <0x124f800>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "qcom,kryo";
+			reg = <0x00 0x00>;
+			enable-method = "psci";
+			status = "okay";
+		};
+
+		cpu@100 {
+			device_type = "cpu";
+			compatible = "qcom,kryo";
+			reg = <0x00 0x100>;
+			enable-method = "psci";
+			status = "disabled";
+		};
+
+		cpu@200 {
+			device_type = "cpu";
+			compatible = "qcom,kryo";
+			reg = <0x00 0x200>;
+			enable-method = "psci";
+			status = "disabled";
+		};
+
+		cpu@300 {
+			device_type = "cpu";
+...
+=== enabled cpu nodes ===
+13:		timebase-frequency = <0x124f800>;
+15:		cpu@0 {
+19:			enable-method = "psci";
+20:			status = "okay";
+23:		cpu@100 {
+27:			enable-method = "psci";
+28:			status = "disabled";
+31:		cpu@200 {
+35:			enable-method = "psci";
+36:			status = "disabled";
+39:		cpu@300 {
+43:			enable-method = "psci";
+44:			status = "disabled";
+47:		cpu@400 {
+51:			enable-method = "psci";
+52:			status = "disabled";
+55:		cpu@500 {
+59:			enable-method = "psci";
+60:			status = "disabled";
+63:		cpu@600 {
+67:			enable-method = "psci";
+68:			status = "disabled";
+71:		cpu@700 {
+75:			enable-method = "psci";
+76:			status = "disabled";
+80:	psci {
+81:		compatible = "arm,psci-1.0";
+85:	timer {
+86:		compatible = "arm,armv8-timer";
+87:		unixnu,adt-name = "timer";
+98:		interrupt-controller@17100000 {
+100:			unixnu,adt-name = "intc";
+110:		ufshc@1d84000 {
+112:			unixnu,adt-name = "ufshc";
+116:			status = "disabled";
+
+=== build-logs/sm8635/ios-27.0.1-24A446/hardware.dtb (2248 bytes) ===
+--- /tmp/ios-27.0.1-24A446-recovered.dts (122 lines) ---
+/dts-v1/;
+
+/ {
+	compatible = "xiaomi,chenfeng", "qcom,sm8635";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	interrupt-parent = <0x01>;
+	model = "Xiaomi Civi 4 Pro";
+
+	cpus {
+		#address-cells = <0x02>;
+		#size-cells = <0x00>;
+		timebase-frequency = <0x124f800>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "qcom,kryo";
+			reg = <0x00 0x00>;
+			enable-method = "psci";
+			status = "okay";
+		};
+
+		cpu@100 {
+			device_type = "cpu";
+			compatible = "qcom,kryo";
+			reg = <0x00 0x100>;
+			enable-method = "psci";
+			status = "disabled";
+		};
+
+		cpu@200 {
+			device_type = "cpu";
+			compatible = "qcom,kryo";
+			reg = <0x00 0x200>;
+			enable-method = "psci";
+			status = "disabled";
+		};
+
+		cpu@300 {
+			device_type = "cpu";
+...
+=== enabled cpu nodes ===
+13:		timebase-frequency = <0x124f800>;
+15:		cpu@0 {
+19:			enable-method = "psci";
+20:			status = "okay";
+23:		cpu@100 {
+27:			enable-method = "psci";
+28:			status = "disabled";
+31:		cpu@200 {
+35:			enable-method = "psci";
+36:			status = "disabled";
+39:		cpu@300 {
+43:			enable-method = "psci";
+44:			status = "disabled";
+47:		cpu@400 {
+51:			enable-method = "psci";
+52:			status = "disabled";
+55:		cpu@500 {
+59:			enable-method = "psci";
+60:			status = "disabled";
+63:		cpu@600 {
+67:			enable-method = "psci";
+68:			status = "disabled";
+71:		cpu@700 {
+75:			enable-method = "psci";
+76:			status = "disabled";
+80:	psci {
+81:		compatible = "arm,psci-1.0";
+85:	timer {
+86:		compatible = "arm,armv8-timer";
+87:		unixnu,adt-name = "timer";
+98:		interrupt-controller@17100000 {
+100:			unixnu,adt-name = "intc";
+110:		ufshc@1d84000 {
+112:			unixnu,adt-name = "ufshc";
+116:			status = "disabled";
+
+RECOVER_DTS_DONE

@@ -1,0 +1,24 @@
+=== before ===
+ Volume in drive : is CHENFENG   
+ Volume Serial Number is 5348-4E47
+Directory for ::/EFI/UniXNU/Payloads
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+KERNEL~1 MAC  51286016 1980-01-01   0:00  kernel.macho
+KERNEL~1 TRU     61356 1980-01-01   0:00  kernel.macho.trustcache
+=== copy ===
+Copying fastboot
+rc=0
+=== after ===
+ Volume in drive : is CHENFENG   
+ Volume Serial Number is 5348-4E47
+Directory for ::/EFI/UniXNU/Payloads
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+KERNEL~1 MAC  51286016 1980-01-01   0:00  kernel.macho
+KERNEL~1 TRU     61356 1980-01-01   0:00  kernel.macho.trustcache
+KERNEL~1 JSO       342 1980-01-01   0:00  kernel.macho.crypto-hmac.json
+KERNEL~1 ADT     20952 1980-01-01   0:00  kernel.macho.adt
+PAYLOAD_MARKER_DONE

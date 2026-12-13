@@ -1,0 +1,16 @@
+UniXNU-chenfeng27: CI.md committed
+56d369d docs: how to run the arm64e kernel build on the UniXNU macOS CI
+5b57649 chenfeng27: minimal iOS 27.0.1 arm64e device skeleton (SM8635 feed pending)
+
+UniXNU-chenfeng27-probe: CI.md committed
+5abb565 docs: how to run the arm64e kernel build on the UniXNU macOS CI
+bfa2c8f chenfeng27-probe: diagnostic arm64e skeleton on the SM8550 common SoC
+
+=== final state ===
+--- UniXNU-chenfeng27
+56d369d docs: how to run the arm64e kernel build on the UniXNU macOS CI
+5b57649 chenfeng27: minimal iOS 27.0.1 arm64e device skeleton (SM8635 feed pending)
+--- UniXNU-chenfeng27-probe
+5abb565 docs: how to run the arm64e kernel build on the UniXNU macOS CI
+bfa2c8f chenfeng27-probe: diagnostic arm64e skeleton on the SM8550 common SoC
+DEVICE_REPO_CI_DOC_DONE

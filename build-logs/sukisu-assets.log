@@ -1,0 +1,33 @@
+=== all assets of v3.0.0 ===
+ksud-aarch64-linux-android	8704240	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-aarch64-linux-android
+ksud-armv7-linux-androideabi	4735604	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-armv7-linux-androideabi
+ksud-riscv64-linux-android	7120128	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-riscv64-linux-android
+ksud-x86_64-linux-android	7169936	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksud-x86_64-linux-android
+ksuinit-aarch64	644672	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-aarch64
+ksuinit-arm	431412	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-arm
+ksuinit-riscv64	497840	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-riscv64
+ksuinit-x86_64	706776	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/ksuinit-x86_64
+lkm-aarch64-android12-5.10_kernelsu.ko	664080	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android12-5.10_kernelsu.ko
+lkm-aarch64-android13-5.10_kernelsu.ko	645040	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android13-5.10_kernelsu.ko
+lkm-aarch64-android13-5.15_kernelsu.ko	683032	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android13-5.15_kernelsu.ko
+lkm-aarch64-android14-5.15_kernelsu.ko	821328	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android14-5.15_kernelsu.ko
+lkm-aarch64-android14-6.1_kernelsu.ko	692984	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android14-6.1_kernelsu.ko
+lkm-aarch64-android15-6.6_kernelsu.ko	570520	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android15-6.6_kernelsu.ko
+lkm-aarch64-android16-6.12_kernelsu.ko	653664	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android16-6.12_kernelsu.ko
+lkm-aarch64-android17-6.18_kernelsu.ko	619984	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-aarch64-android17-6.18_kernelsu.ko
+lkm-x86_64-android12-5.10_kernelsu.ko	388648	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android12-5.10_kernelsu.ko
+lkm-x86_64-android13-5.10_kernelsu.ko	393344	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android13-5.10_kernelsu.ko
+lkm-x86_64-android13-5.15_kernelsu.ko	393320	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android13-5.15_kernelsu.ko
+lkm-x86_64-android14-5.15_kernelsu.ko	419592	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android14-5.15_kernelsu.ko
+lkm-x86_64-android14-6.1_kernelsu.ko	441168	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android14-6.1_kernelsu.ko
+lkm-x86_64-android15-6.6_kernelsu.ko	542480	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android15-6.6_kernelsu.ko
+lkm-x86_64-android16-6.12_kernelsu.ko	570720	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android16-6.12_kernelsu.ko
+lkm-x86_64-android17-6.18_kernelsu.ko	668080	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/lkm-x86_64-android17-6.18_kernelsu.ko
+SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk	12016450	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk
+SukiSU_Nova_v3.0.0_35000-armeabi-v7a-release.apk	9554687	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/SukiSU_Nova_v3.0.0_35000-armeabi-v7a-release.apk
+SukiSU_Nova_v3.0.0_35000-riscv64-release.apk	9784051	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/SukiSU_Nova_v3.0.0_35000-riscv64-release.apk
+SukiSU_Nova_v3.0.0_35000-x86_64-release.apk	11201264	https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/SukiSU_Nova_v3.0.0_35000-x86_64-release.apk
+
+=== releases list (tags) ===
+v3.0.0  assets=28
+SUKISU_ASSETS_DONE

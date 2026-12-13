@@ -1,0 +1,30 @@
+=== local AvailabilityVersions ===
+/home/sx/chenfeng-local/ios27/AvailabilityVersions
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/refs
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/hooks
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/description
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/config
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/HEAD
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/info
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/objects
+/home/sx/chenfeng-local/ios27/AvailabilityVersions/.git/FETCH_HEAD
+
+=== feed remote ===
+origin	https://github.com/apple-oss-distributions/AvailabilityVersions.git (fetch)
+origin	https://github.com/apple-oss-distributions/AvailabilityVersions.git (push)
+933f936 AvailabilityVersions-141.1
+
+=== does the pinned commit exist here? ===
+fatal: git cat-file: could not get object info
+
+=== availability.pl content ===
+#!/bin/sh
+
+AVAILABILITY_PATH="$(dirname $0)/availability"
+
+$AVAILABILITY_PATH $@
+
+=== proxy / network ===
+gateway: 172.29.192.1
+AV_STATUS_DONE

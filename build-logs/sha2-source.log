@@ -1,0 +1,10 @@
+== sha2.c: SHA512_Init and the CORECRYPTO14 branch ==
+grep: /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/sha2.c: No such file or directory
+
+== which file defines SHA512_Init in our kernel? ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/corecrypto_sha2.c:103:SHA512_Init(SHA512_CTX *ctx)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/corecrypto_sha2.c:140:void UNSUPPORTED_API(SHA512_Init, SHA512_CTX *ctx);
+
+== callers of register_and_init_prng ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/prng/prng_random.c:264:register_and_init_prng(struct cckprng_ctx *ctx, const struct cckprng_funcs *funcs)
+SHA2_SOURCE_DONE

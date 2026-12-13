@@ -1,0 +1,9 @@
+UniXNULib mapped
+83:  # UniXNU shared libraries
+84-  #
+85-  HobLib|MdePkg/Library/DxeHobLib/DxeHobLib.inf
+86-  FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+87-  UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+88-
+89-[Components]
+ADD_LIB_DONE

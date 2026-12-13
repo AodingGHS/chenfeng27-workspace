@@ -1,0 +1,63 @@
+sleh_synchronous=0xfffffff007421c1c
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007421c1c
+
+Thread 1 hit Breakpoint 1, 0xfffffff007421c1c in ?? ()
+=== synchronous exception ===
+$1 = 0x86000005
+$2 = 0x0
+$3 = 0x0
+$4 = 0x60400bc4
+x0             0xfffffff0652bb8f0  -67022112528
+x1             0x86000005          2248146949
+x2             0x0                 0
+x3             0xfffffff0652bbc68  -67022111640
+lr             0xfffffff0074215d8  -68597705256
+sp             0xfffffff0652bb8e0  0xfffffff0652bb8e0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 337 (bash)
+SYNC_EXC_DONE Thu Dec 10 20:49:20 CST 2026
+sleh_synchronous=0xfffffff007421c1c
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007421c1c
+
+Thread 1 hit Breakpoint 1, 0xfffffff007421c1c in ?? ()
+=== synchronous exception ===
+$1 = 0x9600004f
+$2 = 0xfffffff007a1febc
+$3 = 0xfffffff64b3d4000
+$4 = 0x20400204
+x0             0xfffffffb9dcfb8a0  -18827200352
+x1             0x9600004f          2516582479
+x2             0xfffffff64b3d4000  -41687367680
+x3             0xfffffff64b3d4000  -41687367680
+lr             0xfffffff0074215d8  -68597705256
+sp             0xfffffffb9dcfb890  0xfffffffb9dcfb890
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 328 (bash)
+SYNC_EXC_DONE Thu Dec 10 21:53:28 CST 2026
+sleh_synchronous=0xfffffff007421c1c
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007421c1c
+
+Thread 1 hit Breakpoint 1, 0xfffffff007421c1c in ?? ()
+=== synchronous exception ===
+$1 = 0x9600004f
+$2 = 0xfffffff007a1febc
+$3 = 0xfffffff0cfa67000
+$4 = 0x20400204
+x0             0xfffffff06714f8a0  -66990049120
+x1             0x9600004f          2516582479
+x2             0xfffffff0cfa67000  -65235685376
+x3             0xfffffff0cfa67000  -65235685376
+lr             0xfffffff0074215d8  -68597705256
+sp             0xfffffff06714f890  0xfffffff06714f890
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 45902 (bash)
+SYNC_EXC_DONE Thu Dec 10 22:04:06 CST 2026

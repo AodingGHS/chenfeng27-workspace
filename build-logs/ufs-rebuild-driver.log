@@ -1,0 +1,6 @@
+restored from clone: 18 files
+patched: compatible, provider, dma-mode, smmu-skip
+1246:  PE_parse_boot_argn ("native-ufs-dma", &dmaMode, sizeof (dmaMode));
+1281:  PE_parse_boot_argn ("native-ufs-smmu-skip", &smmuSkip, sizeof (smmuSkip));
+2890:      (!OSDynamicCast (IOPlatformExpertDevice, provider) && !OSDynamicCast (IOPlatformDevice, provider))) {
+UFS_REBUILD_DRIVER_DONE

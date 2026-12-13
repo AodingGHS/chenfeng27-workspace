@@ -1,0 +1,5 @@
+=== dts size: 1 lines ===
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+ValueError: substring not found
+CPUFULL_VERIFY_DONE

@@ -1,0 +1,25 @@
+0xfffffff0079ded64 -> _bzero + 0x44 (S)
+0xfffffff0046f122c -> BRK_AUTDA_FAILURE + 0xfffffff0046e4dba (a)
+
+== disassembly at the fault ==
+fffffff0079ded40:      	stp	x1, x1, [x0, #0x10]
+fffffff0079ded44:      	stp	x1, x1, [x0, #0x20]
+fffffff0079ded48:      	stp	x1, x1, [x0, #0x30]
+fffffff0079ded4c:      	add	x3, x0, #0x40
+fffffff0079ded50:      	and	x3, x3, #0xffffffffffffffc0
+fffffff0079ded54:      	add	x2, x2, x0
+fffffff0079ded58:      	add	x4, x3, #0x40
+fffffff0079ded5c:      	subs	x2, x2, x4
+fffffff0079ded60:      	b.ls	0xfffffff0079ded74 <_bzero+0x54>
+fffffff0079ded64:      	dc	zva, x3
+fffffff0079ded68:      	add	x3, x3, #0x40
+fffffff0079ded6c:      	subs	x2, x2, #0x40
+fffffff0079ded70:      	b.hi	0xfffffff0079ded64 <_bzero+0x44>
+fffffff0079ded74:      	add	x3, x3, x2
+fffffff0079ded78:      	stp	x1, x1, [x3]
+fffffff0079ded7c:      	stp	x1, x1, [x3, #0x10]
+fffffff0079ded80:      	stp	x1, x1, [x3, #0x20]
+fffffff0079ded84:      	stp	x1, x1, [x3, #0x30]
+fffffff0079ded88:      	mov	sp, x29
+fffffff0079ded8c:      	ldp	x29, x30, [sp], #0x10
+FAULT2_DONE

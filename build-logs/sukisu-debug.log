@@ -1,0 +1,74 @@
+=== ksud debug subcommands ===
+For developers
+
+Usage: ksud debug <COMMAND>
+
+Commands:
+  set-manager     Set the manager app, kernel CONFIG_KSU_DEBUG should be enabled
+  get-sign        Get apk size and hash
+  su              Root Shell
+  version         Get kernel version
+  test            For testing
+  extract-binary  Extract an embedded binary to a specified path
+  mark            Process mark management
+  sulogd          Launch sulogd daemon manually
+  info            Get kernel info
+  package         Print default package name
+  help            Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== ksud feature ===
+Manage kernel features
+
+Usage: ksud feature <COMMAND>
+
+Commands:
+  get    Get feature value and support status
+  set    Set feature value
+  list   List all available features
+  check  Check feature status (supported/unsupported/managed/forced)
+  load   Load configuration from file and apply to kernel
+  save   Save current kernel feature states to file
+  help   Print this message or the help of the given subcommand(s)
+Available Features:
+================================================================================
+[NOT_SUPPORTED] su_compat (ID=0)
+    SU Compatibility Mode - allows authorized apps to gain root via traditional 'su' command
+
+[NOT_SUPPORTED] kernel_umount (ID=1)
+    Kernel Umount - controls whether kernel automatically unmounts modules when not needed
+
+[NOT_SUPPORTED] sulog (ID=2)
+    SU Log - streams kernel sulog events to userspace and persists them to disk
+
+[NOT_SUPPORTED] adb_root (ID=3)
+
+=== ksud boot-info on the patched image ===
+error: unexpected argument '-b' found
+
+Usage: ksud boot-info <COMMAND>
+
+For more information, try '--help'.
+
+=== ksud manager ===
+Manage dynamic userspace managers
+
+Usage: ksud manager <COMMAND>
+
+Commands:
+  list         List dynamic managers and global state
+  add          Authorize a manager using its package, certificate size and SHA-256
+  remove       Remove a manager by package name
+  set-enabled  Enable or disable dynamic managers (true/false or 1/0)
+  clear        Remove all dynamic managers
+  help         Print this message or the help of the given subcommand(s)
+
+
+=== module dirs (root only?) ===
+ls: /data/adb: Permission denied
+ls: /data/adb/ksu: Permission denied
+ls: /data/adb/modules: Permission denied
+
+SUKISU_DEBUG_DONE

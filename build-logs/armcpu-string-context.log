@@ -1,0 +1,39 @@
+offset 0xa5de45
+---- 512 bytes before / after (dots = non-printable) ----
+111111111111111111111111111111111111211122222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222221122221
+AppleARMCFIFlashController
+site.AppleARMCFIFlashController
+1211111212221212111222222222222222
+#device-bytes
+#port-devices
+AppleARMCPU-AllCPU-Initialized
+AppleARMCPU
+site.AppleARMCPU
+1211111212221212112111111111122
+reg
+reg-private
+l2-access-penalty
+cluster-type
+l2-cache-id
+l3-cache-id
+l2-cache-size
+l3-cache-size
+no-aic-ipi-required
+"CPU configuration in device tree is invalid" @%s:%d
+AppleARMCPU.cpp
+AppleARMCPU-BootCPU-Initialized
+function-cpu_idle
+function-platform_cache
+function-ipi_dispatch
+function-ipi_dispatch_other
+function-enable_core
+function-error_handler
+Primary%ld
+/cpus
+*** %s:.***    fromPath failed to find /cpus in device tree.
+bool AppleARMCPU::_validateConfiguration()
+max_cpus
+*** %s:.***    Invalid cpus/%s property length: %d.
+*** %s:.***    Max CPU count is zero.
+*** %s:.***    Actual CPU count (%d) greater than max (%
+ARMCPU_STRING_CONTEXT_DONE

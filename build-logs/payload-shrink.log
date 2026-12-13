@@ -1,0 +1,28 @@
+size_mib 64 + uefi-chunks
+[payload]
+volume = "CHENFENG"
+size_mib = 64    # the vendor_boot partition is 96 MiB; 192 MiB does not fit
+ramdisk_compression = "uefi-chunks"
+loader = "firmware"
+title = "chenfeng first boot: UniXNU"
+dram_size = "0x200000000"   # 8 GiB: the ADT owned-memory cap (256 MiB..8 GiB)
+skip_setup_tool = "scripts/seed-data-skip-setup.py"
+panic_screen = true
+trust_cache_sha256 = []
+kernel_args = [
+  "-v",
+== payload Thu Dec 10 11:26:24 CST 2026 ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== payload
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/make-chenfeng-adt.py --output /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x200000000 --owned-memory-size 0x200000000 --chip-id 8015 --cpu-regs 0,0x100,0x200,0x300,0x400,0x500,0x600,0x700 --psci-method smc
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+PAYLOAD_RC=0
+total 55712
+-rw-r--r-- 1 sx sx 67108864 Dec 10 11:26 payload.img
+-rw-r--r-- 1 sx sx      996 Dec 10 11:26 payload.json
+PAYLOAD_SHRINK_DONE Thu Dec 10 11:26:26 CST 2026

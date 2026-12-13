@@ -1,0 +1,10 @@
+=== args: root=1 dma=1 wait=3 bias(decimal) doorbell=1 ===
+=== kernel Sat Dec 12 09:46:17 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+dbe1c0b0e62919ffcded9675cacfef4c9aca489150de06875e414074696d0b6a  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+=== payload Sat Dec 12 09:47:44 CST 2026 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-doorbell.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+3b0fe3d4989853242bc183e97e694908e9571487893851d1e0ee56367e819592  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-doorbell.img
+DOORBELL_BUILD_DONE Sat Dec 12 09:47:47 CST 2026

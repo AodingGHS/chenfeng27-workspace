@@ -1,0 +1,25 @@
+UniXNU-chenfeng27: committed
+--- UniXNU-chenfeng27 ---
+5b57649 chenfeng27: minimal iOS 27.0.1 arm64e device skeleton (SM8635 feed pending)
+files: 11, size: 56K
+
+UniXNU-chenfeng27-probe: committed
+--- UniXNU-chenfeng27-probe ---
+bfa2c8f chenfeng27-probe: diagnostic arm64e skeleton on the SM8550 common SoC
+files: 11, size: 56K
+
+=== tracked files (probe) ===
+.gitignore
+README.md
+board.toml
+configs/chenfeng27_defconfig
+dts/chenfeng27.dts
+feeds.toml
+local.toml.example
+package/.gitkeep
+patches/xnu/series
+porting.toml
+scripts/package.sh
+
+=== status ===
+DEVICE_REPO_GIT_DONE

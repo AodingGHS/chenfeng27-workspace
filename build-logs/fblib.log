@@ -1,0 +1,67 @@
+== exported functions ==
+69:VOID
+100:VOID
+135:VOID
+156:VOID
+241:UINTN
+242:EFIAPI
+243:SerialPortWrite (
+281:UINTN
+282:EFIAPI
+283:SerialPortRead (
+290:BOOLEAN
+291:EFIAPI
+292:SerialPortPoll ()
+298:EFIAPI
+299:SerialPortSetControl (IN UINT32 Control)
+305:EFIAPI
+306:SerialPortGetControl (OUT UINT32 *Control)
+312:EFIAPI
+313:SerialPortSetAttributes (
+325:EFIAPI
+326:SerialPortInitialize ()
+
+== SerialPortWrite body ==
+SerialPortWrite (
+  IN UINT8 *Buffer,
+  IN UINTN  NumberOfBytes)
+{
+  EFI_STATUS           Status;
+  EFI_PHYSICAL_ADDRESS FbBase;
+  UINT64               FbLength;
+
+  // Get Frame Buffer Memory
+  Status = GetFrameBufferMemory (&FbBase, &FbLength);
+  if (EFI_ERROR (Status)) {
+    return 0;
+  }
+
+  // Get Interrupts State
+  BOOLEAN InterruptState = ArmGetInterruptState ();
+
+  // Disable Interrupts
+  if (InterruptState) {
+    ArmDisableInterrupts ();
+  }
+
+  // Write Debug Message to Frame Buffer
+  for (UINTN i = 0; i < NumberOfBytes; i++) {
+    WriteFrameBuffer (FbBase, FbLength, *Buffer++);
+  }
+
+  // Enable Interrupts
+  if (InterruptState) {
+    ArmEnableInterrupts ();
+  }
+
+  // Flush Frame Buffer
+  WriteBackInvalidateDataCacheRange ((VOID *)FbBase, FbLength);
+
+  return NumberOfBytes;
+}
+
+== where the cursor lives ==
+11:STATIC
+37:STATIC
+167:  STATIC CONST UINT64 GlyphFont[] = GLYPH_FONT;
+FBLIB_DONE

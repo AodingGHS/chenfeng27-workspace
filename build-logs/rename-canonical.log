@@ -1,0 +1,17 @@
+=== 1. make ShengUfs the canonical local directory ===
+ls: cannot access '/home/sx/chenfeng-local/drivers/NativeUfs': No such file or directory
+drwxr-xr-x 3 sx sx 4096 Dec 11 18:03 /home/sx/chenfeng-local/drivers/ShengUfs
+/home/sx/chenfeng-local/drivers/ShengUfs/NativeUfs.cpp
+
+=== 2. point the wrapper at ShengUfs ===
+patched /home/sx/UniXNU/scripts/build-native-ufs.sh
+8:# board uses is NativeUfs; build-arm-driver.py resolves the source as drivers/<id>/.
+16:python3 "$ROOT/scripts/build-arm-driver.py" ShengUfs
+157:archive = root / 'build/sheng-ufs/libShengUfs.a'
+158:shutil.copyfile(root / 'build/native-ufs/libShengUfs.a', archive)
+162:ls -l "$ROOT/build/sheng-ufs/libShengUfs.a"
+
+=== 3. tree links ===
+ls: cannot access '/home/sx/UniXNU/out/chenfeng/tree/drivers/ShengUfs': No such file or directory
+lrwxrwxrwx 1 sx sx 8 Dec 12 09:23 /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs -> ShengUfs
+RENAME_CANONICAL_DONE

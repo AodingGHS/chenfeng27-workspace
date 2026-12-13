@@ -1,0 +1,12 @@
+== boot.h Video struct ==
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/pexpert/pexpert/boot.h'
+
+== start.s entry points ==
+103:	.text
+216:	.text
+850:	.text
+
+== first 40 lines of the entry label ==
+KERNEL_ENTRY_INSPECT_DONE

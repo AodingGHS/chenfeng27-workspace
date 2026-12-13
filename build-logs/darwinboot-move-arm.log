@@ -1,0 +1,20 @@
+arming moved before ExitBootServices
+=== call sites now ===
+1431:      DarwinArmFastboot ();
+1433:    Status = gBS->ExitBootServices (mImage, Key);
+
+=== context ===
+    // The misc write needs boot services (block I/O, pool, Print), so it has to
+    // happen before ExitBootServices; once per boot, on the first attempt.
+    //
+    if (Attempt == 0) {
+      DarwinArmFastboot ();
+    }
+    Status = gBS->ExitBootServices (mImage, Key);
+    if (!EFI_ERROR (Status)) {
+      if (Excluded == NULL) {
+        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+        DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, WindowSize, Video[0], Video[2] * Video[4]);
+      }
+      // The usable memory behind the head leaves the data cache as the head does in DarwinEnter. An excluded
+DARWINBOOT_MOVE_ARM_DONE

@@ -1,0 +1,20 @@
+bzero zva -> stores
+79:0:  // CHENFENG_NO_ZVA: 'dc zva' faults with a level-3 permission fault on this
+80-    // pmap/QEMU combination, so zero the cacheline with stores instead.
+81-    stp     x1,      x1, [x3]
+82-    stp     x1,      x1, [x3, #16]
+83-    stp     x1,      x1, [x3, #32]
+84-    stp     x1,      x1, [x3, #48]
+== rebuild kernel Thu Dec 10 19:50:48 CST 2026 ==
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmVirtPlatform
+== kernel: archive-07-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py NativeVirtioConsole
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-sxpmue_c/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 f41e28a9f08e3e4c493e8745f1b7dd2ed30d7585f5db6261ca84e86d94e6412d
+KERNEL_RC=0
+-rw-r--r-- 1 sx sx 55963648 Dec 10 19:51 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+ESP updated
+BZERO_PATCH_DONE Thu Dec 10 19:51:23 CST 2026

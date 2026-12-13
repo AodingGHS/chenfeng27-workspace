@@ -1,0 +1,57 @@
+roots set
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+kernelcache_sha256 = "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221"
+slide = "-0x1000000"
+early_security_init = "com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0"
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.filesystems.apfs",
+]
+
+[firmware]
+== rebuild Thu Dec 10 11:00:27 CST 2026 ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-z7wmumqq/kernel.macho
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 388, in <module>
+    main()
+    ~~~~^^
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 380, in main
+    image, report = emit(native_data, original_data, args.root, args.slide, initializers)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 118, in emit
+    report = plan(native_data, original_data, roots, slide)
+  File "/home/sx/UniXNU/kits/XnuPrelink/native_prelink.py", line 221, in plan
+    replacement = unique_kernel_binding(target, original_symbols, native_symbols)
+  File "/home/sx/UniXNU/kits/XnuPrelink/native_prelink.py", line 126, in unique_kernel_binding
+    raise ValueError(f'Kernel target {address:#x} has {len(choices)} native address candidates: {names}')
+ValueError: Kernel target 0xfffffff0077cf004 has 0 native address candidates: ['_IORPCMessageFromMach']
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/prelink.log
+
+real	0m36.341s
+user	1m30.524s
+sys	0m26.308s
+KERNEL_RC=1
+total 0
+PRELINK_ROOTS_DONE Thu Dec 10 11:01:04 CST 2026

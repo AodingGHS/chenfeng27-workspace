@@ -1,0 +1,28 @@
+ADT zeroed
+
+=== dma=1 trace=2 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=1 native-ufs-trace=2 -v serial=3 debug=0x14e kt_fixed_zones=12
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t2.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+aa1302be82608b66f7c158cd887d5a4f0e4f7c7ebd6dd245789d999b59bc7a51  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t2.img
+
+=== dma=1 trace=3 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=1 native-ufs-trace=3 -v serial=3 debug=0x14e kt_fixed_zones=12
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t3.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+e840897361119985cb0dd4c194ec4533c7edce50b313f359ff84a17406c88e22  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t3.img
+
+=== dma=1 trace=4 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=1 native-ufs-trace=4 -v serial=3 debug=0x14e kt_fixed_zones=12
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t4.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+909441b9e25c96a73f17f6bfeccf009e4e74d711ea536ea58aab6d538a2ef73e  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t4.img
+
+=== dma=1 trace=5 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=1 native-ufs-trace=5 -v serial=3 debug=0x14e kt_fixed_zones=12
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t5.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+d7e07a7b97af74d570db86405c50b82b5faba29722132714e005f719ca91f09b  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t5.img
+
+=== revert board.toml + generator ===
+UFS_DMA1_TRACES_DONE Fri Dec 11 07:49:10 CST 2026

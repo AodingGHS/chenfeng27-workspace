@@ -1,0 +1,10 @@
+edits applied
+== capture the diff ==
+145 /tmp/chenfeng-bringup.patch
+ bsd/kern/kern_trustcache.c | 21 ++++++++++++++++++---
+ osfmk/arm64/loose_ends.c   | 20 ++++++++++++++++++++
+ osfmk/prng/entropy.c       | 17 ++++++++++++++++-
+ osfmk/prng/prng_random.c   |  7 ++++++-
+ 4 files changed, 60 insertions(+), 5 deletions(-)
+-rw-r--r-- 1 sx sx 5101 Dec 10 21:46 /home/sx/UniXNU/patches/xnu/zzzz-chenfeng-bringup.patch
+MAKE_BRINGUP_PATCH_DONE

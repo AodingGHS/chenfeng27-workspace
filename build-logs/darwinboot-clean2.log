@@ -1,0 +1,12 @@
+misc arming removed; breadcrumb + jump kept
+=== sanity ===
+no misc code left
+1422:        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+1423:        DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, WindowSize, Video[0], Video[2] * Video[4]);
+1433:      DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+1434:      DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, HeadSize, Video[0], Video[2] * Video[4]);
+
+=== diff stat vs HEAD ===
+ DarwinBootPkg/Driver/DarwinBoot.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
+DARWINBOOT_CLEAN2_DONE

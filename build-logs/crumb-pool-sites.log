@@ -1,0 +1,46 @@
+=== 0xfffffff0074362dc ===
+
+fffffff00743605c <_start_first_cpu>:
+fffffff0074362dc: aa1403e9     	mov	x9, x20
+fffffff0074362e0: f940152a     	ldr	x10, [x9, #0x28]
+fffffff0074362e4: b400028a     	cbz	x10, 0xfffffff007436334 <_start_first_cpu+0x2d8>
+fffffff0074362e8: f940292b     	ldr	x11, [x9, #0x50]
+fffffff0074362ec: 12001d6b     	and	w11, w11, #0xff
+fffffff0074362f0: 7100817f     	cmp	w11, #0x20
+fffffff0074362f4: 54000201     	b.ne	0xfffffff007436334 <_start_first_cpu+0x2d8>
+fffffff0074362f8: f9401d2c     	ldr	x12, [x9, #0x38]
+fffffff0074362fc: f120019f     	cmp	x12, #0x800
+fffffff007436300: 540001a3     	b.lo	0xfffffff007436334 <_start_first_cpu+0x2d8>
+fffffff007436304: d280200d     	mov	x13, #0x100     ; =256
+fffffff007436308: d280080e     	mov	x14, #0x40      ; =64
+=== 0xfffffff00743633c ===
+
+fffffff00743605c <_start_first_cpu>:
+fffffff00743633c: aa1403e9     	mov	x9, x20
+fffffff007436340: f940152a     	ldr	x10, [x9, #0x28]
+fffffff007436344: b400028a     	cbz	x10, 0xfffffff007436394 <_start_first_cpu+0x338>
+fffffff007436348: f940292b     	ldr	x11, [x9, #0x50]
+fffffff00743634c: 12001d6b     	and	w11, w11, #0xff
+fffffff007436350: 7100817f     	cmp	w11, #0x20
+fffffff007436354: 54000201     	b.ne	0xfffffff007436394 <_start_first_cpu+0x338>
+fffffff007436358: f9401d2c     	ldr	x12, [x9, #0x38]
+fffffff00743635c: f120019f     	cmp	x12, #0x800
+fffffff007436360: 540001a3     	b.lo	0xfffffff007436394 <_start_first_cpu+0x338>
+fffffff007436364: d280100d     	mov	x13, #0x80      ; =128
+fffffff007436368: d280080e     	mov	x14, #0x40      ; =64
+=== 0xfffffff007436448 ===
+
+fffffff007436398 <common_start>:
+fffffff007436448: aa1403e9     	mov	x9, x20
+fffffff00743644c: f940152a     	ldr	x10, [x9, #0x28]
+fffffff007436450: b400028a     	cbz	x10, 0xfffffff0074364a0 <common_start+0x108>
+fffffff007436454: f940292b     	ldr	x11, [x9, #0x50]
+fffffff007436458: 12001d6b     	and	w11, w11, #0xff
+fffffff00743645c: 7100817f     	cmp	w11, #0x20
+fffffff007436460: 54000201     	b.ne	0xfffffff0074364a0 <common_start+0x108>
+fffffff007436464: f9401d2c     	ldr	x12, [x9, #0x38]
+fffffff007436468: f120019f     	cmp	x12, #0x800
+fffffff00743646c: 540001a3     	b.lo	0xfffffff0074364a0 <common_start+0x108>
+fffffff007436470: d280180d     	mov	x13, #0xc0      ; =192
+fffffff007436474: d280080e     	mov	x14, #0x40      ; =64
+CRUMB_POOL_SITES_DONE

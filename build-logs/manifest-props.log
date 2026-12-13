@@ -1,0 +1,25 @@
+== qemu ADT tool mentions ==
+80:    # --qemu-vmm-present: /defaults/vmm-present, which XNU reports as kern.hv_vmm_present. The original watchdogd
+100:                        '-m', str(args.dram_size >> 20), '-smp', str(cpus), '-display', 'none', '-nodefaults'],
+118:    # /defaults/sleep-disabled: IOPMrootDomain refuses every system sleep (gSleepDisabledFlag, read once boot has
+120:    put(child(tree, 'defaults'), 'sleep-disabled', struct.pack('<I', 1))
+121:    # /defaults/kern.maxvnodes: the BCM2837 kernel configuration caps the vnodes at 1024 (CONFIG_VNODES), while the
+125:    put(child(tree, 'defaults'), 'kern.maxvnodes', struct.pack('<I', (4 << 30) // 65536 + 1024))
+
+== chenfeng ADT tool mentions ==
+21:/product, /buttons, /defaults and /options properties are the ones of the real
+27:CHRP NVRAM proxy, /cpus, /arm-io, /defaults and /options are present, and
+200:    # The platform defaults of the board, not the ones of the original device:
+203:    defaults = node('defaults', [('no-effaceable-storage', struct.pack('<I', 1)),
+251:        node('manifest-properties')])
+297:    ], [chosen, defaults, options, cpus, psci, arm_io, buttons, product])
+
+== the make-dt fixture node ==
+110-                    *(empty_nvram_proxy() if args.nvram_proxy else [])], [node('memory-map',
+111-                    [*([('RAMDisk', bytes(16))] if args.ramdisk or args.data_ramdisk else []),
+112-                     *([('TrustCache', bytes(16))] if args.trust_cache else [])]),
+113:                     *([node('manifest-properties')] if args.armvirt else [])]),
+114-    node('cpus', children=[cpu, *[node('cpu%d' % index, [('state', b'waiting\0'), ('reg', struct.pack('<I', index)),
+115-                    ('device_type', b'cpu\0'), ('compatible', b'arm,cortex-a710\0' if args.qemu_accel == 'tcg' else b'arm,armv8\0'),
+116-                    ('timebase-frequency', struct.pack('<I', timebase))]) for index in range(1, args.smp)]]),
+MANIFEST_PROPS_DONE

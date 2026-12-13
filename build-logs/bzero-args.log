@@ -1,0 +1,16 @@
+bzero=0xfffffff007a1fea0
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff0074245d0 in ?? ()
+== at the halt ==
+$1 = 0xfffffff0074245d0
+== saved exception frame pointer? ==
+sp             0xfffffffbeb30b0a0  0xfffffffbeb30b0a0
+x0             0xfffffffbeb30b0a0  -17528999776
+== break on bzero and inspect the first calls ==
+Hardware assisted breakpoint 1 at 0xfffffff007a1fea0
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+qemu-system-aarch64: terminating on signal 15 from pid 504 (bash)
+BZERO_ARGS_DONE Thu Dec 10 21:55:57 CST 2026

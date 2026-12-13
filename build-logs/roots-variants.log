@@ -1,0 +1,24 @@
+roots -> ['com.apple.filesystems.apfs']
+===== try: apfs only =====
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 118, in emit
+    report = plan(native_data, original_data, roots, slide)
+  File "/home/sx/UniXNU/kits/XnuPrelink/native_prelink.py", line 221, in plan
+    replacement = unique_kernel_binding(target, original_symbols, native_symbols)
+  File "/home/sx/UniXNU/kits/XnuPrelink/native_prelink.py", line 126, in unique_kernel_binding
+    raise ValueError(f'Kernel target {address:#x} has {len(choices)} native address candidates: {names}')
+ValueError: Kernel target 0xfffffff0077cf004 has 0 native address candidates: ['_IORPCMessageFromMach']
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/prelink.log
+RC=1
+roots -> ['com.apple.driver.AppleARMPlatform']
+===== try: AppleARMPlatform only =====
+  File "/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py", line 118, in emit
+    report = plan(native_data, original_data, roots, slide)
+  File "/home/sx/UniXNU/kits/XnuPrelink/native_prelink.py", line 221, in plan
+    replacement = unique_kernel_binding(target, original_symbols, native_symbols)
+  File "/home/sx/UniXNU/kits/XnuPrelink/native_prelink.py", line 126, in unique_kernel_binding
+    raise ValueError(f'Kernel target {address:#x} has {len(choices)} native address candidates: {names}')
+ValueError: Kernel target 0xfffffff0077cf004 has 0 native address candidates: ['_IORPCMessageFromMach']
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/prelink.log
+RC=1
+ALL_VARIANTS_FAILED
+ROOTS_VARIANTS_DONE

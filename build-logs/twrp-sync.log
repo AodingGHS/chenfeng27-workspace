@@ -1,0 +1,127 @@
+=== sync start 2026-12-11T19:17:38+08:00 branch=twrp-14 ===
+repo: error: "git" failed with exit status 128
+  cwd: /home/sx/twrp/.repo/repo.tmp
+  cmd: ['git', 'fetch', '--quiet', 'origin', '+refs/heads/*:refs/remotes/origin/*', '+refs/tags/*:refs/tags/*']
+  stderr:
+  >> fatal: unable to access 'https://gerrit.googlesource.com/git-repo/': Failed to connect to gerrit.googlesource.com port 443 after 134135 ms: Could not connect to server
+fatal: double check your --repo-rev setting.
+fatal: cloning the git-repo repository failed, will remove '.repo/repo' 
+Downloading Repo source from https://gerrit.googlesource.com/git-repo
+=== sync start 2026-12-11T19:23:51+08:00 branch=twrp-14 ===
+repo: error: "git" failed with exit status 128
+  cwd: /home/sx/twrp/.repo/repo.tmp
+  cmd: ['git', 'describe', '72291a187d7739ba68f50c3d65b65b35e667a35a']
+=== sync start 2026-12-11T19:25:02+08:00 branch=twrp-14 ===
+repo: error: "git" failed with exit status 128
+  cwd: /home/sx/twrp/.repo/repo.tmp
+  cmd: ['git', 'describe', '72291a187d7739ba68f50c3d65b65b35e667a35a']
+  stderr:
+  >> fatal: No annotated tags can describe '72291a187d7739ba68f50c3d65b65b35e667a35a'.
+  >> However, there were unannotated tags: try --tags.
+fatal: double check your --repo-rev setting.
+fatal: cloning the git-repo repository failed, will remove '.repo/repo' 
+Downloading Repo source from /home/sx/git-repo-src
+=== sync start 2026-12-11T19:25:15+08:00 branch=twrp-14 ===
+repo: error: "git" failed with exit status 1
+  cwd: /home/sx/twrp/.repo/repo.tmp
+  cmd: ['git', 'tag', '-v', 'v2.71']
+  stdout:
+  >> object 72291a187d7739ba68f50c3d65b65b35e667a35a
+  >> type commit
+  >> tag v2.71
+  >> tagger local <local@localhost> 1796988315 +0800
+  >> 
+  >> v2.71
+  stderr:
+  >> error: no signature found
+fatal: double check your --repo-rev setting.
+fatal: cloning the git-repo repository failed, will remove '.repo/repo' 
+Downloading Repo source from /home/sx/git-repo-src
+=== sync start 2026-12-11T19:26:51+08:00 branch=twrp-14 ===
+repo: warning: verification of repo code has been disabled;
+repo will not be able to verify the integrity of itself.
+
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp/.repo/repo/repo /home/sx/bin/repo
+
+
+repo has been initialized in /home/sx/twrp
+fetch="https://github.com"
+fetch="https://github.com/LineageOS"
+fetch="https://github.com/TeamWin"
+fetch="https://mirrors.tuna.tsinghua.edu.cn/git/AOSP"
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp/.repo/repo/repo /home/sx/bin/repo
+
+=== resume sync 2026-12-11T20:08:23+08:00 branch=twrp-14 ===
+fetch="https://ghfast.top/https://github.com"
+fetch="https://ghfast.top/https://github.com/LineageOS"
+fetch="https://ghfast.top/https://github.com/TeamWin"
+fetch="https://mirrors.tuna.tsinghua.edu.cn/git/AOSP"
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp/.repo/repo/repo /home/sx/bin/repo
+
+=== drop cts + resume 2026-12-11T20:12:42+08:00 ===
+62:    <!-- dropped: <project path="cts" name="android_cts" remote="TeamWin" revision="android-14"/> -->
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp/.repo/repo/repo /home/sx/bin/repo
+
+=== shallow re-clone of github projects 2026-12-11T20:44:43+08:00 ===
+1
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp/.repo/repo/repo /home/sx/bin/repo
+
+
+manifests:
+fatal: unable to access 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.
+manifests: sleeping 4.0 seconds before retrying
+error: Unable to fully sync the tree
+error: Downloading network changes failed.
+Failing repos (network):
+bootable/recovery
+prebuilts/tools-lineage
+system/core
+Try re-running with "-j1 --fail-fast" to exit at the first error.
+================================================================================
+Repo command failed due to the following `SyncError` errors:
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet origin --recurse-submodules=no --no-tags +refs/heads/twrp-14:refs/remotes/origin/twrp-14' on manifests failed
+stdout: fatal: unable to access 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git/': Recv failure: Connection reset by peer
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet TeamWin --prune --recurse-submodules=no --no-tags +refs/heads/android-14:refs/remotes/TeamWin/android-14' on android_bootable_recovery failed
+stdout: error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-21.0:refs/remotes/LineageOS/lineage-21.0' on android_prebuilts_tools-lineage failed
+stdout: fatal: unable to access 'https://ghfast.top/https://github.com/LineageOS/android_prebuilts_tools-lineage/': The requested URL returned error: 429
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet TeamWin --prune --recurse-submodules=no --no-tags +refs/heads/android-14:refs/remotes/TeamWin/android-14' on android_system_core failed
+stdout: fatal: unable to access 'https://ghfast.top/https://github.com/TeamWin/android_system_core/': The requested URL returned error: 429
+=== converge sync 2026-12-11T20:55:17+08:00 ===
+https://ghfast.top/https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git
+--- attempt 1 2026-12-11T20:55:17+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp/.repo/repo/repo /home/sx/bin/repo
+
+Finalizing sync state...
+repo sync has finished successfully.
+device tree:
+Android.mk
+AndroidProducts.mk
+BoardConfig.mk
+device.mk
+prebuilts
+recovery
+twrp_aurora.mk
+twrp_chenfeng.mk
+twrp_houji.mk
+twrp_peridot.mk
+=== sync ok 2026-12-11T20:56:51+08:00 ===
+57G	/home/sx/twrp

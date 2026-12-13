@@ -1,0 +1,17 @@
+== main repo patches dir ==
+libpthread
+mesa
+xnu
+xnu-12377
+count:
+4
+
+== device repo patches? ==
+
+== how the build applies patches (script) ==
+49:# Remove them first so earlier independent patches retain their idempotent checks.
+52:for LATE_PATCH in "$ROOT/patches/xnu/zzz-boot-progress.patch" "$ROOT/patches/xnu/zzyb-native-cryptex-os-view.patch" \
+53:    "$ROOT/patches/xnu/zzy-staged-system-apps.patch" "$ROOT/patches/xnu/zzy-native-gpu-addon-mount.patch" \
+54:    "$ROOT/patches/xnu/zzyc-owner-skip-launch-constraints.patch"; do
+59:for PATCH in "$ROOT"/patches/xnu/*.patch "$ROOT"/kits/XnuPrelink/patches/*.patch; do
+PATCH_SYSTEM_DONE

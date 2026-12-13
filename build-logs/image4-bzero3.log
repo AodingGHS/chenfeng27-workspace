@@ -1,0 +1,33 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0046f94d4
+
+Thread 1 hit Breakpoint 1, 0xfffffff0046f94d4 in ?? ()
+image4 started
+Hardware assisted breakpoint 2 at 0xfffffff0079ded20
+
+Thread 1 hit Breakpoint 2, 0xfffffff0079ded20 in ?? ()
+bzero 1: $1 = 0xfffffff007311ac4
+$2 = 0xfffffff031200c10
+$3 = 0x8
+
+Thread 1 hit Breakpoint 2, 0xfffffff0079ded20 in ?? ()
+bzero 2: $4 = 0xfffffff007311ac4
+$5 = 0xfffffff031200c50
+$6 = 0x8
+
+Thread 1 hit Breakpoint 2, 0xfffffff0079ded20 in ?? ()
+bzero 3: $7 = 0xfffffff007311ac4
+$8 = 0xfffffff031200c90
+$9 = 0x8
+
+Thread 1 hit Breakpoint 2, 0xfffffff0079ded20 in ?? ()
+bzero 4: $10 = 0xfffffff007418750
+$11 = 0xfffffff031200bc8
+$12 = 0xf0
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+qemu-system-aarch64: terminating on signal 15 from pid 538 (bash)
+IMAGE4_BZERO3_DONE Thu Dec 10 20:01:53 CST 2026

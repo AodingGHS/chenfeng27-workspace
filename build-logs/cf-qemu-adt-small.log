@@ -1,0 +1,88 @@
+== payload kernel into the ESP ==
+cp: cannot stat '/tmp/chenfeng-trust.bundle': No such file or directory
+== chenfeng identity, QEMU-sized memory ==
+chenfeng ADT: 19240 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+total 55020
+-rw-r--r-- 1 sx sx 56315904 Dec 10 21:04 kernel.macho
+-rw-r--r-- 1 sx sx    19240 Dec 10 21:04 kernel.macho.adt
+qemu-system-aarch64: terminating on signal 15 from pid 327 (bash)
+== serial tail ==
+UNIXNU: config: loaded \EFI\UniXNU\unixnu.toml
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: boot refused: Compromised Data; firmware retained
+UNIXNU: menu: entry 0 returned Compromised Data
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout -1 ms, input yes, rotate 0 ms
+CF_QEMU_ADT_SMALL_DONE Thu Dec 10 21:04:46 CST 2026
+== payload kernel into the ESP ==
+== chenfeng identity, QEMU-sized memory ==
+chenfeng ADT: 19240 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+total 55084
+-rw-r--r-- 1 sx sx 56315904 Dec 10 21:04 kernel.macho
+-rw-r--r-- 1 sx sx    19240 Dec 10 21:04 kernel.macho.adt
+-rwxr-xr-x 1 sx sx    67764 Dec 10 21:04 kernel.macho.trustcache
+qemu-system-aarch64: terminating on signal 15 from pid 496 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CF_QEMU_ADT_SMALL_DONE Thu Dec 10 21:05:39 CST 2026
+== payload kernel + trust bundle into the ESP ==
+total 55084
+-rw-r--r-- 1 sx sx 56315904 Dec 10 21:05 kernel.macho
+-rw-r--r-- 1 sx sx    19240 Dec 10 21:04 kernel.macho.adt
+-rwxr-xr-x 1 sx sx    67764 Dec 10 21:05 kernel.macho.trustcache
+== chenfeng identity, QEMU-sized memory ==
+chenfeng ADT: 19240 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+qemu-system-aarch64: terminating on signal 15 from pid 532 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CF_QEMU_ADT_SMALL_DONE Thu Dec 10 21:06:24 CST 2026
+== payload kernel + trust bundle into the ESP ==
+total 55060
+-rw-r--r-- 1 sx sx 56291328 Dec 10 21:09 kernel.macho
+-rw-r--r-- 1 sx sx    19240 Dec 10 21:05 kernel.macho.adt
+-rwxr-xr-x 1 sx sx    67764 Dec 10 21:09 kernel.macho.trustcache
+== chenfeng identity, QEMU-sized memory ==
+chenfeng ADT: 19240 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+qemu-system-aarch64: terminating on signal 15 from pid 3935 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C698000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CF_QEMU_ADT_SMALL_DONE Thu Dec 10 21:09:52 CST 2026

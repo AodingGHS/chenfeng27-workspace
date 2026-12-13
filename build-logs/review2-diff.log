@@ -1,0 +1,57 @@
+upstream: 8f7ea0f
+
+=== files that differ ===
+NativeUfs.cpp            +766  -18
+CompletionWait.h         +5    -1
+RootCommands.h           +16   -3
+RootQueue.h              +36   -11
+SmmuTakeover.h           +16   -7
+TransferPoll.h           +7    -1
+
+=== files only in our copy ===
+
+=== boot-arg switches referenced by our copy ===
+native-ufs-adopt
+native-ufs-diagnostics
+native-ufs-dma
+native-ufs-dma-bias
+native-ufs-dma-dump
+native-ufs-doorbell
+native-ufs-fix
+native-ufs-fwcmd
+native-ufs-fwdump
+native-ufs-hibexit
+native-ufs-info
+native-ufs-irqtest
+native-ufs-linkstart
+native-ufs-nois
+native-ufs-noread
+native-ufs-nostop
+native-ufs-panic
+native-ufs-pollcap
+native-ufs-pristine
+native-ufs-probe
+native-ufs-pwr-sweep
+native-ufs-regdump
+native-ufs-report
+native-ufs-reset
+native-ufs-ring
+native-ufs-root
+native-ufs-smmu-dump
+native-ufs-smmu-skip
+native-ufs-spin-us
+native-ufs-stage
+native-ufs-stats-delay
+native-ufs-timer
+native-ufs-tm
+native-ufs-uic
+native-ufs-wait
+
+=== boot-arg switches referenced by upstream ===
+native-ufs-diagnostics
+native-ufs-probe
+native-ufs-root
+native-ufs-spin-us
+native-ufs-stats-delay
+native-ufs-wait
+REVIEW2_DIFF_DONE

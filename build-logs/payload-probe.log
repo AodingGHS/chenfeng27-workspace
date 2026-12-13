@@ -1,0 +1,10 @@
+=== /home/sx/UniXNU/out/chenfeng/payload/payload.img ===
+-rw-r--r-- 1 sx sx 67108864 Dec 11 02:07 /home/sx/UniXNU/out/chenfeng/payload/payload.img
+  boot sig 55AA : 55aa
+  oem           : b'MTOO4049'
+  fs type (off 54): b'\x00\x00\x00\x00\x00\x00\x00\x00'
+  fs type (off 82): b'FAT32   '
+  first 16 bytes : eb58904d544f4f343034390002012000
+  "EFI" present in first 512 KiB: False
+  "Payloads" present: False
+PAYLOAD_PROBE_DONE

@@ -1,0 +1,18 @@
+== scripts present in the assembled tree ==
+build-arm-driver.py
+build-corecrypto-14.py
+build-libpthread-kernel.py
+build-mockfs-fixture.py
+build-native-adreno-accelerator.py
+build-native-aes-bindings.py
+build-native-hid-input.py
+build-native-metal-bridge.py
+build-native-user-fixture.py
+build-native-virtio-bindings.py
+
+== which board.toml archives entries exist ==
+  File "<stdin>", line 1
+    import tomllib, tomli_w if False else None
+                            ^^
+SyntaxError: invalid syntax
+TREE_SCRIPTS_DONE

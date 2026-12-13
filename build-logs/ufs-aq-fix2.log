@@ -1,0 +1,3 @@
+unused variable after removed
+647:    uint32_t before = 0xdead0001U, resp = 0;
+UFS_AQ_FIX2_DONE

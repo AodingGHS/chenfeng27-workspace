@@ -1,0 +1,12 @@
+=== clean the tree and build products Sat Dec 12 09:10:04 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== cleaned /home/sx/UniXNU/out/chenfeng
+tree removed
+
+=== rebuild the driver archive via the build's own step ===
+pass1 rc=1
+21:fatal: unable to access 'https://gh-proxy.com/https://github.com/llvm/llvm-project/': The requested URL returned error: 429
+subprocess.CalledProcessError: Command '['git', '-C', '/home/sx/UniXNU/out/chenfeng/tree/.cache/linux/llvm-project', 'fetch', '-q', '--depth', '1', '--filter=blob:none', 'https://github.com/llvm/llvm-project', '58c46bae21181fb4240cf964461bea738d96d50e']' returned non-zero exit status 128.
+build-xnu-4k-baseline.sh: line 159: python3 scripts/linux/prepare-xnu.py libs failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel-bootstrap.log
+CLEAN_REBUILD_DONE Sat Dec 12 09:10:23 CST 2026

@@ -1,0 +1,44 @@
+== phystokv / physmap in arm64 pmap ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/copyio.c:53:extern const vm_map_address_t physmap_base;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/copyio.c:54:extern const vm_map_address_t physmap_end;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/copyio.c:167:		bool in_physmap = (VM_KERNEL_STRIP_UPTR(kernel_addr) >= physmap_base) &&
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/copyio.c:168:		    (VM_KERNEL_STRIP_UPTR(kernel_addr_last) <= physmap_end);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/copyio.c:170:		if (__improbable(!(in_kva || in_physmap))) {
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:96:#if !defined(__ARM_COHERENT_IO__) && !__ARM_PTE_PHYSMAP__
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:111:			use_copy_window_dst = (!pmap_valid_address(dst) || !mmu_kvtop_wpreflight(phystokv((pmap_paddr_t)dst)));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:113:#if !defined(__ARM_COHERENT_IO__) && !__ARM_PTE_PHYSMAP__
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:139:			tmp_src = (char*)phystokv_range((pmap_paddr_t)src, &count);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:147:			tmp_dst = (char*)phystokv_range((pmap_paddr_t)dst, &count2);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:216:#if !defined(__ARM_COHERENT_IO__) && !__ARM_PTE_PHYSMAP__
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:234:			buf = (char *)phystokv_range((pmap_paddr_t)src, &count);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:325:#if defined(__ARM_COHERENT_IO__) || __ARM_PTE_PHYSMAP__
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:327:		addr = phystokv(paddr);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:330:#endif /* defined(__ARM_COHERENT_IO__) || __ARM_PTE_PHYSMAP__ */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:552:#if defined(__ARM_COHERENT_IO__) || __ARM_PTE_PHYSMAP__
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:554:		addr = phystokv(paddr);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:557:#endif /* defined(__ARM_COHERENT_IO__) || __ARM_PTE_PHYSMAP__ */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/loose_ends.c:924:	return func((void*)phystokv(dst64), bytes, arg);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s:886:	bl		EXT(phystokv)
+
+== where the linear map is established ==
+
+== arm-io node in the QEMU ADT generator (what ranges the kernel learns) ==
+    *([node('product', [('product-name', b'QEMU virt\0'),
+                        ('model', b'linux,dummy-virt\0')])] if args.armvirt else []),
+    node('arm-io', [('device_type', b'qemu-virt\0'),
+                    *([('#address-cells', struct.pack('<I', 2)), ('#size-cells', struct.pack('<I', 2))] if virtio_nodes else []),
+                    ('ranges', struct.pack('<QQQ', 0, 0x08000000, 0x04000000) if args.armvirt
+                     else struct.pack('<QQQ', 0, 0x09000000, 0x1000))],
+         ([node('intc', [('compatible', b'arm,gic-v3\0'),
+                        ('reg', struct.pack('<4Q', 0, 0x10000, 0xa0000, 0xf60000))])]
+         if args.armcpu else []) +
+         ([node('ufshc', [('compatible', b'qcom,sm8550-ufshc\0'),
+                          ('reg', struct.pack('<2Q', 0x03ff0000, 0x3000))]),
+           node('ufsphy', [('compatible', b'qcom,sm8550-qmp-ufs-phy\0'),
+                           ('reg', struct.pack('<2Q', 0x03fe0000, 0x2000))])]
+         if args.armvirt else []) + virtio_nodes)])
+output = args.output
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_bytes(tree)
+print(f'Synthetic QEMU DT: {len(tree)} bytes, timebase {timebase} Hz')
+PHYSMAP_DONE

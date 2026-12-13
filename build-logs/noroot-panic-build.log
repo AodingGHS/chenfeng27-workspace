@@ -1,0 +1,22 @@
+=== IOFindBSDRoot: no-root path panics visibly ===
+removed the 5 s retry sleep
+no-root now panics with the attempt count
+
+=== ADT zero values + cpus=1, panic screen on ===
+no probe keys, panic_screen = true
+
+=== pass 1 Fri Dec 11 02:06:40 CST 2026 ===
+pass1 rc=0
+
+=== pass 2 Fri Dec 11 02:07:19 CST 2026 ===
+pass2 rc=0
+1e925626850f22656a8fdc9c0fec31ab782dc4ce3e1392f208be4a2db96a2dd9  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload + vendor_boot Fri Dec 11 02:07:58 CST 2026 ===
+payload rc=0
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-noroot.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+ea0ca795d17049895948a26a2672739fda2e982a090eeb34dcd688cc56f8455a  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-noroot.img
+
+=== revert board.toml + generator (keep kernel patches) ===
+NOROOT_BUILD_DONE Fri Dec 11 02:08:02 CST 2026

@@ -1,0 +1,14 @@
+=== UniXNU-chenfeng27 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: feeds.toml needs a source with kind = "soc" and name = "sm8635"
+exit=0
+
+=== UniXNU-chenfeng27-probe ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== fetch https://github.com/UniXNU/UniXNU-sm8550-common.git 2dc650ca76ae
++ git -C /home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3 fetch -q --depth 1 origin 2dc650ca76ae38715cd0712e60a44b14fe251745
+fatal: unable to access 'https://github.com/UniXNU/UniXNU-sm8550-common.git/': Operation too slow. Less than 2000 bytes/sec transferred the last 60 seconds
+unixnu: git failed (128)
+exit=0
+
+DEVICE_REPO_DEFCONFIG_DONE

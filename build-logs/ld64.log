@@ -1,0 +1,11 @@
+== which ld is installed in the toolchain ==
+-rwxr-xr-x 1 root root 4619080 Dec 10 10:37 /opt/unixnu-linux/CommandLineTools/usr/bin/ld
+-- /usr/bin/ld --
+lrwxrwxrwx 1 root root 19 Mar 15  2026 /usr/bin/ld -> x86_64-linux-gnu-ld
+lrwxrwxrwx 1 root root 11 Mar 20  2026 /usr/bin/ld64.lld -> ld64.lld-21
+lrwxrwxrwx 1 root root 27 Mar 18  2026 /usr/bin/ld64.lld-21 -> ../lib/llvm-21/bin/ld64.lld
+
+== makedefs link flags hooks ==
+
+== does anything define the hook in the tree ==
+LD64_DONE

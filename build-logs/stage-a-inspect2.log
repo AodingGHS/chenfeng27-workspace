@@ -1,0 +1,76 @@
+===== B. peridot device repo full tree =====
+./.github/workflows/macos.yml
+./board.toml
+./build/peridot/boot/kernel.macho.adt
+./scripts/__pycache__/d22ap_identity.cpython-314.pyc
+./scripts/build-arm-driver.py
+./scripts/d22ap_identity.py
+./scripts/extract-d22ap-identity.py
+./scripts/make-peridot-adt.py
+./scripts/patch-xnu-entry-probe.py
+./scripts/xnu-panic-screen.c
+--- board.toml 120-260 ---
+props = [
+  { name = "label", type = "s", value = "cont_splash_region" },
+  { name = "reg", type = "x", value = ["0x0", "0xe3940000", "0x0", "0x2b00000"] },
+]
+
+===== C. examples / templates / kits =====
+examples/device/feeds.toml
+examples/device/.gitignore
+examples/device/AGENTS.md
+examples/device/porting.toml
+examples/device/proprietary-files.txt
+examples/device/board.toml
+examples/device/local.toml.example
+examples/device/README.md
+templates/package.sh
+AdrenoFirmware
+AdrenoPM4
+AirNir
+ArmSmmu4K
+VerifiedRoot
+XnuPrelink
+
+===== D. UniXNU.inf =====
+## @file
+#  UniXNU as a UEFI application (UniXNU.efi): runs on any standard
+#  UEFI implementation for the target architecture.
+#
+#  Copyright (c) 2026, UniXNU contributors. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x00010019
+  BASE_NAME      = UniXNU
+  FILE_GUID      = 9B665204-A133-47A2-9396-9E2B370A4E25
+  MODULE_TYPE    = UEFI_APPLICATION
+  VERSION_STRING = 0.1
+  ENTRY_POINT    = UniXNUApplicationEntry
+
+[Sources]
+  UniXNU.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  UniXNUPkg/UniXNUPkg.dec
+
+[LibraryClasses]
+  BaseMemoryLib
+  UniXNULib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid   ## CONSUMES
+
+===== E. does 'unixnu defconfig' need configs dir? =====
+scripts/check-unixnu.py:2:"""Offline self-test of the unixnu build driver: defconfig parsing and module precedence."""
+scripts/check-unixnu.py:53:    expect(config == {'A': True, 'B': False, 'C': False, 'D': 'x y', 'E': 16}, 'defconfig values')
+scripts/check-unixnu.py:60:        expect(parse_config(f'CONFIG_NUMBER={raw}\n') == {'NUMBER': value}, f'defconfig number: {raw}')
+scripts/check-unixnu.py:63:        expect(False, 'bad defconfig value accepted')
+scripts/check-unixnu.py:112:        (root / 'configs/boot_defconfig').write_text('CONFIG_XNU_OWNER_DATA_MOUNT=y\n')
+scripts/check-unixnu.py:113:        ctx = argparse.Namespace(config={}, config_path=root / '.config', config_name='boot_defconfig', device=root)
+scripts/check-unixnu.py:161:    print('PASS: unixnu defconfig parsing, module precedence, payload helpers and IPSW access')
+DONE2

@@ -1,0 +1,31 @@
+dtc rc=0 ; dts lines 21512
+<stdout>: Warning (reg_format): /soc/funnel@109b4000/out-ports/port@0:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+<stdout>: Warning (reg_format): /soc/funnel@10c3b000/out-ports/port@3:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+<stdout>: Warning (reg_format): /soc/funnel@10c3b000/out-ports/port@4:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+== model ==
+	model = "Qualcomm Technologies, Inc. Cliffs SoC";
+			qcom,gpu-model = "Adreno735";
+== root compatible ==
+	compatible = "qcom,cliffs";
+	qcom,msm-id = <0x266 0x10000>;
+	interrupt-parent = <0x01>;
+	#address-cells = <0x02>;
+--
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0x01 0x00 0xfffffffe 0xffffffff>;
+			reusable;
+== memory nodes ==
+== chosen ==
+17:	chosen {
+18-		bootargs = "loglevel=6 kpti=0 log_buf_len=256K swiotlb=noforce loop.max_part=7 pcie_ports=compat irqaffinity=0-2 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 kasan=off cgroup.memory=nokmem,nosocket disable_dma32=on kernel.panic_on_rcu_stall=1 fw_devlink.strict=1 service_locator.enable=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 no-steal-acc printk.console_no_auto_verbose=0 can.stats_timer=0 ftrace_dump_on_oops firmware_class.path=/vendor/firmware_mnt/image,/vendor/firmware_mnt/image/kiwi,/vendor/vm-system/oemvm/boot,/vendor/vm-system/trustedvm/boot,/vendor/firmware,/vendor/firmware/wlan/qca_cld/kiwi_v2 pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1";
+19-		stdout-path = "/soc/qcom,qupv3_0_geni_se@ac0000/qcom,qup_uart@a94000:115200n8";
+20-		phandle = <0x287>;
+21-	};
+22-
+23-	reserved-memory {
+24-		#address-cells = <0x02>;
+25-		#size-cells = <0x02>;
+26-		ranges;
+27-		phandle = <0x288>;
+== panel hint ==
+FWDTB2_DONE

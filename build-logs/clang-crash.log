@@ -1,0 +1,34 @@
+== first lines ==
+linux/llvm/bin/clang-24+0x39879ca)
+#49 0x0000596b76708a7e clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*) (/opt/unixnu-linux/llvm/bin/clang-24+0x3986a7e)
+#50 0x0000596b76706e50 clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&) (/opt/unixnu-linux/llvm/bin/clang-24+0x3984e50)
+#51 0x0000596b766fa0de clang::ParseAST(clang::Sema&, bool, bool) (/opt/unixnu-linux/llvm/bin/clang-24+0x39780de)
+#52 0x0000596b7558c706 clang::FrontendAction::Execute() (/opt/unixnu-linux/llvm/bin/clang-24+0x280a706)
+#53 0x0000596b75501657 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/unixnu-linux/llvm/bin/clang-24+0x277f657)
+#54 0x0000596b75647159 clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/unixnu-linux/llvm/bin/clang-24+0x28c5159)
+#55 0x0000596b735b32dd cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/unixnu-linux/llvm/bin/clang-24+0x8312dd)
+#56 0x0000596b735af1c3 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) driver.cpp:0:0
+#57 0x0000596b735b172d int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) driver.cpp:0:0
+#58 0x0000596b7533d0a9 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const::$_0>(long) Job.cpp:0:0
+#59 0x0000596b748a4c1e llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/unixnu-linux/llvm/bin/clang-24+0x1b22c1e)
+#60 0x0000596b7533c7c4 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/opt/unixnu-linux/llvm/bin/clang-24+0x25ba7c4)
+#61 0x0000596b752fed0c clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257cd0c)
+#62 0x0000596b752ff6f3 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257d6f3)
+
+== assertion-ish lines ==
+27:Build config: +assertions
+
+== source size ==
+2315 /home/sx/UniXNU/drivers/GopFramebuffer/NativeLegacyDisplay.cpp
+
+== retry the same compile with the system clang 21 (if the snapshot crashes) ==
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: x86_64-pc-linux-gnu
+In file included from /home/sx/UniXNU/drivers/GopFramebuffer/NativeLegacyDisplay.cpp:2:
+In file included from /home/sx/UniXNU/drivers/GopFramebuffer/NativeGpuTrace.h:4:
+In file included from /usr/lib/llvm-21/lib/clang/21/include/stdint.h:56:
+/usr/include/stdint.h:26:10: fatal error: 'bits/libc-header-start.h' file not found
+   26 | #include <bits/libc-header-start.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+CLANG_CRASH_DONE

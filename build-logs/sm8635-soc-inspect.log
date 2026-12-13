@@ -1,0 +1,70 @@
+=== metadata ===
+WaLymT/UniXNU-sm8635-common  default=main  pushed=2026-11-17T15:15:33Z
+=== latest commit ===
+e5e55fc06ba1  soc: public snapshot of the SM8635 shared support
+
+=== tree ===
+.gitignore
+AGENTS.md
+LICENSE
+README.md
+configs/sm8635.config
+dts/sm8635.dtsi
+kits/.gitkeep
+kits/Sm8635Platform/GmuFirmwareImage.c
+kits/Sm8635Platform/README.md
+kits/Sm8635Platform/ShengGmu.c
+kits/Sm8635Platform/ShengGmu.h
+kits/Sm8635Platform/ShengGmuCommandDb.c
+kits/Sm8635Platform/ShengGmuCommandDb.h
+kits/Sm8635Platform/ShengGmuVotes.c
+kits/Sm8635Platform/ShengGmuVotes.h
+kits/Sm8635Platform/ShengGpuSmmu.c
+kits/Sm8635Platform/ShengGpuSmmu.h
+patches/xnu/series
+scripts/build-sm8635-gmu-kits.py
+scripts/data/sm8635-adreno-inputs.json
+scripts/data/sm8635-gmu-votes.json
+scripts/prepare-sm8635-gmu.py
+soc.toml
+
+=== soc.toml ===
+"schema_version" = 2
+
+["soc"]
+"name" = "sm8635"
+"description" = "Qualcomm SM8635 (cliffs)"
+# The hardware data source for this repository is the board's own stock DTS.
+"source_repository" = "https://github.com/torvalds/linux/tree/master/arch/arm64/boot/dts/qcom"
+"source_revision" = "TODO-pin-upstream-cliffs-dts"
+
+
+["components"]
+"include" = ["ArmCpu", "ArmDTPlatform"]
+=== README head ===
+# UniXNU-sm8635-common
+
+Shared Qualcomm SM8635 ("cliffs") support for UniXNU device ports. This is the
+companion repository of [UniXNU-peridot](https://github.com/WaLymT/UniXNU-peridot),
+the Redmi Turbo 3 / POCO F6 port; that device is the only current consumer.
+
+This repository contains no hardware result of its own. The values below come
+from the peridot stock device tree and from the peridot bring-up record; they
+are exercised by that port.
+
+## Contents
+
+| Path | Contents |
+| --- | --- |
+| `soc.toml` | SoC identity, source and component selection |
+| `configs/sm8635.config` | Shared kernel configuration fragment |
+| `dts/sm8635.dtsi` | CPU, GIC, UFS, GPU, GMU and SMMU nodes (disabled until a device enables them) |
+| `kits/Sm8635Platform` | SM8635 GPU platform operations copied from the SM8550 kit, plus the SM8635 source headers they need |
+| `scripts/` | GMU source preparation and kit build helpers |
+| `patches/xnu/series` | SoC XNU patch series (currently empty) |
+
+## Use
+
+Clone this repository next to the device repository and point the device's
+`local.toml` at it, or publish it and pin the URL and commit in the device
+SM8635_SOC_INSPECT_DONE

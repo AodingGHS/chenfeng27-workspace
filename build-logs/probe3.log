@@ -1,0 +1,12 @@
+id=1000 user=sx
+--- apt sources ---
+ubuntu.sources
+--- pypi ---
+curl: (28) Operation timed out after 12000 milliseconds with 6187073 out of 49715125 bytes received
+pypi.org 200 12.000701s
+pypi FAIL
+files.pythonhosted 404 1.092811s
+--- mirrors ---
+https://mirrors.aliyun.com                    301 0.036602s
+https://mirrors.tuna.tsinghua.edu.cn          200 0.170705s
+https://registry.npmmirror.com                200 0.057789s

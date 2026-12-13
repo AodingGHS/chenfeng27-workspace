@@ -1,0 +1,6 @@
+native-ufs-mempoll=1 added to the transfer port
+49:static bool memPoll (void)
+65:    if (memPoll ()) return 0;                 // pretend the entry is free: completion comes from OCS
+69:  uint32_t interrupt () { return memPoll () ? 0 : read32 (gHost.hc, 0x20); }
+76:    if (memPoll ()) { IODelay (50); return; }
+UFS_MEMPOLL_PATCH_DONE

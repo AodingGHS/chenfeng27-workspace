@@ -1,0 +1,7 @@
+-rw-r--r-- 1 sx sx 1155072 Dec 11 12:00 /home/sx/mu-silicium/Mu-chenfeng.img
+5587a2cf944dcd76fdfaa4fbb383c489d85291029d8fd9c6ad101593af4b0b5f  /home/sx/mu-silicium/Mu-chenfeng.img
+
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-fbreboot.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+9a144881bce109d246d51ee347eb8c8937dbbb4e52220798c6377a102de28c5b  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-fbreboot.img
+UEFI_FBREBOOT_PACK_DONE

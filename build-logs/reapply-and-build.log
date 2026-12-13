@@ -1,0 +1,18 @@
+== reset the work tree so the patch series applies cleanly ==
+tree reset
+?? EXTERNAL_HEADERS/TrustCache/
+?? bsd/kern/source_pthread_bootstrap.c
+?? iokit/DriverKit/IOKernelReportStructs.h
+?? iokit/DriverKit/IOKitKeys.h
+?? iokit/DriverKit/IORPC.h
+entropy.c patched
+prng_random.c patched
+kern_trustcache.c: 3 site(s) patched
+load_static_trust_cache guarded
+=== rebuild after the reset Thu Dec 10 21:42:11 CST 2026 ===
+kernel rc=1
+27:error: osfmk/kern/boot_progress.h: already exists in working directory
+error: osfmk/kern/boot_progress.h: already exists in working directory
+build-xnu-4k-baseline.sh: line 61: git -C .cache/xnu-work apply --check "$PATCH" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+REAPPLY_AND_BUILD_DONE Thu Dec 10 21:42:45 CST 2026

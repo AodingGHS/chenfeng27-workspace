@@ -1,0 +1,26 @@
+=== artifacts of 49075074349 ===
+build
+unixnu-chenfeng27-logs-1  64155 bytes  expired=false
+
+=== download ===
+rc=0
+
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-03-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-04-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-05-build-libpthread-kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-06-build-platform-sleep-stub.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/component-ArmCpu.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/component-ArmDTPlatform.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/kernel-bootstrap.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/prelink.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/storage-headers.log
+
+=== archive-07 log (fileset reference) ===
+file: /mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log
+RELEASE reference exit 2 log /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/snapshot-6d3ba1f2acd4818b/snapshot-build.log
+removed 67 unavailable forced exports; linking again
+RELEASE reference exit 0 log /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/snapshot-6d3ba1f2acd4818b/snapshot-build.log
+reference /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf
+GH_ARTIFACTS_DONE

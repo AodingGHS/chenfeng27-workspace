@@ -1,0 +1,8 @@
+IDR0/IDR1/IDR2 cached before the takeover
+396:static uint32_t gSmmuIdr0 = 0, gSmmuIdr1 = 0, gSmmuIdr2 = 0;
+409:  if (!gSmmuIdr0) gSmmuIdr0 = read32 (smmu, 0x20);
+410:  if (!gSmmuIdr1) gSmmuIdr1 = read32 (smmu, 0x24);
+411:  if (!gSmmuIdr2) gSmmuIdr2 = read32 (smmu, 0x28);
+1480:  uint32_t idr1 = gSmmuIdr1;
+1490:    const uint32_t idr2 = gSmmuIdr2;
+UFS_IDR_CACHE_DONE

@@ -1,0 +1,6 @@
+replaced 2 cacheCivac calls with cacheClean
+503:  cacheClean (virt, 16384);
+515:  cacheClean (virt, 16384);
+555:  cacheClean (virt, 16384);
+633:    cacheClean (virt, 16384);
+UFS_FWFMT_FIX2_DONE

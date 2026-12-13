@@ -1,0 +1,57 @@
+== options and identity handling ==
+2:"""Generate the Apple-format device tree of the chenfeng board for UniXNU.
+4:The board is the Xiaomi Xiaomi Civi 4 Pro ("chenfeng", SM8635, a.k.a.
+6:that the board itself ships (Resources/DTBs/chenfeng.dts of the Mu-Silicium
+11:    (interrupt-controller@17100000 of the board DT)
+19:The identity of the tree is the iPhone X (iPhone10,3 / D22AP): that is the
+20:device whose iOS userland runs here.  The root identity strings and the
+22:D22AP device tree, extracted by scripts/extract-d22ap-identity.py.  The board
+23:strings are appended to the root "compatible" property so that the board can
+38:import d22ap_identity  # noqa: E402
+42:# The DRAM of the board, as the kernel needs it: gDramBase and gDramSize of
+47:# range below covers every bank the board device tree lists.
+52:# that the board DT uses and reaches to the end of the 4 GiB window, so that
+71:# The board strings of the root "compatible" property.  The first entries of
+83:# The identity seed of the platform.  It is a software seed, not an Apple
+84:# silicon id: the board has no ECID, and the value only has to be stable and
+85:# unique for this board so that IOPlatformUUID is published.
+87:DEFAULT_CHIP_ID = 0x8015                       # the chip id of the target device
+138:            # homogeneous cluster: the board DT numbers the cores by affinity
+154:    parser.add_argument('--output', type=Path,
+156:    parser.add_argument('--dram-size', type=lambda value: int(value, 0), default=DRAM_SIZE,
+158:    parser.add_argument('--dram-base', type=lambda value: int(value, 0), default=DRAM_BASE,
+160:    parser.add_argument('--owned-memory-size', type=lambda value: int(value, 0), default=None,
+162:    parser.add_argument('--root-match-volume-uuid', default=None,
+164:    parser.add_argument('--unique-chip-id', type=lambda value: int(value, 16), default=DEFAULT_UNIQUE_CHIP_ID,
+165:                        help='/chosen/unique-chip-id (8 bytes) and --chip-id (4 bytes) seed XNU IOPlatformUUID')
+166:    parser.add_argument('--chip-id', type=lambda value: int(value, 16), default=DEFAULT_CHIP_ID)
+167:    parser.add_argument('--cpu-regs', default='0,0x100,0x200,0x300,0x400,0x500,0x600,0x700',
+169:    parser.add_argument('--psci-method', choices=['smc', 'hvc'], default='smc',
+170:                        help='/psci method used by the secondary-CPU start (the board DT declares psci over smc)')
+171:    parser.add_argument('--packed-data-ramdisk', action='store_true',
+173:    parser.add_argument('--data-ramdisk', action='store_true',
+175:    parser.add_argument('--persistent-data', action='store_true',
+177:    parser.add_argument('--trust-cache', action='store_true', help='Zeroed TrustCache sidecar handoff placeholder')
+178:    parser.add_argument('--gpu-addon', action='store_true', help='Zeroed GpuAddon sidecar handoff placeholder')
+179:    parser.add_argument('--text-fixup', action='append', default=[],
+183:    if not 0 < args.unique_chip_id < 1 << 64 or not 0 < args.chip_id < 1 << 32:
+184:        parser.error('the identity seed must fit 8 bytes and the chip id 4 bytes, both nonzero')
+197:    identity = d22ap_identity.IDENTITY
+198:    product = node('product', [(key, value) for key, value in sorted(d22ap_identity.PRODUCT.items())])
+199:    buttons = node('buttons', [(key, value) for key, value in sorted(d22ap_identity.BUTTONS.items())])
+
+== d22ap identity tool ==
+d22ap_identity.py
+extract-d22ap-identity.py
+
+== does the payload ADT carry unique-chip-id / AMNM / board-id? ==
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tc.adt'
+ADT_IDENTITY_DONE

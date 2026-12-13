@@ -1,0 +1,115 @@
+=== _start / ENTRY symbols in start.s ===
+94: * Checks the reset handler for global and CPU-specific reset-assist functions,
+106:LEXT(LowResetVectorBase)
+129:LEXT(reset_vector)
+203:	.global EXT(LowResetVectorEnd)
+204:LEXT(LowResetVectorEnd)
+205:	.global	EXT(SleepToken)
+207:LEXT(SleepToken)
+214:LEXT(ResetHandlerData)
+225:	.globl EXT(_start)
+226:LEXT(_start)
+237:	.global	EXT(LowExceptionVectorBase)
+238:LEXT(LowExceptionVectorBase)
+278: * Provide a global symbol so that we can narrow the V=P mapping to cover
+283:LEXT(bootstrap_instructions)
+288:LEXT(resume_idle_cpu)
+295:LEXT(start_cpu)
+429:	/* Refuse before a new table can overwrite adjacent kernel globals. */
+465:LEXT(start_first_cpu)
+893://#include	"globals_asm.h"
+
+=== context around _start ===
+_start at line: 226
+LEXT(_start)
+	b	EXT(start_first_cpu)
+
+
+/*
+ * Provides an early-boot exception vector so that the processor will spin
+ * and preserve exception information (e.g., ELR_EL1) when early CPU bootstrap
+ * code triggers an exception. This is copied to the second physical page
+ * during CPU bootstrap (see cpu.c).
+ */
+	.align 12, 0
+	.global	EXT(LowExceptionVectorBase)
+LEXT(LowExceptionVectorBase)
+	/* EL1 SP 0 */
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	/* EL1 SP1 */
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	/* EL0 64 */
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	/* EL0 32 */
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align	7
+	b		.
+	.align 12, 0
+
+#if defined(KERNEL_INTEGRITY_KTRR) || defined(KERNEL_INTEGRITY_CTRR)
+/*
+ * Provide a global symbol so that we can narrow the V=P mapping to cover
+ * this page during arm_vm_init.
+ */
+.align ARM_PGSHIFT
+.globl EXT(bootstrap_instructions)
+LEXT(bootstrap_instructions)
+
+#endif /* defined(KERNEL_INTEGRITY_KTRR) || defined(KERNEL_INTEGRITY_CTRR) */
+	.align 2
+	.globl EXT(resume_idle_cpu)
+LEXT(resume_idle_cpu)
+	adrp	lr, EXT(arm_init_idle_cpu)@page
+	add		lr, lr, EXT(arm_init_idle_cpu)@pageoff
+	b		start_cpu
+
+	.align 2
+	.globl EXT(start_cpu)
+LEXT(start_cpu)
+	adrp	lr, EXT(arm_init_cpu)@page
+	add		lr, lr, EXT(arm_init_cpu)@pageoff
+	b		start_cpu
+
+	.align 2
+start_cpu:
+#if defined(KERNEL_INTEGRITY_KTRR) || defined(KERNEL_INTEGRITY_CTRR)
+	// This is done right away in reset vector for pre-KTRR devices
+	// Set low reset vector now that we are in the KTRR-free zone
+	adrp	x0, EXT(LowExceptionVectorBase)@page
+	add		x0, x0, EXT(LowExceptionVectorBase)@pageoff
+	MSR_VBAR_EL1_X0
+#endif /* defined(KERNEL_INTEGRITY_KTRR) || defined(KERNEL_INTEGRITY_CTRR) */
+
+	// x20 set to BootArgs phys address
+	// x21 set to cpu data phys address
+
+	// Get the kernel memory parameters from the boot args
+	ldr		x22, [x20, BA_VIRT_BASE]			// Get the kernel virt base
+	ldr		x23, [x20, BA_PHYS_BASE]			// Get the kernel phys base
+	ldr		x24, [x20, BA_MEM_SIZE]				// Get the physical memory size
+CRUMB_PROBE3_DONE

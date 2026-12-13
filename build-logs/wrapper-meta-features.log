@@ -1,0 +1,4 @@
+wrapper: meta_features.h include path added
+22:# the XNU build passes -include meta_features.h; each subsystem's DEVELOPMENT dir carries a copy,
+25:    p = objroot / d / 'meta_features.h'
+WRAPPER_META_FEATURES_DONE

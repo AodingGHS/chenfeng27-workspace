@@ -1,0 +1,38 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cc8d8
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cc8d8 in ?? ()
+=== panic() arguments ===
+pc             0xfffffff0079cc8d8  0xfffffff0079cc8d8
+lr             0xfffffff0079d8c64  -68591711132
+sp             0xfffffff6bec37410  0xfffffff6bec37410
+x0             0xfffffff00707cbb9  -68601525319
+x1             0xfffffff0078c6238  -68592836040
+x2             0x1                 1
+x3             0x96000005600003c4  -7638104944934911036
+x4             0x40                64
+x5             0xfffffff6bec374e8  -39749192472
+x6             0xfffffff6bec374e0  -39749192480
+x7             0xfffffff6bec374dc  -39749192484
+--- x1 as string ---
+0xfffffff0078c6238:	""
+--- caller instruction ---
+   0xfffffff0079d8c64:	clrex
+   0xfffffff0079d8c68:	b	0xfffffff0079d8b04
+   0xfffffff0079d8c6c:	stp	x20, x19, [sp, #-32]!
+   0xfffffff0079d8c70:	stp	x29, x30, [sp, #16]
+   0xfffffff0079d8c74:	add	x29, sp, #0x10
+   0xfffffff0079d8c78:	mov	x19, x0
+--- stack (8 words) ---
+0xfffffff6bec37410:	0xfffffff00707d58c	0xfffffff0078c6238
+0xfffffff6bec37420:	0xfffffff0079d7b98	0xfffffff6bec37690
+0xfffffff6bec37430:	0xfffffff007049936	0xfffffff0079f1238
+0xfffffff6bec37440:	0xfffffff0079f1238	0x0000000000000002
+--- backtrace ---
+#0  0xfffffff0079cc8d8 in ?? ()
+Backtrace stopped: previous frame identical to this frame (corrupt stack?)
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 814 (bash)
+PANIC_WHY_DONE Thu Dec 10 19:24:42 CST 2026

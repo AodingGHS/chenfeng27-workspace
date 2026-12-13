@@ -1,0 +1,17 @@
+chenfeng ADT: 17040 bytes, dram 0x80000000+0x200000000, 8 cores, timebase 19200000
+=== /cpus subtree ===
+
+=== any Apple topology keys left? ===
+  cpu-id: 0
+  cluster-id: 0
+  cluster-type: 0
+  die-cluster-id: 0
+  cluster-core-id: 0
+  l2-cache-id: 0
+  l3-cache-id: 0
+
+=== strings in the shipped payload.img ===
+  cpu-id       4
+  cluster-id   2
+  l2-cache-id  2
+ADTMIN_VERIFY_DONE

@@ -1,0 +1,14 @@
+chenfeng ADT: 19280 bytes, dram 0x80000000+0x40000000, 8 cores, timebase 19200000
+total 55084
+-rw-r--r-- 1 sx sx 56315904 Dec 10 22:17 kernel.macho
+-rw-r--r-- 1 sx sx    19280 Dec 10 22:17 kernel.macho.adt
+-rwxr-xr-x 1 sx sx    67764 Dec 10 22:17 kernel.macho.trustcache
+qemu-system-aarch64: terminating on signal 15 from pid 14222 (bash)
+== serial tail ==
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C6A0000 entry=0x4B824488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e amfi_get_out_of_my_way=1 cs_enforcement_disable=1 kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+PRODUCT_QEMU_DONE Thu Dec 10 22:18:08 CST 2026

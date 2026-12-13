@@ -1,0 +1,47 @@
+=== patches mentioning XNU_SHENG_PMGR ===
+/home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/patches/xnu-12377/sheng-platform-power.patch
+/home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/patches/xnu/sheng-platform-power.patch
+
+=== patches mentioning sheng_pmgr_run ===
+/home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/patches/xnu-12377/sheng-platform-power.patch
+/home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/patches/xnu/sheng-platform-power.patch
+
+--- /home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/patches/xnu-12377/sheng-platform-power.patch
+diff --git a/bsd/kern/bsd_init.c b/bsd/kern/bsd_init.c
+index 6799ecf0..7febaca6 100644
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -776,6 +776,11 @@ bsd_init(void)
+ 	bsd_init_kprintf("calling bsd_bufferinit\n");
+ 	bsd_bufferinit();
+ 
++#if defined(XNU_SHENG_PMGR) && XNU_SHENG_PMGR
++	extern void sheng_pmgr_run(void);
++	sheng_pmgr_run();
++#endif
++
+ 	/*
+ 	 * Initialize the calendar.
+ 	 */
+
+--- /home/sx/UniXNU/out/feeds/UniXNU-sm8550-common-d37b04b3/patches/xnu/sheng-platform-power.patch
+diff --git a/bsd/kern/bsd_init.c b/bsd/kern/bsd_init.c
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -688,6 +688,11 @@
+ 	bsd_init_kprintf("calling bsd_bufferinit\n");
+ 	bsd_bufferinit();
+ 
++#if defined(XNU_SHENG_PMGR) && XNU_SHENG_PMGR
++	extern void sheng_pmgr_run(void);
++	sheng_pmgr_run();
++#endif
++
+ 	/*
+ 	 * Initialize the calendar.
+ 	 */
+
+=== does the sm8550 series list them? ===
+sheng-platform-power.patch
+native-smp-secondary.patch
+PMGR_CONTEXT_DONE

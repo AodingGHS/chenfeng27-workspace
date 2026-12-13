@@ -1,0 +1,17 @@
+=== ADT zero values ===
+ADT zeroed
+
+=== ufsprobe11: native-ufs-probe=11 ===
+['"native-ufs-probe=11",', '"cpus=1",']
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe11.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+219bdda86164b7e04ec7567aa60f1069596ecb728667836e3426ee73af1c5ef6  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe11.img
+
+=== ufsroot1: pmgr=2 native-ufs-root=1 ===
+['"native-ufs-root=1",', '"pmgr=2",', '"cpus=1",']
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsroot1.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+51ff3b62e57af08614647017e1f8dd10969d90eb1cfa2acabff4fed608dd5409  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsroot1.img
+
+=== revert board.toml + generator ===
+UFS_PROBES_DONE Fri Dec 11 03:31:10 CST 2026

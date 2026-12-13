@@ -1,0 +1,16 @@
+component:ArmCpu archive entry removed
+27:"archives" = [
+28-  "component:ArmDTPlatform",
+29-  "build-corecrypto-14.py",
+30-  "build-corecrypto-14.py --namespace",
+31-  "build-libpthread-kernel.py",
+32-  # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
+33-  "fileset-reference-logged.py --tree .",
+34-]
+35-"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+36-"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+37-
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   a35f53a..45482a1  HEAD -> main
+probe main: 45482a13e4e3efa91434e73fd4341cfe70d35c1d
+PROBE_DROP_ARMCPU2_DONE

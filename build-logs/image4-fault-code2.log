@@ -1,0 +1,35 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff0074245d0 in ?? ()
+$1 = 0xfffffff0074245d0
+   0xfffffff004a927e0:	stur	x8, [x29, #-24]
+   0xfffffff004a927e4:	adrp	x2, 0xfffffff0042da000
+   0xfffffff004a927e8:	add	x2, x2, #0x50e
+   0xfffffff004a927ec:	add	x0, sp, #0x8
+   0xfffffff004a927f0:	add	x3, x29, #0x10
+   0xfffffff004a927f4:	mov	w1, #0x800                 	// #2048
+   0xfffffff004a927f8:	bl	0xfffffff004aa9f9c
+   0xfffffff004a927fc:	str	x19, [sp]
+   0xfffffff004a92800:	adrp	x0, 0xfffffff0042d6000
+   0xfffffff004a92804:	add	x0, x0, #0x14
+   0xfffffff004a92808:	bl	0xfffffff004aa9dec
+   0xfffffff004a9280c:	stp	x22, x21, [sp, #-48]!
+   0xfffffff004a92810:	stp	x20, x19, [sp, #16]
+   0xfffffff004a92814:	stp	x29, x30, [sp, #32]
+   0xfffffff004a92818:	add	x29, sp, #0x20
+   0xfffffff004a9281c:	mov	x19, x3
+   0xfffffff004a92820:	mov	x20, x2
+   0xfffffff004a92824:	ldr	x21, [x3]
+   0xfffffff004a92828:	ldr	x8, [x0]
+   0xfffffff004a9282c:	ldr	x8, [x8, #280]
+x0             0xfffffff0ac1f70a0  -65831735136
+x1             0x37                55
+x8             0x419               1049
+x9             0x258               600
+x19            0x3454593d          877943101
+x20            0xfffffff007aca6f8  -68590721288
+$2 = 0x96000005
+$3 = 0x0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 22177 (bash)
+IMAGE4_FAULT_CODE2_DONE Thu Dec 10 21:38:21 CST 2026

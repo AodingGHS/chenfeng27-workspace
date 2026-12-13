@@ -1,0 +1,26 @@
+
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf:	file format mach-o arm64
+
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff0078ecf4c <_amfi_interface_register>:
+fffffff0078ecf4c: d0ffc748     	adrp	x8, 0xfffffff0071d6000 <__ZTV5OSSet+0x48>
+fffffff0078ecf50: f9438d09     	ldr	x9, [x8, #0x718]
+fffffff0078ecf54: b5000069     	cbnz	x9, 0xfffffff0078ecf60 <_amfi_interface_register+0x14>
+fffffff0078ecf58: f9038d00     	str	x0, [x8, #0x718]
+fffffff0078ecf5c: d65f03c0     	ret
+fffffff0078ecf60: d10083ff     	sub	sp, sp, #0x20
+fffffff0078ecf64: a9017bfd     	stp	x29, x30, [sp, #0x10]
+fffffff0078ecf68: 910043fd     	add	x29, sp, #0x10
+fffffff0078ecf6c: b0ffc1c8     	adrp	x8, 0xfffffff007125000 <__ZL21__CFPLDataEncodeTable+0x7565>
+fffffff0078ecf70: 9128d108     	add	x8, x8, #0xa34
+fffffff0078ecf74: 52800169     	mov	w9, #0xb        ; =11
+fffffff0078ecf78: a90027e8     	stp	x8, x9, [sp]
+fffffff0078ecf7c: b0ffc1c0     	adrp	x0, 0xfffffff007125000 <__ZL21__CFPLDataEncodeTable+0x7565>
+fffffff0078ecf80: 9127f800     	add	x0, x0, #0x9fe
+fffffff0078ecf84: 9404c047     	bl	0xfffffff007a1d0a0 <_panic>
+
+fffffff0078ecf88 <_ptrauth_utils_sign_blob_generic>:
+fffffff0078ecf88: d2800000     	mov	x0, #0x0        ; =0
+fffffff0078ecf8c: d65f03c0     	ret
+AMFI_REGISTER_PROLOGUE_DONE

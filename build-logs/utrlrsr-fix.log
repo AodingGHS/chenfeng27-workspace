@@ -1,0 +1,8 @@
+RootQueue.h: UTRLRSR (0x5C) used for list ready/stop; UTMRLBA no longer clobbered
+34:  // UTRLRSR (0x5C): 0 tells the controller the request list is no longer ready. 0x60 is UTMRLBA,
+36:  hostWrite (0x5c, 0);
+37:  if (!hostWaitRegister (0x5c, 1, 0)) {
+61:  // UTRLRSR (0x5C) is what makes the doorbell legal: without it the controller never accepts a
+64:  hostWrite (0x5c, 1);
+65:  if (!hostWaitRegister (0x5c, 1, 1) || !hostWaitRegister (0x30, 3, 3)) {
+UTRLRSR_FIX_DONE

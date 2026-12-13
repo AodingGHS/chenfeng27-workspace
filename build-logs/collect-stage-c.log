@@ -1,0 +1,32 @@
+== copy stage C artifacts into out/ ==
+== payload stage tree (what is inside the volume) ==
+find: ‘/home/sx/UniXNU/out/chenfeng/payload/stage’: No such file or directory
+== out/ now ==
+total 487136
+-rwxrwxrwx 1 sx sx    509994 Dec 10 09:23 BUILD_REPORT.TXT
+-rwxrwxrwx 1 sx sx       112 Dec 10 08:55 BootShim.bin
+-rwxrwxrwx 1 sx sx        85 Dec 10 08:55 FVMAIN.Fv.map
+-rwxrwxrwx 1 sx sx  18042880 Dec 10 09:33 Mu-chenfeng-debug.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 10 10:05 Mu-chenfeng-diag.img
+-rwxrwxrwx 1 sx sx  17928192 Dec 10 09:51 Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx   1150976 Dec 10 09:23 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:48 SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:33 SILICIUM_UEFI_debug.fd
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:43 SILICIUM_UEFI_diag.fd
+-rwxrwxrwx 1 sx sx    950183 Dec 10 10:18 chenfeng-firmware.dtb
+-rwxrwxrwx 1 sx sx   1136708 Dec 10 09:23 chenfeng-kernel
+-rwxrwxrwx 1 sx sx  67108864 Dec 10 11:30 chenfeng-payload-xnu.img
+-rwxrwxrwx 1 sx sx       996 Dec 10 11:30 chenfeng-payload-xnu.json
+-rwxrwxrwx 1 sx sx  16777216 Dec 10 09:28 chenfeng-payload.img
+-rwxrwxrwx 1 sx sx   6661247 Dec 10 11:30 kernel.json
+-rwxrwxrwx 1 sx sx  55967744 Dec 10 11:30 kernel.macho
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 11:28 vendor_boot-chenfeng-xnu.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:04 vendor_boot-chenfeng.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:02 vendor_boot.img
+-rwxrwxrwx 1 sx sx       409 Dec 10 11:28 vendor_boot.json
+== sha256 of the stage C deliverables ==
+8e2f02144fcb33a858148dd5ee712305c505d55eccca532e5fd83a1fc8fe820b  Mu-chenfeng-diag.img
+e64bffa24ae7107d921655cf34ff1de6ab425266fda5aae18b49d30da15c43ab  vendor_boot-chenfeng-xnu.img
+813f0c5f3896462f13f794650b34d5c8573aee2980becb12f4f84c626e0d2095  kernel.macho
+b2ec415a4b27f4faf2eac4c059a54a3d39d7416490aa69993a4a701fc3c2b86e  chenfeng-payload-xnu.img
+COLLECT_STAGE_C_DONE

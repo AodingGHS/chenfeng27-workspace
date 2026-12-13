@@ -1,0 +1,5 @@
+workflow patched: xcodebuild version read without an early-closing pipe
+To https://github.com/AodingGHS/UniXNU.git
+   441e2dd..2c84881  HEAD -> main
+fork main: 2c84881c2c026b3991bef6478f11474c4a4a519f
+GH_FORK_WORKFLOW_FIX_DONE

@@ -1,0 +1,4 @@
+modes 2 and 3 added
+513:    panic ("NATIVE_UFS fwfmt 2: submitted, slept, no MMIO read (utrd0=%08x ocs=%02x)",
+528:    panic ("NATIVE_UFS fwfmt 3: memory-OCS poll\n"
+UFS_FWFMT_MODES2_DONE

@@ -1,0 +1,27 @@
+== exact string ==
+== looser ==
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/providers/implementations/rands/drbg.c:299:/* Get a nonce from the operating system */
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/crypto/rand/rand_lib.c:221: * sources which depend on the operating system and are
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/crypto/LPdir_unix.c:55: * NAME_MAX.  However, some operating systems use PATH_MAX instead.
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/crypto/bio/bio_sock2.c:222:     * other operating systems, don't set it there.
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/crypto/bio/bio_sock2.c:269: * Not all operating systems support IPv4 addresses on an IPv6 socket, and for
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/crypto/bio/bss_dgram.c:1676:             * called, unlike most other operating systems. Thus (if this
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl/src/crypto/fipsmodule/rand/rand.c:36:// It's assumed that the operating system always has an unfailing source of
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl/src/crypto/fipsmodule/rand/internal.h:69:// operating system. It may draw from the |GRND_RANDOM| pool on Android,
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl/src/crypto/fipsmodule/rand/internal.h:75:// from the operating system.
+./Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl/src/crypto/fipsmodule/rand/internal.h:79:// operating system, or early /dev/urandom data, and returns 1, _if_ the entropy
+== BDS / BootManager modules ==
+./Silicon/Silicium/SiliciumNullPkg/Library/PlatformBootManagerLibNull
+./Silicon/Silicium/SiliciumNullPkg/Library/PlatformBootManagerLibNull/PlatformBootManagerNull.c
+./Silicon/Silicium/SiliciumNullPkg/Library/PlatformBootManagerLibNull/PlatformBootManagerLibNull.inf
+./Silicon/Silicium/SiliciumPkg/Library/BootManagerLib
+./Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.h
+./Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
+./Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManagerLib.inf
+./Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib
+./Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManager.c
+./Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManagerLib.inf
+== any unixnu mention in repo ==
+== DEBUG build artifacts ==
+-rw-r--r-- 1 sx sx 3145728 Dec 10 09:10 Build/chenfengPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd
+FIND_DONE

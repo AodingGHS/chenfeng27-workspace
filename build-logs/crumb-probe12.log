@@ -1,0 +1,37 @@
+=== audit message sites ===
+/home/sx/UniXNU/scripts/audit-amfi-pmgr-contract.py:61:            f'Original executable differs: {module}')
+
+=== pmgr audit script(s) ===
+audit-aes-interface.py
+audit-amfi-pmgr-contract.py
+audit-fork-branches.py
+audit-image4-ignition.py
+audit-metal-api-surface.py
+audit-mobile-graphics-legacy.py
+audit-mobile-graphics-userclient.py
+audit-native-cache-slide.py
+audit-storage-interface.py
+audit-target-accelerator-base.py
+audit-target-air-inputs.py
+audit-target-cache-leaf.py
+audit-target-display-query.py
+audit-target-dyld-cache.py
+audit-target-iogpu-client-contract.py
+audit-target-iogpu-provider.py
+audit-target-iogpu-start-contract.py
+audit-target-iogpu-userclient.py
+audit-target-kext-bindings.py
+audit-target-libm-inline-data.py
+audit-target-metal-constants.py
+audit-target-metal-device.py
+audit-target-metal-discovery.py
+audit-target-metal-shared-events.py
+audit-target-renderbox-device.py
+audit-target-root-hashes.py
+audit-target-sandbox-client-class.py
+audit-target-userspace.py
+audit-target-xpc-endpoints.py
+audit-xnu-kernel.py
+audit-xnu-objects.py
+check-smmu4k-audit.py
+CRUMB_PROBE12_DONE

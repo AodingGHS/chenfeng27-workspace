@@ -1,0 +1,11 @@
+== AMFI-related symbols in the native kernel ==
+fffffff0071c4718 S _amfi
+fffffff0078dcdec S _amfi_interface_register
+fffffff00798d4a8 S _di_root_ramfile
+fffffff00798d2d0 S _di_root_ramfile_buf
+
+== PMGR bridge symbols ==
+fffffff007a0bd08 S _sheng_pmgr_checkpoint
+fffffff007b0fd80 S _sheng_pmgr_observation
+fffffff007a0becc S _sheng_pmgr_run
+AMFI_SYMBOLS_DONE

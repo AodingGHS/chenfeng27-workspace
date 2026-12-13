@@ -1,0 +1,71 @@
+upstream: 8f7ea0f20edef952a62233275c2e1ac659f281e2
+=== changed files (upstream vs local) ===
+Only in /home/sx/chenfeng-local/drivers/ShengUfs-src: .git
+Files /home/sx/chenfeng-local/drivers/ShengUfs-src/NativeUfs.cpp and /home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp differ
+Files /home/sx/chenfeng-local/drivers/ShengUfs-src/SmmuTakeover.h and /home/sx/chenfeng-local/drivers/NativeUfs/SmmuTakeover.h differ
+
+=== NativeUfs.cpp diffstat ===
+102
+
+=== SmmuTakeover.h diff (our takeover) ===
+--- /home/sx/chenfeng-local/drivers/ShengUfs-src/SmmuTakeover.h	2026-12-11 03:32:31.964810523 +0800
++++ /home/sx/chenfeng-local/drivers/NativeUfs/SmmuTakeover.h	2026-12-11 18:43:50.315517761 +0800
+@@ -3,6 +3,7 @@
+ struct UfsSmmuPlan {
+   unsigned slot = 0xffffffffU, bank = 0, pages = 0;
+   uint32_t smr = 0, s2cr = 0;
++  bool ownBank = false;   // chenfeng: the stream's own translating bank, taken over
+   bool reuse = false;
+   const char *error = nullptr;
+ };
+@@ -56,19 +57,27 @@
+     bool ourBank = ((s2cr >> 16) & 3) == 0 && (s2cr & 255) == p.bank;
+     if (match) {
+       ++matches;
+-      if (matches > 1 || mask || !ourBank) {
++      if (matches > 1 || mask) {
+         p.slot = i; p.smr = smr; p.s2cr = s2cr;
+         p.error = "conflicting UFS stream mapping"; return p;
+       }
++      // chenfeng: the bootloader already maps our stream (smr mask 0).  Nothing else runs at this
++      // point, so take that entry over and reprogram it below instead of demanding a bypass bank.
+       p.reuse = true; p.slot = i;
++      if ((s2cr & 3U) == 1U) {
++        // The stream translates through its own context bank; reuse that bank rather than looking
++        // for a free one, and disable its translation as part of the takeover.
++        p.bank = s2cr & 0xffU;
++        p.ownBank = true;
++      }
+     } else if (ourBank) {
+       p.slot = i; p.smr = smr; p.s2cr = s2cr;
+       p.error = "reserved context bank already used"; return p;
+     }
+   }
+   uint32_t sctlr = read((p.pages + p.bank) * 4096);
+-  if ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
+-                                (read(0x1800 + 4 * p.bank) & ~1U)))) {
++  if (!p.ownBank && ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
++                                (read(0x1800 + 4 * p.bank) & ~1U))))) {
+     p.error = "reserved context bank not bypass"; return p;
+   }
+   if (p.slot == 0xffffffffU) p.error = "no free stream-match group";
+@@ -107,15 +116,15 @@
+ {
+   if (p.error) return p.error;
+   unsigned cb = (p.pages + p.bank) * 4096;
+-  if (!p.reuse) write(cb, 0);
++  if (!p.reuse || p.ownBank) write(cb, 0);
+   if (read(cb) != 0) return "SMMU bypass disable readback";
+   // Set VA64 before exposing a newly allocated stream. Repair an exclusive
+   // existing 32-bit bypass too; do not silently reuse the faulty state.
+   if (read(0x1800 + 4 * p.bank) != 1) write(0x1800 + 4 * p.bank, 1);
+-  if (!p.reuse) write(0x1000 + 4 * p.bank, 0x10000);
++  if (!p.reuse || p.ownBank) write(0x1000 + 4 * p.bank, 0x10000);
+   if (read(0x1800 + 4 * p.bank) != 1 || read(0x1000 + 4 * p.bank) != 0x10000 || read(cb) != 0)
+     return "SMMU VA64 bypass readback";
+-  if (!p.reuse) {
++  if (!p.reuse || p.ownBank) {
+     write(0xc00 + 4 * p.slot, p.bank);
+     if (read(0xc00 + 4 * p.slot) != p.bank) return "SMMU stream context readback";
+     write(0x800 + 4 * p.slot, 0x80000000U | stream);
+REVIEW_DIFF_DONE

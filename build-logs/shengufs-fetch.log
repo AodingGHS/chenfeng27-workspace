@@ -1,0 +1,15 @@
+=== revision pinned in components.toml ===
+123:id = "ShengUfs"
+124-repository_id = 1426850705
+125-kind = "driver"
+126-function = "SM8550 UFS transport and sheng persistent storage"
+127-scope = "board"
+128-repository = "https://github.com/UniXNU/ShengUfs.git"
+129-revision = "8f7ea0f20edef952a62233275c2e1ac659f281e2"
+130-path = "drivers/ShengUfs"
+131-hardware = ["SM8550 UFS controller"]
+
+=== network test ===
+8f7ea0f20edef952a62233275c2e1ac659f281e2	HEAD
+rc=0
+SHENGUFS_FETCH_PROBE_DONE

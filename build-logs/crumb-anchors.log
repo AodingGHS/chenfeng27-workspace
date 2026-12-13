@@ -1,0 +1,12 @@
+=== msr SCTLR_EL1 sites in the entry body ===
+219:fffffff0074263a4: d5181000     	msr	SCTLR_EL1, x0
+
+=== b common_start / Lbootstrap_tables_ready area ===
+fffffff0074262dc: d5033b9f     	dsb	ish
+fffffff0074262e0: 14000001     	b	0xfffffff0074262e4 <common_start>
+fffffff0074262e4 <common_start>:
+fffffff007426360: d5033b9f     	dsb	ish
+fffffff00742636c: b40000b5     	cbz	x21, 0xfffffff007426380 <common_start+0x9c>
+fffffff0074263c0: 54000001     	b.ne	0xfffffff0074263c0 <common_start+0xdc>
+fffffff0074263d0: b5000095     	cbnz	x21, 0xfffffff0074263e0 <common_start+0xfc>
+CRUMB_ANCHORS_DONE

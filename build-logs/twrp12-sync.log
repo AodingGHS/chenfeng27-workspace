@@ -1,0 +1,262 @@
+=== twrp-12.1 sync 2026-12-11T21:09:41+08:00 ===
+repo: warning: verification of repo code has been disabled;
+repo will not be able to verify the integrity of itself.
+
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+fatal: cannot obtain manifest https://ghfast.top/https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git
+================================================================================
+Repo command failed: UpdateManifestError
+	Unable to sync manifest default.xml
+
+manifests:
+fatal: unable to access 'https://ghfast.top/https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git/': Failed to connect to ghfast.top port 443 after 134930 ms: Could not connect to server
+manifests: sleeping 4.0 seconds before retrying
+sed: can't read .repo/manifests/*.xml: No such file or directory
+grep: .repo/manifests/*.xml: No such file or directory
+--- attempt 1 2026-12-11T21:14:16+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j8 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+attempt 1 failed; retrying with -j2
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j2 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+--- attempt 2 2026-12-11T21:14:31+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j8 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+attempt 2 failed; retrying with -j2
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j2 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+--- attempt 3 2026-12-11T21:14:47+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j8 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+attempt 3 failed; retrying with -j2
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j2 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+--- attempt 4 2026-12-11T21:15:02+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j8 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+attempt 4 failed; retrying with -j2
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+project .repo/manifests: unparseable HEAD; trying to recover.
+Check that HEAD ref in .git/HEAD is valid. The error was: rev-parse: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifests'
+error: in `sync -c -j2 --no-clone-bundle --no-tags`: error parsing manifest /home/sx/twrp12/.repo/manifest.xml: [Errno 2] No such file or directory: '/home/sx/twrp12/.repo/manifest.xml'
+SYNC FAILED
+=== twrp-12.1 robust sync 2026-12-11T21:15:26+08:00 ===
+cloning manifest repo (attempt 1)
+Cloning into '/home/sx/twrp12-mf'...
+fatal: unable to access 'https://ghfast.top/https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp/': Failed to connect to ghfast.top port 443 after 134795 ms: Could not connect to server
+cloning manifest repo (attempt 2)
+=== twrp-12.1 sync (insteadOf) 2026-12-11T21:19:33+08:00 ===
+github route: https://github.com
+--- repo init attempt 1 2026-12-11T21:19:35+08:00 ---
+repo: warning: verification of repo code has been disabled;
+repo will not be able to verify the integrity of itself.
+
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+
+repo has been initialized in /home/sx/twrp12
+--- repo sync attempt 1 2026-12-11T21:19:37+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+Cloning into '/home/sx/twrp12-mf'...
+fatal: unable to access 'https://ghfast.top/https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp/': Failed to connect to ghfast.top port 443 after 133324 ms: Could not connect to server
+cloning manifest repo (attempt 3)
+Cloning into '/home/sx/twrp12-mf'...
+fatal: unable to access 'https://ghfast.top/https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp/': Failed to connect to ghfast.top port 443 after 133337 ms: Could not connect to server
+error: Unable to fully sync the tree
+error: Downloading network changes failed.
+Failing repos (network):
+external/bash
+external/icu
+hardware/interfaces
+hardware/qcom-caf/bootctrl
+packages/modules/adb
+prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9
+prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9
+prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9
+system/core
+system/extras
+system/libhidl
+Try re-running with "-j1 --fail-fast" to exit at the first error.
+================================================================================
+Repo command failed due to the following `SyncError` errors:
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-19.1-caf:refs/remotes/LineageOS/lineage-19.1-caf' on android_hardware_qcom_bootctrl failed
+stdout: fatal: unable to access 'https://github.com/LineageOS/android_hardware_qcom_bootctrl/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-19.1:refs/remotes/LineageOS/lineage-19.1' on android_hardware_interfaces failed
+stdout: fatal: unable to access 'https://github.com/LineageOS/android_hardware_interfaces/': Failed to connect to github.com port 443 after 135217 ms: Could not connect to server
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet TeamWin --prune --recurse-submodules=no --no-tags +refs/heads/android-12.1:refs/remotes/TeamWin/android-12.1' on android_packages_modules_adb failed
+stdout: fatal: unable to access 'https://github.com/TeamWin/android_packages_modules_adb/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-19.1:refs/remotes/LineageOS/lineage-19.1' on android_external_bash failed
+stdout: fatal: unable to access 'https://github.com/LineageOS/android_external_bash/': Failed to connect to github.com port 443 after 135113 ms: Could not connect to server
+GitCommandError: 'fetch --depth=1 --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-19.1:refs/remotes/LineageOS/lineage-19.1' on android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9 failed
+stdout: fatal: unable to access 'https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9/': Failed to connect to github.com port 443 after 134193 ms: Could not connect to server
++6 additional errors...
+github route: https://gh-proxy.com/https://github.com
+retry
+--- repo sync attempt 2 2026-12-11T21:45:50+08:00 ---
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+=== twrp-12.1 sync resume 2026-12-11T22:28:11+08:00 ===
+[22:28:11] github route: https://github.com
+[22:28:11] sync attempt 1
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+
+manifests:
+error: RPC failed; curl 28 Operation too slow. Less than 2000 bytes/sec transferred the last 60 seconds
+fatal: expected flush after ref listing
+manifests: sleeping 4.0 seconds before retrying
+=== pin manifest + resume sync 2026-12-11T22:43:22+08:00 ===
+size before: 34G
+README.md
+default.xml
+remove-minimal.xml
+Cloning into bare repository '/home/sx/twrp12-mf.git'...
+origin	/home/sx/twrp12-mf.git (fetch)
+origin	/home/sx/twrp12-mf.git (push)
+[22:43:26] github route: https://github.com
+[22:43:26] sync attempt 1
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+
+manifests:
+fatal: couldn't find remote ref refs/heads/twrp-12.1
+manifests: sleeping 4.0 seconds before retrying
+=== pin manifest + resume sync 2026-12-11T22:47:50+08:00 ===
+size before: 34G
+README.md
+default.xml
+remove-minimal.xml
+Cloning into bare repository '/home/sx/twrp12-mf.git'...
+6dc117d9cbd08430daa16db2013560e1c4017fa8 refs/heads/default
+6dc117d9cbd08430daa16db2013560e1c4017fa8 refs/heads/twrp-12.1
+origin	/home/sx/twrp12-mf.git (fetch)
+origin	/home/sx/twrp12-mf.git (push)
+[22:47:55] github route: https://github.com
+[22:47:55] sync attempt 1
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+error: Unable to fully sync the tree
+error: Downloading network changes failed.
+Failing repos (network):
+external/icu
+prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9
+prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9
+Try re-running with "-j1 --fail-fast" to exit at the first error.
+================================================================================
+Repo command failed due to the following `SyncError` errors:
+GitCommandError: 'fetch --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-19.1:refs/remotes/LineageOS/lineage-19.1' on android_prebuilts_gcc_linux-x86_x86_x86_64-linux-android-4.9 failed
+stdout: fatal: unable to access 'https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_x86_x86_64-linux-android-4.9/': Operation too slow. Less than 2000 bytes/sec transferred the last 60 seconds
+GitCommandError: 'fetch --no-auto-gc --quiet TeamWin --prune --recurse-submodules=no --no-tags +refs/heads/android-12.1:refs/remotes/TeamWin/android-12.1' on android_external_icu failed
+stdout: error: RPC failed; curl 28 Operation too slow. Less than 2000 bytes/sec transferred the last 60 seconds
+GitCommandError: 'fetch --no-auto-gc --quiet LineageOS --prune --recurse-submodules=no --no-tags +refs/heads/lineage-19.1:refs/remotes/LineageOS/lineage-19.1' on android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9 failed
+stdout: error: RPC failed; curl 28 Operation too slow. Less than 2000 bytes/sec transferred the last 60 seconds
+[22:58:46] github route: https://gh-proxy.com/https://github.com
+[22:58:46] sync attempt 2
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+=== skip legacy gcc + resume 2026-12-11T23:12:44+08:00 ===
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remove-project name="android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9" />
+route: https://gh-proxy.com/https://github.com
+[23:12:46] sync attempt 1
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+=== unpack icu + resume 2026-12-11T23:29:35+08:00 ===
+Android.bp
+CleanSpec.mk
+METADATA
+MODULE_LICENSE_BSD_LIKE
+NOTICE
+345M	external/icu
+[23:29:39] sync attempt 1
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+Finalizing sync state...
+repo sync has finished successfully.
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/sx/twrp12/.repo/repo/repo /home/sx/bin/repo
+
+effective projects: 245
+size: 36G
+=== sync ok 2026-12-11T23:30:17+08:00 ===

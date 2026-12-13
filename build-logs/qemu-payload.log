@@ -1,0 +1,24 @@
+== payload options mentioning chip id ==
+                    [--gpu-addon FILE] [--unique-chip-id HEX]
+                    [--ipsw PATH_OR_URL] [--dry-run]
+                    [--object NAME=FILE[:OFFSET]] [--target {DEBUG,RELEASE}]
+--
+  --unique-chip-id HEX  platform seed for the device tree; or
+                        UNIXNU_UNIQUE_CHIP_ID
+  --ipsw PATH_OR_URL    the target IPSW: a local file or an https URL
+                        (default: url of board.toml [ipsw]); or UNIXNU_IPSW
+=== build payload Thu Dec 10 20:17:11 CST 2026 ===
+payload rc=0
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/qemu/tree
+== payload
+== kernel args: -apfs_shared_datavolume -v serial=3 debug=0x14e kt_fixed_zones=120 armcpu-diagnostics=1 sheng-pmgr=2 -no_slto_panic ml-timeout-lock-panic-scale=40 offline-mobile-graphics-load=1 offline-legacy-register=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-unit-scale=1 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-key-events=1 sheng-aks=1 offline-hid-input=1 offline-hid-home=1 sheng-touch-hid=1
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/qemu/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/make-qemu-adt.py --output /home/sx/UniXNU/out/qemu/payload/stage/EFI/UniXNU/Payloads/kernel.macho.adt --dram-size 0x180000000 --owned-memory-size 0x100000000 --root-match-volume-uuid 04769D26-2CA0-4825-B443-E2E5F88300F2 --chip-id 207 --cpu-regs 0 --unique-chip-id 0123456789abcdef --ipad-identity
+== payload: /home/sx/UniXNU/out/qemu/payload/payload.img (192 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+total 50596
+-rw-r--r-- 1 sx sx 201326592 Dec 10 20:17 payload.img
+-rw-r--r-- 1 sx sx      1038 Dec 10 20:17 payload.json
+QEMU_PAYLOAD_DONE Thu Dec 10 20:17:12 CST 2026

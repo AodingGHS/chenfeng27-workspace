@@ -1,0 +1,125 @@
+== where the message lives ==
+/home/sx/UniXNU/out/feeds/corecrypto-2023-5ef10490/corecrypto_kext/corecrypto_kext.c:342:        panic("FIPS Kernel POST Failed (%d)!", fips_result);
+
+file: /home/sx/UniXNU/out/feeds/corecrypto-2023-5ef10490/corecrypto_kext/corecrypto_kext.c
+/* Copyright (c) (2012-2023) Apple Inc. All rights reserved.
+ *
+ * corecrypto is licensed under Apple Inc.’s Internal Use License Agreement (which
+ * is contained in the License.txt file distributed with corecrypto) and only to
+ * people who accept that license. IMPORTANT:  Any license rights granted to you by
+ * Apple Inc. (if any) are limited to internal use within your organization only on
+ * devices and computers you own or control, for the sole purpose of verifying the
+ * security characteristics and correct functioning of the Apple Software.  You may
+ * not, directly or indirectly, redistribute the Apple Software or any portions thereof.
+ */
+
+#include <corecrypto/ccdigest.h>
+#include <corecrypto/ccmd5.h>
+#include <corecrypto/ccsha1.h>
+#include <corecrypto/ccsha2.h>
+#include <corecrypto/cchmac.h>
+#include <corecrypto/ccmode.h>
+#include <corecrypto/ccmode_factory.h>
+#include <corecrypto/ccaes.h>
+#include <corecrypto/ccdes.h>
+#include <corecrypto/ccpad.h>
+#include <corecrypto/ccblowfish.h>
+#include <corecrypto/cccast.h>
+#include <corecrypto/ccchacha20poly1305.h>
+#include "cckprng_internal.h"
+#include <corecrypto/ccrng.h>
+#include <corecrypto/ccrng_priv.h>
+#include "ccrng_cryptographic.h"
+#include "ccdrbg_internal.h"
+#include "ccrng_crypto.h"
+#include "ccrng_rdrand.h"
+#include "cc_runtime_config.h"
+
+#include <kern/debug.h>
+#include <mach/mach_types.h>
+#include <mach-o/loader.h>
+#include <libkern/crypto/register_crypto.h>
+#include <prng/random.h>
+
+kern_return_t corecrypto_kext_start(kmod_info_t *ki, void *d);
+kern_return_t corecrypto_kext_stop(kmod_info_t *ki, void *d);
+
+#include "fipspost.h"
+
+#include <libkern/libkern.h>
+#include <pexpert/pexpert.h>
+
+#include "cc_memory.h"
+
+#include <sys/sysctl.h>
+
+static CC_READ_ONLY_LATE(struct crypto_functions) kpis;
+
+static const struct ccchacha20poly1305_fns ccchacha20poly1305_fns = { .info = ccchacha20poly1305_info,
+                                                                      .init = ccchacha20poly1305_init,
+                                                                      .reset = ccchacha20poly1305_reset,
+                                                                      .setnonce = ccchacha20poly1305_setnonce,
+                                                                      .incnonce = ccchacha20poly1305_incnonce,
+                                                                      .aad = ccchacha20poly1305_aad,
+                                                                      .encrypt = ccchacha20poly1305_encrypt,
+                                                                      .finalize = ccchacha20poly1305_finalize,
+                                                                      .decrypt = ccchacha20poly1305_decrypt,
+                                                                      .verify = ccchacha20poly1305_verify };
+
+static struct cckprng_ctx kprng_ctx;
+static struct ccrng_state kext_rng_ctx;
+
+static int
+ccrng_kext_generate(CC_UNUSED struct ccrng_state *ctx,
+                    size_t nbytes,
+                    void *rand)
+{
+    cckprng_generate(&kprng_ctx, 0, nbytes, rand);
+    return CCERR_OK;
+}
+
+struct ccrng_state *
+ccrng(int *error)
+{
+    if (error) {
+        *error = CCERR_OK;
+    }
+
+    kext_rng_ctx.generate = ccrng_kext_generate;
+    return &kext_rng_ctx;
+}
+
+struct ccrng_state *
+ccrng_trng(int *error)
+{
+    if (error) {
+        *error = CCERR_NOT_SUPPORTED;
+    }
+
+    return NULL;
+}
+
+struct ccrng_state *
+ccrng_prng(int *error)
+{
+    return ccrng(error);
+}
+
+static struct {
+    struct ccdrbg_nistctr_custom drbg_custom;
+    struct ccdrbg_info drbg_info;
+    ccrng_schedule_constant_ctx_t rng_schedule;
+} cc_kext_random_kmem_info;
+
+typedef struct cc_kext_random_kmem {
+    ccrng_crypto_ctx_t rng_ctx;
+    struct ccdrbg_nistctr_state drbg_ctx;
+    uint8_t cache[64];
+} cc_kext_random_kmem_t;
+
+// See libkern/crypto/rand.h for CRYPTO_RANDOM_MAX_CTX_SIZE.
+cc_static_assert(sizeof(struct cc_kext_random_kmem) <= CRYPTO_RANDOM_MAX_CTX_SIZE, "cc_kext_random_kmem_t too big");
+cc_static_assert(sizeof(ccrng_rdrand) <= CRYPTO_RANDOM_MAX_CTX_SIZE, "ccrng_rdrand too big");
+
+static void
+CORECRYPTO_RNG_DONE

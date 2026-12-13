@@ -1,0 +1,45 @@
+=== replace the odin copy with the SM8550 driver ===
+AGENTS.md
+CompletionWait.h
+GccUfs.h
+Info.plist
+LICENSE
+NativeUfs.cpp
+README.md
+RootCommands.h
+RootDiagnostics.h
+RootLayout.h
+RootPublication.h
+RootQueue.h
+RootTransportLayout.h
+RootWindowRead.h
+SmmuTakeover.h
+TransferPoll.h
+VerifiedTableCache.h
+tests
+
+=== compatible match in the sheng driver ===
+147:    match = text && contains (text, data->getLength (), "qcom,sm8550-ufshc");
+150:    match = text && contains (text, string->getLength (), "qcom,sm8550-ufshc");
+
+=== probe/root boot args ===
+1135:  if (PE_parse_boot_argn ("native-ufs-wait", &mode, sizeof (mode)) && mode <= kUfsWaitSleep) gWaitMode = mode;
+1136:  if (PE_parse_boot_argn ("native-ufs-spin-us", &spinUs, sizeof (spinUs))) gSpinUs = spinUs;
+1280:  if (PE_parse_boot_argn ("wifi", &wifi, sizeof (wifi)) && wifi >= 2) {
+1291:    PE_parse_boot_argn ("wifi-dma-mib", &dmaMiB, sizeof (dmaMiB));
+1345:      PE_parse_boot_argn ("wifi-attr", &attr, sizeof (attr));   // 1: normal non-cacheable, non-shareable memory for the endpoint's accesses
+1402:  PE_parse_boot_argn ("dpu", &dpu, sizeof (dpu));
+1403:  PE_parse_boot_argn ("dpu-scanout", &scanout, sizeof (scanout));
+1550:    if (!PE_parse_boot_argn ("log-reserve", &mib, sizeof (mib)) || mib > 16384) mib = kDefaultReserveMiB;
+1561:    if (!PE_parse_boot_argn ("data-persist", &value, sizeof (value)) || value > 2) value = 0;
+1804:    if (!PE_parse_boot_argn ("log", &value, sizeof (value)) || value > 1) value = 0;
+2157:    if (PE_parse_boot_argn ("native-vroot-cache", &mib, sizeof (mib))) gVrootCacheMiB = mib;
+2875:  PE_parse_boot_argn ("native-ufs-probe", &probe, sizeof (probe));
+
+=== start() gating ===
+131:  if (OSDynamicCast (IOPlatformExpertDevice, provider)) {
+2874:  unsigned probe = 0, rootMode = 0;
+2876:  PE_parse_boot_argn ("native-ufs-root", &rootMode, sizeof (rootMode));
+2880:  if ((!probe && !rootMode) || !OSDynamicCast (IOPlatformExpertDevice, provider)) {
+2985:  if (rootMode && !probe) {
+UFS_SWAP_SHENG_DONE

@@ -1,0 +1,21 @@
+=== device repos that ship a platform power script ===
+-- /home/sx/UniXNU-chenfeng
+build-platform-power.py
+-- /home/sx/UniXNU-sheng
+build-sheng-platform-power.py
+check-bluetooth-platform.py
+check-gpu-power-host.py
+check-original-framebuffer-power.py
+check-video-platform.py
+-- /home/sx/UniXNU-peridot
+-- /home/sx/UniXNU-qemu
+build-platform-power.py
+
+=== what the sheng script defines ===
+61:    elif arg == '-Xclang' and arguments[i + 1].startswith('-W'):
+129:run(['xcrun', 'clang', '-target', TRIPLE, '-isysroot', sdk, '-c', asm, '-o', OUT / 'original-bindings.o'])
+
+=== is build-platform-power.py in the assembled trees? ===
+/home/sx/UniXNU/out/chenfeng/tree/scripts/build-platform-power.py
+/home/sx/UniXNU/out/qemu/tree/scripts/build-platform-power.py
+FIND_PLATFORM_POWER_DONE

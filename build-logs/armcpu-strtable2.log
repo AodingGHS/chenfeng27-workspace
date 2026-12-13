@@ -1,0 +1,43 @@
+page+0x0e00: ache-id
+page+0x0e08: l3-cache-id
+page+0x0e14: l2-cache-size
+page+0x0e22: l3-cache-size
+page+0x0e30: no-aic-ipi-required
+page+0x0e44: "CPU configuration in device tree is invalid" @%s:%d
+page+0x0e79: AppleARMCPU.cpp
+page+0x0e89: AppleARMCPU-BootCPU-Initialized
+page+0x0ea9: function-cpu_idle
+page+0x0ebb: function-platform_cache
+page+0x0ed3: function-ipi_dispatch
+page+0x0ee9: function-ipi_dispatch_other
+page+0x0f05: function-enable_core
+page+0x0f1a: function-error_handler
+page+0x0f31: Primary%ld
+page+0x0f3c: /cpus
+page+0x0f42: *** %s:
+page+0x0f4a: ***    fromPath failed to find /cpus in device tree
+page+0x0f7f: bool AppleARMCPU::_validateConfiguration()
+page+0x0faa: max_cpus
+page+0x0fb3: *** %s:
+page+0x0fbb: ***    Invalid cpus/%s property length: %d
+page+0x0fe7: *** %s:
+page+0x0fef: ***    Max CPU count is zero
+page+0x100d: *** %s:
+page+0x1015: ***    Actual CPU count (%d) greater than max (%d)
+page+0x1049: *** %s:
+page+0x1051: ***    CPU doesn't use AIC IPI's but function-ipi_dispatch defined
+page+0x1095: *** %s:
+page+0x109d: ***    CPU doesn't use AIC IPI's but function-ipi_dispatch_other defined
+page+0x10e7: *** %s:
+page+0x10ef: ***    memory allocation failed
+page+0x1110: cpu-id
+page+0x1117: *** %s:
+page+0x111f: ***    Length for CPU ordinal %d '%s' property is %d should be 0x%lx
+page+0x1165: *** %s:
+page+0x116d: ***    CPU id %d from CPU ordinal %d '%s' property is out of range [0..%d]
+page+0x11b9: *** %s:
+page+0x11c1: ***    Duplicate CPU entry for id %d
+page+0x11e7: interrupts
+page+0x11f2: *** %s:
+page+0x11fa: ***   
+ARMCPU_STRTABLE2_DONE

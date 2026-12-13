@@ -1,0 +1,3 @@
+# Identity only. Hardware integration pending.
+[soc]
+name = "sm8635"

@@ -1,0 +1,16 @@
+patched corecrypto_kext.c: POST failure no longer panics
+chenfeng bootstrap -> source (PRNG initialised by the source provider)
+13:CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+=== build Thu Dec 10 20:31:10 CST 2026 ===
+rc=1
+13:unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-02-build-corecrypto-14.log
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+The crypto reference must stay immutable
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-02-build-corecrypto-14.log
+-rw-r--r-- 1 sx sx 55984128 Dec 10 20:29 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+CHENFENG_SOURCE_POST_DONE Thu Dec 10 20:31:13 CST 2026

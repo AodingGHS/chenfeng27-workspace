@@ -1,0 +1,13 @@
+# Partial firmware configuration only. Not a bootable board.
+[ipsw]
+url = "https://updates.cdn-apple.com/2026FallFCS/59ffd938-75b6-41e5-af04-f4295ee8aeb3/iPhone17,1_27.0.1_24A446_Restore.ipsw"
+product = "iPhone17,1"
+version = "27.0.1"
+build = "24A446"
+device_class = "d93ap"
+chip_id = 33088
+board_id = 12
+fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]
+
+[kernel.prelink]
+kernelcache_sha256 = "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95"

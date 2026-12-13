@@ -1,0 +1,57 @@
+dtsi patched: iommus/phys on ufshc, ufsphy and apps_smmu nodes added (all disabled)
+
+=== resulting UFS section ===
+        ufs: ufshc@1d84000 {
+            compatible = "qcom,ufshc";
+            unixnu,adt-name = "ufshc";
+            reg = <0 0x1d84000 0 0x3000>, <0 0x1d88000 0 0x8000>,
+                  <0 0x1d90000 0 0x9000>, <0 0x1da5000 0 0x2000>,
+                  <0 0x1da4000 0 0x10>;
+            reg-names = "ufs_mem", "ufs_ice", "ufs_ice_hwkm", "mcq_sqd", "mcq_vs";
+            interrupts = <0 0x109 4>;
+            // Apps SMMU stream 0x60 (same as SM8550) and the QMP v4 cliffs PHY, from the
+            // merged Android DT (stock FDT + DTBO index 1); see build-logs/sm8635/ufs-enable/.
+            iommus = <&apps_smmu 0x60 0>;
+            phys = <&ufsphy>;
+            status = "disabled";
+        };
+
+        // UFS PHY: QMP v4 "cliffs", 0x1d80000/0x2000, from the merged Android DT.
+        ufsphy: phy@1d80000 {
+            compatible = "qcom,ufs-phy-qmp-v4-cliffs";
+            unixnu,adt-name = "ufsphy";
+            reg = <0 0x1d80000 0 0x2000>;
+            #phy-cells = <0>;
+            lanes-per-direction = <2>;
+            status = "disabled";
+        };
+
+        // Apps SMMU: 0x15000000. The UFS stream id is 0x60 (same as SM8550). The merged Android
+        // DT also carries a second window at 0x151fe000 (tcu-base); the UniXNU reference maps the
+        // first 2 MiB only, which the platform driver uses.
+        apps_smmu: iommu@15000000 {
+            compatible = "qcom,sm8635-smmu-500", "qcom,smmu-500", "arm,mmu-500";
+            reg = <0 0x15000000 0 0x200000>;
+            #iommu-cells = <2>;
+            status = "disabled";
+        };
+        };
+
+=== compile check through the devicetree pipeline ===
++ /usr/bin/dtc -I dts -O dtb -o /tmp/tmp6wz7ivhg/chenfeng27/ios-27.0.1-24A446/chenfeng27/device-tree/hardware.dtb -i /mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common/dts /mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/dts/chenfeng27.dts
+    audit(ctx.board, plan, destination/"hardware.dtb", checkout)
+rc=1
+
+=== gap rerun ===
+node qti,smmu-proxy: compatible=736d6d752d70726f78792d73656e64657200 reg=None status=None
+node scandump_smmu: compatible=None reg=None status=None
+node ufs_dev@ad: compatible=None reg=000000af00000001 status=None
+node ufs_phy_rx_symbol_0_clk: compatible=66697865642d636c6f636b00 reg=None status=None
+node ufs_phy_rx_symbol_1_clk: compatible=66697865642d636c6f636b00 reg=None status=None
+node ufs_phy_tx_symbol_0_clk: compatible=66697865642d636c6f636b00 reg=None status=None
+node ufshc@1d84000: compatible=71636f6d2c756673686300 reg=01d840000000300001d880000000800001d900000000900001da50000000200001da400000000010 status=6f6b00
+node ufsphy_mem@1d80000: compatible=71636f6d2c7566732d7068792d716d702d76342d636c6966667300 reg=01d8000000002000 status=6f6b00
+
+gap: {"ufshc_properties_missing": ["iommus", "phys", "clocks", "resets"], "dtsi_has_ufsphy": true, "dtsi_has_apps_smmu": true, "merged_ufs_enabled": true, "dtbo_index": 1, "base_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f"}
+rc=0
+UFS_DTSI_EDIT_DONE

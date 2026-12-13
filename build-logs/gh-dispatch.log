@@ -1,0 +1,10 @@
+=== dispatch macOS build ===
+https://github.com/AodingGHS/UniXNU/actions/runs/49057076673
+dispatch rc=0
+
+=== runs ===
+in_progress		macOS build	macOS build	main	workflow_dispatch	49057076673	14s	2026-12-13T02:34:49Z
+
+=== latest run detail ===
+49057076673 in_progress  macOS build 2026-12-13T02:34:49Z
+GH_DISPATCH_DONE

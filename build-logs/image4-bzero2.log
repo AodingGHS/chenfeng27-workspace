@@ -1,0 +1,19 @@
+bzero=0xfffffff0079ded20 image4_start=0xfffffff0046f94d4
+Warning: 'set target-async', an alias for the command 'set mi-async', is deprecated.
+Use 'set mi-async'.
+
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0046f94d4
+
+Thread 1 hit Breakpoint 1, 0xfffffff0046f94d4 in ?? ()
+=== AppleImage4 kmod_start reached ===
+Hardware assisted breakpoint 2 at 0xfffffff0079ded20
+
+Thread 1 hit Breakpoint 2, 0xfffffff0079ded20 in ?? ()
+/tmp/gdb-img4b.cmd:11: Error in sourced command file:
+Invalid argument syntax
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 494 (bash)
+IMAGE4_BZERO2_DONE Thu Dec 10 19:58:23 CST 2026

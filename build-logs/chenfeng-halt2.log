@@ -1,0 +1,11 @@
+0xfffffff0074245d0 -> __start+0x148
+
+== disassembly ==
+
+/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho:	file format mach-o arm64
+
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff007424488 <__start>:
+		...
+CHENFENG_HALT2_DONE

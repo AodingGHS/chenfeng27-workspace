@@ -1,0 +1,9 @@
+bzero.s: dc zva -> stores
+79:0:  // CHENFENG_NO_ZVA: 'dc zva' takes a level-3 permission fault on the
+80-    // pages this kernel zeroes, so zero the cacheline with stores instead.
+81-    stp     x1,      x1, [x3]
+82-    stp     x1,      x1, [x3, #16]
+83-    stp     x1,      x1, [x3, #32]
+== capture as a repo patch ==
+18 /home/sx/UniXNU/patches/xnu/zzzz-chenfeng-bzero.patch
+BZERO_PATCH_REPO_DONE

@@ -1,0 +1,85 @@
+=== build start 2026-12-11T20:58:26+08:00 ===
+python: Python 3.14.4
+java:   openjdk version "17.0.21.1" 2026-11-17
+build/envsetup.sh: line 21: TOP: unbound variable
+Couldn't locate the top of the tree. Always source build/envsetup.sh from the root of the tree.
+/mnt/e/新建文件夹 (2)/scripts/twrp-03-build.sh: line 24: lunch: command not found
+building recoveryimage with -j6
+/mnt/e/新建文件夹 (2)/scripts/twrp-03-build.sh: line 28: m: command not found
+ls: cannot access 'out/target/product/sm8650/recovery.img': No such file or directory
+=== build start 2026-12-11T21:01:02+08:00 ===
+python: Python 3.14.4
+java:   openjdk version "17.0.21.1" 2026-11-17
+Warning: completion file /home/sx/twrp/tools/asuite/asuite.sh not found
+
+Invalid lunch combo: twrp_chenfeng-eng
+Valid combos must be of the form <product>-<release>-<variant>
+building recoveryimage with -j6
+21:01:12 ************************************************************
+21:01:12 You are building on a machine with 11.6GB of RAM
+21:01:12 
+21:01:12 The minimum required amount of free memory is around 16GB,
+21:01:12 and even with that, some configurations may not work.
+21:01:12 
+21:01:12 If you run into segfaults or other errors, try reducing your
+21:01:12 -j value.
+21:01:12 ************************************************************
+Running product configuration...
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:136: error: No release config set for target; please set TARGET_RELEASE, or if building on the command line use 'lunch <target>-<release>-<build_type>', where release is one of: .
+21:01:15 dumpvars failed with: exit status 1
+
+[0;31m#### failed to build some targets (12 seconds) ####[00m
+
+ls: cannot access 'out/target/product/sm8650/recovery.img': No such file or directory
+=== build start 2026-12-11T21:05:26+08:00 ===
+python: Python 3.14.4
+java:   openjdk version "17.0.21.1" 2026-11-17
+Warning: completion file /home/sx/twrp/tools/asuite/asuite.sh not found
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:237: error: out/starlark_results/out_release_config_entrypoint.scl.mk: No such file or directory
+21:05:26 dumpvars failed with: exit status 1
+Device chenfeng not found. Attempting to retrieve device repository from TeamWin Github (http://github.com/TeamWin).
+Repository for chenfeng not found in the TeamWin Github repository list.
+If this is in error, you may need to manually add it to your .repo/local_manifests/roomservice.xml
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:237: error: out/starlark_results/out_release_config_entrypoint.scl.mk: No such file or directory
+21:05:28 dumpvars failed with: exit status 1
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:237: error: out/starlark_results/out_release_config_entrypoint.scl.mk: No such file or directory
+21:05:28 dumpvars failed with: exit status 1
+
+** Don't have a product spec for: 'twrp_chenfeng'
+** Do you have the right repo manifest?
+
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:136: error: No release config set for target; please set TARGET_RELEASE, or if building on the command line use 'lunch <target>-<release>-<build_type>', where release is one of: ap2a.
+21:05:28 dumpvars failed with: exit status 1
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:136: error: No release config set for target; please set TARGET_RELEASE, or if building on the command line use 'lunch <target>-<release>-<build_type>', where release is one of: ap2a.
+21:05:29 dumpvars failed with: exit status 1
+building recoveryimage with -j6
+21:05:29 ************************************************************
+21:05:29 You are building on a machine with 11.6GB of RAM
+21:05:29 
+21:05:29 The minimum required amount of free memory is around 16GB,
+21:05:29 and even with that, some configurations may not work.
+21:05:29 
+21:05:29 If you run into segfaults or other errors, try reducing your
+21:05:29 -j value.
+21:05:29 ************************************************************
+Running product configuration...
+In file included from build/make/core/config.mk:380:
+In file included from build/make/core/envsetup.mk:51:
+build/make/core/release_config.mk:136: error: No release config set for target; please set TARGET_RELEASE, or if building on the command line use 'lunch <target>-<release>-<build_type>', where release is one of: ap2a.
+21:05:32 dumpvars failed with: exit status 1
+
+[0;31m#### failed to build some targets (3 seconds) ####[00m
+
+ls: cannot access 'out/target/product/sm8650/recovery.img': No such file or directory

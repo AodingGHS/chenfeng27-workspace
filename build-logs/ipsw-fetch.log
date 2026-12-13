@@ -1,0 +1,16 @@
+== feeds after the earlier fetch ==
+440M	out/feeds
+AvailabilityVersions-1c8ff76f
+libdispatch-50d3508d
+libplatform-08d11127
+mu_basecore-89034cbb
+xnu-0b4b910d
+== ipsw fetch (board lists KernelCache/DeviceTree/StaticTrustCache/SystemTrustCache) ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
+unixnu: lzfse not found on PATH (run sudo scripts/linux/setup-toolchain.py)
+rc=0
+== where the extracted components landed ==
+out/feeds/xnu-0b4b910d/tests/vm_kern_count_wired_kernelcache.c
+32K	/home/sx/UniXNU-peridot/build
+IPSW_FETCH_DONE

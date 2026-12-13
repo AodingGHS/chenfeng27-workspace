@@ -1,0 +1,92 @@
+﻿78:.macro MSR_SCTLR_EL1_X0
+89:	msr		SCTLR_EL1, x0
+794:	MOV64   x0, SCTLR_EL1_DEFAULT
+795:	MSR_SCTLR_EL1_X0
+799:	MOV64   x1, SCTLR_EL1_DEFAULT
+---
+	MSR_SCTLR_EL1_X0
+	isb		sy
+
+#if !VMAPPLE
+	MOV64   x1, SCTLR_EL1_DEFAULT
+	cmp		x0, x1
+	bne		.
+#endif /* !VMAPPLE */
+
+#if (!CONFIG_KERNEL_INTEGRITY || (CONFIG_KERNEL_INTEGRITY && !defined(KERNEL_INTEGRITY_WT)))
+	/* Watchtower
+	 *
+	 * If we have a Watchtower monitor it will setup CPACR_EL1 for us, touching
+	 * it here would trap to EL3.
+	 */
+
+	// Enable NEON
+	mov		x0, #(CPACR_FPEN_ENABLE)
+	msr		CPACR_EL1, x0
+#endif
+
+	// Clear thread pointer
+	msr		TPIDR_EL1, xzr						// Set thread register
+
+
+#if defined(APPLE_ARM64_ARCH_FAMILY)
+	mrs		x12, MDSCR_EL1
+	orr		x12, x12, MDSCR_TDCC
+	msr		MDSCR_EL1, x12
+	// Initialization common to all non-virtual Apple targets
+#endif  // APPLE_ARM64_ARCH_FAMILY
+
+
+#if defined(APPLE_ARM64_ARCH_FAMILY)
+	// Read MIDR before start of per-SoC tunables
+	mrs x12, MIDR_EL1
+
+	APPLY_TUNABLES x12, x13, x14
+#endif
+
+#if HAS_CLUSTER && !NO_CPU_OVRD
+	// Unmask external IRQs if we're restarting from non-retention WFI
+	mrs		x9, CPU_OVRD
+	and		x9, x9, #(~(ARM64_REG_CYC_OVRD_irq_mask | ARM64_REG_CYC_OVRD_fiq_mask))
+	msr		CPU_OVRD, x9
+#endif
+
+	// If x21 != 0, we're doing a warm reset, so we need to trampoline to the kernel pmap.
+	cbnz	x21, Ltrampoline
+
+	// Set KVA of boot args as first arg
+	add		x0, x20, x22
+	sub		x0, x0, x23
+
+#if KASAN
+	mov	x20, x0
+	mov	x21, lr
+
+	// x0: boot args
+	// x1: KVA page table phys base
+	mrs	x1, TTBR1_EL1
+	bl	EXT(kasan_bootstrap)
+
+	mov	x0, x20
+	mov	lr, x21
+#endif
+
+	// Return to arm_init()
+	ret
+
+Ltrampoline:
+	// Load VA of the trampoline
+	adrp	x0, arm_init_tramp@page
+	add		x0, x0, arm_init_tramp@pageoff
+	add		x0, x0, x22
+	sub		x0, x0, x23
+
+	// Branch to the trampoline
+	br		x0
+
+/*
+ * V=P to KVA trampoline.
+ *	x0 - KVA of cpu data pointer
+ */
+	.text
+	.align 2

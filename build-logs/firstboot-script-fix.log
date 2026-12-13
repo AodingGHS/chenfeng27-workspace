@@ -1,0 +1,5 @@
+removed the out-of-tree driver invocation
+19:echo "=== driver is built by the archive recipe inside the tree ==="
+40:./unixnu build kernel -D "$DEV" --local-drivers "$HOME/chenfeng-local/drivers" \
+47:./unixnu build kernel -D "$DEV" --local-drivers "$HOME/chenfeng-local/drivers" \
+FIRSTBOOT_SCRIPT_FIX_DONE

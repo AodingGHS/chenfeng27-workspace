@@ -1,0 +1,9 @@
+=== hashes for the record ===
+04b06733122ffe78c7d23b519b876e5bf9576f7f78d718e5b1fd4728b1d31be3  /mnt/c/cf/sukisu/init_boot_stock.img
+f06752723aca89a177315101bcd644d4364302b4dc9bd3e654072c014788d727  /mnt/c/cf/sukisu/init_boot_patched.img
+61e81ce1d1508e2edbf9bcd2ec7bb5535bd4856f009509194f808631ae2e908f  /mnt/c/cf/sukisu/ksud-aarch64-linux-android
+73748b0b87a674b9384181c52bb38619e9298fee77ca77974b6df1e5f75d095f  /mnt/c/cf/sukisu/lkm-aarch64-android14-6.1_kernelsu.ko
+1202adb835a64d8b3df703da7884a2966f8728c131cffb29fb5f48d31d81ac85  /mnt/c/cf/sukisu/SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk
+8ccf81d30ba553aae9c66e617e0440fbad3d1ad48c5f046c636566a448ea1763  /mnt/c/cf/sukisu/ksuinit-aarch64
+ROOT-SUKISU.md: 84 lines
+ROOT_DOC_DONE

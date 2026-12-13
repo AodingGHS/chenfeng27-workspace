@@ -1,0 +1,4 @@
+wrapper: driver link self-heal added
+11:if [ ! -e "$ROOT/drivers/NativeUfs" ] && [ -d "$HOME/chenfeng-local/drivers/NativeUfs" ]; then
+12:  ln -sfn "$HOME/chenfeng-local/drivers/NativeUfs" "$ROOT/drivers/NativeUfs"
+WRAPPER_LINK_DRIVER_DONE

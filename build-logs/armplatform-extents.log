@@ -1,0 +1,5 @@
+__TEXT           va=0xfffffff004286080 size=0xfc2b
+__TEXT_EXEC      va=0xfffffff004984000 size=0x3a654
+__DATA_CONST     va=0xfffffff005cb9d40 size=0x186e8
+__DATA           va=0xfffffff006add500 size=0x13f9
+ARMPLATFORM_EXTENTS_DONE

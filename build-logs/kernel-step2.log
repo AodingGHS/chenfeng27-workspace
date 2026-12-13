@@ -1,0 +1,44 @@
+== driver module ==
+#!/usr/bin/env python3
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+sys.path.insert(0, str(root / 'scripts'))
+# Child output includes tools that bypass the driver's log helper. Keep machine
+# output and redirected streams untouched; the pipe also prevents recursion.
+if (sys.stdout.isatty() and sys.stderr.isatty() and '--json' not in sys.argv
+        and not os.environ.get('NO_COLOR') and os.environ.get('TERM') != 'dumb'):
+    spec = importlib.util.spec_from_file_location('unixnu_build_log', root / 'scripts/build-log.py')
+    output = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(output)
+    sys.exit(output.relay([sys.executable, str(root / 'unixnu'), *sys.argv[1:]], None, True))
+from unixnu.cli import main
+
+main()
+== find the real implementation ==
+./scripts/run-local-kernel.py:19:    subprocess.run([str(ROOT / 'unixnu'), *arguments, '--kernel-sdk', str(args.sdk.resolve()),
+./scripts/unixnu/toolchain.py:12:    sdk = ctx.option('kernel_sdk', 'UNIXNU_KERNEL_SDK')
+./scripts/unixnu/toolchain.py:19:        raise Error('pass --kernel-sdk SDK and --kernel-tools TOOLCHAIN/bin with the exported compiler, linker and kernel tools')
+./scripts/unixnu/cli.py:31:    p.add_argument('--kernel-sdk', metavar='DIR', help='exported iPhoneOS SDK for kernel and prelink; or UNIXNU_KERNEL_SDK')
+./scripts/unixnu/config.py:32:BUILD_PATHS = {'clang_bin', 'kernel_sdk', 'kernel_tools', 'device', 'out', 'uefi', 'edk2', 'kernelcache', 'kernel',
+./scripts/unixnu/config.py:35:BUILD_ENV = {'clang_bin': 'CLANG_BIN', 'kernel_sdk': 'UNIXNU_KERNEL_SDK', 'kernel_tools': 'UNIXNU_KERNEL_TOOLS', 'device': 'UNIXNU_DEVICE', 'out': 'UNIXNU_OUT', 'uefi': 'UNIXNU_UEFI',
+== modules dir ==
+./scripts/list-metal-libraries.py
+./scripts/build-libpthread-kernel.py
+./scripts/check-air-library-inputs.py
+./scripts/audit-target-libm-inline-data.py
+./scripts/check-air-library-compiler.py
+adt-chosen.py
+kernel-compile-check.py
+ocr-frames.swift
+pointer-csv-stats.py
+record-build-provenance.py
+recover-root-policies.py
+tablet-ci-blur-probe.js
+tablet-icon-stress.js
+tablet-pointer-probe.js
+touchpad-timing.py
+KERNEL_STEP2_DONE

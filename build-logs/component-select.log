@@ -1,0 +1,65 @@
+=== chenfeng repo files ===
+board.toml
+build
+configs
+package
+scripts
+
+=== anything named components in the board repo ===
+
+=== components.py: selected() ===
+    if module.source and module.source.get('git'):
+        return repository_identity(module.source['git'])
+    if module.path:
+        try:
+            top = Path(git(module.path, 'rev-parse', '--show-toplevel').strip()).resolve()
+            if top == module.path.resolve():
+                return repository_identity(git(module.path, 'remote', 'get-url', 'origin').strip())
+        except Error:
+            pass
+        for base in (ctx.device, ctx.root, getattr(getattr(ctx, 'soc', None), 'path', None)):
+            if base is None or not (base / '.gitmodules').is_file():
+                continue
+            try:
+                relative = str(module.path.relative_to(base))
+            except ValueError:
+                continue
+            try:
+                entries = git(base, 'config', '-f', '.gitmodules', '--get-regexp', r'^submodule\..*\.path$')
+                for line in entries.splitlines():
+                    key, path = line.split(None, 1)
+                    if path == relative:
+                        return repository_identity(git(base, 'config', '-f', '.gitmodules', '--get', key[:-4] + 'url').strip())
+            except Error:
+                pass
+    return ''
+
+
+def official_alias(ctx, module, spec):
+    repository = repository_identity(spec.get('repository', ''))
+    if not repository.startswith('github.com/unixnu/'):
+        return False
+    legacy = spec.get('legacy_name')
+    allowed = {repository}
+    if legacy:
+        allowed.add('github.com/unixnu/' + legacy.lower())
+    return source_identity(ctx, module) in allowed
+
+
+def resolve(ctx, modules):
+    """Select catalog components while retaining explicit device sources."""
+    from .feeds import Module
+    ctx.component_specs = selected(ctx, modules)
+    entries = catalog(ctx)
+    result = {key: value for key, value in modules.items()
+              if key[0] in ('refer', 'patch', 'package', 'script') or
+              (value.origin == 'local (--local-module)' and key[1] not in entries)}
+    for spec in ctx.component_specs:
+        identifier, kind = spec['id'], spec['kind']
+        key = (kind, identifier)
+        module = modules.get(key)
+        if spec.get('legacy_name'):
+
+=== so the selection source ===
+20:def selected(ctx, modules=None):
+COMPONENT_SELECT_DONE

@@ -1,0 +1,15 @@
+=== ipsw fetch trust caches for 21H461 Thu Dec 10 21:31:48 CST 2026 ===
+== ipsw: StaticTrustCache - 100.0% - 0.1/0.1 MiB - 0.0 MiB/s - elapsed 4s - ETA 0s
+/home/sx/UniXNU/out/ipsw/21H461/044-76040-038.dmg.trustcache
+== ipsw: extracting Cryptex1,SystemTrustCache (Firmware/044-76034-038.dmg.trustcache, 0 MiB)
+== ipsw: Cryptex1,SystemTrustCache - up to 1 parallel ranges - 8 MiB per range
+== ipsw: Cryptex1,SystemTrustCache - 100.0% - 0.0/0.0 MiB - 1.8 MiB/s - elapsed 0s - ETA 0s
+/home/sx/UniXNU/out/ipsw/21H461/044-76034-038.dmg.trustcache
+rc=0
+total 45404
+-rw-r--r-- 1 sx sx     1871 Dec 10 21:31 044-76034-038.dmg.trustcache
+-rw-r--r-- 1 sx sx      218 Dec 10 21:31 044-76034-038.dmg.trustcache.json
+-rw-r--r-- 1 sx sx    59519 Dec 10 21:31 044-76040-038.dmg.trustcache
+-rw-r--r-- 1 sx sx      210 Dec 10 21:31 044-76040-038.dmg.trustcache.json
+-rw-r--r-- 1 sx sx 46415872 Dec 10 20:16 kernelcache.decompressed
+IPAD_TRUST_FETCH_DONE Thu Dec 10 21:31:58 CST 2026

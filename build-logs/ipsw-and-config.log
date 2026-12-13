@@ -1,0 +1,33 @@
+===== 0. drop the placeholder kernelcache pin so the fetch can proceed =====
+pin cleared
+44:kernelcache_sha256 = ""   # filled in after the first fetch (see STATUS.md)
+===== 1. defconfig =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+DEFCONFIG_RC=0
+===== 2. ipsw fetch =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
+/home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed
+== ipsw: extracting DeviceTree (Firmware/all_flash/DeviceTree.d22ap.im4p, 0 MiB)
+== ipsw: DeviceTree - up to 1 parallel ranges - 8 MiB per range
+== ipsw: DeviceTree - 100.0% - 0.0/0.0 MiB - 0.1 MiB/s - elapsed 0s - ETA 0s
+/home/sx/UniXNU/out/ipsw/20H392/DeviceTree.d22ap.im4p
+== ipsw: extracting StaticTrustCache (Firmware/087-86698-044.dmg.trustcache, 0 MiB)
+== ipsw: StaticTrustCache - up to 1 parallel ranges - 8 MiB per range
+== ipsw: StaticTrustCache - 100.0% - 0.1/0.1 MiB - 0.1 MiB/s - elapsed 0s - ETA 0s
+/home/sx/UniXNU/out/ipsw/20H392/087-86698-044.dmg.trustcache
+== ipsw: extracting Cryptex1,SystemTrustCache (Firmware/087-86593-047.dmg.trustcache, 0 MiB)
+== ipsw: Cryptex1,SystemTrustCache - up to 1 parallel ranges - 8 MiB per range
+== ipsw: Cryptex1,SystemTrustCache - 100.0% - 0.0/0.0 MiB - 0.0 MiB/s - elapsed 0s - ETA 0s
+/home/sx/UniXNU/out/ipsw/20H392/087-86593-047.dmg.trustcache
+IPSW_RC=0
+===== 3. what came out =====
+/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/DynamicTablesPkg/Drivers/DynamicTableFactoryDxe/DeviceTreeTableFactory
+/home/sx/UniXNU/out/feeds/mu_basecore-89034cbb/DynamicTablesPkg/Include/DeviceTreeTableGenerator.h
+/home/sx/UniXNU/out/ipsw/20H392/DeviceTree.d22ap.im4p.json
+/home/sx/UniXNU/out/ipsw/20H392/DeviceTree.d22ap.im4p
+/home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed
+===== 4. real kernelcache sha256 (for pinning later) =====
+2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221  /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed
+IPSW_AND_CONFIG_DONE

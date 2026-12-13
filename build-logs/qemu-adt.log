@@ -1,0 +1,8 @@
+== memory / chosen of the QEMU ADT ==
+---
+
+== linear-map sanity: FAR 0xfffffff806c5e000 vs declared DRAM ==
+  if linear map base 0xfffffff800000000: phys = 0x6c5e000
+  if linear map base 0xfffffff000000000: phys = 0x806c5e000
+  if linear map base 0xfffffff007000000: phys = 0x7ffc5e000
+QEMU_ADT_DONE

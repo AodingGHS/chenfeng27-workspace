@@ -1,0 +1,17 @@
+=== back up the current (heavily patched) driver ===
+backup: /tmp/NativeUfs-patched
+
+=== restore pristine sheng sources ===
+AGENTS.md
+CompletionWait.h
+GccUfs.h
+Info.plist
+LICENSE
+NativeUfs.cpp
+
+=== minimal adapts: compatible + provider gate ===
+adapted: qcom,ufshc match + IOPlatformDevice provider (nothing else)
+147:    match = text && (contains (text, data->getLength (), "qcom,ufshc") ||
+151:    match = text && (contains (text, string->getLength (), "qcom,ufshc") ||
+2883:      (!OSDynamicCast (IOPlatformExpertDevice, provider) && !OSDynamicCast (IOPlatformDevice, provider))) {
+UFS_PRISTINE_DONE

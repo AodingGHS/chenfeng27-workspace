@@ -1,0 +1,8 @@
+Historical check only: UTRLBA=0xC22F1000, biased candidate=0x8C22F1000
+MemoryMapLib.c SHA256 C2685853E5C1816788665F9513C783AC05BDA756BA02463961786934ED974DB7
+Raw address in DXE_Heap [0xA8000000,0xC3A00000)  AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN
+Before boot args [0x8C01C8000,0x8C4640000) contains candidate page: True
+Before boot args [0x481C8000,0x4C64C000) contains candidate page: False
+Before boot args [0x4807C000,0x4C098000) contains candidate page: False
+Before boot args [0x8C01C8000,0x8C46A0000) contains candidate page: True
+Before boot args [0x8C007C000,0x8C40B4000) contains candidate page: True

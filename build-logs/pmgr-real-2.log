@@ -1,0 +1,16 @@
+platform-power repointed to the chenfeng kernelcache
+23:ORIGINAL_KERNELCACHE_SHA256 = '2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221'
+61:original = ROOT / '.cache/firmware/kernelcache.macho/kernelcache.release.iphone10b.decompressed'
+64:              if hashlib.sha256(path.read_bytes()).hexdigest() == ORIGINAL_KERNELCACHE_SHA256]
+=== build with the real PMGR bridge Thu Dec 10 20:45:58 CST 2026 ===
+rc=1
+27:Traceback (most recent call last):
+29:    print(run(['python3', ROOT / 'scripts/audit-amfi-pmgr-contract.py', '--candidate', reference], text=True), end='')
+40:    raise CalledProcessError(retcode, process.args,
+42:subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-09-build-platform-power.log
+PMGR_REAL_2_DONE Thu Dec 10 20:46:25 CST 2026

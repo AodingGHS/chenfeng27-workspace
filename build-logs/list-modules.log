@@ -1,0 +1,56 @@
+com.apple.driver.AppleARMPlatform
+    ('__TEXT', '0xfffffff003dd1d40', '0xed8d')
+    ('__TEXT_EXEC', '0xfffffff0045ef000', '0x382d4')
+    ('__DATA_CONST', '0xfffffff005c797c0', '0x17908')
+    ('__DATA', '0xfffffff006a09500', '0x13a0')
+com.apple.driver.AppleEffaceableStorage
+    ('__TEXT', '0xfffffff0040e3f00', '0x1ab0')
+    ('__TEXT_EXEC', '0xfffffff0050bd000', '0x43d0')
+    ('__DATA_CONST', '0xfffffff005e91ac0', '0x10d0')
+    ('__DATA', '0xfffffff006acccc0', '0x128')
+com.apple.filesystems.apfs
+    ('__TEXT', '0xfffffff0040fb000', '0x3ca15')
+    ('__TEXT_EXEC', '0xfffffff00515f000', '0x100708')
+    ('__DATA_CONST', '0xfffffff005eab300', '0xdb98')
+    ('__DATA', '0xfffffff006adb3c0', '0xf28')
+com.apple.iokit.CoreAnalyticsFamily
+    ('__TEXT', '0xfffffff003debd40', '0x38d7')
+    ('__TEXT_EXEC', '0xfffffff004650000', '0x6214')
+    ('__DATA_CONST', '0xfffffff005c9d580', '0x2100')
+    ('__DATA', '0xfffffff006a0b100', '0x1d0')
+com.apple.iokit.IOCryptoAcceleratorFamily
+    ('__TEXT', '0xfffffff003e14940', '0xb1f')
+    ('__TEXT_EXEC', '0xfffffff0046d9000', '0x2a64')
+    ('__DATA_CONST', '0xfffffff005ca8800', '0x16f0')
+    ('__DATA', '0xfffffff006a10f00', '0x200')
+com.apple.iokit.IOReportFamily
+    ('__TEXT', '0xfffffff003dd1240', '0xaf6')
+    ('__TEXT_EXEC', '0xfffffff0045ec000', '0x2130')
+    ('__DATA_CONST', '0xfffffff005c788c0', '0xef0')
+    ('__DATA', '0xfffffff006a093c0', '0x128')
+com.apple.iokit.IOSlowAdaptiveClockingFamily
+    ('__TEXT', '0xfffffff003dce600', '0xc65')
+    ('__TEXT_EXEC', '0xfffffff0045d4000', '0x230c')
+    ('__DATA_CONST', '0xfffffff005c722c0', '0x988')
+    ('__DATA', '0xfffffff006a08ec0', '0x128')
+com.apple.iokit.IOStorageFamily
+    ('__TEXT', '0xfffffff003dcf280', '0x1fc0')
+    ('__TEXT_EXEC', '0xfffffff0045d7000', '0x14808')
+    ('__DATA_CONST', '0xfffffff005c72c80', '0x5c20')
+    ('__DATA', '0xfffffff006a09000', '0x3b1')
+com.apple.kec.corecrypto
+    ('__TEXT', '0xfffffff003dfc480', '0x184a8')
+    ('__TEXT_EXEC', '0xfffffff004690000', '0x48b3c')
+    ('__DATA_CONST', '0xfffffff005ca6880', '0x1f80')
+    ('__DATA', '0xfffffff006a0b800', '0x56c8')
+com.apple.kext.CoreTrust
+    ('__TEXT', '0xfffffff003e15480', '0x1919')
+    ('__TEXT_EXEC', '0xfffffff0046dc000', '0x7bf8')
+    ('__DATA_CONST', '0xfffffff005ca9f00', '0x18b8')
+    ('__DATA', '0xfffffff006a11100', '0xe8')
+com.apple.security.AppleImage4
+    ('__TEXT', '0xfffffff003e16dc0', '0xceca')
+    ('__TEXT_EXEC', '0xfffffff0046e4000', '0x1619c')
+    ('__DATA_CONST', '0xfffffff005cab7c0', '0x9dc0')
+    ('__DATA', '0xfffffff006a11200', '0x4d8')
+LIST_MODULES_DONE

@@ -1,0 +1,8 @@
+type: list
+raw head: ["/opt/unixnu-linux/llvm/bin/clang-24", "-xc++", "/home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp", "-o", "/home/sx/UniXNU/out/chenfeng/tree/build/native-ufs/NativeUfs.o", "--target=arm64-apple-ios17.0", "-mllvm", "-disable-atexit-based-global-dtor-lowering", "--driver-mode=g++", "-c", "-std=gnu++2b", "-fsized-deallocation", "-fapple-kext", "-g", "-nostdlibinc", "-ferror-limit=10
+defines:
+   -DNATIVE_VERIFIED_BLOCK
+   -DNATIVE_VERIFIED_BLOCK_MULTI_POLICY
+NATIVE_VERIFIED_BLOCK: True
+NATIVE_UFS_SOURCE_API: False
+UFS_COMPILE_CMD2_DONE

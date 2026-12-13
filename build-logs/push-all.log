@@ -1,0 +1,6 @@
+===== 1) SoC dtsi UFS change =====
+   e1bedbd..1de4265  main -> main
+soc main: 1de4265cf876a07edec14e44fe09ebf7a0d81340
+
+===== 2) workspace repository =====
+fatal: pathspec 'ios27' did not match any files

@@ -1,0 +1,52 @@
+===== 1. enable the QEMU platform expert =====
+defconfig: ArmVirtPlatform on
+board: ArmVirtPlatform archive added
+24:CONFIG_XNU_ARMVIRT_PLATFORM=y
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-arm-driver.py ArmVirtPlatform",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  "make-display-archive.py",
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+]
+
+[kernel.prelink]
+===== 2. rebuild .config and the kernel =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+      __ZN19NativeMobileDisplayC2Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      _native_mobile_display_create in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+  "__ZN19IOMobileFramebufferD2Ev", referenced from:
+      __ZN19NativeMobileDisplayD2Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayD1Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+      __ZN19NativeMobileDisplayD0Ev in libGopFramebuffer.late.a(NativeMobileDisplay.o)
+  "_native_mobile_display_provider_probe", referenced from:
+      _native_mobile_graphics_client_probe in IOUserClient.cpo
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.kernel:238: /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+make[3]: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[2]: *** [/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.dir:84: build_all] Error 2
+make[2]: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[1]: *** [/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.top:524: build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make[1]: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work'
+make: *** [Makefile:234: build] Error 2
+make: Leaving directory '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work'
+build-xnu-4k-baseline.sh: line 835: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+unixnu: bash failed (2); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+KERNEL_RC=1
+-rw-r--r-- 1 sx sx 55967744 Dec 10 11:10 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+QEMU_KERNEL_DONE Thu Dec 10 18:43:16 CST 2026

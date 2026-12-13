@@ -1,0 +1,11 @@
+=== args: cpus=1 pmgr=2 native-ufs-root=1 dma=1 smmu-dump=1 ===
+=== pass 1 Fri Dec 11 18:50:14 CST 2026 ===
+pass1 rc=0
+=== pass 2 Fri Dec 11 18:50:58 CST 2026 ===
+pass2 rc=0
+89d96687d323e57d1c371621adcab9cd04dbbe79f56a2ecb14b1cd37cf8f33c4  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+=== payload + vendor_boot Fri Dec 11 18:51:41 CST 2026 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-smmudump.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+1d1315d8deb40871746fc1a6d63b4e833f12564937618777b8b75bc4b8136a82  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-smmudump.img
+SMMUDUMP_BUILD_DONE Fri Dec 11 18:51:45 CST 2026

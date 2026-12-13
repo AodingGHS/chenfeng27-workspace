@@ -1,0 +1,14 @@
+=== su test (may now be granted) ===
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:ksu:s0
+
+=== whoami through su ===
+kernelsu 569344 1 - Live 0x0000000000000000 (O)
+bootctl
+busybox
+ksud
+resetprop
+
+=== back to the manager home page and screenshot ===
+/sdcard/ksu2.png: 1 file pulled, 0 skipped. 17.5 MB/s (220328 bytes in 0.012s)
+-rwxrwxrwx 1 sx sx 220328 Dec 14 00:42 /mnt/c/cf/sukisu/screen2.png
+SUKISU_ROOT_TEST_DONE

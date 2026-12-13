@@ -1,0 +1,13 @@
+patches set aside:
+  (none active)
+tree removed
+=== kernel Thu Dec 10 22:35:35 CST 2026 ===
+kernel rc=1
+28:clang: error: linker command failed with exit code 1 (use -v to see invocation)
+58:Original executable differs: com.apple.driver.AppleMobileFileIntegrity
+subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-09-build-platform-power.log
+kernel.json mtime: 1796912230.0885553
+modules: 13
+2bec6dcc7adace0ebfc23680905fc97a85755e926a630d08148b1af456629caa  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+DEVICE_IPAD_VARIANT3_KERNEL_DONE Thu Dec 10 22:38:37 CST 2026

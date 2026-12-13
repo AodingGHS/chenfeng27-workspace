@@ -1,0 +1,17 @@
+=== stash / reflog ===
+f668c00 HEAD@{0}: commit: chenfeng27: the SM8635 SoC patch series lives at soc:patches/xnu/series
+5f8bc81 HEAD@{1}: commit: chenfeng27: use the real SM8635 shared support (WaLymT/UniXNU-sm8635-common)
+35fc5b3 HEAD@{2}: commit: chore: keep Python bytecode out of the repository
+54ad700 HEAD@{3}: commit: config: enable chained fixups and split-segment records for prelink
+85b498f HEAD@{4}: commit: chenfeng27: carry the probe's stack-shift patch and prelink prerequisites
+bc55067 HEAD@{5}: commit: components: keep XnuPrelink (the device list replaces the arch list)
+25050fb HEAD@{6}: commit: board: no payload section for a kernel-only build (no platform seed needed)
+56d369d HEAD@{7}: commit: docs: how to run the arm64e kernel build on the UniXNU macOS CI
+
+=== dangling objects ===
+
+=== search every blob for the CPU node text ===
+no blob with cpu@400 found in this repository's objects
+
+=== stray dts copies under build-logs / out ===
+FIND_LOST_DTS_DONE

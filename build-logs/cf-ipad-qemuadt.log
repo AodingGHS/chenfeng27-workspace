@@ -1,0 +1,15 @@
+Synthetic QEMU DT: 2400 bytes, timebase 62500000 Hz
+total 49816
+-rw-r--r-- 1 sx sx 51007488 Dec 10 21:29 kernel.macho
+-rw-r--r-- 1 sx sx     2400 Dec 10 21:29 kernel.macho.adt
+qemu-system-aarch64: terminating on signal 15 from pid 18087 (bash)
+== serial tail ==
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF00427C000 pa=0x4807C000 args=0x4C0A4000 entry=0x4B224488 owned=0x20000000
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e amfi_get_out_of_my_way=1 cs_enforcement_disable=1 kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+CF_IPAD_QEMUADT_DONE Thu Dec 10 21:30:38 CST 2026

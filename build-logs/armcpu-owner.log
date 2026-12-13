@@ -1,0 +1,9 @@
+=== module that owns the panic string ===
+com.apple.driver.AppleARMPlatform __TEXT 0xfffffff004286080 0xfc2b
+
+=== modules containing "ARM" (any case) ===
+  com.apple.driver.AppleARMPlatform
+  com.apple.driver.AppleARMWatchdogTimer
+
+total modules: 14
+ARMCPU_OWNER_DONE

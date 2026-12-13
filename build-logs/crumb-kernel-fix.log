@@ -1,0 +1,7 @@
+dropped the stray comment line after LEXT(_start)
+LEXT(_start)
+	b	EXT(start_first_cpu)
+
+
+sha256: e5f817f24daec83a6cea00193f6d4f92fdd174cac2d2395669e6d0cdcc7a3cec  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+CRUMB_KERNEL_FIX_DONE

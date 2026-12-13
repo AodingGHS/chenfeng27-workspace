@@ -1,0 +1,14 @@
+applied: 7
+ - write32 (hc, 0x60, 0);            // sto
+ - while ((read32 (hc, 0x60) & 1) && stopLo
+ - if (read32 (hc, 0x60) & 1) panic ("NATIV
+ - write32 (hc, 0x60, 1);
+ - if (doorbellBefore != 0 || read32 (hc, 0
+ - regdump labels
+ - regdump offsets
+483:  write32 (hc, 0x5c, 0);            // UTRLRSR = 0: stop the firmware's request list
+486:  while ((read32 (hc, 0x5c) & 1) && stopLoops--) IODelay (10);
+487:  if (read32 (hc, 0x5c) & 1) panic ("NATIVE_UFS adopt: request list did not stop");
+492:  write32 (hc, 0x5c, 1);            // UTRLRSR = 1: publish the new list
+1532:             read32 (gHost.hc, 0x58), read32 (gHost.hc, 0x5c),
+REGISTER_CLEANUP_DONE

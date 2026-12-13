@@ -1,0 +1,5 @@
+wrote /mnt/c/cf/misc-fastboot.img 4194304 bytes
+BCB command: boot-fastboot
+bootloader_control crc preserved: d7051e89
+-rwxrwxrwx 1 sx sx 4194304 Dec 12 18:30 /mnt/c/cf/misc-fastboot.img
+MISC_FASTBOOT_DONE

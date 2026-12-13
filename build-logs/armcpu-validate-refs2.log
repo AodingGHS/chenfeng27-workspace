@@ -1,0 +1,6 @@
+bool AppleARMCPU::_validateConfiguration()           va=0xfffffff005289f7f refs=24 [('__PLK_TEXT_EXEC', '0xfffffff005986bc4'), ('__PLK_TEXT_EXEC', '0xfffffff005986bec'), ('__PLK_TEXT_EXEC', '0xfffffff005986c34'), ('__PLK_TEXT_EXEC', '0xfffffff005986c50'), ('__PLK_TEXT_EXEC', '0xfffffff005986c84'), ('__PLK_TEXT_EXEC', '0xfffffff005986da0')]
+Invalid cpus/%s property length: %d.                 va=MISSING refs=0 []
+CPU configuration in device tree is invalid          va=0xfffffff005289e45 refs=0 []
+AppleARMCPU.cpp                                      va=0xfffffff005289e79 refs=1 [('__PLK_TEXT_EXEC', '0xfffffff0059bcfcc')]
+Actual CPU count (%d) greater than max (             va=0xfffffff00528a01c refs=0 []
+ARMCPU_VALIDATE_REFS2_DONE

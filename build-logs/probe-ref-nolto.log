@@ -1,0 +1,5 @@
+dropped --lto (it did not change the failure); wrapper stays
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   ad133e2..1b7e28e  HEAD -> main
+probe main: 1b7e28e224fb0dfbaf66baaccd703831a34c8cdd
+PROBE_REF_NOLTO_DONE

@@ -1,0 +1,140 @@
+# Board description of the Xiaomi Civi 4 Pro (chenfeng, SM8635), read by the unixnu build driver.
+
+[board]
+name = "chenfeng"
+soc = "SM8635"
+description = "Xiaomi Civi 4 Pro"
+kit = "chenfeng"
+
+# Target OS image: iPhone X (d22ap) iOS 16.7.16 restore image.
+[ipsw]
+url = "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw"
+product = "iPad7,1"
+version = "17.7.11"
+build = "21H461"
+device_class = "j120ap"
+chip_id = 0x8011
+board_id = 12
+fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]
+
+[kernel]
+defconfig = "chenfeng_defconfig"
+# Archive scripts run before the link. Only the recipes that exist in the
+# assembled tree of this UniXNU revision, and only what a first boot needs:
+# the kernel core, crypto and the Apple device-tree platform expert. The
+# native UFS / display / GPU recipes come back once the entry is proven.
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-native-ufs.sh",
+  "build-arm-driver.py ArmVirtPlatform",
+  "build-arm-driver.py NativeVirtioConsole",
+  "build-link-stubs.py",
+  "build-platform-power.py",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+]
+
+[kernel.prelink]
+tool = "kits/NativePrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+kernelcache_sha256 = "f18b4df865405f2a287b84977d7aca745e056d656d9fc9df1662970ce2969de7"
+slide = "-0x1000000"
+# early_security_init dropped for the first boot: its pinned address is
+# inside peridot's kernelcache layout and the prelink step rejects it here.
+roots = [
+  "com.apple.driver.AppleARMPlatform",
+  "com.apple.filesystems.apfs",
+  "com.apple.kec.corecrypto",
+  "com.apple.driver.AppleMobileFileIntegrity",
+  "com.apple.driver.ApplePMGR",
+  "com.apple.kext.CoreTrust",
+  "com.apple.security.AppleImage4",
+]
+
+[firmware]
+config = "chenfeng"
+dsc = "Platforms/Xiaomi/chenfengPkg/chenfeng.dsc"
+fd = "Build/chenfengPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+submodules = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+packages = [
+  "{uefi}",
+  "{uefi}/Platforms/Xiaomi",
+  "{tree}/package",
+  "{tree}/drivers/DarwinBoot",
+  "{edk2}",
+  "{uefi}/Common/Mu",
+  "{uefi}/Common/Mu_OEM_Sample",
+  "{uefi}/Silicon/Qualcomm",
+  "{uefi}/Silicon/Silicium",
+  "{uefi}/Silicium-ACPI",
+  "{uefi}/Silicium-ACPI/Platforms/Xiaomi",
+  "{uefi}/Silicium-ACPI/Silicon/Qualcomm",
+]
+
+[firmware.defines]
+ENABLE_SECUREBOOT = "0"
+DEVICE_MODEL = "chenfeng"
+MEMORY_PROTECTION = "TRUE"
+SHIP_MODE = "FALSE"
+BUILDID_STRING = "chenfeng-unixnu"
+
+[payload]
+volume = "CHENFENG"
+size_mib = 64    # the vendor_boot partition is 96 MiB; 192 MiB does not fit
+ramdisk_compression = "uefi-chunks"
+loader = "firmware"
+title = "chenfeng first boot: UniXNU"
+dram_size = "0x200000000"   # 8 GiB: the ADT owned-memory cap (256 MiB..8 GiB)
+skip_setup_tool = "scripts/seed-data-skip-setup.py"
+panic_screen = true
+trust_cache_sha256 = [
+  "7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7",
+]
+kernel_args = [
+  "cpus=1",
+  "-v",
+  "serial=3",
+  "debug=0x14e",
+  "kt_fixed_zones=120",
+  "offline-legacy-register=1",
+  "offline-legacy-gop=1",
+  "offline-legacy-unit-scale=2",
+  "offline-legacy-pm=1",
+  "offline-legacy-validate=1",
+  "offline-legacy-transfer=1",
+  "offline-legacy-cpu-present=1",
+  "offline-hid-home=1",
+  "offline-hid-input=1",
+  "offline-legacy-phase=4",
+  "offline-mobile-graphics-client=1",
+  "offline-mobile-graphics-load=1",
+  "offline-apfs-load=1",
+  "boot-progress=2",
+  "-apfs_shared_datavolume",
+  "offline-key-events=1",
+]
+
+# ADT generation (kernel.macho.adt): the hardware description the kernel reads.
+[payload.adt]
+tool = "scripts/make-chenfeng-adt.py"
+chip_id = "8015"
+owned_memory_size = "0x200000000"   # 8 GiB: ADT cap (256 MiB..8 GiB)
+cpu_regs = "0,0x100,0x200,0x300,0x400,0x500,0x600,0x700"
+psci_method = "smc"
+packed_data_ramdisk = true
+persistent_data = false
+
+[[bootimg.dtb_node]]
+path = "/reserved-memory/splash_region"
+props = [
+  { name = "label", type = "s", value = "cont_splash_region" },
+  { name = "reg", type = "x", value = ["0x0", "0xe3940000", "0x0", "0x2b00000"] },
+]
+

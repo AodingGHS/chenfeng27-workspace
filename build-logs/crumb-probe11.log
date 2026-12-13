@@ -1,0 +1,157 @@
+=== build-xnu-4k-baseline.sh lines 1-130 ===
+#!/usr/bin/env bash
+set -euo pipefail
+# Many checks are bare `test -f`; name the one that stops the build.
+trap 'echo "build-xnu-4k-baseline.sh: line $LINENO: $BASH_COMMAND failed" >&2' ERR
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$ROOT"
+# Source versions come from feeds.toml through the unixnu driver; the defaults are the qualified ones.
+XNU_TAG=${UNIXNU_XNU_TAG:-xnu-10063.141.1}
+XNU_COMMIT=${UNIXNU_XNU_COMMIT:-d8b80295118ef25ac3a784134bcf95cd8e88109f}
+XNU_DARWIN=${UNIXNU_XNU_DARWIN:-23.6.0}
+XNU_VERSION=${UNIXNU_XNU_VERSION:-10063.141.1}
+LIBPLATFORM_TAG=${UNIXNU_LIBPLATFORM_TAG:-libplatform-316.100.10}
+LIBDISPATCH_TAG=${UNIXNU_LIBDISPATCH_TAG:-libdispatch-1477.100.9}
+AVAILABILITY_TAG=${UNIXNU_AVAILABILITYVERSIONS_TAG:-AvailabilityVersions-141.1}
+# The architecture and OS profiles select the kernel slice and the deployment target.
+XNU_ARCH_STRING=${UNIXNU_XNU_ARCH:-arm64}
+IOS_VERSION=${UNIXNU_IOS_VERSION:-17.0}
+# The OS profile names the userspace the kernel serves: ios (default) or macosx. Both build the same
+# iOS-platform kernel with the same memory layout and link address; macosx defines XNU_TARGET_OS_OSX
+# instead of XNU_TARGET_OS_IOS, which gives IOKit classes the padded vtables and aligned containers
+# that macOS kexts are built against and turns on the macOS paths of the kernel.
+case "${UNIXNU_XNU_TARGET:-ios}" in
+  ios) XNU_TARGET_DEFINE=-DXNU_TARGET_OS_IOS ;;
+  macosx) XNU_TARGET_DEFINE=-DXNU_TARGET_OS_OSX ;;
+  *) echo 'UNIXNU_XNU_TARGET must be ios or macosx' >&2; exit 1 ;;
+esac
+if [ ! -d refer/xnu/.git ]; then
+  git clone --depth 1 --branch "$XNU_TAG" https://github.com/apple-oss-distributions/xnu.git refer/xnu
+fi
+if [ "$(git -C refer/xnu rev-parse HEAD)" != "$XNU_COMMIT" ]; then
+  echo 'error: unexpected XNU reference revision' >&2
+  exit 1
+fi
+if [ ! -d .cache/xnu-work/.git ]; then
+  git clone --shared refer/xnu .cache/xnu-work
+fi
+if [ ! -x .cache/fakeroot/usr/local/libexec/availability.pl ]; then
+  if [ ! -d refer/AvailabilityVersions/.git ]; then
+    git clone --depth 1 --branch "$AVAILABILITY_TAG" https://github.com/apple-oss-distributions/AvailabilityVersions.git refer/AvailabilityVersions
+  fi
+  mkdir -p .cache/fakeroot
+  make -C refer/AvailabilityVersions install -j"${JOBS:-4}" \
+    OBJROOT="$ROOT/build/availability" SYMROOT="$ROOT/build/availability" \
+    DSTROOT="$ROOT/.cache/fakeroot" CMAKE="$(command -v cmake)" NINJA="$(command -v ninja)"
+fi
+# Format 2 prepares its ordered patch series through the shared resolver.
+if [ -z "${UNIXNU_PATCH_LIST:-}" ]; then
+# The optional observation hooks overlap existing root/exec patch context.
+# Remove them first so earlier independent patches retain their idempotent checks.
+# The same holds for the boot-time GPU addon mount and the staged system apps copy (zzy), which edit the owner Data mount function
+# inside the systemos patch. Reverse newest first; the loop below re-applies them in name order.
+for LATE_PATCH in "$ROOT/patches/xnu/zzz-boot-progress.patch" "$ROOT/patches/xnu/zzyb-native-cryptex-os-view.patch" \
+    "$ROOT/patches/xnu/zzy-staged-system-apps.patch" "$ROOT/patches/xnu/zzy-native-gpu-addon-mount.patch" \
+    "$ROOT/patches/xnu/zzyc-owner-skip-launch-constraints.patch"; do
+  if git -C .cache/xnu-work apply --reverse --check "$LATE_PATCH" >/dev/null 2>&1; then
+    git -C .cache/xnu-work apply --reverse "$LATE_PATCH"
+  fi
+done
+for PATCH in "$ROOT"/patches/xnu/*.patch "$ROOT"/kits/XnuPrelink/patches/*.patch; do
+  if ! git -C .cache/xnu-work apply --reverse --check "$PATCH" >/dev/null 2>&1; then
+    git -C .cache/xnu-work apply --check "$PATCH"
+    git -C .cache/xnu-work apply "$PATCH"
+  fi
+done
+fi
+export XNU_AVAILABILITY_PL=$ROOT/.cache/fakeroot/usr/local/libexec/availability.pl
+python3 scripts/prepare-xnu-source.py
+# A Linux host builds with upstream clang and GNU tools (scripts/linux): rewrite the few sources that assume
+# Apple's, and pass xnu's make what a Mac provides itself (host compiler, mig, memory and CPU counts).
+XNU_HOST_MAKE_ARGS=()
+if [ "$(uname -s)" = Linux ]; then
+  python3 scripts/linux/prepare-xnu.py source
+  export PLATFORM=iPhoneOS HOST_CC="$CLT_PREFIX/bin/xnu-host-cc" MIGCOM="$CLT_PREFIX/libexec/migcom"
+  XNU_HOST_MAKE_ARGS=(TIGHTBEAMC=tightbeamc-not-supported BUILD_DSYM=0
+    MEMORY_SIZE="$(( $(getconf _PHYS_PAGES) * $(getconf PAGE_SIZE) ))"
+    SYSCTL_HW_PHYSICALCPU="$(nproc)" SYSCTL_HW_LOGICALCPU="$(nproc)"
+    LD_KERNEL_LIBS="$ROOT/.cache/fakeroot/usr/local/lib/kernel/libcc_kext.a")
+fi
+# The first pass of a new tree (XNU_BOOTSTRAP=1, set by the unixnu driver) only has to leave the compile records and
+# link.filelist for the archive builders that run after it, so it links without their archives.
+BOOTSTRAP=${XNU_BOOTSTRAP:-0}
+if [ "$BOOTSTRAP" != 0 ] && [ "$BOOTSTRAP" != 1 ]; then
+  echo 'XNU_BOOTSTRAP must be 0 or 1' >&2
+  exit 1
+fi
+BOOT_PROGRESS=${XNU_BOOT_PROGRESS:-0}
+if [ "$BOOT_PROGRESS" != 0 ] && [ "$BOOT_PROGRESS" != 1 ]; then
+  echo 'XNU_BOOT_PROGRESS must be 0 or 1' >&2
+  exit 1
+fi
+if [ "$BOOT_PROGRESS" = 1 ]; then
+  # The board diagnostics use the UFS/owner-root paths; they do not touch the Virtio block driver.
+  if [ "${XNU_NATIVE_UFS:-0}" != 1 ] || [ "${XNU_OWNER_ROOT_AUDIT:-0}" != 1 ] || \
+     [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ]; then
+    echo 'Boot progress requires the audited UFS/owner-root and source-corecrypto build' >&2
+    exit 1
+  fi
+  python3 scripts/build-boot-progress.py
+fi
+python3 - "$BOOT_PROGRESS" <<'PY'
+from pathlib import Path
+import hashlib, sys
+mode = sys.argv[1]
+out = Path('build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837')
+stamp = out / '.boot-progress-mode'
+identity = mode + ':' + (hashlib.sha256(Path('build/boot-progress/libBootProgress.a').read_bytes()).hexdigest() if mode == '1' else 'disabled')
+if not stamp.exists() or stamp.read_text() != identity:
+    for directory, names in [('osfmk', ['arm_init','startup','video_console','serial_console','sleh']),
+                             ('bsd', ['bsd_init','kern_exec','kern_exit']), ('pexpert', ['pe_kprintf'])]:
+        for name in names:
+            (out / directory / 'DEVELOPMENT' / (name + '.o')).unlink(missing_ok=True)
+    (out / 'mach.development.bcm2837.unstripped').unlink(missing_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    stamp.write_text(identity)
+PY
+if [ ! -d refer/libplatform/.git ]; then
+  git clone --depth 1 --branch "$LIBPLATFORM_TAG" https://github.com/apple-oss-distributions/libplatform.git refer/libplatform
+fi
+export KERNEL_SDKROOT=$ROOT/.cache/fakeroot
+mkdir -p "$KERNEL_SDKROOT/usr/local/include/kernel" "$ROOT/build/xnu/obj/EXPORT_HDRS/libsa"
+copy_tree() {
+  mkdir -p "$2"
+  cp -R "$1/." "$2/"
+}
+copy_tree refer/libplatform/include "$KERNEL_SDKROOT/usr/local/include"
+copy_tree refer/libplatform/private "$KERNEL_SDKROOT/usr/local/include"
+copy_tree refer/libplatform/private/platform "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/platform"
+if [ ! -d refer/libdispatch/.git ]; then
+  git clone --depth 1 --branch "$LIBDISPATCH_TAG" https://github.com/apple-oss-distributions/libdispatch.git refer/libdispatch
+fi
+
+=== how the tree is created / reused ===
+34:if [ ! -d .cache/xnu-work/.git ]; then
+35:  git clone --shared refer/xnu .cache/xnu-work
+50:# The same holds for the boot-time GPU addon mount and the staged system apps copy (zzy), which edit the owner Data mount function
+55:  if git -C .cache/xnu-work apply --reverse --check "$LATE_PATCH" >/dev/null 2>&1; then
+56:    git -C .cache/xnu-work apply --reverse "$LATE_PATCH"
+60:  if ! git -C .cache/xnu-work apply --reverse --check "$PATCH" >/dev/null 2>&1; then
+61:    git -C .cache/xnu-work apply --check "$PATCH"
+62:    git -C .cache/xnu-work apply "$PATCH"
+105:stamp = out / '.boot-progress-mode'
+107:if not stamp.exists() or stamp.read_text() != identity:
+114:    stamp.write_text(identity)
+121:copy_tree() {
+125:copy_tree refer/libplatform/include "$KERNEL_SDKROOT/usr/local/include"
+126:copy_tree refer/libplatform/private "$KERNEL_SDKROOT/usr/local/include"
+127:copy_tree refer/libplatform/private/platform "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/platform"
+147:  make -C .cache/xnu-work installhdrs SDKROOT=macosx ARCH_CONFIGS=ARM64 \
+542:if grep -q FORCE_UNSAFE_TYPES .cache/xnu-work/bsd/conf/Makefile.template; then
+595:  EXTRA_MAKE_ARGS+=("copyio.o_CFLAGS_ADD=-march=armv8.1-a")
+599:  EXTRA_MAKE_ARGS+=("copyio.o_CFLAGS_ADD=")
+813:stamp = directory / '.native-aes-link-input'
+825:if not stamp.exists() or stamp.read_text() != identity:
+832:    stamp.write_text(identity)
+835:make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 \
+CRUMB_PROBE11_DONE

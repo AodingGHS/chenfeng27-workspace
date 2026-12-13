@@ -1,0 +1,15 @@
+== cached 20H392 files ==
+total 49868
+-rw-r--r-- 1 sx sx     1511 Dec 10 10:39 087-86593-047.dmg.trustcache
+-rw-r--r-- 1 sx sx      218 Dec 10 10:39 087-86593-047.dmg.trustcache.json
+-rw-r--r-- 1 sx sx    66289 Dec 10 10:39 087-86698-044.dmg.trustcache
+-rw-r--r-- 1 sx sx      210 Dec 10 10:39 087-86698-044.dmg.trustcache.json
+-rw-r--r-- 1 sx sx    33719 Dec 10 10:39 DeviceTree.d22ap.im4p
+-rw-r--r-- 1 sx sx      207 Dec 10 10:39 DeviceTree.d22ap.im4p.json
+-rw-r--r-- 1 sx sx 50937856 Dec 10 10:39 kernelcache.decompressed
+
+== ipsw info for the 20H392 restore ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
+unixnu: no Erase build identity for d22ap in this IPSW
+IPSW_20H392_CHECK_DONE

@@ -1,0 +1,10 @@
+=== files mentioning gh-proxy ===
+
+=== git config with the mirror ===
+url.https://mirrors.tuna.tsinghua.edu.cn/git/AOSP.insteadof=https://android.googlesource.com
+url.https://gh-proxy.com/https://github.com.insteadof=https://github.com
+
+=== is the mirror still 429? ===
+058dc3571cffcca8bf8b60847ae74b09a2070f3d	HEAD
+41d4aa7de68ed551010f27ff04ffc54e7616292a	refs/remotes/gonzalo/HEAD
+GH_PROXY_FIND_DONE

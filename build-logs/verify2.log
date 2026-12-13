@@ -1,0 +1,32 @@
+== boot.img (header v4 layout) ==
+file size      1097728
+magic          b'ANDROID!'
+kernel_size    1083746 0x108962
+ramdisk_size   5
+os_version raw 0x1c0001a9 -> 14.0.0 patch 0425-26
+header_size    1584
+header_version 4
+cmdline        (empty)
+page size (v4) = 4096 implied, kernel starts at 4096
+first 8 bytes at 4096: b'\x1f\x8b\x08\x08?\xf8\x19k'
+== PCD values recorded during build ==
+-- build report --
+AARCH64
+AutoGen
+BUILD_REPORT.TXT
+BUILD_TOOLS_REPORT.html
+BUILD_TOOLS_REPORT.json
+BuildOptions
+FD_REPORT.HTML
+FV
+GlobalVar_BED749B0-98E3-4C99-A433-6F48ABAE70CF_AARCH64.bin
+OVERRIDELOG.TXT
+PDB
+PcdTokenNumber
+StackCookieValues32.json
+StackCookieValues64.json
+chenfeng.map
+== UTF-16 SMBIOS strings in the uncompressed FV ==
+Xiaomi Civi 4 Pro        utf16=0  ascii=0
+chenfeng                 utf16=0  ascii=0
+Civi_4_Pro_chenfeng      utf16=0  ascii=0

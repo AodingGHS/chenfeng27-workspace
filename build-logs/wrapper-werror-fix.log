@@ -1,0 +1,3 @@
+restored the -Werror strip
+45:        elif value == '-Werror':
+WRAPPER_WERROR_FIX_DONE

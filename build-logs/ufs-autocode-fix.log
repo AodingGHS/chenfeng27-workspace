@@ -1,0 +1,8 @@
+auto-report block moved before adoptFirmwareFormat
+92:  void adoptFirmwareFormat (void);
+487:static bool autoMode (void)
+498:static void probeReport (unsigned code)
+504:void NativeUfs::adoptFirmwareFormat (void)
+544:    if (autoMode ()) probeReport (1);
+560:    if (autoMode ()) probeReport (2 + (*reinterpret_cast<volatile uint32_t *> (utrd + 8) & 0x0fU));
+UFS_AUTOCODE_FIX_DONE

@@ -1,0 +1,34 @@
+download: ksud-aarch64-linux-android
+  ok 8704240 bytes
+download: ksuinit-aarch64
+  ok 644672 bytes
+download: lkm-aarch64-android14-6.1_kernelsu.ko
+  ok 692984 bytes
+download: SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk
+  ok 12016450 bytes
+
+=== files ===
+total 21552
+-rwxrwxrwx 1 sx sx 12016450 Dec 14 00:39 SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk
+-rwxrwxrwx 1 sx sx  8704240 Dec 14 00:39 ksud-aarch64-linux-android
+-rwxrwxrwx 1 sx sx   644672 Dec 14 00:39 ksuinit-aarch64
+-rwxrwxrwx 1 sx sx   692984 Dec 14 00:39 lkm-aarch64-android14-6.1_kernelsu.ko
+
+=== hashes ===
+1202adb835a64d8b3df703da7884a2966f8728c131cffb29fb5f48d31d81ac85    SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk
+61e81ce1d1508e2edbf9bcd2ec7bb5535bd4856f009509194f808631ae2e908f    ksud-aarch64-linux-android
+8ccf81d30ba553aae9c66e617e0440fbad3d1ad48c5f046c636566a448ea1763    ksuinit-aarch64
+73748b0b87a674b9384181c52bb38619e9298fee77ca77974b6df1e5f75d095f    lkm-aarch64-android14-6.1_kernelsu.ko
+
+=== push to the device ===
+adb: error: cannot stat '/mnt/e/新建文件夹 (2)/out/sukisu/ksud-aarch64-linux-android': No such file or directory
+adb: error: cannot stat '/mnt/e/新建文件夹 (2)/out/sukisu/lkm-aarch64-android14-6.1_kernelsu.ko': No such file or directory
+chmod: /data/local/tmp/ksud: No such file or directory
+ls: /data/local/tmp/ksud: No such file or directory
+ls: /data/local/tmp/kernelsu.ko: No such file or directory
+
+=== ksud usage ===
+/system/bin/sh: /data/local/tmp/ksud: inaccessible or not found
+=== ksud boot-patch usage ===
+/system/bin/sh: /data/local/tmp/ksud: inaccessible or not found
+SUKISU_DOWNLOAD_DONE

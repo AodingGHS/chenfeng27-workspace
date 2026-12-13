@@ -1,0 +1,9 @@
+===== qemu boot Thu Dec 10 18:49:33 CST 2026 =====
+qemu-system-aarch64: -drive file=fat:ro:/home/sx/qemu-esp,format=raw,if=virtio: Block node is read-only
+qemu rc=0
+===== serial log size =====
+0 /home/sx/qemu-serial.log
+===== first 40 lines =====
+===== interesting markers =====
+===== last 40 lines =====
+QEMU_BOOT_DONE Thu Dec 10 18:49:34 CST 2026

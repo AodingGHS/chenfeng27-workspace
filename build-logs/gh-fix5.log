@@ -1,0 +1,11 @@
+subtest guard installed
+=== local run ===
+----------------------------------------------------------------------
+Ran 13 tests in 0.159s
+
+OK
+
+To https://github.com/AodingGHS/UniXNU.git
+   60d33e5..441e2dd  HEAD -> main
+fork main: 441e2dd1c3b4ff29afd65aaf2ac5571ac9075304
+GH_FIX5_DONE

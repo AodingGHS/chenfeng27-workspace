@@ -1,0 +1,16 @@
+magic        b'VNDRBOOT'
+header_ver   4 page 4096
+ramdisk      size 16777216 0x1000000 addr 0x1000000
+ramdisk head eb3c904d544f4f343034390002010100 <- 期望 eb3c904d53444f53
+dtb          off 0x1001000 size 950183 head d00dfeed000740e7
+footer AVBf? True
+payload size  100663296
+ramdisk == chenfeng-payload.img: True
+== rebuild boot.img with an empty ramdisk (payload now comes from vendor_boot) ==
+INFO - Writing BuildToolsReports to /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/BUILD_TOOLS_REPORT
+PROGRESS - End time: 2026-12-10 10:05:02.437885	 Total time Elapsed: 0:00:10
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+-rw-r--r-- 1 sx sx 1155072 Dec 10 10:05 Mu-chenfeng.img
+VNDRBOOT_VERIFY_DONE

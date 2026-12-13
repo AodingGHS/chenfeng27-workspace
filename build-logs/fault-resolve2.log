@@ -1,0 +1,17 @@
+pc = 0xfffffff004ab4b5c
+   module  : com.apple.driver.AppleMobileFileIntegrity
+   segment : __TEXT_EXEC
+   offset  : +0xab5c (extent 0xfffffff004aaa000..0xfffffff004aca5e8)
+
+far = 0xfffffff005cfc9cc
+   module  : com.apple.driver.AppleMobileFileIntegrity
+   segment : __DATA_CONST
+   offset  : +0x1f0c (extent 0xfffffff005cfaac0..0xfffffff005d00b00)
+
+=== nearest exported symbol <= pc ===
+   0xfffffff004a20fbc (+0x93ba0)  __ZN9ApplePMGR7readAonEv
+   0xfffffff004a20fc4 (+0x93b98)  __ZN9ApplePMGR8writeAonEy
+   0xfffffff004a22568 (+0x925f4)  _sheng_original_pmgr_nub_create
+   0xfffffff004a230ec (+0x91a70)  _sheng_original_pmgr_nub_write
+   0xfffffff004a24adc (+0x90080)  _sheng_original_pmgr_nub_read
+FAULT_RESOLVE2_DONE

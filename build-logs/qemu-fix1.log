@@ -1,0 +1,54 @@
+== qemu repo scripts ==
+build-arm-driver.py
+build-darwinboot-efi.py
+build-display-abi.py
+build-link-stubs.py
+build-native-legacy-display.py
+build-os-root.py
+build-owner-systemos-policy.py
+build-platform-power.py
+build-qemu-metal.py
+build-qemu-ramfb-efi.py
+build-storage-abi.py
+guest-ram.py
+live-input.py
+make-qemu-adt.py
+patch-xnu-entry-probe.py
+qemu-input.py
+qemu-ps.py
+qemu_esp.py
+run-qemu.py
+snapshot-ui-threads.py
+trace-render.py
+xnu-panic-screen.c
+
+== which archives does its board.toml ask for ==
+archives = [
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-arm-driver.py NativeAES",
+  "build-native-aes-bindings.py",
+  "build-libpthread-kernel.py",
+  "build-mockfs-fixture.py",
+  "build-link-stubs.py",
+  "build-platform-power.py",
+]
+
+== are those scripts present? ==
+main repo  : build-corecrypto-14.py
+device repo: build-arm-driver.py
+MISSING    : build-native-aes-bindings.py
+main repo  : build-libpthread-kernel.py
+main repo  : build-mockfs-fixture.py
+device repo: build-link-stubs.py
+device repo: build-platform-power.py
+
+== what does the assembled tree contain? ==
+build-link-stubs.py
+build-mockfs-fixture.py
+build-native-aes-bindings.py
+build-platform-power.py
+check-native-aes-checkpoints.py
+QEMU_FIX1_DONE

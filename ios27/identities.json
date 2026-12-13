@@ -1,0 +1,28 @@
+[
+  {
+    "device_class": "d93ap",
+    "chip_id": "0x8140",
+    "board_id": "0x0C",
+    "variant": "Customer Erase Install (IPSW)",
+    "paths": {
+      "Cryptex1,SystemOS": "043-69419-713.dmg.aea",
+      "Cryptex1,SystemTrustCache": "Firmware/043-69419-713.dmg.aea.trustcache",
+      "DeviceTree": "Firmware/all_flash/DeviceTree.d93ap.im4p",
+      "KernelCache": "kernelcache.release.iphone17",
+      "OS": "043-70165-666.dmg.aea",
+      "StaticTrustCache": "Firmware/043-70165-666.dmg.aea.trustcache"
+    }
+  },
+  {
+    "device_class": "d93ap",
+    "chip_id": "0x8140",
+    "board_id": "0x0C",
+    "variant": "Recovery Customer Install",
+    "paths": {
+      "DeviceTree": "Firmware/all_flash/DeviceTree.d93ap.im4p",
+      "KernelCache": "kernelcache.release.iphone17",
+      "OS": "043-68523-763.dmg.aea",
+      "StaticTrustCache": "Firmware/043-68523-763.dmg.aea.trustcache"
+    }
+  }
+]

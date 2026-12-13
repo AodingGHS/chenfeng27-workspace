@@ -1,0 +1,9 @@
+qemu started, waiting for the panic ...
+{"return": {}}
+qemu output: qemu-system-aarch64: terminating on signal 15 from pid 657 (python3)
+
+screendump: /home/sx/panic.ppm 1440015
+serial size: 1296
+rc=0
+-rw-r--r-- 1 sx sx 1440015 Dec 10 19:23 /home/sx/panic.ppm
+PANIC_SHOT_DONE

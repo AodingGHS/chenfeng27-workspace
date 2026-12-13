@@ -1,0 +1,5 @@
+native-ufs-low-dma=1 added
+1299:  PE_parse_boot_argn ("native-ufs-low-dma", &lowDma, sizeof (lowDma));
+1300:  // native-ufs-low-dma forces the request-list/DMA region below 4 GiB even when the controller
+1302:  const bool wide = lowDma ? false : (read32 (gHost.hc, 0) & 0x01000000) != 0;
+UFS_LOWDMA_PATCH_DONE

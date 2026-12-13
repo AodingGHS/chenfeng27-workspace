@@ -1,0 +1,31 @@
+== configure the qemu reference device Thu Dec 10 20:11:23 CST 2026 ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration qemu_defconfig -> /home/sx/UniXNU/out/qemu/.config
+== build its kernel Thu Dec 10 20:11:23 CST 2026 ==
+  "_mockfs_mountroot", referenced from:
+      _vfstbllist in vfs_conf.o
+  "_mockfs_vfsops", referenced from:
+      _vfstbllist in vfs_conf.o
+  "_mockfs_vnodeop_opv_desc", referenced from:
+      _vfs_opv_descs in vfs_conf.o
+  "_sheng_pmgr_run", referenced from:
+      _bsd_init in bsd_init.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/makedefs/MakeInc.kernel:238: /home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+make[3]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[2]: *** [/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/makedefs/MakeInc.dir:84: build_all] Error 2
+make[2]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[1]: *** [/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/makedefs/MakeInc.top:524: build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make[1]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work'
+make: *** [Makefile:234: build] Error 2
+make: Leaving directory '/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work'
+build-xnu-4k-baseline.sh: line 835: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/prepare-storage-headers.py
++ bash /home/sx/UniXNU/out/qemu/tree/scripts/build-xnu-4k-baseline.sh
+Restored 0 omitted public headers from Apple; blob hashes verified
+build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/qemu/logs/kernel.log
+KERNEL_RC=1
+QEMU_REF_BUILD_DONE Thu Dec 10 20:13:16 CST 2026

@@ -1,0 +1,15 @@
+before: e5f817f24daec83a6cea00193f6d4f92fdd174cac2d2395669e6d0cdcc7a3cec  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+ladder inserted
+after: 8ca30ea3be2d66ef32a33549951403422766e6b2ea729f36db397e1f4d8ffdd4  /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/start.s
+
+=== the three call sites ===
+465:	.macro CHENFENG_CRUMB args, row, lo, hi
+499:	CHENFENG_CRUMB x0, 64, 0xff00, 0x0000	// A: 绿，入口第一条
+664:	CHENFENG_CRUMB x20, 128, 0xff00, 0x00ff	// B: 黄，bootstrap 页表建好
+800:	CHENFENG_CRUMB x20, 192, 0x0000, 0x00ff	// C: 红，MMU 打开前
+
+=== entry trampoline still pristine? ===
+LEXT(_start)
+	b	EXT(start_first_cpu)
+
+CRUMB_LADDER_EDIT_DONE

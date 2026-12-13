@@ -1,0 +1,69 @@
+=== symbols in the built kernel object ===
+fffffff00742605c S _start_first_cpu
+
+=== disassembly at _start and at start_first_cpu (built object) ===
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff007424488 <__start>:
+fffffff007424488: 140006f5     	b	0xfffffff00742605c <_start_first_cpu>
+fffffff00742448c: 00000000     	udf	#0x0
+
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf:	file format mach-o arm64
+
+Disassembly of section __TEXT_EXEC,__text:
+
+fffffff00742605c <_start_first_cpu>:
+fffffff00742605c: aa0003e9     	mov	x9, x0
+fffffff007426060: f940152a     	ldr	x10, [x9, #0x28]
+fffffff007426064: b400026a     	cbz	x10, 0xfffffff0074260b0 <_start_first_cpu+0x54>
+fffffff007426068: f940292b     	ldr	x11, [x9, #0x50]
+fffffff00742606c: 12001d6b     	and	w11, w11, #0xff
+fffffff007426070: 7100817f     	cmp	w11, #0x20
+fffffff007426074: 540001e1     	b.ne	0xfffffff0074260b0 <_start_first_cpu+0x54>
+fffffff007426078: f9401d2c     	ldr	x12, [x9, #0x38]
+fffffff00742607c: f120019f     	cmp	x12, #0x800
+fffffff007426080: 54000183     	b.lo	0xfffffff0074260b0 <_start_first_cpu+0x54>
+fffffff007426084: d280080d     	mov	x13, #0x40      ; =64
+fffffff007426088: d280080e     	mov	x14, #0x40      ; =64
+fffffff00742608c: 529fe00f     	mov	w15, #0xff00    ; =65280
+fffffff007426090: 9b0c29b0     	madd	x16, x13, x12, x10
+fffffff007426094: d2802011     	mov	x17, #0x100     ; =256
+fffffff007426098: 28813e0f     	stp	w15, w15, [x16], #0x8
+fffffff00742609c: f1000631     	subs	x17, x17, #0x1
+fffffff0074260a0: 54ffffc1     	b.ne	0xfffffff007426098 <_start_first_cpu+0x3c>
+fffffff0074260a4: 910005ad     	add	x13, x13, #0x1
+fffffff0074260a8: f10005ce     	subs	x14, x14, #0x1
+fffffff0074260ac: 54ffff21     	b.ne	0xfffffff007426090 <_start_first_cpu+0x34>
+fffffff0074260b0: d510109f     	msr	OSLAR_EL1, xzr
+fffffff0074260b4: d5034fdf     	msr	DAIFSet, #0xf
+fffffff0074260b8: aa0003f4     	mov	x20, x0
+fffffff0074260bc: d2800015     	mov	x21, #0x0       ; =0
+fffffff0074260c0: f0ffffe0     	adrp	x0, 0xfffffff007425000 <_LowExceptionVectorBase>
+fffffff0074260c4: 91000000     	add	x0, x0, #0x0
+fffffff0074260c8: d518c000     	msr	VBAR_EL1, x0
+fffffff0074260cc: f9400696     	ldr	x22, [x20, #0x8]
+fffffff0074260d0: f9400a97     	ldr	x23, [x20, #0x10]
+fffffff0074260d4: f9400e98     	ldr	x24, [x20, #0x18]
+fffffff0074260d8: 90ffeab9     	adrp	x25, 0xfffffff00717a000 <_bootstrap_pagetables>
+fffffff0074260dc: f9423a9a     	ldr	x26, [x20, #0x470]
+
+=== prelinked vs payload-patched kernel, by script ===
+Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+KeyError: '_start'
+
+=== stage-1 cave in the payload kernel (entry page padding) ===
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho'
+
+=== payload kernel sha256 (shipped inside the payload) ===
+sha256sum: /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho: No such file or directory
+payload.json kernel sha256: 6f7cd6bdb3a1806657bc37e712b20dc8260d40e49a86bdb8f04121aa60733e20
+CRUMB_VERIFY_DONE

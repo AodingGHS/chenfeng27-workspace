@@ -1,0 +1,4 @@
+getBe32Store moved to the top of the file
+53:static uint32_t getBe32Store (const uint8_t *at)
+523:         getBe32Store (ucd + 32), getBe32Store (ucd + 36), getBe32Store (ucd + 40), getBe32Store (ucd + 44));
+UFS_FWFMT_FIX_DONE

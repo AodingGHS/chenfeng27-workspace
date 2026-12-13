@@ -1,0 +1,85 @@
+=== make-chenfeng-adt.py: cpu related ===
+12:  - CPU timebase 19200000 Hz (timer clock-frequency 0x124f800)
+23:strings are appended to the root "compatible" property so that the board can
+27:CHRP NVRAM proxy, /cpus, /arm-io, /defaults and /options are present, and
+71:# The board strings of the root "compatible" property.  The first entries of
+76:# The core types of the SM8635: the affinity value selects the cluster.
+77:CPU_TYPES = (
+121:def cpu_compatible(reg):
+122:    for low, high, name in CPU_TYPES:
+128:def cpu_nodes(cpu_regs):
+130:    for index, reg in enumerate(cpu_regs):
+131:        nodes.append(node('cpu%d' % index, [
+132:            ('state', b'running\0' if index == 0 else b'waiting\0'),
+134:            ('device_type', b'cpu\0'),
+135:            ('compatible', cpu_compatible(reg)),
+137:            # The logical id of the core and the cluster it belongs to.  One
+138:            # homogeneous cluster: the board DT numbers the cores by affinity
+140:            ('cpu-id', struct.pack('<I', index)),
+141:            ('cluster-id', struct.pack('<I', 0)),
+142:            ('cluster-type', struct.pack('<I', 0)),
+143:            ('die-cluster-id', struct.pack('<I', 0)),
+144:            ('cluster-core-id', struct.pack('<I', index)),
+145:            ('l2-cache-id', struct.pack('<I', index)),
+167:    parser.add_argument('--cpu-regs', default='0,0x100,0x200,0x300,0x400,0x500,0x600,0x700',
+168:                        help='Comma-separated CPU MPIDR affinity values (the /cpus reg of each core); the first is the running boot CPU')
+170:                        help='/psci method used by the secondary-CPU start (the board DT declares psci over smc)')
+190:        cpu_regs = [int(value, 0) for value in args.cpu_regs.split(',')]
+192:        parser.error('--cpu-regs must be integers')
+193:    if (not cpu_regs or cpu_regs[0] != 0 or len(set(cpu_regs)) != len(cpu_regs) or len(cpu_regs) > 8
+194:            or any(reg < 0 or reg > 0xffff or reg & 0xff for reg in cpu_regs)):
+195:        parser.error('--cpu-regs: up to eight distinct Affinity1-numbered cores, boot CPU 0 first')
+255:    cpus = node('cpus', children=cpu_nodes(cpu_regs))
+256:    psci = node('psci', [('compatible', b'arm,psci-1.0\0'), ('method', args.psci_method.encode() + b'\0')])
+260:        ('compatible', b'chenfeng-io\0arm-io\0'),
+265:        node('intc', [('compatible', b'arm,gic-v3'),
+273:        node('ufshc', [('compatible', b'qcom,ufshc\0'),
+275:        node('ufsphy', [('compatible', b'qcom,ufs-phy-qmp-v4-cliffs\0'),
+280:                       ('compatible', b'chenfeng,display\0'),
+296:        ('compatible', identity['compatible'] + BOARD_COMPATIBLE),
+299:    ], [chosen, defaults, options, cpus, psci, arm_io, buttons, product])
+304:          f'{len(cpu_regs)} cores, timebase {TIMEBASE}')
+
+=== find make-dt.py (armvirt ADT) ===
+/home/sx/UniXNU/scripts/qemu-entry/make-dt.py
+/home/sx/chenfeng-local/scripts/qemu-entry/make-dt.py
+
+=== board.toml payload section ===
+[payload]
+volume = "CHENFENG"
+size_mib = 64    # the vendor_boot partition is 96 MiB; 192 MiB does not fit
+ramdisk_compression = "uefi-chunks"
+loader = "firmware"
+title = "chenfeng first boot: UniXNU"
+dram_size = "0x200000000"   # 8 GiB: the ADT owned-memory cap (256 MiB..8 GiB)
+skip_setup_tool = "scripts/seed-data-skip-setup.py"
+panic_screen = true
+trust_cache_sha256 = [
+  "7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7",
+]
+kernel_args = [
+  "-v",
+  "serial=3",
+  "debug=0x14e",
+  "kt_fixed_zones=120",
+  "offline-legacy-register=1",
+  "offline-legacy-gop=1",
+  "offline-legacy-unit-scale=2",
+  "offline-legacy-pm=1",
+  "offline-legacy-validate=1",
+  "offline-legacy-transfer=1",
+  "offline-legacy-cpu-present=1",
+  "offline-hid-home=1",
+  "offline-hid-input=1",
+  "offline-legacy-phase=4",
+  "offline-mobile-graphics-client=1",
+  "offline-mobile-graphics-load=1",
+  "offline-apfs-load=1",
+  "boot-progress=2",
+  "-apfs_shared_datavolume",
+  "offline-key-events=1",
+]
+
+# ADT generation (kernel.macho.adt): the hardware description the kernel reads.
+[payload.adt]
+ADT_CPU_INSPECT_DONE

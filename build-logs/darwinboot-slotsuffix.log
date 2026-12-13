@@ -1,0 +1,26 @@
+slot_suffix restore added (only when A/B and empty)
+=== the slot block ===
+      Print (L"DARWINBOOT: misc slot_suffix = %a\n", (CHAR8 *)(Sector + 2048));
+      //
+      // An A/B bootloader needs the slot suffix here; earlier whole-sector
+      // writes wiped it.  Restore the first slot when it is empty.
+      //
+      if ((AbNames != 0) && (Sector[2048] == 0)) {
+        CopyMem (Sector + 2048, L"_a", 6);
+        Status = BlockIo->WriteBlocks (BlockIo, BlockIo->Media->MediaId, 0, Size, Sector);
+        if (!EFI_ERROR (Status)) {
+          Status = BlockIo->FlushBlocks (BlockIo);
+        }
+        ZeroMem (Sector, Size);
+        if (!EFI_ERROR (BlockIo->ReadBlocks (BlockIo, BlockIo->Media->MediaId, 0, Size, Sector))) {
+          Print (L"DARWINBOOT: slot_suffix restored: %a [%r]\n", (CHAR8 *)(Sector + 2048), Status);
+        }
+      }
+    }
+    //
+    // Primary message at 0, then the A/B slot messages at 4096 and 6144.
+    //
+    for (Lba = 0; Lba < 3; Lba++) {
+      UINT64 Offset = (Lba == 0) ? 0 : ((Lba == 1) ? 4096 : 6144);
+      UINT64 Block  = Offset / Size;
+DARWINBOOT_SLOTSUFFIX_DONE

@@ -1,0 +1,11 @@
+board.toml tidied
+# Board description of the Xiaomi Civi 4 Pro (chenfeng, SM8635), read by the unixnu build driver.
+
+[board]
+name = "chenfeng"
+soc = "SM8635"
+description = "Xiaomi Civi 4 Pro"
+kit = "chenfeng"
+
+70:ENABLE_SECUREBOOT = "0"
+BOARD_FIX_DONE

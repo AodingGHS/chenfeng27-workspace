@@ -1,0 +1,10 @@
+=== pass 1: iPad kernel with the PMGR stub (so the audit sees an iPad candidate) Thu Dec 10 22:38:44 CST 2026 ===
+pass1 rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-n8dn3187/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 95845adfd976d4869adeacdd9801b2fb6e12662571ef5a3d3558fe4814525c7d
+=== pass 2: same kernel with the real PMGR bridge Thu Dec 10 22:39:32 CST 2026 ===
+pass2 rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-96ntjfb8/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 de71706663a8c329c2c9be7a56758edfeaa449fde096147671243a9e0eafa503
+de71706663a8c329c2c9be7a56758edfeaa449fde096147671243a9e0eafa503  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+DEVICE_IPAD_VARIANT4_DONE Thu Dec 10 22:40:08 CST 2026

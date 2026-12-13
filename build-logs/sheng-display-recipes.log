@@ -1,0 +1,106 @@
+===== board.toml [kernel] =====
+
+===== scripts/build-gop-framebuffer.py (head 60) =====
+#!/usr/bin/env python3
+"""Build the initial display provider and its explicit offline original-client bridge."""
+import hashlib
+import json
+from pathlib import Path
+import struct
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'build/gop-framebuffer'
+sys.path.insert(0,str(ROOT/'kits/XnuPrelink'))
+from native_prelink import macho,backed_offset,exports
+def run(cmd,**kw):return subprocess.check_output([str(x) for x in cmd],timeout=90,**kw)
+def require(v,why):
+    if not v:raise SystemExit(why)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+print(run(['python3',ROOT/'scripts/build-arm-driver.py','NativeMobileDisplay'],text=True),end='')
+candidate=ROOT/'build/xnu-prelink/native-owner-mobile-graphics-candidate.macho'
+require(sha(candidate)=='aded28d3c61dafaf7b8a7c96b14427a798e9e95470ae6f287bcd038c07626798','Exact qualified original parent candidate')
+b=candidate.read_bytes();m=macho(b);names={n:v for v,ns in exports(b,m).items() for n in ns}
+def read(v,n):
+    at=backed_offset(m['segments'],v,n,len(b));return b[at:at+n]
+def branch(pc):
+    w=struct.unpack('<I',read(pc,4))[0];require(w&0xfc000000==0x94000000,'Actual original constructor call')
+    o=w&0x3ffffff;return pc+((o-(1<<26) if o&(1<<25) else o)*4)
+def resolve_stub(v):
+    x,y,z=struct.unpack('<3I',read(v,12))
+    require(x&0x9f00001f==0x90000010 and y&0xffc003ff==0xf9400210 and z==0xd61f0200,'Actual original import veneer')
+    imm=((x>>5)&0x7ffff)<<2|((x>>29)&3)
+    if imm&(1<<20):imm-=1<<21
+    pointer=(v&~4095)+(imm<<12)+((y>>10)&4095)*8
+    return struct.unpack('<Q',read(pointer,8))[0]
+require(resolve_stub(branch(0xfffffff00577b348))==names['__ZN9IOServiceC2EPK11OSMetaClass'],'Original protected C2 really calls native IOService C2')
+require(resolve_stub(branch(0xfffffff00577b37c))==names['__ZN9IOServiceD2Ev'],'Original base D2 really calls native IOService D2')
+# Verify compiled dispatch layout separately from the still-unclassified
+# entry signatures. Only three extension entries currently have behavior.
+obj=OUT/'NativeMobileDisplay.o';raw=obj.read_bytes();parsed=macho(raw)
+at=next(p for cmd,p,_ in parsed['commands'] if cmd==2)
+sy,count,st,_=struct.unpack_from('<4I',raw,at+8);symbols=[]
+for i in range(count):
+    ix,kind,_,_,value=struct.unpack_from('<IBBHQ',raw,sy+i*16)
+    symbols.append((raw[st+ix:raw.index(b'\0',st+ix)].decode(),value,kind))
+vtable=next(v for n,v,_ in symbols if n=='__ZTV19NativeMobileDisplay');relocs={}
+for segment in parsed['segments']:
+    for section in segment['sections']:
+        if section['va']<=vtable<section['va']+section['size']:
+            ro,rc=struct.unpack_from('<II',raw,section['command_offset']+56)
+            for i in range(rc):
+                address,word=struct.unpack_from('<II',raw,ro+i*8)
+                if word>>27&1 and word>>28==0 and word>>25&3==3:relocs[section['va']+address]=symbols[word&0xffffff][0]
+compiled=[relocs.get(vtable+16+i*8) for i in range(262)]
+require(all(compiled) and vtable+16+262*8 not in relocs,'Exact 262-entry dispatch layout')
+own=[]
+for i,name in enumerate(compiled):
+    if name.startswith(('__ZN19NativeMobileDisplay','__ZNK19NativeMobileDisplay')):own.append(i)
+    else:
+        require(i<168 and name in names and struct.unpack('<Q',read(0xfffffff005f35da0+i*8,8))[0]==names[name],
+                'Actual inherited native parent dispatch entry '+str(i))
+require(set(own)==set(range(168,262))|{0,1,7,21},'Only intended base overrides and guarded extension layout')
+
+===== scripts/build-gop-legacy-display.py (head 40) =====
+#!/usr/bin/env python3
+"""Bind an owned concrete backend to the unchanged original Legacy lifecycle."""
+import hashlib
+import json
+from pathlib import Path
+import struct
+import subprocess
+import sys
+from kernel_target import ARCH, IOS_VERSION, TRIPLE
+if ARCH != 'arm64' or IOS_VERSION.split('.')[0] != '17':
+    raise SystemExit('The legacy display ABI builder only supports arm64 iOS 17. '
+                     'Its fixed original addresses and class layout are not qualified for iOS 26.')
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'build/native-legacy-display';OUT.mkdir(parents=True,exist_ok=True)
+sys.path.insert(0,str(ROOT/'kits/XnuPrelink'))
+from native_prelink import macho,backed_offset,exports
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+def run(cmd,**kw):return subprocess.check_output([str(x) for x in cmd],timeout=90,**kw)
+def require(v,why):
+    if not v:raise SystemExit(why)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+print(run(['python3',ROOT/'scripts/audit-mobile-graphics-legacy.py'],text=True),end='')
+audit=json.loads((ROOT/'build/display-analysis/mobile-graphics-legacy-abi.json').read_text())
+pure=audit['abstract_slots'];methods=audit['methods']
+header='''// SPDX-License-Identifier: BSD-2-Clause-Patent
+// Opaque ABI storage for the exact original class, not source-level access
+// to its private fields. The actual original metadata supplies its full
+// Framebuffer/Service/IOService ancestry. Only qualified base prototypes may
+// be called from source; opaque entries are original dispatch targets only.
+#pragma once
+#include <IOKit/IOService.h>
+#include <libkern/libkern.h>
+struct OriginalLegacySwapRequest;
+// Original state request (skip/requested and skip/powered word pairs, then the changed flag) taken by the state setter.
+struct OriginalLegacyStateRequest {uint32_t skipRequested,requested,skipPowered,powered;uint8_t changed;uint8_t pad[11];};
+// Original field offsets: vsync client queue in the display; rectangles, layer masks (updated, disabled, background),
+// options, dimensions and surfaces in a swap request.
+static constexpr unsigned kLegacyVsyncClients=5592;
+static constexpr unsigned kRequestRect0=17,kRequestRect1=81,kRequestMasks=792,kRequestOptions=804,kRequestDims=816,kRequestSurfaces=2624;
+// Backend leaves: pure original slots the owned backend implements only as guards.
+#define NATIVE_LEGACY_LEAVES(LEAF) LEAF(211) LEAF(245) LEAF(246) LEAF(306) LEAF(307) LEAF(338) LEAF(345)
+SHENG_DISPLAY_RECIPES_DONE

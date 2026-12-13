@@ -1,0 +1,42 @@
+== where defconfig is read ==
+scripts/unixnu/cli.py:59:    d = sub.add_parser('defconfig', parents=[c], help='select configs/NAME in the device repository')
+scripts/unixnu/cli.py:60:    d.add_argument('name', nargs='?', help='defconfig name; omit to list')
+scripts/unixnu/cli.py:116:def cmd_defconfig(ctx):
+scripts/unixnu/cli.py:118:    names = sorted(p.name for p in configs.glob('*_defconfig')) if configs.is_dir() else []
+scripts/unixnu/cli.py:120:        print('\n'.join(names) or 'no defconfigs')
+scripts/unixnu/cli.py:290:    print(f'config   {ctx.config_path if ctx.config_path.is_file() else "none (run defconfig)"}')
+scripts/unixnu/cli.py:331:    cmd_defconfig(ctx)
+scripts/unixnu/cli.py:376:        {'defconfig': cmd_defconfig, 'fetch': cmd_fetch, 'tree': lambda c: prepare(c), 'build': cmd_build,
+scripts/unixnu/config.py:1:"""Board, feeds and defconfig files, and the context every build step shares.
+scripts/unixnu/config.py:5:  configs/<name>_defconfig  CONFIG_* switches (like an OpenWrt defconfig)
+scripts/unixnu/config.py:87:    """Parse a defconfig: CONFIG_X=y, =n, ="text", =123 and "# CONFIG_X is not set"."""
+scripts/unixnu/config.py:99:            raise Error(f'defconfig line {number} is not CONFIG_NAME=value: {line}')
+scripts/unixnu/config.py:110:            raise Error(f'defconfig line {number}: value must be y, n, a number or a quoted string: {line}')
+scripts/unixnu/config.py:143:            self.board = profiles.load(self, allow_fetch=args.command in ('fetch', 'tree', 'build', 'defconfig', 'release'))
+scripts/unixnu/config.py:154:            selected = (getattr(args, 'name', None) if args.command == 'defconfig' else None)
+scripts/unixnu/config.py:157:            # [package.defconfig] maps an OS profile to its defconfig; the packaging command always uses it, other commands when --os is given.
+scripts/unixnu/config.py:158:            per_os = self.raw_board.get('package', {}).get('defconfig', {}).get(os_name)
+scripts/unixnu/config.py:163:            selected = selected or per_os or self.board.get('kernel', {}).get('defconfig')
+scripts/unixnu/config.py:165:                raise Error('schema_version = 2 needs [kernel] defconfig or a selected defconfig')
+scripts/unixnu/config.py:168:            self.work /= selected.removesuffix('_defconfig')
+
+== configs/ in device repos ==
+none
+
+== examples/device contents ==
+examples/device/feeds.toml
+examples/device/.gitignore
+examples/device/AGENTS.md
+examples/device/porting.toml
+examples/device/configs/example_defconfig
+examples/device/proprietary-files.txt
+examples/device/dts/board.dts
+examples/device/board.toml
+examples/device/package/.gitkeep
+examples/device/local.toml.example
+examples/device/.github/workflows/porting-record.yml
+examples/device/.github/workflows/package.yml
+examples/device/patches/xnu/series
+examples/device/scripts/package.sh
+examples/device/README.md
+DEFCONFIG_DONE

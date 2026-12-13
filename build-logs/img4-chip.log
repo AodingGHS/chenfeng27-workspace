@@ -1,0 +1,44 @@
+== img4 chip identity references ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:76:typedef img4_chip_t *(*img4_chip_init_from_buff_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:81:typedef const img4_chip_t *(*img4_chip_select_personalized_ap_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:85:typedef const img4_chip_t *(*img4_chip_select_effective_ap_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:89:typedef errno_t (*img4_chip_instantiate_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:90:	const img4_chip_t *chip,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:91:	img4_chip_instance_t *chip_instance
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:94:typedef const img4_chip_t *(*img4_chip_custom_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:95:	const img4_chip_instance_t *chip_instance,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:96:	img4_chip_t *chip
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:136:	const img4_chip_t *chip,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:178:	const img4_chip_t *chip,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:182:typedef const img4_chip_t *(*img4_firmware_select_chip_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:184:	const img4_chip_select_array_t acceptable_chips,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:209:typedef const img4_chip_t *(*img4_chip_get_cryptex1_boot_t)(
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:210:	const img4_chip_t *chip
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:259:		const img4_chip_t *chip_ap_sha1;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:260:		const img4_chip_t *chip_ap_sha2_384;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:261:		const img4_chip_t *chip_ap_hybrid;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:262:		const img4_chip_t *chip_ap_reduced;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/img4/interface.h:263:		const img4_chip_t *chip_ap_software_ff00;
+
+== who calls img4_ APIs at all ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1243:	const img4_nonce_domain_index_t ndi,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1244:	const img4_nonce_t *nonce)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1251:	const img4_nonce_domain_index_t ndi)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1258:	const img4_nonce_domain_index_t ndi,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1259:	img4_nonce_t *nonce_out)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1266:	img4_runtime_object_spec_index_t obj_spec_index,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1267:	const img4_buff_t *payload,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1268:	const img4_buff_t *manifest)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1278:	img4_runtime_object_spec_index_t obj_spec_index,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_codesigning.c:1303:	const img4_nonce_domain_index_t ndi)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:805:	img4_buff_t tck = IMG4_BUFF_INIT;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:806:	img4_firmware_execution_context_t exec = {
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:811:	img4_firmware_t fw = NULL;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:812:	img4_firmware_flags_t fw_flags = IMG4_FIRMWARE_FLAG_BARE |
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:838:	fw = img4_firmware_new_from_vnode_4xnu(IMG4_RUNTIME_DEFAULT, &exec, 'rosi',
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:846:	img4_firmware_attach_manifest(fw, &tck);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:847:	rv = img4_firmware_evaluate(fw, img4_chip_select_personalized_ap(), NULL);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/imageboot.c:854:	img4_firmware_destroy(&fw);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_trustcache.c:121:	const uint8_t *img4_payload, const size_t img4_payload_len,
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/kern_trustcache.c:122:	const uint8_t *img4_manifest, const size_t img4_manifest_len,
+IMG4_CHIP_DONE

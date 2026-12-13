@@ -1,0 +1,12 @@
+===== clang on NativeMobileDisplay.cpp =====
+rc = 0
+          |             ~~~~~~~~~~~
+    /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:456:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+      456 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+          |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/kalloc.h:1547:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+     1547 |             .kt_size = sizeof(type),                                    \
+          |                        ^~~~~~~~~~~~
+    114 warnings generated.
+OBJECT 270424 bytes
+MOBILE_CLANG24_DONE

@@ -1,0 +1,42 @@
+=== zzz / chenfeng patches ===
+-rw-r--r-- 1 sx sx 11254 Dec 10 09:12 zzz-boot-progress.patch
+-rw-r--r-- 1 sx sx  5101 Dec 10 21:46 zzzz-chenfeng-bringup.patch
+-rw-r--r-- 1 sx sx   837 Dec 10 22:07 zzzz-chenfeng-bzero.patch
+-rw-r--r-- 1 sx sx   681 Dec 10 21:56 zzzz-chenfeng-kstack.patch
+
+=== who applies patches/xnu ===
+/home/sx/UniXNU/scripts/appsync/test.py:88:    patch = (device / 'patches/xnu-12377/sheng-appsync-user-trust.patch').read_text()
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:52:for LATE_PATCH in "$ROOT/patches/xnu/zzz-boot-progress.patch" "$ROOT/patches/xnu/zzyb-native-cryptex-os-view.patch" \
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:53:    "$ROOT/patches/xnu/zzy-staged-system-apps.patch" "$ROOT/patches/xnu/zzy-native-gpu-addon-mount.patch" \
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:54:    "$ROOT/patches/xnu/zzyc-owner-skip-launch-constraints.patch"; do
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:59:for PATCH in "$ROOT"/patches/xnu/*.patch "$ROOT"/kits/XnuPrelink/patches/*.patch; do
+/home/sx/UniXNU/scripts/unixnu/payload.py:243:        # Fixups of signed text (patches/xnu/native-text-fixup.patch) travel in /chosen/text-fixups, outside the 1000-byte command line.
+/home/sx/UniXNU/scripts/save-xnu-patch.py:5:files only, written to patches/xnu/NAME. zzz-boot-progress.patch must be reversed in the working tree first (the build
+/home/sx/UniXNU/scripts/save-xnu-patch.py:16:earlier = [p for p in sorted((ROOT / 'patches/xnu').glob('*.patch')) if p.name < name]
+/home/sx/UniXNU/scripts/save-xnu-patch.py:42:(ROOT / 'patches/xnu' / name).write_text(diff)
+/home/sx/UniXNU/scripts/save-xnu-patch.py:43:print('wrote patches/xnu/%s (%d lines)' % (name, len(diff.splitlines())))
+
+=== build-xnu scripts ===
+build-xnu-4k-baseline.sh
+mesa_patch_identity.py
+patch-xnu-entry-probe.py
+save-turnip-builtin-patch.py
+save-turnip-darwin-patch.py
+save-turnip-gmem-patch.py
+save-xnu-patch.py
+turnip-kmd-patch.py
+
+=== grep boot-progress ===
+/home/sx/UniXNU/scripts/check-boot-progress-code.py:16:objects=[root/'build/boot-progress/BootProgress.o',root/'build/boot-progress/BootFaultProbe.o',root/'build/boot-progress/BootWatchdogPolicy.o',root/'build/sheng-ufs/NativeUfs.o',root/'build/native-legacy-display/BootUiTraceProbe.o']
+/home/sx/UniXNU/scripts/patch-xnu-entry-probe.py:2:"""Put boot-progress probes into a COPY of the source XNU kernel (never the original).
+/home/sx/UniXNU/scripts/qemu-entry/gdb-stop.py:114:parser.add_argument('--boot-progress-clock-fixture', help='Own diagnostic-only clock epoch: ENTRY:EPOCH:FREQUENCY:SECONDS')
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:52:for LATE_PATCH in "$ROOT/patches/xnu/zzz-boot-progress.patch" "$ROOT/patches/xnu/zzyb-native-cryptex-os-view.patch" \
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:98:  python3 scripts/build-boot-progress.py
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:105:stamp = out / '.boot-progress-mode'
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:106:identity = mode + ':' + (hashlib.sha256(Path('build/boot-progress/libBootProgress.a').read_bytes()).hexdigest() if mode == '1' else 'disabled')
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:790:    KERNEL_EXTRA_ARCHIVES="$KERNEL_EXTRA_ARCHIVES -Wl,-force_load,$ROOT/build/boot-progress/libBootProgress.a"
+/home/sx/UniXNU/scripts/build-xnu-4k-baseline.sh:791:    KERNEL_ARCHIVE_DEPENDENCIES="$KERNEL_ARCHIVE_DEPENDENCIES $ROOT/build/boot-progress/libBootProgress.a"
+/home/sx/UniXNU/scripts/save-xnu-patch.py:5:files only, written to patches/xnu/NAME. zzz-boot-progress.patch must be reversed in the working tree first (the build
+/home/sx/UniXNU/scripts/probe-darwinboot-xnu.py:152:parser.add_argument('--boot-progress-clock-fixture', type=int, choices=(31,121),
+/home/sx/UniXNU/scripts/probe-darwinboot-xnu.py:577:    gdb_command += ['--boot-progress-clock-fixture',':'.join(addresses+[str(args.boot_progress_clock_fixture)])]
+CRUMB_PROBE10_DONE

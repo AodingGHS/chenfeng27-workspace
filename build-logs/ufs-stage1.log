@@ -1,0 +1,63 @@
+=== Info.plist of the reference UFS driver ===
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>org.blu-sharky.NativeUfs</string>
+  <key>CFBundleName</key><string>NativeUfs</string>
+  <key>CFBundleExecutable</key><string>NativeUfs</string>
+  <key>CFBundlePackageType</key><string>KEXT</string>
+  <key>CFBundleVersion</key><string>0.1.0</string>
+  <key>OSBundleRequired</key><string>Root</string>
+  <key>IOKitPersonalities</key><dict><key>sheng SM8550 UFSHCI</key><dict>
+    <key>IOClass</key><string>NativeUfs</string>
+    <key>IOProviderClass</key><string>IOPlatformDevice</string>
+    <key>IOProbeScore</key><integer>1000</integer>
+  </dict></dict>
+</dict></plist>
+
+=== copy into the local drivers dir ===
+total 184
+-rw-r--r-- 1 sx sx   3387 Dec 11 02:24 GccUfs.h
+-rw-r--r-- 1 sx sx    780 Dec 11 02:24 Info.plist
+-rw-r--r-- 1 sx sx   1320 Dec 11 02:24 LICENSE
+-rw-r--r-- 1 sx sx 110554 Dec 11 02:24 NativeUfs.cpp
+-rw-r--r-- 1 sx sx   3047 Dec 11 02:24 README.md
+-rw-r--r-- 1 sx sx  14563 Dec 11 02:24 RootCommands.h
+-rw-r--r-- 1 sx sx   3186 Dec 11 02:24 RootDiagnostics.h
+-rw-r--r-- 1 sx sx   9902 Dec 11 02:24 RootLayout.h
+-rw-r--r-- 1 sx sx   3225 Dec 11 02:24 RootPublication.h
+-rw-r--r-- 1 sx sx   2044 Dec 11 02:24 RootQueue.h
+-rw-r--r-- 1 sx sx    213 Dec 11 02:24 RootTransportLayout.h
+-rw-r--r-- 1 sx sx   2765 Dec 11 02:24 RootWindowRead.h
+-rw-r--r-- 1 sx sx   5786 Dec 11 02:24 SmmuTakeover.h
+-rw-r--r-- 1 sx sx   1110 Dec 11 02:24 TransferPoll.h
+
+=== board.toml: how are components/drivers selected? ===
+3:[board]
+10:[ipsw]
+20:[kernel]
+43:[kernel.prelink]
+60:[firmware]
+69:  "{tree}/drivers/DarwinBoot",
+80:[firmware.defines]
+87:[payload]
+123:[payload.adt]
+132:[[bootimg.dtb_node]]
+
+=== build-arm-driver.py: how does it find a local driver? ===
+14:catalog = {entry['id']: entry for entry in tomllib.loads((ROOT / 'components.toml').read_text())['component']
+16:aliases = {entry.get('legacy_name', identifier): identifier for identifier, entry in catalog.items()}
+18:parser.add_argument('component', choices=sorted(set(catalog) | set(aliases) | set(auxiliary)))
+24:identifier = aliases.get(args.component, args.component)
+29:metadata = catalog.get(identifier, {})
+31:args.component = runtime
+36:if (args.verified_root or args.negative_verified_block) and args.component != 'NativeVirtioBlock':
+40:component = args.component
+58:    if component != 'NativeAES':
+69:destination = out / (component + '.o')
+88:if component in ('NativeVirtioBlock', 'NativeRamBlock', 'NativeUfs'):
+96:if component == 'NativeUfs':
+99:if component=='NativeOfflineGPU':
+101:if component in ('NativeLegacyDisplay','NativeHidInput'):
+103:if component == 'NativeAdreno':
+UFS_STAGE1_DONE

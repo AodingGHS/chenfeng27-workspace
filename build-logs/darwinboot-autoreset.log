@@ -1,0 +1,8 @@
+marker path derived; BCB write split from reset
+981:static EFI_STATUS WriteFastbootBcb (VOID);
+1051:WriteFastbootBcb (
+1059:ResetToFastboot (
+1063:  if (!EFI_ERROR (WriteFastbootBcb ())) {
+1209:        Print (L"DARWINBOOT: fastboot marker %s: writing boot-fastboot, booting on\n", MarkerPath);
+1210:        WriteFastbootBcb ();
+DARWINBOOT_AUTORESET_DONE

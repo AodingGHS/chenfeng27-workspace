@@ -1,0 +1,29 @@
+=== run-qemu Thu Dec 10 20:17:17 CST 2026 ===
+/usr/share/qemu/edk2-aarch64-code.fd missing (brew install qemu)
+rc=0
+== run dir ==
+run dir: 
+== serial tail ==
+QEMU_REF_RUN_DONE Thu Dec 10 20:17:17 CST 2026
+=== run-qemu Thu Dec 10 20:17:27 CST 2026 ===
+/home/sx/payload/payload.img missing (unixnu build payload)
+rc=0
+== run dir ==
+run dir: 
+== serial tail ==
+QEMU_REF_RUN_DONE Thu Dec 10 20:17:28 CST 2026
+=== run-qemu Thu Dec 10 20:17:48 CST 2026 ===
+no edk2 tree (UNIXNU_EDK2, refer/edk2 or out/feeds); run "unixnu build package" first
+Traceback (most recent call last):
+  File "/home/sx/UniXNU-qemu/scripts/run-qemu.py", line 85, in <module>
+    subprocess.run(['python3', ROOT / 'scripts/build-darwinboot-efi.py'], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', PosixPath('/home/sx/UniXNU-qemu/scripts/build-darwinboot-efi.py')]' returned non-zero exit status 1.
+rc=0
+== run dir ==
+run dir: 
+== serial tail ==
+QEMU_REF_RUN_DONE Thu Dec 10 20:17:48 CST 2026

@@ -1,0 +1,20 @@
+ADT zeroed
+=== kernel (rebuild with the new trace points) Fri Dec 11 07:05:31 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+948888df83b8046c8831c8c1fd9f6fc6f5da7194240cf349513c5f5ddd657a87  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== trace=0 payload ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-trace=0 -v serial=3 debug=0x14e kt_fixed_zones=120 offli
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace0.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+84c0bb4192c3c2ee7382bd9a5f5cace478d36d86981b34cab2f97fbc93fdf237  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace0.img
+
+=== trace=1 payload ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-trace=1 -v serial=3 debug=0x14e kt_fixed_zones=120 offli
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace1.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+a57274e8cde5aa88ca68a3019edb8add57aeaf520796566f1b3eaa9a2544eee1  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace1.img
+
+=== revert board.toml + generator ===
+UFS_TRACE01_BUILD_DONE Fri Dec 11 07:07:00 CST 2026

@@ -1,0 +1,17 @@
+register_crypto_functions=0xfffffff0078c60b8  SHA512_Init=0xfffffff0078c6228  panic=0xfffffff0079cc8d8
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0078c6228
+Hardware assisted breakpoint 2 at 0xfffffff0078c60b8
+=== running to SHA512_Init (break 1) ===
+
+Thread 1 hit Breakpoint 1, 0xfffffff0078c6228 in ?? ()
+hit: 
+=> 0xfffffff0078c6228:	mov	x1, x0
+=== running to register_crypto_functions (break 2) ===
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+qemu-system-aarch64: terminating on signal 15 from pid 5616 (bash)
+REG_ORDER_DONE Thu Dec 10 19:47:04 CST 2026

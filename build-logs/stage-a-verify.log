@@ -1,0 +1,17 @@
+== FD size ==
+-rw-r--r-- 1 sx sx 3145728 Dec 10 09:21 Build/chenfengPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd
+== UniXNU modules in the FV (uncompressed FVMAIN) ==
+1B64AF87-8415-4B57-9B16-680D70913B9FDarwinBoot
+29B950CF-586D-49EA-9D71-F88645CCDAF6UniXNUDxe
+75CA63AD-FBAE-4A06-92A0-F937C671251DUniXNURamDiskDxe
+9B665204-A133-47A2-9396-9E2B370A4E25UniXNU
+== FVMAIN / COMPACT sizes ==
+-rw-r--r-- 1 sx sx 6590464 Dec 10 09:21 Build/chenfengPkg/RELEASE_CLANGPDB/FV/FVMAIN.Fv
+-rw-r--r-- 1 sx sx 3145728 Dec 10 09:21 Build/chenfengPkg/RELEASE_CLANGPDB/FV/FVMAIN_COMPACT.Fv
+== strings: menu / version markers ==
+UNIXNU         ascii=   1 utf16=   0
+UniXNU         ascii=   4 utf16=   8
+DARWINBOOT     ascii=   0 utf16=  21
+unixnu.toml    ascii=   1 utf16=   1
+Civi 4 Pro     ascii=   2 utf16=   0
+STAGE_A_VERIFY_DONE

@@ -1,0 +1,4 @@
+adopt-break=2 moved after the query lambda
+603:  auto query = [&] (unsigned kind, uint8_t opcode, uint8_t idn, uint32_t *value, uint32_t *respByte) -> uint32_t {
+644:  if (adoptBreak == 2) {
+UFS_ADOPT_QUERY_FIX_DONE

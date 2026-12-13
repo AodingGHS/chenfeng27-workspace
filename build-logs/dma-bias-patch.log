@@ -1,0 +1,3 @@
+native-ufs-dma-bias added
+1290:    if (PE_parse_boot_argn ("native-ufs-dma-bias", &dmaBias, sizeof (dmaBias)) && dmaBias &&
+DMA_BIAS_PATCH_DONE

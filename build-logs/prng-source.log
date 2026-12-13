@@ -1,0 +1,77 @@
+== guards and init in prng_random.c ==
+46:static SECURITY_READ_ONLY_LATE(struct cckprng_funcs) prng_funcs;
+47:static SECURITY_READ_ONLY_LATE(int) prng_ready;
+182: *    generation to it via read_random_generate. (Note that this
+223:read_random_generate(uint8_t *buffer, size_t numbytes);
+235:	if (prng_ready) {
+236:		read_random_generate(buf, nbytes);
+264:register_and_init_prng(struct cckprng_ctx *ctx, const struct cckprng_funcs *funcs)
+267:	assert(!prng_ready);
+272:	prng_funcs = *funcs;
+275:	prng_funcs.init_with_getentropy(prng_ctx, MAX_CPUS, sizeof(bootseed), bootseed, sizeof(nonce), &nonce, entropy_provide, NULL);
+276:	prng_funcs.initgen(prng_ctx, master_cpu);
+277:	prng_ready = 1;
+288:	if (!prng_ready) {
+292:	prng_funcs.initgen(prng_ctx, cpu);
+297:read_random(void * buffer, u_int numbytes)
+299:	prng_funcs.refresh(prng_ctx);
+300:	read_random_generate(buffer, numbytes);
+324:read_random_generate(uint8_t *buffer, size_t numbytes)
+331:		prng_funcs.generate(prng_ctx, cpu_number(), n, buffer);
+349:	prng_funcs.reseed(prng_ctx, sizeof(seed), seed);
+425:#if defined(XNU_SOURCE_CORECRYPTO14)
+
+== around read_random ==
+223:read_random_generate(uint8_t *buffer, size_t numbytes);
+224-
+225-static void
+226-read_erandom(void * buf, size_t nbytes)
+227-{
+228-	uint8_t * buffer_bytes = buf;
+229-	size_t n;
+230-	int rc;
+231-
+232-	// We defer to the kernel PRNG after it has been installed and
+233-	// initialized. This happens during corecrypto kext
+234-	// initialization.
+235-	if (prng_ready) {
+236-		read_random_generate(buf, nbytes);
+237-		return;
+238-	}
+239-
+240-	// The DBRG request size is limited, so we break the request into
+241-	// chunks.
+242-	while (nbytes > 0) {
+243-		n = MIN(nbytes, PAGE_SIZE);
+--
+297:read_random(void * buffer, u_int numbytes)
+298-{
+299-	prng_funcs.refresh(prng_ctx);
+300-	read_random_generate(buffer, numbytes);
+301-}
+302-
+303-static void
+304-ensure_gsbase(void)
+305-{
+306-#if defined(__x86_64__) && (DEVELOPMENT || DEBUG)
+307-	/*
+308-	 * Calling cpu_number() before gsbase is initialized is potentially
+309-	 * catastrophic, so assert that it's not set to the magic value set
+310-	 * in i386_init.c before proceeding with the call.  We cannot use
+311-	 * assert here because it ultimately calls panic, which executes
+312-	 * operations that involve accessing %gs-relative data (and additionally
+313-	 * causes a debug trap which will not work properly this early in boot.)
+314-	 */
+
+== any caller of read_random during startup ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/i386/commpage/commpage.c:633:	read_random(&randidx, sizeof(uint8_t));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/pmap_tests.c:43:extern void read_random(void* buffer, u_int numBytes);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/pmap_tests.c:337:			read_random(&rand, sizeof(rand));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/pmap_tests.c:607:		read_random(&rand, sizeof(rand));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/kernel_tests.c:516:		read_random(&numbers[i], sizeof(numbers[i]));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/kernel_tests.c:1684:		read_random(&rand, sizeof(rand));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/kernel_tests.c:1709:		read_random(&rand, sizeof(rand));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/kernel_tests.c:1794:		read_random(&rand, sizeof(rand));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/kernel_tests.c:3244:	read_random(buf, buf_size);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/tests/vfp_state_test.c:179:		read_random(&vfp_state_test_args[i].vfp_reg_rand, sizeof(uint64_t));
+PRNG_SOURCE_DONE

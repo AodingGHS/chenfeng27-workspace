@@ -1,0 +1,10 @@
+patched
+98:  INF RuleOverride = ACPITABLE peridot/AcpiTables.inf   # TODO: 换成 chenfeng 的 ACPI 平台包
+dsc SOC_TYPE comment patched
+31:  # 0 = SM8635 (chenfeng / peridot)
+32-  # 1 = SM7675
+33-  #
+--
+87:  # 先用 peridot 的（同为 SM8635 平台，ACPI 描述基本通用）；稳定后再从
+88-  # Silicium-ACPI/Platforms/Xiaomi/peridot 复制一份改名。
+89-  peridot/AcpiTables.inf

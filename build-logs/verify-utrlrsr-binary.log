@@ -1,0 +1,10 @@
+-rw-r--r-- 1 sx sx 51269632 Dec 12 10:03 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+=== symbols of interest ===
+fffffff007a25670 s __ZN12_GLOBAL__N_111hostBringUpEPPKc
+fffffff00704ef84 s __ZZN12_GLOBAL__N_111hostBringUpEPPKcE5sizes
+fffffff00704ef90 s __ZZN12_GLOBAL__N_111hostBringUpEPPKcE6counts
+fffffff007b9b968 b __ZZN12_GLOBAL__N_111hostBringUpEPPKcE8extraMap
+fffffff00704ef9c s l___const._ZN12_GLOBAL__N_111hostBringUpEPPKc.ssu
+
+hostStartQueue at: 
+VERIFY_UTRLRSR_DONE

@@ -1,0 +1,20 @@
+patch_series: soc:patches/xnu/series
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   5f8bc81..f668c00  HEAD -> main
+honest main: f668c00a82c50bd659a6c812b9c2e97caff48602
+
+=== local defconfig (fetches the SM8635 feed) ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng27_defconfig -> /home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/.config
+defconfig rc=0
+
+=== status ===
+configured: True
+profiles  : {
+  "arch": "/home/sx/UniXNU/profiles/arch/arm64e",
+  "soc": "/mnt/e/\u65b0\u5efa\u6587\u4ef6\u5939 (2)/device-repos/UniXNU-sm8635-common",
+  "os": "/home/sx/UniXNU/profiles/os/ipados-27.0.1-24A446",
+  "device": "/mnt/e/\u65b0\u5efa\u6587\u4ef6\u5939 (2)/device-repos/UniXNU-chenfeng27"
+}
+components: {'include': ['ArmDTPlatform', 'ArmCpu', 'XnuPrelink']}
+HONEST_SM8635_DEFCONFIG_DONE

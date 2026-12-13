@@ -1,0 +1,10 @@
+=== kernel with native-ufs-info Sat Dec 12 19:04:29 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+5f3f2600fc0df551bceccb715fa382a23cc4ed4ab3b51340dd12d230607c9fcd  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload adoptinfo: native-ufs-adopt=3257724928 native-ufs-nois=1 native-ufs-panic=1 native-ufs-info=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptinfo.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+41b43de0c9c216cd91499cf3c0d6a8c730e28a07aba9ac9bc37dbdc5350c21bd  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptinfo.img
+INFO_BUILD_DONE Sat Dec 12 19:05:58 CST 2026

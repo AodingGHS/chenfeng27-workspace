@@ -1,0 +1,24 @@
+=== real target record vs seeded policy ===
+record: 1152 sites, 0 branches, 17 missing owners, 28 stubbed owners
+policy is stale: 1 differences
+  kernelcache_sha256 differs from the profile pin
+re-run with --write after reviewing the differences
+exit=1
+
+=== synthetic stale record (one extra site) must exit 1 ===
+stale record written
+record: 1153 sites, 0 branches, 17 missing owners, 28 stubbed owners
+policy is stale: 2 differences
+  missing com.apple.driver.AppleARMPlatform 0xfffffe0007ffffc0: policy allows 0, record has 1
+  kernelcache_sha256 differs from the profile pin
+re-run with --write after reviewing the differences
+exit=1
+
+=== synthetic trimmed record (drop one site) must exit 1 ===
+trimmed record written
+record: 1152 sites, 0 branches, 17 missing owners, 28 stubbed owners
+policy is stale: 1 differences
+  kernelcache_sha256 differs from the profile pin
+re-run with --write after reviewing the differences
+exit=1
+DERIVE_CHECK_DONE

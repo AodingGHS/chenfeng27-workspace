@@ -1,0 +1,134 @@
+================ pexpert/pexpert/machine/boot.h ================
+/*
+ * Copyright (c) 2000-2007 Apple Inc. All rights reserved.
+ *
+ * @APPLE_OSREFERENCE_LICENSE_HEADER_START@
+ *
+ * This file contains Original Code and/or Modifications of Original Code
+ * as defined in and that are subject to the Apple Public Source License
+ * Version 2.0 (the 'License'). You may not use this file except in
+ * compliance with the License. The rights granted to you under the License
+ * may not be used to create, or enable the creation or redistribution of,
+ * unlawful or unlicensed copies of an Apple operating system, or to
+ * circumvent, violate, or enable the circumvention or violation of, any
+ * terms of an Apple operating system software license agreement.
+ *
+ * Please obtain a copy of the License at
+ * http://www.opensource.apple.com/apsl/ and read it before using this file.
+ *
+ * The Original Code and all software distributed under the License are
+ * distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+ * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+ * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE, QUIET ENJOYMENT OR NON-INFRINGEMENT.
+ * Please see the License for the specific language governing rights and
+ * limitations under the License.
+ *
+ * @APPLE_OSREFERENCE_LICENSE_HEADER_END@
+ */
+#ifndef _PEXPERT_MACHINE_BOOT_H
+#define _PEXPERT_MACHINE_BOOT_H
+
+#if defined (__i386__) || defined(__x86_64__)
+#include "pexpert/i386/boot.h"
+#elif defined (__arm64__)
+#ifdef PRIVATE
+/* pexpert/arm64/boot.h isn't installed into the public SDK. */
+#include "pexpert/arm64/boot.h"
+#endif /* PRIVATE */
+#elif defined (__arm__)
+/*
+ * This file is DEPRECATED for arm architectures preceeding version 8.
+ */
+#ifdef PRIVATE
+/* pexpert/arm/boot.h isn't installed into the public SDK. */
+#include "pexpert/arm/boot.h"
+#endif /* PRIVATE */
+#else
+#error architecture not supported
+#endif
+
+#endif /* _PEXPERT_MACHINE_BOOT_H */
+================ pexpert/pexpert/arm64/boot.h ================
+/*
+ * Copyright (c) 2007-2009 Apple Inc. All rights reserved.
+ * Copyright (c) 2000-2006 Apple Computer, Inc. All rights reserved.
+ */
+/*
+ * @OSF_COPYRIGHT@
+ */
+
+#ifndef _PEXPERT_ARM64_BOOT_H_
+#define _PEXPERT_ARM64_BOOT_H_
+
+#ifdef KERNEL
+#include <kern/kern_types.h>
+#endif
+#include <pexpert/arm/consistent_debug.h>
+#include <pexpert/arm/protos.h>
+
+/*
+ * Maximum size of an environment variable value. This particular value is
+ * chosen to accommodate the maximum encoded size of the system token as
+ * computed in https://confluence.sd.apple.com/display/TK/System+Token.
+ *
+ * This value matches iBoot's IBOOT_MAX_ENV_VAR_DATA_SIZE.
+ */
+#define BOOT_LINE_LENGTH        1024
+
+/*
+ * Video information..
+ */
+
+struct Boot_Video {
+	unsigned long   v_baseAddr;     /* Base address of video memory */
+	unsigned long   v_display;      /* Display Code (if Applicable */
+	unsigned long   v_rowBytes;     /* Number of bytes per pixel row */
+	unsigned long   v_width;        /* Width */
+	unsigned long   v_height;       /* Height */
+	unsigned long   v_depth;        /* Pixel Depth and other parameters */
+};
+
+#define kBootVideoDepthMask             (0xFF)
+#define kBootVideoDepthDepthShift       (0)
+#define kBootVideoDepthRotateShift      (8)
+#define kBootVideoDepthScaleShift       (16)
+#define kBootVideoDepthBootRotateShift  (24)
+
+#define kBootFlagsDarkBoot              (1ULL << 0)
+
+typedef struct Boot_Video       Boot_Video;
+
+/* Boot argument structure - passed into Mach kernel at boot time.
+ */
+#define kBootArgsRevision               1
+#define kBootArgsRevision2              2       /* added boot_args.bootFlags */
+#define kBootArgsVersion1               1
+#define kBootArgsVersion2               2
+
+typedef struct boot_args {
+	uint16_t                Revision;                       /* Revision of boot_args structure */
+	uint16_t                Version;                        /* Version of boot_args structure */
+	uint64_t                virtBase;                       /* Virtual base of memory */
+	uint64_t                physBase;                       /* Physical base of memory */
+	uint64_t                memSize;                        /* Size of memory */
+	uint64_t                topOfKernelData;        /* Highest physical address used in kernel data area */
+	Boot_Video              Video;                          /* Video Information */
+	uint32_t                machineType;            /* Machine Type */
+	void                    *deviceTreeP;           /* Base of flattened device tree */
+	uint32_t                deviceTreeLength;       /* Length of flattened tree */
+	char                    CommandLine[BOOT_LINE_LENGTH];  /* Passed in command line */
+	uint64_t                bootFlags;              /* Additional flags specified by the bootloader */
+	uint64_t                memSizeActual;          /* Actual size of memory */
+} boot_args;
+
+#define SOC_DEVICE_TYPE_BUFFER_SIZE     32
+
+#define PC_TRACE_BUF_SIZE               1024
+
+#define CDBG_MEM ((sizeof(dbg_registry_t) + PAGE_SIZE - 1) & ~PAGE_MASK)
+
+#define PE_EARLY_BOOT_VA (CDBG_MEM)
+
+#endif /* _PEXPERT_ARM64_BOOT_H_ */
+CRUMB_PROBE7_DONE

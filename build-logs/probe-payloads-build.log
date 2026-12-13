@@ -1,0 +1,16 @@
+
+=== regdump: native-ufs-regdump=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-regdump.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+47707e1a515ea5332bd87620c7da94ea77f1ae489939fbbed8e0461eaaa90770  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-regdump.img
+
+=== reset: native-ufs-reset=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-reset.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+19b5728e6e17a4bb7336c430fd4d6481fd0f876ead6920581b311982388928df  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-reset.img
+
+=== pwrsweep: native-ufs-pwr-sweep=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pwrsweep.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+c689c1e7f6eef7ca32f494a5e7c35f526d91788c3df0e134033f951cf05cc6e8  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pwrsweep.img
+PROBE_PAYLOADS_DONE Sat Dec 12 10:08:58 CST 2026

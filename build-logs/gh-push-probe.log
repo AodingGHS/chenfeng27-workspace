@@ -1,0 +1,23 @@
+=== route git through the gh credential helper ===
+credential.https://github.com.helper 
+credential.https://github.com.helper !/home/sx/.local/bin/gh auth git-credential
+credential.https://gist.github.com.helper 
+credential.https://gist.github.com.helper !/home/sx/.local/bin/gh auth git-credential
+
+=== existing remote ===
+remote set: https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+
+=== push ===
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+push rc=0
+
+=== verify ===
+5abb565d3c6d05f66fbb6047fd3f37e81a387d5c	refs/heads/main
+local  HEAD: 5abb565d3c6d05f66fbb6047fd3f37e81a387d5c
+remote main: 5abb565d3c6d05f66fbb6047fd3f37e81a387d5c
+
+=== repository view ===
+https://github.com/AodingGHS/UniXNU-chenfeng27-probe  PUBLIC  main
+GH_PUSH_PROBE_DONE

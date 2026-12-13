@@ -1,0 +1,73 @@
+== [payload] and [payload.adt] today ==
+[payload]
+volume = "CHENFENG"
+size_mib = 192
+loader = "firmware"
+title = "chenfeng first boot: UniXNU"
+dram_size = "0x200000000"   # 8 GiB: the ADT owned-memory cap (256 MiB..8 GiB)
+skip_setup_tool = "scripts/seed-data-skip-setup.py"
+panic_screen = true
+trust_cache_sha256 = []
+kernel_args = [
+  "-v",
+  "serial=3",
+  "debug=0x14e",
+  "kt_fixed_zones=120",
+  "offline-legacy-register=1",
+  "offline-legacy-gop=1",
+  "offline-legacy-unit-scale=2",
+  "offline-legacy-pm=1",
+  "offline-legacy-validate=1",
+  "offline-legacy-transfer=1",
+  "offline-legacy-cpu-present=1",
+  "offline-hid-home=1",
+  "offline-hid-input=1",
+  "offline-legacy-phase=4",
+  "offline-mobile-graphics-client=1",
+  "offline-mobile-graphics-load=1",
+  "offline-apfs-load=1",
+  "boot-progress=2",
+  "-apfs_shared_datavolume",
+  "offline-key-events=1",
+]
+
+[payload.adt]
+tool = "scripts/make-chenfeng-adt.py"
+chip_id = "8015"
+owned_memory_size = "0x380000000"
+cpu_regs = "0,0x100,0x200,0x300,0x400,0x500,0x600,0x700"
+psci_method = "smc"
+packed_data_ramdisk = true
+persistent_data = false
+
+[[bootimg.dtb_node]]
+path = "/reserved-memory/splash_region"
+props = [
+  { name = "label", type = "s", value = "cont_splash_region" },
+  { name = "reg", type = "x", value = ["0x0", "0xe3940000", "0x0", "0x2b00000"] },
+]
+owned_memory_size set
+[payload.adt]
+# 8 GiB, the ADT script cap (256 MiB..8 GiB, 2 MiB aligned).
+owned_memory_size = "0x200000000"
+tool = "scripts/make-chenfeng-adt.py"
+chip_id = "8015"
+owned_memory_size = "0x380000000"
+cpu_regs = "0,0x100,0x200,0x300,0x400,0x500,0x600,0x700"
+psci_method = "smc"
+packed_data_ramdisk = true
+persistent_data = false
+
+[[bootimg.dtb_node]]
+path = "/reserved-memory/splash_region"
+props = [
+  { name = "label", type = "s", value = "cont_splash_region" },
+  { name = "reg", type = "x", value = ["0x0", "0xe3940000", "0x0", "0x2b00000"] },
+]
+== build payload Thu Dec 10 11:20:02 CST 2026 ==
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: /home/sx/UniXNU-chenfeng/board.toml: Cannot overwrite a value (at line 111, column 34)
+PAYLOAD_RC=1
+total 4
+drwxr-xr-x 3 sx sx 4096 Dec 10 11:17 stage
+PAYLOAD_ADT_FIX_DONE Thu Dec 10 11:20:02 CST 2026

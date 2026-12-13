@@ -1,0 +1,9 @@
+== chenfeng payload trust cache header ==
+missing /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho.trustcache
+
+== qemu payload trust cache header (reference) ==
+
+== ipsw trust cache raw header (chenfeng) ==
+00000000: 3083 0102 ec16 0449 4d34 5016 0474 7273  0......IM4P..trs
+00000010: 7416 0131 0483 0102 d802 0000 009f 368a  t..1..........6.
+COMPARE_TRUSTCACHE_DONE

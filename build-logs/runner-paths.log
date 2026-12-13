@@ -1,0 +1,32 @@
+== path logic in run-qemu.py ==
+2:"""Boot the qemu board's payload in QEMU virt (GICv3, Cortex-A710, 6 GiB, ramfb).
+4:Run in the build tree (out/qemu/tree) after "unixnu build package kernel payload". The script stages an ESP from
+5:UniXNU (as BOOTAA64.EFI), the files of the payload volume and DarwinBoot (scripts/build-darwinboot-efi.py), boots it,
+24:ROOT = Path(__file__).resolve().parents[1]
+25:WORK = ROOT.parent
+26:MEMORY_MIB = 6144                    # [payload] dram_size of board.toml
+37:                    help='attach the OS disk image of the IPSW read-only as a VirtIO block device, the root of a kernel '
+40:                    help='WIDTHxHEIGHT of the screen (package/QemuRamfbPkg switches ramfb before DarwinBoot), or '
+49:                    help='how package/SharedWindow.cpp maps the window in the guest: write-back cacheable, as this '
+52:                    help='give the guest a Metal device whose work runs on this Mac\'s GPU (package/QemuMetal): a 2 GiB '
+54:                         'host), with its log in RUN_DIR/metal-host.log. The payload carries the plugin (build-qemu-metal.py guest)')
+57:                         'eight at a time): the kernel grants each its connection, which its sandbox would refuse. Core Image '
+64:                         'payload must be built for the same accelerator: UNIXNU_QEMU_ACCEL=hvf for hvf')
+70:metal_host = ROOT / 'build/qemu-metal/qemu-metal-host'
+77:code = Path(qemu).resolve().parents[1] / 'share/qemu/edk2-aarch64-code.fd'
+78:payload = WORK / 'payload/payload.img'
+79:unixnu = WORK / 'package/Build/Out/AARCH64-DEBUG/UniXNU.efi'
+80:for path, step in ((code, 'brew install qemu'), (payload, 'unixnu build payload'), (unixnu, 'unixnu build package')):
+83:darwinboot = ROOT / 'build/darwinboot-efi/DarwinBoot.efi'
+85:    subprocess.run(['python3', ROOT / 'scripts/build-darwinboot-efi.py'], check=True)
+89:esp.mkdir(parents=True)
+90:subprocess.run(['mcopy', '-s', '-n', '-i', payload, '::/EFI', esp], check=True, env=dict(os.environ, MTOOLS_SKIP_CHECK='1'))
+91:(esp / 'EFI/BOOT').mkdir(parents=True, exist_ok=True)
+95:    raise SystemExit('the payload does not load DarwinBoot as a driver; board.toml [payload] loader must not be "firmware"')
+100:    # Loaded before DarwinBoot, so UniXNU's menu and the kernel's frame buffer have the new size.
+101:    ramfb = ROOT / 'build/qemu-ramfb-efi/QemuRamfb.efi'
+103:        subprocess.run(['python3', ROOT / 'scripts/build-qemu-ramfb-efi.py'], check=True)
+109:spec = importlib.util.spec_from_file_location('make_qemu_adt', ROOT / 'scripts/make-qemu-adt.py')
+112:adt = esp / 'EFI/UniXNU/Payloads/kernel.macho.adt'
+122:# The kernel's timer runs at the device tree's timebase: TCG's counter is 62.5 MHz, under HVF it is the host's.
+QEMU_RUNNER_PATHS_DONE

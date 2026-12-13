@@ -1,0 +1,59 @@
+== volume info ==
+sector size: 512 bytes
+cluster size: 1 sectors
+small size: 0 sectors
+big size: 131072 sectors
+disk type="FAT32   "
+== tree ==
+ Volume in drive : is CHENFENG   
+ Volume Serial Number is 5348-4E47
+Directory for ::/
+
+EFI          <DIR>     1980-01-01   0:00 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+UNIXNU       <DIR>     1980-01-01   0:00  UniXNU
+        3 files                   0 bytes
+
+Directory for ::/EFI/UniXNU
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+UNIXNU~1 TOM       765 1980-01-01   0:00  unixnu.toml
+PAYLOADS     <DIR>     1980-01-01   0:00  Payloads
+        4 files                 765 bytes
+
+Directory for ::/EFI/UniXNU/Payloads
+
+.            <DIR>     1980-01-01   0:00 
+== unixnu.toml entries ==
+version = 1
+[boot]
+timeout = 3
+default = "xnu"
+[kits]
+autoload = false
+[[entry]]
+id = "xnu"
+title = "chenfeng first boot: UniXNU"
+type = "xnu"
+path = "Payloads/kernel.macho"
+args = "-v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1"
+[[entry]]
+id = "reset"
+title = "Restart"
+type = "action"
+action = "reset"
+[[entry]]
+id = "shutdown"
+title = "Power off"
+type = "action"
+action = "shutdown"
+== payload files and sizes ==
+::/EFI/UniXNU/Payloads/kernel.macho            
+::/EFI/UniXNU/Payloads/kernel.macho.adt        
+PAYLOAD_CONTENTS_DONE

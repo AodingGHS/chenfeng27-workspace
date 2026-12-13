@@ -1,0 +1,11 @@
+== ~/.cache entries mentioning ipsw/unixnu ==
+total 20
+drwxr-x---  5 sx sx 4096 Dec 10 08:44 .
+drwxr-x--- 16 sx sx 4096 Dec 10 22:12 ..
+-rw-r--r--  1 sx sx    0 Dec 10 08:18 motd.legal-displayed
+drwxr-xr-x  4 sx sx 4096 Dec 10 08:44 pip
+drwxr-x---  4 sx sx 4096 Dec 10 08:24 ubuntu-insights
+drwxrwxr-x  2 sx sx 4096 Dec 10 08:18 ubuntu-pro
+
+== any BuildManifest on disk (home) ==
+IPSW_CACHE_DIRS_DONE

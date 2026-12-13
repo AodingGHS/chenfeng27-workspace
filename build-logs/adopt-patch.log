@@ -1,0 +1,11 @@
+RootQueue.h: gAdoptList short-circuits stop/start
+NativeUfs.cpp: native-ufs-adopt mapped and applied
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:17:// native-ufs-adopt: keep the bootloader's request list exactly as it is - no stop, no restart, no
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:19:static unsigned gAdoptList = 0;
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:23:  if (gAdoptList) {
+/home/sx/chenfeng-local/drivers/NativeUfs/RootQueue.h:63:  if (gAdoptList) {
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1306:    PE_parse_boot_argn ("native-ufs-adopt", &adopt, sizeof (adopt));
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1313:      gAdoptList = 1;
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1314:      gAdoptVirt = virt;
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1323:  if (gAdoptList) {
+ADOPT_PATCH_DONE

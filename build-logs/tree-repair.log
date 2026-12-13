@@ -1,0 +1,11 @@
+=== 1. link the local driver into the tree ===
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:04 /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+/home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp
+
+=== 2. refresh the two build recipes ===
+2
+
+=== 3. compile the driver ===
+step1 rc=0
+ShengUfs: -Werror build and arm64-apple-ios17.0 object audit passed
+TREE_REPAIR_DONE

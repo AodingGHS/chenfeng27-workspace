@@ -1,0 +1,9 @@
+fixes applied: 3
+=== remaining unguarded smmu/cb dereferences ===
+958:      gRootDiagnostic.gfsr = read32 (gHost.smmu, 0x48);
+959:      gRootDiagnostic.gsyn = read32 (gHost.smmu, 0x54);
+960:      gRootDiagnostic.fsr = read32 (gHost.cb, 0x58);
+961:      gRootDiagnostic.fsyn = read32 (gHost.cb, 0x68);
+962:      gRootDiagnostic.far = uint64_t (read32 (gHost.cb, 0x60)) |
+963:                            (uint64_t (read32 (gHost.cb, 0x64)) << 32);
+REVIEW_FIXES_DONE

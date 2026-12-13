@@ -1,0 +1,37 @@
+=== _amfi_interface_register (0xfffffff0078ecf4c) ===
+fffffff0078ecf70: 9128d108     	add	x8, x8, #0xa34
+fffffff0078ecf74: 52800169     	mov	w9, #0xb        ; =11
+fffffff0078ecf78: a90027e8     	stp	x8, x9, [sp]
+fffffff0078ecf7c: b0ffc1c0     	adrp	x0, 0xfffffff007125000 <__ZL21__CFPLDataEncodeTable+0x7565>
+fffffff0078ecf80: 9127f800     	add	x0, x0, #0x9fe
+fffffff0078ecf84: 9404c047     	bl	0xfffffff007a1d0a0 <_panic>
+
+fffffff0078ecf88 <_ptrauth_utils_sign_blob_generic>:
+fffffff0078ecf88: d2800000     	mov	x0, #0x0        ; =0
+fffffff0078ecf8c: d65f03c0     	ret
+
+fffffff0078ecf90 <_ptrauth_utils_auth_blob_generic>:
+fffffff0078ecf90: d65f03c0     	ret
+
+fffffff0078ecf94 <__Block_copy>:
+fffffff0078ecf94: b4000aa0     	cbz	x0, 0xfffffff0078ed0e8 <__Block_copy+0x154>
+fffffff0078ecf98: d10103ff     	sub	sp, sp, #0x40
+fffffff0078ecf9c: a90157f6     	stp	x22, x21, [sp, #0x10]
+fffffff0078ecfa0: a9024ff4     	stp	x20, x19, [sp, #0x20]
+fffffff0078ecfa4: a9037bfd     	stp	x29, x30, [sp, #0x30]
+fffffff0078ecfa8: 9100c3fd     	add	x29, sp, #0x30
+fffffff0078ecfac: b9400808     	ldr	w8, [x0, #0x8]
+fffffff0078ecfb0: b9400813     	ldr	w19, [x0, #0x8]
+fffffff0078ecfb4: 37c00108     	tbnz	w8, #0x18, 0xfffffff0078ecfd4 <__Block_copy+0x40>
+fffffff0078ecfb8: 37e00913     	tbnz	w19, #0x1c, 0xfffffff0078ed0d8 <__Block_copy+0x144>
+fffffff0078ecfbc: f9400c08     	ldr	x8, [x0, #0x18]
+fffffff0078ecfc0: b9400809     	ldr	w9, [x0, #0x8]
+fffffff0078ecfc4: 37b00409     	tbnz	w9, #0x16, 0xfffffff0078ed044 <__Block_copy+0xb0>
+fffffff0078ecfc8: aa0003f5     	mov	x21, x0
+fffffff0078ecfcc: f9400514     	ldr	x20, [x8, #0x8]
+
+=== who calls it (kernel side) ===
+fffffff0078ecf4c S _amfi_interface_register
+
+=== __DATA_CONST protection sites in pmap ===
+AMFI_REGISTER_DISASM_DONE

@@ -1,0 +1,14 @@
+== initialise the MdePkg submodules ==
+From https://github.com/MIPI-Alliance/public-mipi-sys-t
+ * branch            370b5944c046bab043dd8b133727b2135af7747a -> FETCH_HEAD
+Submodule path 'MdePkg/Library/MipiSysTLib/mipisyst': checked out '370b5944c046bab043dd8b133727b2135af7747a'
+submodule rc=0
+=== build package Thu Dec 10 20:16:47 CST 2026 ===
+package rc=0
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/qemu/tree
+== package: UniXNU
++ bash /home/sx/UniXNU/out/qemu/tree/package/build.sh -b DEBUG -t CLANGPDB
+== package: outputs in /home/sx/UniXNU/out/qemu/package/Build/Out
+QEMU_DEPS_DONE Thu Dec 10 20:17:05 CST 2026

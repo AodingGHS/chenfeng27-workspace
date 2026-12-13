@@ -1,0 +1,34 @@
+=== contents ===
+./README.md
+./configs/sm8635.config
+./dts/sm8635.dtsi
+./kits/README.md
+./patches/xnu-12377/series
+./patches/xnu/series
+./soc.toml
+local commit: 3242d244fa7947f60068a8c287f45c4a453e529c
+=== create the GitHub repository ===
+https://github.com/AodingGHS/UniXNU-sm8635-common
+To https://github.com/AodingGHS/UniXNU-sm8635-common.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'origin/main'.
+Everything up-to-date
+branch 'main' set up to track 'origin/main'.
+remote main: 3242d244fa7947f60068a8c287f45c4a453e529c
+
+=== pin it in the device repository ===
+feeds.toml repinned
+# SoC and component sources fetched by `unixnu fetch`.
+#
+# The SM8635 shared support is this workspace's own hardware description, taken from
+# the chenfeng stock FDT (see its README). WaLymT/UniXNU-sm8635-common remains the
+# reference for GPU/GMU work; this pin is the one CI builds.
+[[source]]
+kind = "soc"
+name = "sm8635"
+git = "https://github.com/AodingGHS/UniXNU-sm8635-common.git"
+commit = "3242d244fa7947f60068a8c287f45c4a453e529c"
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   5a888c9..33936ae  HEAD -> main
+device main: 33936ae6af86812d9f11441b25de89745af2372d
+PUBLISH_SM8635_DONE

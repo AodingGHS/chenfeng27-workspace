@@ -1,0 +1,26 @@
+=== which patches touch our three files ===
+--- osfmk/arm/pmap/pmap.h
+native-4k-bootstrap-capacity.patch
+non-apple-pmap-field.patch
+zzzz-chenfeng-bootpt.patch
+--- osfmk/arm64/start.s
+apple-only-cpu-tunables.patch
+architectural-timer-entry.patch
+native-4k-bootstrap-capacity.patch
+native-smp-secondary.patch
+zzzz-chenfeng-kcrumb.patch
+--- osfmk/arm64/genassym.c
+native-4k-bootstrap-capacity.patch
+
+=== fold everything into one patch ===
+wrote patches/xnu/zzzz-chenfeng-entry.patch (133 lines)
+lines: 133
+
+=== dry-run the build's own patch loop against the tree ===
+FORWARD-APPLIES (would be applied again): zzy-native-gpu-addon-mount.patch
+BROKEN: zzy-staged-system-apps.patch
+BROKEN: zzyb-native-cryptex-os-view.patch
+FORWARD-APPLIES (would be applied again): zzyc-owner-skip-launch-constraints.patch
+FORWARD-APPLIES (would be applied again): zzz-boot-progress.patch
+broken patches: 1
+CRUMB_PATCH_CONSOLIDATE_DONE

@@ -1,0 +1,153 @@
+fffffff004a0a9c0: bl	#138840                              
+fffffff004a0a9c4: stp	x29, x30, [sp, #-16]!               
+fffffff004a0a9c8: mov	x29, sp                             
+fffffff004a0a9cc: mov	x4, x3                              
+fffffff004a0a9d0: ldr	w8, [x0, #12100]                    
+fffffff004a0a9d4: cmp	w8, w3                              
+fffffff004a0a9d8: b.ls	#32                                
+fffffff004a0a9dc: mov	x3, x2                              
+fffffff004a0a9e0: mov	x2, x1                              
+fffffff004a0a9e4: ldr	x8, [x0]                            
+fffffff004a0a9e8: ldr	x5, [x8, #2592]                     
+fffffff004a0a9ec: mov	w1, #75                         // =0x4b
+fffffff004a0a9f0: ldp	x29, x30, [sp], #16                 
+fffffff004a0a9f4: br	x5                                   
+fffffff004a0a9f8: bl	#138848                              
+fffffff004a0a9fc: stp	x29, x30, [sp, #-16]!               
+fffffff004a0aa00: mov	x29, sp                             
+fffffff004a0aa04: mov	x3, x2                              
+fffffff004a0aa08: ldr	w8, [x0, #12100]                    
+fffffff004a0aa0c: cmp	w8, w2                              
+fffffff004a0aa10: b.ls	#28                                
+fffffff004a0aa14: mov	x2, x1                              
+fffffff004a0aa18: ldr	x8, [x0]                            
+fffffff004a0aa1c: ldr	x4, [x8, #2584]                     
+fffffff004a0aa20: mov	w1, #82                         // =0x52
+fffffff004a0aa24: ldp	x29, x30, [sp], #16                 
+fffffff004a0aa28: br	x4                                   
+fffffff004a0aa2c: bl	#138860                              
+fffffff004a0aa30: stp	x29, x30, [sp, #-16]!               
+fffffff004a0aa34: mov	x29, sp                             
+fffffff004a0aa38: mov	x4, x3                              
+fffffff004a0aa3c: ldr	w8, [x0, #12100]                    
+fffffff004a0aa40: cmp	w8, w3                              
+fffffff004a0aa44: b.ls	#32                                
+fffffff004a0aa48: mov	x3, x2                              
+fffffff004a0aa4c: mov	x2, x1                              
+fffffff004a0aa50: ldr	x8, [x0]                            
+fffffff004a0aa54: ldr	x5, [x8, #2592]                     
+fffffff004a0aa58: mov	w1, #82                         // =0x52
+fffffff004a0aa5c: ldp	x29, x30, [sp], #16                 
+fffffff004a0aa60: br	x5                                   
+fffffff004a0aa64: bl	#138868                              
+fffffff004a0aa68: stp	x29, x30, [sp, #-16]!               
+fffffff004a0aa6c: mov	x29, sp                             
+fffffff004a0aa70: mov	x3, x2                              
+fffffff004a0aa74: ldr	w8, [x0, #12100]                    
+fffffff004a0aa78: cmp	w8, w2                              
+fffffff004a0aa7c: b.ls	#28                                
+fffffff004a0aa80: mov	x2, x1                              
+fffffff004a0aa84: ldr	x8, [x0]                            
+fffffff004a0aa88: ldr	x4, [x8, #2584]                     
+fffffff004a0aa8c: mov	w1, #78                         // =0x4e
+fffffff004a0aa90: ldp	x29, x30, [sp], #16                 
+fffffff004a0aa94: br	x4                                   
+fffffff004a0aa98: bl	#138880                              
+fffffff004a0aa9c: stp	x29, x30, [sp, #-16]!               
+fffffff004a0aaa0: mov	x29, sp                             
+fffffff004a0aaa4: mov	x4, x3                              
+fffffff004a0aaa8: ldr	w8, [x0, #12100]                    
+fffffff004a0aaac: cmp	w8, w3                              
+fffffff004a0aab0: b.ls	#32                                
+fffffff004a0aab4: mov	x3, x2                              
+fffffff004a0aab8: mov	x2, x1                              
+fffffff004a0aabc: ldr	x8, [x0]                            
+fffffff004a0aac0: ldr	x5, [x8, #2592]                     
+fffffff004a0aac4: mov	w1, #78                         // =0x4e
+fffffff004a0aac8: ldp	x29, x30, [sp], #16                 
+fffffff004a0aacc: br	x5                                   
+fffffff004a0aad0: bl	#138888                              
+fffffff004a0aad4: stp	x29, x30, [sp, #-16]!               
+fffffff004a0aad8: mov	x29, sp                             
+fffffff004a0aadc: mov	x6, x5                              
+fffffff004a0aae0: ldr	w8, [x0, #12100]                    
+fffffff004a0aae4: cmp	w8, w5                              
+fffffff004a0aae8: b.ls	#40                                
+fffffff004a0aaec: mov	x5, x4                              
+fffffff004a0aaf0: mov	x4, x3                              
+fffffff004a0aaf4: mov	x3, x2                              
+fffffff004a0aaf8: mov	x2, x1                              
+fffffff004a0aafc: ldr	x8, [x0]                            
+fffffff004a0ab00: ldr	x7, [x8, #2600]                     
+fffffff004a0ab04: mov	w1, #78                         // =0x4e
+fffffff004a0ab08: ldp	x29, x30, [sp], #16                 
+fffffff004a0ab0c: br	x7                                   
+fffffff004a0ab10: bl	#138888                              
+fffffff004a0ab14: stp	x29, x30, [sp, #-16]!               
+fffffff004a0ab18: mov	x29, sp                             
+fffffff004a0ab1c: mov	x3, x2                              
+fffffff004a0ab20: ldr	w8, [x0, #12100]                    
+fffffff004a0ab24: cmp	w8, w2                              
+fffffff004a0ab28: b.ls	#28                                
+fffffff004a0ab2c: mov	x2, x1                              
+fffffff004a0ab30: ldr	x8, [x0]                            
+fffffff004a0ab34: ldr	x4, [x8, #2584]                     
+fffffff004a0ab38: mov	w1, #79                         // =0x4f
+fffffff004a0ab3c: ldp	x29, x30, [sp], #16                 
+fffffff004a0ab40: br	x4                                   
+fffffff004a0ab44: bl	#138900                              
+fffffff004a0ab48: stp	x29, x30, [sp, #-16]!               
+fffffff004a0ab4c: mov	x29, sp                             
+fffffff004a0ab50: mov	x4, x3                              
+fffffff004a0ab54: ldr	w8, [x0, #12100]                    
+fffffff004a0ab58: cmp	w8, w3                              
+fffffff004a0ab5c: b.ls	#32                                   <== fault pc
+fffffff004a0ab60: mov	x3, x2                              
+fffffff004a0ab64: mov	x2, x1                              
+fffffff004a0ab68: ldr	x8, [x0]                            
+fffffff004a0ab6c: ldr	x5, [x8, #2592]                     
+fffffff004a0ab70: mov	w1, #79                         // =0x4f
+fffffff004a0ab74: ldp	x29, x30, [sp], #16                 
+fffffff004a0ab78: br	x5                                   
+fffffff004a0ab7c: bl	#138908                              
+fffffff004a0ab80: stp	x29, x30, [sp, #-16]!               
+fffffff004a0ab84: mov	x29, sp                             
+fffffff004a0ab88: mov	x3, x2                              
+fffffff004a0ab8c: ldr	w8, [x0, #12100]                    
+fffffff004a0ab90: cmp	w8, w2                              
+fffffff004a0ab94: b.ls	#28                                
+fffffff004a0ab98: mov	x2, x1                              
+fffffff004a0ab9c: ldr	x8, [x0]                            
+fffffff004a0aba0: ldr	x4, [x8, #2584]                     
+fffffff004a0aba4: mov	w1, #80                         // =0x50
+fffffff004a0aba8: ldp	x29, x30, [sp], #16                 
+fffffff004a0abac: br	x4                                   
+fffffff004a0abb0: bl	#138920                              
+fffffff004a0abb4: stp	x29, x30, [sp, #-16]!               
+fffffff004a0abb8: mov	x29, sp                             
+fffffff004a0abbc: mov	x4, x3                              
+fffffff004a0abc0: ldr	w8, [x0, #12100]                    
+fffffff004a0abc4: cmp	w8, w3                              
+fffffff004a0abc8: b.ls	#32                                
+fffffff004a0abcc: mov	x3, x2                              
+fffffff004a0abd0: mov	x2, x1                              
+fffffff004a0abd4: ldr	x8, [x0]                            
+fffffff004a0abd8: ldr	x5, [x8, #2592]                     
+fffffff004a0abdc: mov	w1, #80                         // =0x50
+fffffff004a0abe0: ldp	x29, x30, [sp], #16                 
+fffffff004a0abe4: br	x5                                   
+fffffff004a0abe8: bl	#138928                              
+fffffff004a0abec: stp	x29, x30, [sp, #-16]!               
+fffffff004a0abf0: mov	x29, sp                             
+fffffff004a0abf4: mov	x3, x2                              
+fffffff004a0abf8: ldr	w8, [x0, #12100]                    
+fffffff004a0abfc: cmp	w8, w2                              
+fffffff004a0ac00: b.ls	#28                                
+fffffff004a0ac04: mov	x2, x1                              
+fffffff004a0ac08: ldr	x8, [x0]                            
+fffffff004a0ac0c: ldr	x4, [x8, #2584]                     
+fffffff004a0ac10: mov	w1, #81                         // =0x51
+fffffff004a0ac14: ldp	x29, x30, [sp], #16                 
+fffffff004a0ac18: br	x4                                   
+fffffff004a0ac1c: bl	#138940                              
+FAULT_DISASM_DONE

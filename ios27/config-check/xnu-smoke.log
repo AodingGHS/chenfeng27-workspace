@@ -1,0 +1,11 @@
+Ubuntu clang version 21.1.8 (6ubuntu1)
+/home/sx/chenfeng-local/ios27/kernel-check/WKdmCompress_4k.s.o: Mach-O 64-bit arm64e (caps: PAC00) object
+0000000000000000 T _WKdm_compress_4k
+/home/sx/chenfeng-local/ios27/kernel-check/WKdmCompress_16k.s.o: Mach-O 64-bit arm64e (caps: PAC00) object
+0000000000000000 T _WKdm_compress_16k
+/home/sx/chenfeng-local/ios27/kernel-check/WKdmData.s.o: Mach-O 64-bit arm64e (caps: PAC00) object
+0000000000000000 S _hashLookupTable
+/home/sx/chenfeng-local/ios27/kernel-check/WKdmDecompress_4k.s.o: Mach-O 64-bit arm64e (caps: PAC00) object
+0000000000000000 T _WKdm_decompress_4k
+/home/sx/chenfeng-local/ios27/kernel-check/WKdmDecompress_16k.s.o: Mach-O 64-bit arm64e (caps: PAC00) object
+0000000000000000 T _WKdm_decompress_16k

@@ -1,0 +1,33 @@
+=== full listing ===
+ Volume in drive : is CHENFENG   
+ Volume Serial Number is 5348-4E47
+Directory for ::/EFI/UniXNU/Payloads
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+KERNEL~1 MAC  51286016 1980-01-01   0:00  kernel.macho
+KERNEL~1 TRU     61356 1980-01-01   0:00  kernel.macho.trustcache
+KERNEL~1 JSO       342 1980-01-01   0:00  kernel.macho.crypto-hmac.json
+KERNEL~1 ADT     20952 1980-01-01   0:00  kernel.macho.adt
+fastboot            19 2026-12-11  12:00 
+        7 files          51 368 685 bytes
+                         14 686 720 bytes free
+
+=== stat fastboot ===
+ Volume in drive : is CHENFENG   
+ Volume Serial Number is 5348-4E47
+Directory for ::/EFI/UniXNU/Payloads
+
+fastboot            19 2026-12-11  12:00 
+        1 file                   19 bytes
+                         14 686 720 bytes free
+
+=== attrs ===
+             ::/EFI/UniXNU/Payloads/.
+             ::/EFI/UniXNU/Payloads/..
+  A          ::/EFI/UniXNU/Payloads/kernel.macho
+  A          ::/EFI/UniXNU/Payloads/kernel.macho.trustcache
+  A          ::/EFI/UniXNU/Payloads/kernel.macho.crypto-hmac.json
+  A          ::/EFI/UniXNU/Payloads/kernel.macho.adt
+  A          ::/EFI/UniXNU/Payloads/fastboot
+PAYLOAD_MARKER_CHECK_DONE

@@ -1,0 +1,19 @@
+whoami: sx
+id: 1000
+sudo -n: PASSWORD REQUIRED
+--- apt ---
+clang:
+  Installed: (none)
+  Candidate: (none)
+--- proxy env ---
+none
+--- git ---
+git version 2.53.0
+--- python ---
+Python 3.14.4
+venv: OK
+/usr/bin/python3: No module named pip
+--- connectivity ---
+curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received
+github 000 25.001114s
+github FAIL

@@ -1,0 +1,9 @@
+product: chenfeng
+Finished. Total time: 0.004s
+current-slot: a
+Finished. Total time: 0.005s
+is-userspace: no
+Finished. Total time: 0.004s
+Sending 'boot.img' (1128 KB)                       OKAY [  0.028s]
+Booting                                            OKAY [  0.179s]
+Finished. Total time: 0.209s

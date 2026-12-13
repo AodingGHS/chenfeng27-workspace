@@ -1,0 +1,5 @@
+ring=7 (no MMIO read at all) and ring=8 (negative control) added
+1414:          panic ("NATIVE_UFS ring7: bias not set");
+1421:          panic ("NATIVE_UFS ring7: no firmware list bus=%llx", listBus);
+1446:        panic ("NATIVE_UFS ring7: ocs=%02x loops=%u (write + memory only, no MMIO read)",
+RING78_PATCH_DONE

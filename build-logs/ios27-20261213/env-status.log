@@ -1,0 +1,56 @@
+=== ~/chenfeng-local/ios27 ===
+total 148
+drwxr-xr-x 32 sx sx 4096 Dec 13 09:59 .
+drwxr-xr-x 12 sx sx 4096 Dec 13 09:06 ..
+drwxr-xr-x  3 sx sx 4096 Dec 13 09:25 AvailabilityVersions
+drwxr-xr-x  9 sx sx 4096 Dec 13 09:17 IOStorageFamily
+-rw-r--r--  1 sx sx 1392 Dec 13 09:07 WKdmCompress_16k.s.o
+-rw-r--r--  1 sx sx 1392 Dec 13 09:07 WKdmCompress_4k.s.o
+-rw-r--r--  1 sx sx  944 Dec 13 09:07 WKdmData.s.o
+-rw-r--r--  1 sx sx 1240 Dec 13 09:07 WKdmDecompress_16k.s.o
+-rw-r--r--  1 sx sx 1224 Dec 13 09:07 WKdmDecompress_4k.s.o
+drwx------  2 sx sx 4096 Dec 13 09:15 handoff.E6nkg1o6
+drwx------  2 sx sx 4096 Dec 13 09:15 handoff.Eb77hfME
+drwx------  2 sx sx 4096 Dec 13 09:14 handoff.JhMy7AC8
+drwx------  2 sx sx 4096 Dec 13 09:59 handoff.KBChRNAS
+drwx------  2 sx sx 4096 Dec 13 09:15 handoff.LK3ueQHu
+drwx------  2 sx sx 4096 Dec 13 09:14 handoff.Mpe00qn7
+drwx------  2 sx sx 4096 Dec 13 09:15 handoff.V9wNPSJ4
+drwx------  2 sx sx 4096 Dec 13 09:14 handoff.yUfJCYe1
+drwxr-xr-x  2 sx sx 4096 Dec 13 09:09 kernel-check
+drwx------  9 sx sx 4096 Dec 13 09:27 ufs.06S7YuBe
+
+=== xnu ===
+HEAD ac9718fb1af618d5ce8678d0dc6e8a58f252216f
+  xnu-12377.121.6
+  Wed Jun 17 23:28:50 2026 +0000
+
+=== IOStorageFamily ===
+HEAD 7edb88fbae296fb7c8ce2f64e115e116e566d51c
+  IOStorageFamily-337.100.1
+  Fri Apr 17 00:41:51 2026 +0000
+
+=== AvailabilityVersions ===
+
+=== AvailabilityVersions feeds ===
+/home/sx/UniXNU/out/feeds/AvailabilityVersions-1c8ff76f
+-- /home/sx/UniXNU/out/feeds/AvailabilityVersions-1c8ff76f
+  HEAD 933f9360f1b70dfbda5548386a3d65e0358b4f7d AvailabilityVersions-141.1
+CMakeLists.txt
+Makefile
+README.md
+availability
+availability.dsl
+
+=== cached availability tools ===
+-rwxr-xr-x 1 sx sx 37578 Dec 12 09:10 /home/sx/UniXNU/out/chenfeng/tree/build/availability/availability
+-rwxr-xr-x 1 sx sx 81 Dec 10 10:10 /home/sx/UniXNU/out/feeds/AvailabilityVersions-1c8ff76f/availability.pl
+
+=== toolchain tools referenced by check_ufs.sh ===
+-rwxr-xr-x 1 root root 255384 Dec 10 10:37 /opt/unixnu-linux/CommandLineTools/usr/libexec/migcom
+-rwxr-xr-x 1 root root 511200 Dec 10 10:37 /opt/unixnu-linux/XcodeDefault.xctoolchain/usr/bin/iig
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+Target: unknown
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: x86_64-pc-linux-gnu
+ENV_STATUS_DONE

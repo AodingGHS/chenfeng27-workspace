@@ -1,0 +1,16 @@
+=== 1) sync the iPhone profile into the fork and push ===
+To https://github.com/AodingGHS/UniXNU.git
+   fdac5e3..29a7d42  main -> main
+fork main: 29a7d423ce90f9973075e600c485a1c19a648c43
+
+=== 2) commit the device repository working-tree changes and push ===
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   f94c168..bfe2d99  main -> main
+device main: bfe2d99877376e1b7447caa7d6f53c6476e55575
+
+=== 3) dispatch the macOS kernel build ===
+https://github.com/AodingGHS/UniXNU/actions/runs/49149766573
+49149766573  queued  macOS build
+49113161355  completed  macOS build
+49111548348  completed  macOS build
+TARGET_DISPATCH_DONE fork=29a7d423ce90f9973075e600c485a1c19a648c43 device=bfe2d99877376e1b7447caa7d6f53c6476e55575

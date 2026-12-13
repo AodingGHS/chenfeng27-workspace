@@ -1,0 +1,26 @@
+== KERNEL_STACK definitions ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/i386/cpu_data.h:478:		kstackt = kstackb + KERNEL_STACK_SIZE;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/i386/cpu_data.h:481:			kstackb = kstackt - KERNEL_STACK_SIZE;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/i386/genassym.c:265:	DECLARE("KERNEL_STACK_SIZE", KERNEL_STACK_SIZE);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:252:# define KERNEL_STACK_SIZE (I386_PGBYTES*4*4)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:255:# define KERNEL_STACK_SIZE (I386_PGBYTES*6)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:258: * KERNEL_STACK_MULTIPLIER can be defined externally to get a larger
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:259: * kernel stack size. For example, adding "-DKERNEL_STACK_MULTIPLIER=2"
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:262:#ifndef KERNEL_STACK_MULTIPLIER
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:263:#define KERNEL_STACK_MULTIPLIER (1)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:264:#endif /* KERNEL_STACK_MULTIPLIER */
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/i386/vm_param.h:266:# define KERNEL_STACK_SIZE (I386_PGBYTES*4*KERNEL_STACK_MULTIPLIER)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/mach/arm/vm_param.h:312:# define KERNEL_STACK_SIZE      (4*4*4096)
+
+== stack size in arm64 machine_routines ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/genassym.c:277:	DECLARE("KERNEL_STACK_SIZE", KERNEL_STACK_SIZE);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/genassym.c:318:	DECLARE("INTSTACK_SIZE", INTSTACK_SIZE);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/genassym.c:319:	DECLARE("EXCEPSTACK_SIZE", EXCEPSTACK_SIZE);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/hibernate_arm64.c:153:	vm_offset_t stack_begin = stack_end - INTSTACK_SIZE;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/pcb.c:484:	void *kstackptr = (void *)(stack + kernel_stack_size - sizeof(struct thread_kernel_state));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/pcb.c:546:	void *kstackptr = (void *)(stack + kernel_stack_size - sizeof(struct thread_kernel_state));
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/pcb.c:552:		kasan_unpoison_stack(old->reserved_stack, kernel_stack_size);
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/cpu.c:758:	    INTSTACK_SIZE + ptoa(2), KMA_NOFAIL | KMA_PERMANENT | KMA_ZERO |
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/cpu.c:762:	cpu_data_ptr->intstack_top = irq_stack + PAGE_SIZE + INTSTACK_SIZE;
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm64/cpu.c:766:	    EXCEPSTACK_SIZE + ptoa(2), KMA_NOFAIL | KMA_PERMANENT | KMA_ZERO |
+KSTACK_SIZE_DONE

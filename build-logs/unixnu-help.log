@@ -1,0 +1,307 @@
+===== unixnu payload --help =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu payload [-h] [--config FILE] [-D DIR] [--os VERSION] [--out DIR]
+                      [-j JOBS] [--local DIR] [--local-drivers DIR]
+                      [--local-kits DIR] [--local-patches DIR]
+                      [--local-scripts DIR] [--local-package DIR]
+                      [--local-module [KIND:]NAME=PATH] [--uefi DIR]
+                      [--clang-bin DIR] [--edk2 DIR] [--kernel-sdk DIR]
+                      [--kernel-tools DIR] [--kernelcache FILE]
+                      [--skip-prelink] [--skip-preflight] [--kernel FILE]
+                      [--kernel-arg NAME[=VALUE]] [--boot-menu-theme THEME]
+                      [--trust-cache FILE] [--owner-trust-cache FILE]
+                      [--skip-setup] [--data-ramdisk FILE] [--init-data]
+                      [--gpu-addon FILE] [--unique-chip-id HEX]
+                      [--ipsw PATH_OR_URL] [--dry-run]
+                      [--object NAME=FILE[:OFFSET]] [--target {DEBUG,RELEASE}]
+
+options:
+  -h, --help            show this help message and exit
+  --config FILE         local build inputs (default: unixnu.local.toml in the
+                        UniXNU checkout)
+  -D, --device DIR      device repository (remembered; or UNIXNU_DEVICE)
+  --os VERSION          OS profile for this run: 17, 26, 27 or a profiles/os
+                        directory name (default: the board's os_profile)
+  --out DIR             output root (default: out/ here, or UNIXNU_OUT)
+  -j, --jobs JOBS       parallel jobs
+  --local DIR           directory laid out like this repository; its drivers,
+                        kits, patches, scripts and package are used
+  --local-drivers DIR   use DIR as the drivers directory (beats --local)
+  --local-kits DIR      use DIR as the kits directory (beats --local)
+  --local-patches DIR   use DIR as the patches directory (beats --local)
+  --local-scripts DIR   use DIR as the scripts directory (beats --local)
+  --local-package DIR   use DIR as the package directory (beats --local)
+  --local-module [KIND:]NAME=PATH
+                        use PATH for one module (beats everything)
+  --uefi DIR            Mu-Silicium checkout for the device (uefi-sheng); or
+                        UNIXNU_UEFI
+  --clang-bin DIR       EDK II clang, lld-link, llvm-lib and llvm-rc
+                        directory; or CLANG_BIN
+  --edk2 DIR            Mu_Basecore checkout; or UNIXNU_EDK2
+  --kernel-sdk DIR      exported iPhoneOS SDK for kernel and prelink; or
+
+===== unixnu bootimg --help =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu bootimg [-h] [--config FILE] [-D DIR] [--os VERSION] [--out DIR]
+                      [-j JOBS] [--local DIR] [--local-drivers DIR]
+                      [--local-kits DIR] [--local-patches DIR]
+                      [--local-scripts DIR] [--local-package DIR]
+                      [--local-module [KIND:]NAME=PATH] [--uefi DIR]
+                      [--clang-bin DIR] [--edk2 DIR] [--kernel-sdk DIR]
+                      [--kernel-tools DIR] [--kernelcache FILE]
+                      [--skip-prelink] [--skip-preflight] [--kernel FILE]
+                      [--kernel-arg NAME[=VALUE]] [--boot-menu-theme THEME]
+                      [--trust-cache FILE] [--owner-trust-cache FILE]
+                      [--skip-setup] [--data-ramdisk FILE] [--init-data]
+                      [--gpu-addon FILE] [--unique-chip-id HEX]
+                      [--ipsw PATH_OR_URL] [--dry-run]
+                      [--object NAME=FILE[:OFFSET]] [--target {DEBUG,RELEASE}]
+                      [--fd FILE] [--dtb FILE] [--ramdisk FILE] [-o FILE]
+
+options:
+  -h, --help            show this help message and exit
+  --config FILE         local build inputs (default: unixnu.local.toml in the
+                        UniXNU checkout)
+  -D, --device DIR      device repository (remembered; or UNIXNU_DEVICE)
+  --os VERSION          OS profile for this run: 17, 26, 27 or a profiles/os
+                        directory name (default: the board's os_profile)
+  --out DIR             output root (default: out/ here, or UNIXNU_OUT)
+  -j, --jobs JOBS       parallel jobs
+  --local DIR           directory laid out like this repository; its drivers,
+                        kits, patches, scripts and package are used
+  --local-drivers DIR   use DIR as the drivers directory (beats --local)
+  --local-kits DIR      use DIR as the kits directory (beats --local)
+  --local-patches DIR   use DIR as the patches directory (beats --local)
+  --local-scripts DIR   use DIR as the scripts directory (beats --local)
+  --local-package DIR   use DIR as the package directory (beats --local)
+  --local-module [KIND:]NAME=PATH
+                        use PATH for one module (beats everything)
+  --uefi DIR            Mu-Silicium checkout for the device (uefi-sheng); or
+                        UNIXNU_UEFI
+  --clang-bin DIR       EDK II clang, lld-link, llvm-lib and llvm-rc
+                        directory; or CLANG_BIN
+  --edk2 DIR            Mu_Basecore checkout; or UNIXNU_EDK2
+
+===== unixnu kernel --help =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu kernel [-h] [--config FILE] [-D DIR] [--os VERSION] [--out DIR]
+                     [-j JOBS] [--local DIR] [--local-drivers DIR]
+                     [--local-kits DIR] [--local-patches DIR]
+                     [--local-scripts DIR] [--local-package DIR]
+                     [--local-module [KIND:]NAME=PATH] [--uefi DIR]
+                     [--clang-bin DIR] [--edk2 DIR] [--kernel-sdk DIR]
+                     [--kernel-tools DIR] [--kernelcache FILE]
+                     [--skip-prelink] [--skip-preflight] [--kernel FILE]
+                     [--kernel-arg NAME[=VALUE]] [--boot-menu-theme THEME]
+                     [--trust-cache FILE] [--owner-trust-cache FILE]
+                     [--skip-setup] [--data-ramdisk FILE] [--init-data]
+                     [--gpu-addon FILE] [--unique-chip-id HEX]
+                     [--ipsw PATH_OR_URL] [--dry-run]
+                     [--object NAME=FILE[:OFFSET]] [--target {DEBUG,RELEASE}]
+
+options:
+  -h, --help            show this help message and exit
+  --config FILE         local build inputs (default: unixnu.local.toml in the
+                        UniXNU checkout)
+  -D, --device DIR      device repository (remembered; or UNIXNU_DEVICE)
+  --os VERSION          OS profile for this run: 17, 26, 27 or a profiles/os
+                        directory name (default: the board's os_profile)
+  --out DIR             output root (default: out/ here, or UNIXNU_OUT)
+  -j, --jobs JOBS       parallel jobs
+  --local DIR           directory laid out like this repository; its drivers,
+                        kits, patches, scripts and package are used
+  --local-drivers DIR   use DIR as the drivers directory (beats --local)
+  --local-kits DIR      use DIR as the kits directory (beats --local)
+  --local-patches DIR   use DIR as the patches directory (beats --local)
+  --local-scripts DIR   use DIR as the scripts directory (beats --local)
+  --local-package DIR   use DIR as the package directory (beats --local)
+  --local-module [KIND:]NAME=PATH
+                        use PATH for one module (beats everything)
+  --uefi DIR            Mu-Silicium checkout for the device (uefi-sheng); or
+                        UNIXNU_UEFI
+  --clang-bin DIR       EDK II clang, lld-link, llvm-lib and llvm-rc
+                        directory; or CLANG_BIN
+  --edk2 DIR            Mu_Basecore checkout; or UNIXNU_EDK2
+  --kernel-sdk DIR      exported iPhoneOS SDK for kernel and prelink; or
+
+===== unixnu firmware --help =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu firmware [-h] [--config FILE] [-D DIR] [--os VERSION]
+                       [--out DIR] [-j JOBS] [--local DIR]
+                       [--local-drivers DIR] [--local-kits DIR]
+                       [--local-patches DIR] [--local-scripts DIR]
+                       [--local-package DIR] [--local-module [KIND:]NAME=PATH]
+                       [--uefi DIR] [--clang-bin DIR] [--edk2 DIR]
+                       [--kernel-sdk DIR] [--kernel-tools DIR]
+                       [--kernelcache FILE] [--skip-prelink]
+                       [--skip-preflight] [--kernel FILE]
+                       [--kernel-arg NAME[=VALUE]] [--boot-menu-theme THEME]
+                       [--trust-cache FILE] [--owner-trust-cache FILE]
+                       [--skip-setup] [--data-ramdisk FILE] [--init-data]
+                       [--gpu-addon FILE] [--unique-chip-id HEX]
+                       [--ipsw PATH_OR_URL] [--dry-run]
+                       [--object NAME=FILE[:OFFSET]]
+                       [--target {DEBUG,RELEASE}]
+
+options:
+  -h, --help            show this help message and exit
+  --config FILE         local build inputs (default: unixnu.local.toml in the
+                        UniXNU checkout)
+  -D, --device DIR      device repository (remembered; or UNIXNU_DEVICE)
+  --os VERSION          OS profile for this run: 17, 26, 27 or a profiles/os
+                        directory name (default: the board's os_profile)
+  --out DIR             output root (default: out/ here, or UNIXNU_OUT)
+  -j, --jobs JOBS       parallel jobs
+  --local DIR           directory laid out like this repository; its drivers,
+                        kits, patches, scripts and package are used
+  --local-drivers DIR   use DIR as the drivers directory (beats --local)
+  --local-kits DIR      use DIR as the kits directory (beats --local)
+  --local-patches DIR   use DIR as the patches directory (beats --local)
+  --local-scripts DIR   use DIR as the scripts directory (beats --local)
+  --local-package DIR   use DIR as the package directory (beats --local)
+  --local-module [KIND:]NAME=PATH
+                        use PATH for one module (beats everything)
+  --uefi DIR            Mu-Silicium checkout for the device (uefi-sheng); or
+                        UNIXNU_UEFI
+  --clang-bin DIR       EDK II clang, lld-link, llvm-lib and llvm-rc
+                        directory; or CLANG_BIN
+
+===== unixnu ipsw --help =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu ipsw [-h] [--config FILE] [-D DIR] [--os VERSION] [--out DIR]
+                   [-j JOBS] [--local DIR] [--local-drivers DIR]
+                   [--local-kits DIR] [--local-patches DIR]
+                   [--local-scripts DIR] [--local-package DIR]
+                   [--local-module [KIND:]NAME=PATH] [--uefi DIR]
+                   [--clang-bin DIR] [--edk2 DIR] [--kernel-sdk DIR]
+                   [--kernel-tools DIR] [--kernelcache FILE] [--skip-prelink]
+                   [--skip-preflight] [--kernel FILE]
+                   [--kernel-arg NAME[=VALUE]] [--boot-menu-theme THEME]
+                   [--trust-cache FILE] [--owner-trust-cache FILE]
+                   [--skip-setup] [--data-ramdisk FILE] [--init-data]
+                   [--gpu-addon FILE] [--unique-chip-id HEX]
+                   [--ipsw PATH_OR_URL] [--dry-run]
+                   [--object NAME=FILE[:OFFSET]] [--target {DEBUG,RELEASE}]
+                   {info,fetch} [components ...]
+
+positional arguments:
+  {info,fetch}
+  components            components to extract (default: the small ones the
+                        board lists)
+
+options:
+  -h, --help            show this help message and exit
+  --config FILE         local build inputs (default: unixnu.local.toml in the
+                        UniXNU checkout)
+  -D, --device DIR      device repository (remembered; or UNIXNU_DEVICE)
+  --os VERSION          OS profile for this run: 17, 26, 27 or a profiles/os
+                        directory name (default: the board's os_profile)
+  --out DIR             output root (default: out/ here, or UNIXNU_OUT)
+  -j, --jobs JOBS       parallel jobs
+  --local DIR           directory laid out like this repository; its drivers,
+                        kits, patches, scripts and package are used
+  --local-drivers DIR   use DIR as the drivers directory (beats --local)
+  --local-kits DIR      use DIR as the kits directory (beats --local)
+  --local-patches DIR   use DIR as the patches directory (beats --local)
+  --local-scripts DIR   use DIR as the scripts directory (beats --local)
+  --local-package DIR   use DIR as the package directory (beats --local)
+  --local-module [KIND:]NAME=PATH
+                        use PATH for one module (beats everything)
+
+===== unixnu status --help =====
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+usage: unixnu status [-h] [--config FILE] [-D DIR] [--os VERSION] [--out DIR]
+                     [-j JOBS] [--local DIR] [--local-drivers DIR]
+                     [--local-kits DIR] [--local-patches DIR]
+                     [--local-scripts DIR] [--local-package DIR]
+                     [--local-module [KIND:]NAME=PATH] [--uefi DIR]
+                     [--clang-bin DIR] [--edk2 DIR] [--kernel-sdk DIR]
+                     [--kernel-tools DIR] [--kernelcache FILE]
+                     [--skip-prelink] [--skip-preflight] [--kernel FILE]
+                     [--kernel-arg NAME[=VALUE]] [--boot-menu-theme THEME]
+                     [--trust-cache FILE] [--owner-trust-cache FILE]
+                     [--skip-setup] [--data-ramdisk FILE] [--init-data]
+                     [--gpu-addon FILE] [--unique-chip-id HEX]
+                     [--ipsw PATH_OR_URL] [--dry-run]
+                     [--object NAME=FILE[:OFFSET]] [--target {DEBUG,RELEASE}]
+                     [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --config FILE         local build inputs (default: unixnu.local.toml in the
+                        UniXNU checkout)
+  -D, --device DIR      device repository (remembered; or UNIXNU_DEVICE)
+  --os VERSION          OS profile for this run: 17, 26, 27 or a profiles/os
+                        directory name (default: the board's os_profile)
+  --out DIR             output root (default: out/ here, or UNIXNU_OUT)
+  -j, --jobs JOBS       parallel jobs
+  --local DIR           directory laid out like this repository; its drivers,
+                        kits, patches, scripts and package are used
+  --local-drivers DIR   use DIR as the drivers directory (beats --local)
+  --local-kits DIR      use DIR as the kits directory (beats --local)
+  --local-patches DIR   use DIR as the patches directory (beats --local)
+  --local-scripts DIR   use DIR as the scripts directory (beats --local)
+  --local-package DIR   use DIR as the package directory (beats --local)
+  --local-module [KIND:]NAME=PATH
+                        use PATH for one module (beats everything)
+  --uefi DIR            Mu-Silicium checkout for the device (uefi-sheng); or
+                        UNIXNU_UEFI
+  --clang-bin DIR       EDK II clang, lld-link, llvm-lib and llvm-rc
+                        directory; or CLANG_BIN
+  --edk2 DIR            Mu_Basecore checkout; or UNIXNU_EDK2
+
+== linux toolchain script ==
+TargetConditionals.h
+cc
+clang
+clang++
+codesign
+gm4
+iig-port-darwin-target.patch
+install
+llvm-xnu-builtin-type.patch
+plutil
+prepare-xnu.py
+setup-toolchain.py
+xcrun
+#!/usr/bin/env python3
+"""Install the toolchain the kernel step uses on a Linux host. Run once, as root:
+
+    sudo scripts/linux/setup-toolchain.py [PREFIX]      (default /opt/unixnu-linux, or $UNIXNU_TOOLCHAIN)
+
+It builds clang with __builtin_xnu_type_* (llvm-xnu-builtin-type.patch; xnu's kalloc_type signatures have no fallback
+without them) into PREFIX/llvm, cctools-port 1030.6.3-ld64-956.6 (ld64, libtool, nm, lipo; its master, ld64-609,
+corrupts the kernel link), mig from bootstrap_cmds, iig-port as iig, the host compiler wrapper for xnu's SETUP tools,
+and lzfse for the kernelcache, and installs the shims of this directory. The Command Line Tools and Xcode toolchain
+layouts that xnu's makefiles expect are under PREFIX.
+
+Host dependencies come from apt, dnf, pacman, zypper, or a preconfigured environment.
+Clang and libclang are selected through llvm-config. Libraries and build products live under PREFIX.
+The xcrun, plutil and codesign shims are installed in /usr/bin for xnu's makefiles.
+"""
+import argparse
+import os
+import shlex
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+LLVM_COMMIT = '58c46bae21181fb4240cf964461bea738d96d50e'
+CCTOOLS_PORT_REF = '1030.6.3-ld64-956.6'
+LIBDISPATCH_REF = 'swift-6.4.0-RELEASE'
+BOOTSTRAP_CMDS_TAG = 'bootstrap_cmds-138'
+IIG_PORT_COMMIT = 'ea6d147d668ca15d490da638012243fcd705f30d'
+LZFSE_COMMIT = 'e634ca58b4821d9f3d560cdc6df5dec02ffc93fd'
+CLT_SHIMS = ('clang', 'clang++', 'cc', 'install', 'gm4')
+USR_BIN_SHIMS = ('xcrun', 'plutil', 'codesign')
+COMMON_PACKAGES = ['git', 'patch', 'flex', 'bison', 'bzip2', 'cpio', 'rsync', 'curl',
+                   'wget', 'ca-certificates', 'tcsh', 'unifdef', 'cmake', 'clang', 'lld', 'mtools']
+PACKAGES = {
+    'apt': ['build-essential', 'pkg-config', 'ninja-build', 'python3', 'python3-dev',
+            'xz-utils', 'libssl-dev', 'zlib1g-dev', 'libbsd-dev', 'uuid-dev', 'llvm-dev', 'libclang-dev', 'device-tree-compiler'],
+    'dnf': ['gcc', 'gcc-c++', 'make', 'binutils', 'pkgconf-pkg-config', 'ninja-build', 'python3',
+UNIXNU_HELP_DONE

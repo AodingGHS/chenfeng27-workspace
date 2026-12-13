@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: trace helper
+1231:  if (PE_parse_boot_argn ("native-ufs-trace", &trace, sizeof (trace)) && trace && step == trace) {
+UFS_TRACE_EQ_DONE

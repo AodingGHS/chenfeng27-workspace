@@ -1,0 +1,24 @@
+=== CHENFENG_PMGR_FULL anywhere under $HOME (excluding out/ and docs) ===
+/home/sx/UniXNU-chenfeng/scripts/build-platform-power.py
+
+=== UniXNU-chenfeng/scripts ===
+total 108
+drwxr-xr-x 3 sx sx  4096 Dec 10 20:23 .
+drwxr-xr-x 7 sx sx  4096 Dec 10 20:23 ..
+drwxr-xr-x 2 sx sx  4096 Dec 10 10:19 __pycache__
+-rwxr-xr-x 1 sx sx  7119 Dec 10 09:13 build-arm-driver.py
+-rwxr-xr-x 1 sx sx  1017 Dec 10 20:24 build-link-stubs.py
+-rw-r--r-- 1 sx sx  9755 Dec 10 21:33 build-platform-power.py
+-rw-r--r-- 1 sx sx  5785 Dec 10 09:13 d22ap_identity.py
+-rw-r--r-- 1 sx sx  4779 Dec 10 09:13 extract-d22ap-identity.py
+-rw-r--r-- 1 sx sx 16461 Dec 10 21:17 make-chenfeng-adt.py
+-rwxr-xr-x 1 sx sx  3232 Dec 10 18:30 make-display-archive.py
+-rwxr-xr-x 1 sx sx 20006 Dec 10 09:13 patch-xnu-entry-probe.py
+-rw-r--r-- 1 sx sx  8760 Dec 10 09:13 xnu-panic-screen.c
+
+=== UniXNU-chenfeng/configs ===
+total 12
+drwxr-xr-x 2 sx sx 4096 Dec 10 10:37 .
+drwxr-xr-x 7 sx sx 4096 Dec 10 20:23 ..
+-rwxr-xr-x 1 sx sx 1720 Dec 10 20:47 chenfeng_defconfig
+CRUMB_PROBE15_DONE

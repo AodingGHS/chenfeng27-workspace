@@ -1,0 +1,7 @@
+AppleARMCPU.cpp          va=0xfffffff005289e79 refs=0 []
+no-aic-ipi-required      va=0xfffffff005289e30 refs=0 []
+max_cpus                 va=0xfffffff0079e1a58 refs=0 []
+/cpus                    va=0xfffffff00709fa7f refs=0 []
+Primary%ld               va=0xfffffff005289f31 refs=0 []
+l2-access-penalty        va=0xfffffff00704ffe7 refs=0 []
+ARMCPU_SCANNER_SANITY_DONE

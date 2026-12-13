@@ -1,0 +1,13 @@
+restored the dma=1 + trace source
+=== dma modes in the restored source ===
+1214:static void hostTrace (unsigned step, const char *name)
+1237:  hostTrace (0, "controller mapped");
+1255:  // pages are still fragmented and no pageout thread runs.  native-ufs-dma=1 starts at the
+1258:  PE_parse_boot_argn ("native-ufs-dma", &dmaMode, sizeof (dmaMode));
+1259:  const unsigned firstAttempt = dmaMode == 1 ? 2 : dmaMode == 2 ? 1 : 0;
+1260:  for (unsigned attempt = firstAttempt; attempt < 3 && !gHost.virt; ++attempt) {
+1283:  hostTrace (1, "DMA buffer allocated");
+1292:  hostTrace (2, "before hostStopQueue");
+=== no pmap include ===
+0
+UFS_REVERT_DMA3_DONE

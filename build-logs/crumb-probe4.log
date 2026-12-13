@@ -1,0 +1,147 @@
+=== start_first_cpu (line 440-560) ===
+	csel	$5, $2, $5, lt
+
+	/* create_l2_block_entries(virt_base, phys_base, L2 table, num_ents, scratch1, scratch2, scratch3) */
+	create_l2_block_entries	$0, $1, $4, $5, $6, $7, $8, $9
+
+	/* subtract entries just mapped and bail out if we're done */
+	subs	$2, $2, $5
+	beq	2f
+
+	/* entries left to map - advance base pointers */
+	add 	$0, $0, $5, lsl #(ARM_TT_L2_SHIFT)
+	add 	$1, $1, $5, lsl #(ARM_TT_L2_SHIFT)
+
+	mov	$5, #(TTE_PGENTRIES)  /* subsequent loops map (up to) a whole L2 page */
+	b	3b
+2:
+.endmacro
+
+/*
+ * _start_first_cpu
+ * Cold boot init routine.  Called from __start
+ *   x0 - Boot args
+ */
+	.align 2
+	.globl EXT(start_first_cpu)
+LEXT(start_first_cpu)
+
+	// Unlock the core for debugging
+	msr		OSLAR_EL1, xzr
+	msr		DAIFSet, #(DAIFSC_ALL)				// Disable all interrupts
+
+	mov		x20, x0
+	mov		x21, #0
+
+	// Set low reset vector before attempting any loads
+	adrp	x0, EXT(LowExceptionVectorBase)@page
+	add		x0, x0, EXT(LowExceptionVectorBase)@pageoff
+	MSR_VBAR_EL1_X0
+
+
+	// Get the kernel memory parameters from the boot args
+	ldr		x22, [x20, BA_VIRT_BASE]			// Get the kernel virt base
+	ldr		x23, [x20, BA_PHYS_BASE]			// Get the kernel phys base
+	ldr		x24, [x20, BA_MEM_SIZE]				// Get the physical memory size
+	adrp	x25, EXT(bootstrap_pagetables)@page	// Get the start of the page tables
+	ldr		x26, [x20, BA_BOOT_FLAGS]			// Get the kernel boot flags
+
+	// Clear the registers that will be used to store the userspace thread pointer and CPU number.
+	// We may not actually be booting from ordinal CPU 0, so this register will be updated
+	// in ml_parse_cpu_topology(), which happens later in bootstrap.
+	msr		TPIDRRO_EL0, xzr
+	msr		TPIDR_EL0, xzr
+
+	// Set up exception stack pointer
+	adrp	x0, EXT(excepstack_top)@page		// Load top of exception stack
+	add		x0, x0, EXT(excepstack_top)@pageoff
+	add		x0, x0, x22							// Convert to KVA
+	sub		x0, x0, x23
+
+	// Set SP_EL1 to exception stack
+#if defined(KERNEL_INTEGRITY_KTRR) || defined(KERNEL_INTEGRITY_CTRR)
+	bl		EXT(pinst_spsel_1)
+#else
+	msr		SPSel, #1
+#endif
+
+	mov		sp, x0
+
+	// Set up interrupt stack pointer
+	adrp	x0, EXT(intstack_top)@page			// Load top of irq stack
+	add		x0, x0, EXT(intstack_top)@pageoff
+	add		x0, x0, x22							// Convert to KVA
+	sub		x0, x0, x23
+	msr		SPSel, #0							// Set SP_EL0 to interrupt stack
+	mov		sp, x0
+
+	// Load address to the C init routine into link register
+	adrp	lr, EXT(arm_init)@page
+	add		lr, lr, EXT(arm_init)@pageoff
+	add		lr, lr, x22							// Convert to KVA
+	sub		lr, lr, x23
+
+	/*
+	 * Set up the bootstrap page tables with a single block entry for the V=P
+	 * mapping, a single block entry for the trampolined kernel address (KVA),
+	 * and all else invalid. This requires four pages:
+	 *	Page 1 - V=P L1 table
+	 *	Page 2 - V=P L2 table
+	 *	Page 3 - KVA L1 table
+	 *	Page 4 - KVA L2 table
+	 */
+
+	// Invalidate all entries in the bootstrap page tables
+	mov		x0, #(ARM_TTE_EMPTY)				// Load invalid entry template
+	mov		x1, x25								// Start at V=P pagetable root
+	mov		x2, #(BOOTSTRAP_TABLE_BYTES / ARM_PGBYTES)
+	lsl		x2, x2, #(ARM_PGSHIFT - TTE_SHIFT) // Clear the whole reserved pool
+
+Linvalidate_bootstrap:							// do {
+	str		x0, [x1], #(1 << TTE_SHIFT)			//   Invalidate and advance
+	subs	x2, x2, #1							//   entries--
+	b.ne	Linvalidate_bootstrap				// } while (entries != 0)
+
+	/*
+	 * In order to reclaim memory on targets where TZ0 (or some other entity)
+	 * must be located at the base of memory, iBoot may set the virtual and
+	 * physical base addresses to immediately follow whatever lies at the
+	 * base of physical memory.
+	 *
+	 * If the base address belongs to TZ0, it may be dangerous for xnu to map
+	 * it (as it may be prefetched, despite being technically inaccessible).
+	 * In order to avoid this issue while keeping the mapping code simple, we
+	 * may continue to use block mappings, but we will only map the kernelcache
+	 * mach header to the end of memory.
+	 *
+	 * Given that iBoot guarantees that the unslid kernelcache base address
+	 * will begin on an L2 boundary, this should prevent us from accidentally
+	 * mapping TZ0.
+	 */
+	adrp	x0, EXT(_mh_execute_header)@page	// address of kernel mach header
+	add		x0, x0, EXT(_mh_execute_header)@pageoff
+
+=== grep BA_ / VIDEO in start.s ===
+314:	ldr		x22, [x20, BA_VIRT_BASE]			// Get the kernel virt base
+315:	ldr		x23, [x20, BA_PHYS_BASE]			// Get the kernel phys base
+316:	ldr		x24, [x20, BA_MEM_SIZE]				// Get the physical memory size
+318:	ldr		x26, [x20, BA_BOOT_FLAGS]			// Get the kernel boot flags
+481:	ldr		x22, [x20, BA_VIRT_BASE]			// Get the kernel virt base
+482:	ldr		x23, [x20, BA_PHYS_BASE]			// Get the kernel phys base
+483:	ldr		x24, [x20, BA_MEM_SIZE]				// Get the physical memory size
+485:	ldr		x26, [x20, BA_BOOT_FLAGS]			// Get the kernel boot flags
+
+=== assym.s with BA_ and Video offsets ===
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/assym.s
+--- /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/assym.s ---
+265:#define BA_VIRT_BASE 8
+266:#define BA_VIRT_BASE_NUM 8
+267:#define BA_PHYS_BASE 16
+268:#define BA_PHYS_BASE_NUM 16
+269:#define BA_MEM_SIZE 24
+270:#define BA_MEM_SIZE_NUM 24
+271:#define BA_TOP_OF_KERNEL_DATA 32
+272:#define BA_TOP_OF_KERNEL_DATA_NUM 32
+273:#define BA_BOOT_FLAGS 1136
+274:#define BA_BOOT_FLAGS_NUM 1136
+CRUMB_PROBE4_DONE

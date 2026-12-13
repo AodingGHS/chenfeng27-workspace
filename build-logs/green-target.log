@@ -1,0 +1,42 @@
+=== run ===
+https://github.com/AodingGHS/UniXNU/actions/runs/49113161355  success  2026-12-13T13:05:30Z
+
+=== steps ===
+1 completed success Set up job
+2 completed success Check out UniXNU
+3 completed success Check out the device repository
+4 completed success Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+5 completed success Check the inputs
+6 completed success Install host tools
+7 completed success Report the runner toolchain
+8 completed skipped Prepare inputs
+9 completed skipped Run pre-build steps
+10 completed success Build kernel
+11 completed skipped Build userdata
+12 completed skipped Build payload
+13 completed success Collect the text logs
+14 completed success Upload the build logs
+15 completed success Summary
+16 completed success Remove proprietary inputs
+30 completed success Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+31 completed success Post Check out the device repository
+32 completed success Post Check out UniXNU
+33 completed success Complete job
+
+=== artifacts ===
+unixnu-chenfeng27-logs-1  64896
+
+=== download and inspect prelink.log ===
+log: /mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/prelink.log
+wrote /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/kernel/.prelink-61ie0e0k/kernel.macho (95698944 bytes)
+===== prelink record: /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/kernel/.prelink-61ie0e0k/kernel.json =====
+===== native_original_branches: 0 =====
+===== end of prelink record =====
+
+=== fileset reference (archive log) ===
+log: /mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log
+RELEASE reference exit 2 log /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/snapshot-37a5c3b0933b8099/snapshot-build.log
+removed 67 unavailable forced exports; linking again
+RELEASE reference exit 0 log /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/snapshot-37a5c3b0933b8099/snapshot-build.log
+reference /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf
+GREEN_TARGET_DONE

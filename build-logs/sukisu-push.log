@@ -1,0 +1,89 @@
+=== staged ===
+total 21552
+-rwxrwxrwx 1 sx sx 12016450 Dec 14 00:39 SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk
+-rwxrwxrwx 1 sx sx  8704240 Dec 14 00:39 ksud-aarch64-linux-android
+-rwxrwxrwx 1 sx sx   644672 Dec 14 00:39 ksuinit-aarch64
+-rwxrwxrwx 1 sx sx   692984 Dec 14 00:39 lkm-aarch64-android14-6.1_kernelsu.ko
+
+=== push ===
+C:\cf\sukisu\ksud-aarch64-linux-android: 1 file pushed, 0 skipped. 41.0 MB/s (8704240 bytes in 0.203s)
+C:\cf\sukisu\lkm-aarch64-android14-6.1_kernelsu.ko: 1 file pushed, 0 skipped. 155.7 MB/s (692984 bytes in 0.004s)
+C:\cf\sukisu\SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk: 1 file pushed, 0 skipped. 31.5 MB/s (12016450 bytes in 0.363s)
+total 20944
+-rw-rw-rw- 1 shell shell   692984 2026-12-14 00:39 kernelsu.ko
+-rwxr-xr-x 1 shell shell  8704240 2026-12-14 00:39 ksud
+-rw-rw-rw- 1 shell shell 12016450 2026-12-14 00:39 sukisu.apk
+
+=== ksud --help ===
+KernelSU userspace cli
+
+Usage: ksud <COMMAND>
+
+Commands:
+  temporary-root  Best-effort userspace temporary root leases (not kernel-enforced)
+  module          Manage KernelSU modules
+  zygisk          Manage built-in Zygisk
+  post-fs-data    Trigger `post-fs-data` event
+  services        Trigger `service` event
+  boot-completed  Trigger `boot-complete` event
+  late-load       Load kernelsu.ko and execute late-load stage scripts
+  soft-reboot     Emulate system reboot
+  insmod          Load a kernel module with kallsyms access
+  install         Install KernelSU userspace component to system
+  unload          Unload KernelSU kernel module (LKM Only)
+  uninstall       Uninstall KernelSU modules and itself(LKM Only)
+  sepolicy        SELinux policy Patch tool
+  profile         Manage App Profiles
+  feature         Manage kernel features
+  extension       Manage kernel extensions (KPM, CPU spoof, umount paths, dynamic manager)
+  boot-patch      Patch boot or init_boot images to apply KernelSU
+  boot-restore    Restore boot or init_boot images patched by KernelSU
+  boot-patch-v2   Patch KernelSU into a boot image
+  boot-kernel     Extract or replace the kernel block without modifying the ramdisk
+  boot-info       Show boot information
+  debug           For developers
+  kernel          Kernel interface
+  resetprop       Resetprop - Magisk-compatible system property tool
+  initrc          Manage initrc injection
+  umount          Manage kernel umount paths
+  kpm             KPM module manager
+  susfs           Susfs
+  manager         Manage dynamic userspace managers
+  help            Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+=== ksud boot-patch --help ===
+Patch boot or init_boot images to apply KernelSU
+
+Usage: ksud boot-patch [OPTIONS]
+
+Options:
+  -b, --boot <BOOT>
+          boot image path, if not specified, will try to find the boot image automatically
+  -k, --kernel <KERNEL>
+          kernel image path to replace
+  -m, --module <MODULE>
+          LKM module path to replace, if not specified, will use the builtin one
+  -i, --init <INIT>
+          init to be replaced
+  -u, --ota
+          will use another slot when boot image is not specified
+  -f, --flash
+          Flash it to boot partition after patch
+      --backup
+          Force backup source image as stock image
+  -o, --out <OUT>
+          Output path. If not specified, will use current directory. If specified, the boot image will be written to the directory even if --flash is specified
+      --kmi <KMI>
+          KMI version, if specified, will use the specified KMI
+      --partition <PARTITION>
+          target partition override (init_boot | boot | vendor_boot)
+      --out-name <OUT_NAME>
+          File name of the output. If specified, the boot image will be written to the output directory even if --flash is specified
+      --cmdline <CMDLINE>
+          Extra cmdline to append to boot image header
+      --allow-shell
+SUKISU_PUSH_DONE

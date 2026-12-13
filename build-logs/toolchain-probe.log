@@ -1,0 +1,18 @@
+== toolchain dirs ==
+clang
+lld-link
+llvm-lib
+llvm-rc
+---
+clang
+clang++
+clang-24
+clang-cl
+clang-cpp
+clang-dxc
+---
+---
+/usr/bin/clang
+/usr/bin/lld-link
+/usr/bin/llvm-objcopy
+TOOLCHAIN_PROBE_DONE

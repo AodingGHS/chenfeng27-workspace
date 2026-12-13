@@ -1,0 +1,4 @@
+native-ufs-linkstart=1 added (DME_LINKSTARTUP opcode 0x16 + ULSS wait)
+1587:    PE_parse_boot_argn ("native-ufs-linkstart", &linkstart, sizeof (linkstart));
+1593:      const uint32_t code = hostDme (0x16, 0, 0, 0, &value);
+UFS_LINKSTART_PATCH_DONE

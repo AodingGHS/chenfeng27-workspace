@@ -1,0 +1,40 @@
+== FV dir ==
+total 16660
+drwxr-xr-x   3 sx sx    4096 Dec 10 08:54 .
+drwxr-xr-x   5 sx sx    4096 Dec 10 09:19 ..
+-rw-r--r--   1 sx sx 6430720 Dec 10 08:54 FVMAIN.Fv
+-rw-r--r--   1 sx sx      85 Dec 10 09:19 FVMAIN.Fv.map
+-rw-r--r--   1 sx sx    4714 Dec 10 09:19 FVMAIN.Fv.txt
+-rw-r--r--   1 sx sx      20 Dec 10 08:52 FVMAIN.ext
+-rw-r--r--   1 sx sx   18896 Dec 10 09:19 FVMAIN.inf
+-rw-r--r--   1 sx sx 3145728 Dec 10 08:54 FVMAIN_COMPACT.Fv
+-rw-r--r--   1 sx sx    9046 Dec 10 08:54 FVMAIN_COMPACT.Fv.map
+-rw-r--r--   1 sx sx     154 Dec 10 08:54 FVMAIN_COMPACT.Fv.txt
+-rw-r--r--   1 sx sx     883 Dec 10 08:52 FVMAIN_COMPACT.inf
+drwxr-xr-x 111 sx sx   12288 Dec 10 09:19 Ffs
+-rw-r--r--   1 sx sx   18468 Dec 10 08:52 Guid.xref
+-rw-r--r--   1 sx sx     527 Dec 10 08:54 GuidedSectionTools.txt
+== GenFv error context from BUILDLOG ==
+697-INFO - Generating FVMAIN FV
+698-INFO - ########################################
+699-INFO - ########################################
+700-INFO - ########################################
+701-INFO - ########################################
+702:INFO - ############ ['GenFv', '-a', '/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/FV/Ffs/FVMAIN.inf', '-o', '/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/FV/FVMAIN.Fv', '-i', '/home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/FV/FVMAIN.inf']
+703-INFO - Return Value = 2
+704:INFO - GenFv: ERROR 2000: Invalid parameter
+705-INFO -   the 33th file and 98th file have the same file GUID.
+706-INFO - 6b38f7b4-ad98-40e9-9093-aca2b5a253c4
+707-INFO - 
+708-INFO - 
+709-INFO - 
+710-INFO - 
+711-INFO - build.py...
+712-INFO -  : error 7000: Failed to generate FV
+713-INFO - 
+714-INFO - 
+== FD map / sizes in the report ==
+64: *F PcdFdSize                                   :  FIXED   (UINT32) = 0x300000 (3145728)
+492: *M PcdFdSize                                   :  FIXED   (UINT32) = 0x300000 (3145728)
+5236: *M PcdFdSize                                   :  FIXED   (UINT32) = 0x300000 (3145728)
+FV_SIZE_DONE

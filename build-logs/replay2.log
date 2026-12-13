@@ -1,0 +1,36 @@
+===== symlinked dir: NativeLegacyDisplay.cpp with clang =====
+rc = -6
+    #64 0x000059f6911afa44 clang_main(int, char**, llvm::ToolContext const&) (/opt/unixnu-linux/llvm/bin/clang+0x82ca44)
+    #65 0x000059f6911bf5ad main (/opt/unixnu-linux/llvm/bin/clang+0x83c5ad)
+    #66 0x00007d86c002a601 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a601)
+    #67 0x00007d86c002a718 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a718)
+    #68 0x000059f6911adc35 _start (/opt/unixnu-linux/llvm/bin/clang+0x82ac35)
+    clang: error: clang frontend command failed due to signal (use -v to see invocation)
+    clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+    Target: arm64-apple-ios17.0.0
+    Thread model: posix
+    InstalledDir: /opt/unixnu-linux/llvm/bin
+    Build config: +assertions
+    clang: note: diagnostic msg: Error generating preprocessed source(s).
+===== real dir: NativeLegacyDisplay.cpp with clang =====
+rc = -6
+    #64 0x00006313d8acba44 clang_main(int, char**, llvm::ToolContext const&) (/opt/unixnu-linux/llvm/bin/clang+0x82ca44)
+    #65 0x00006313d8adb5ad main (/opt/unixnu-linux/llvm/bin/clang+0x83c5ad)
+    #66 0x00007015af22a601 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a601)
+    #67 0x00007015af22a718 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a718)
+    #68 0x00006313d8ac9c35 _start (/opt/unixnu-linux/llvm/bin/clang+0x82ac35)
+    clang: error: clang frontend command failed due to signal (use -v to see invocation)
+    clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+    Target: arm64-apple-ios17.0.0
+    Thread model: posix
+    InstalledDir: /opt/unixnu-linux/llvm/bin
+    Build config: +assertions
+    clang: note: diagnostic msg: Error generating preprocessed source(s).
+===== real dir c21: NativeLegacyDisplay.cpp with clang-21 =====
+rc = 1
+    clang-21: warning: no such include directory: '/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/libsa' [-Wmissing-include-dirs]
+    <built-in>:1:10: fatal error: 'meta_features.h' file not found
+        1 | #include "meta_features.h"
+          |          ^~~~~~~~~~~~~~~~~
+    1 error generated.
+REPLAY2_DONE

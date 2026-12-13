@@ -1,0 +1,5 @@
+probes added: reset, regdump, pwr-sweep
+1311:    PE_parse_boot_argn ("native-ufs-reset", &reset, sizeof (reset));
+1520:    PE_parse_boot_argn ("native-ufs-regdump", &regdump, sizeof (regdump));
+1545:    PE_parse_boot_argn ("native-ufs-pwr-sweep", &sweep, sizeof (sweep));
+UTP_PROBES_PATCH_DONE

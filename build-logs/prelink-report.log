@@ -1,0 +1,19 @@
+report keys: ['abi_qualified', 'bindings', 'candidate_bytes', 'candidate_sha256', 'coalesced_segments', 'codeless_components', 'components', 'early_security_initializers', 'extents', 'images_modified', 'instruction_relocation_complete', 'kernel_interfaces', 'known_inline_data', 'loadable', 'module_entrypoints', 'native_sha256', 'original_executable_sha256', 'original_sha256', 'output', 'pc_relative_encodings_preserved']
+modules: 13
+   com.apple.driver.AppleARMPlatform
+   com.apple.driver.AppleEffaceableStorage
+   com.apple.driver.AppleMobileFileIntegrity
+   com.apple.driver.ApplePMGR
+   com.apple.filesystems.apfs
+   com.apple.iokit.CoreAnalyticsFamily
+   com.apple.iokit.IOCryptoAcceleratorFamily
+   com.apple.iokit.IOReportFamily
+   com.apple.iokit.IOSlowAdaptiveClockingFamily
+   com.apple.iokit.IOStorageFamily
+   com.apple.kec.corecrypto
+   com.apple.kext.CoreTrust
+   com.apple.security.AppleImage4
+
+roots: None
+early_security_initializers: {}
+PRELINK_REPORT_DONE

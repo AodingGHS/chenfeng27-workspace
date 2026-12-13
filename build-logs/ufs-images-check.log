@@ -1,0 +1,12 @@
+vendor_boot-chenfeng-ipad-ufsprobe10.img        100663296  cd09928e8b6fd5c340c24c0e
+vendor_boot-chenfeng-ipad-ufsprobe11.img        100663296  219bdda86164b7e04ec7567a
+vendor_boot-chenfeng-ipad-ufsroot1.img          100663296  51ff3b62e57af08614647017
+vendor_boot-chenfeng-ipad-ufs4.img              100663296  de89b35dcc0e77e6977b131e
+
+kernel: a8922c71d95875f12283c3a0
+NativeUfs strings in kernel: 189
+
+=== boot args recorded in each payload build ===
+== kernel args: native-ufs-probe=11 cpus=1 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-un
+== kernel args: native-ufs-root=1 pmgr=2 cpus=1 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-lega
+UFS_IMAGES_CHECK_DONE

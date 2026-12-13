@@ -1,0 +1,6 @@
+wrapper: sys.path fixed
+wrapper compiles
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   77f85f0..62b180b  HEAD -> main
+probe main: 62b180b6504b679c9d4ccb7b5e144c8e113c9bfb
+PROBE_PRELINK_WRAPPER_FIX_DONE

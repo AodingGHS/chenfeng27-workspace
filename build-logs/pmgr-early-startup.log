@@ -1,0 +1,15 @@
+bsd_init.c patched: PMGR bridge runs as EARLY_BOOT startup
+110:/* CHENFENG_PMGR_EARLY: the original AMFI kext starts before bsd_init and will
+111- * not register its interface while the PMGR bridge is missing, so run the
+112- * bridge as an EARLY_BOOT startup instead of waiting for bsd_init. */
+113-static void
+114-sheng_pmgr_run_once(void)
+115-{
+116-	if (!sheng_pmgr_ran) {
+=== kernel Thu Dec 10 21:40:33 CST 2026 ===
+kernel rc=1
+27:error: patch failed: bsd/kern/bsd_init.c:987
+28:error: bsd/kern/bsd_init.c: patch does not apply
+build-xnu-4k-baseline.sh: line 61: git -C .cache/xnu-work apply --check "$PATCH" failed
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+PMGR_EARLY_STARTUP_DONE Thu Dec 10 21:41:07 CST 2026

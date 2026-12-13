@@ -1,0 +1,144 @@
+=== static IOReturn hostIssue (line 95) ===
+static IOReturn hostIssue (const UfsSlot &slot, uint32_t direction, uint32_t dataBytes, uint32_t timeoutUs, uint64_t *deadline,
+                           uint32_t *ocs, const UfsPrd *prd = nullptr, unsigned prds = 0, const void *buffer = nullptr)
+{
+  *ocs = 15;
+  if (prds > kMaxPrds || (prds && !buffer)) return kIOReturnBadArgument;
+  if (!timeoutUs || dataBytes > (prds ? kXferMax : kDataMax) || (dataBytes & 3) ||
+      (dataBytes ? (direction != 1 && direction != 2) : direction != 0)) return kIOReturnBadArgument;
+  if (gHost.poisoned) return kIOReturnNotReady;
+  if (read32 (gHost.hc, 0x58) & slot.bit) {
+    gHost.poisoned = true;
+    gHost.ready = false;
+    return recordTransport (kIOReturnBusy, *ocs);
+  }
+  if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) {
+    gHost.poisoned = true;
+    gHost.ready = false;
+    return recordTransport (kIOReturnIOError, *ocs);
+  }
+  gRootDiagnostic.command++;
+  gRootDiagnostic.type = slot.ucd[0];
+  gRootDiagnostic.lun = slot.ucd[2];
+  gRootDiagnostic.opcode = slot.ucd[gRootDiagnostic.type == 1 ? 16 : 12];
+  gRootDiagnostic.scsi = 0xffff;
+  gRootDiagnostic.response = 0;
+  gRootDiagnostic.protocol = 0;
+  gRootDiagnostic.residual = 0;
+  gRootDiagnostic.sense = 0;
+  uint8_t *utrd = slot.utrd;
+  uint64_t ucdPhys = slot.ucdPhys;
+  uint32_t *words = reinterpret_cast<uint32_t *> (utrd);
+  for (unsigned index = 0; index < 8; index++) {
+    words[index] = 0;
+  }
+  // I (bit 24): the completion sets IS.UTRCS and raises the interrupt (UFSHCI UTRD dword 0; Linux ufshcd UTP_REQ_DESC_INT_CMD).
+  words[0] = 0x10000000U | (direction << 25) | (hostInterruptMode () ? 1U << 24 : 0U);
+  words[2] = 0x0fU;
+  words[4] = static_cast<uint32_t> (ucdPhys);
+  words[5] = static_cast<uint32_t> (ucdPhys >> 32);
+  words[6] = (512U >> 2) | ((kRspOffset >> 2) << 16);
+  const unsigned entries = dataBytes ? (prds ? prds : 1U) : 0U;
+  words[7] = entries | ((kPrdtOffset >> 2) << 16);
+  if (dataBytes) {
+    uint32_t *table = reinterpret_cast<uint32_t *> (slot.ucd + kPrdtOffset);
+    uint64_t sum = 0;
+    for (unsigned i = 0; i < entries; ++i) {
+      const uint64_t address = prds ? prd[i].addr : slot.dataPhys;
+
+=== static IOReturn hostAwait (line 167) ===
+static IOReturn hostAwait (const UfsSlot &slot, uint32_t dataBytes, uint64_t deadline, uint32_t *ocs, const void *buffer = nullptr,
+                           unsigned direction = 2)
+{
+  HardwareTransferPort port = { slot, deadline, 0 };
+  UfsTransferPoll state;
+  UfsTransferEnd end = pollUfsTransfer (port, state);
+  __atomic_store_n (&gSlotIssuedAt[slot.index], 0, __ATOMIC_RELAXED);
+  if (end == UfsTransferEnd::Completed) {
+    __atomic_and_fetch (&gOutstanding, ~slot.bit, __ATOMIC_RELEASE);
+    hostWaitDone (port.started);
+  }
+  gRootDiagnostic.polls = state.polls;
+  gRootDiagnostic.dbSeen = state.doorbellSeen;
+  gRootDiagnostic.isSeen = state.interruptSeen;
+  *ocs = state.ocs;
+  if (end != UfsTransferEnd::Completed) {
+    // No cancel/reset/retry: the controller may still own the buffer, even
+    // with DB=0. Keep it allocated and prohibit all subsequent CPU writes.
+    gHost.poisoned = true;
+    gHost.ready = false;
+    return recordTransport (end == UfsTransferEnd::Timeout ? kIOReturnTimeout : kIOReturnIOError, *ocs);
+  }
+  cacheInvalidate (slot.ucd, kPrdtOffset);
+  if (dataBytes && direction != 1) cacheInvalidate (buffer ? buffer : slot.data, dataBytes);
+  gRootDiagnostic.response = loadBe32 (slot.ucd + kRspOffset);
+  return recordTransport (*ocs == 0 ? kIOReturnSuccess : kIOReturnIOError, *ocs);
+}
+
+static IOReturn hostSubmit (const UfsSlot &slot, uint32_t direction, uint32_t dataBytes, uint32_t timeoutUs, uint32_t *ocs)
+{
+  uint64_t deadline = 0;
+  IOReturn result = hostIssue (slot, direction, dataBytes, timeoutUs, &deadline, ocs);
+  return result != kIOReturnSuccess ? result : hostAwait (slot, dataBytes, deadline, ocs, nullptr, direction);
+}
+
+static bool hostClearUcd (const UfsSlot &slot)
+{
+  if (gHost.poisoned) return false;
+  // Check before touching the command/response area, not just before ringing.
+  if (read32 (gHost.hc, 0x58) & slot.bit) {
+    gHost.poisoned = true;
+    gHost.ready = false;
+    recordTransport (kIOReturnBusy, 15);
+    return false;
+  }
+  if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) {
+
+=== static IOReturn hostSubmit (line 195) ===
+static IOReturn hostSubmit (const UfsSlot &slot, uint32_t direction, uint32_t dataBytes, uint32_t timeoutUs, uint32_t *ocs)
+{
+  uint64_t deadline = 0;
+  IOReturn result = hostIssue (slot, direction, dataBytes, timeoutUs, &deadline, ocs);
+  return result != kIOReturnSuccess ? result : hostAwait (slot, dataBytes, deadline, ocs, nullptr, direction);
+}
+
+static bool hostClearUcd (const UfsSlot &slot)
+{
+  if (gHost.poisoned) return false;
+  // Check before touching the command/response area, not just before ringing.
+  if (read32 (gHost.hc, 0x58) & slot.bit) {
+    gHost.poisoned = true;
+    gHost.ready = false;
+    recordTransport (kIOReturnBusy, 15);
+    return false;
+  }
+  if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) {
+    gHost.poisoned = true;
+    gHost.ready = false;
+    recordTransport (kIOReturnIOError, 15);
+    return false;
+  }
+  uint32_t *words = reinterpret_cast<uint32_t *> (slot.ucd);
+  for (unsigned index = 0; index < (kPrdtOffset + 16) / 4; index++) {
+    words[index] = 0;
+  }
+  return true;
+}
+
+static IOReturn hostProtocolError (uint32_t reason)
+{
+  gRootDiagnostic.protocol = reason;
+  gHost.ready = false;
+  gHost.poisoned = true;
+  return recordTransport (kIOReturnIOError, gRootDiagnostic.ocs);
+}
+
+// Validate a completed response before interpreting zero-filled status bytes.
+// Protocol codes: 1 type, 2 task tag, 3 LUN, 4 length/EHS, 5 query echo,
+// 6 short/overrun transfer, 7 nonzero NOP result.
+static IOReturn hostResponseHeader (const UfsSlot &slot, uint8_t type, uint8_t lun, uint8_t tag)
+{
+  const uint8_t *rsp = slot.ucd + kRspOffset;
+  if (rsp[0] != type) return hostProtocolError (1);
+  if (rsp[3] != tag) return hostProtocolError (2);
+

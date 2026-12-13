@@ -1,0 +1,44 @@
+=== collect evidence ===
+total 316
+-rwxrwxrwx 1 sx sx    628 Dec 13 10:04 av-fetch2.log
+-rwxrwxrwx 1 sx sx   1267 Dec 13 10:04 availability-1572b.log
+-rwxrwxrwx 1 sx sx    839 Dec 13 10:19 device-repo-defconfig.log
+-rwxrwxrwx 1 sx sx   5545 Dec 13 10:19 device-repo-probe-build.log
+-rwxrwxrwx 1 sx sx   2068 Dec 13 10:19 device-repo-probe-fetch.log
+-rwxrwxrwx 1 sx sx   2341 Dec 13 10:04 env-status.log
+-rwxrwxrwx 1 sx sx 268855 Dec 13 10:19 probe-kernel-bootstrap.log
+-rwxrwxrwx 1 sx sx  14626 Dec 13 10:19 probe-xnu-inputs.json
+-rwxrwxrwx 1 sx sx   5341 Dec 13 10:19 probe-xnu-patches.list
+
+=== exact first error ===
+4716:/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/PrivateHeaders/sys/ucred.h:164:20: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+
+=== which translation unit ===
+4700:In file included from .cache/libdispatch-work/src/firehose/firehose_buffer.c:22:
+4714:In file included from .cache/libdispatch-work/src/firehose/firehose_buffer.c:90:
+
+=== patch count applied ===
+81
+=== inputs ===
+{
+  "source": "/home/sx/UniXNU/out/feeds/xnu-3199e8bc",
+  "commit": "ac9718fb1af618d5ce8678d0dc6e8a58f252216f",
+  "patches": [
+    {
+      "path": "/home/sx/UniXNU/patches/xnu-12377/bcm2837-machine-config.patch",
+      "sha256": "aee609b3a399a34aecd1fdff8a96622ab520b531bc981a9bd8e1f45c458e3adf"
+    },
+    {
+      "path": "/home/sx/UniXNU/patches/xnu-12377/local-availability.patch",
+      "sha256": "fc43703425115c82a3bdde8621053dd32de1a525e3764b365f5aacfe11897e26"
+    },
+    {
+      "path": "/home/sx/UniXNU/patches/xnu-12377/cxx-flag-dependencies.patch",
+      "sha256": "020ff181e766c138ec3cf42b7197a4eb2c74f0afc4c077966e3cb3adbf691c59"
+    },
+    {
+      "path": "/home/sx/UniXNU/patches/xnu-12377/external-archive-dependencies.patch",
+      "sha256": "7f6e2e1971747e59714c580ce245a47d1aa5217d1a8c09293ee034ba0b350f70"
+    },
+doc lines: 70
+DEVICE_REPO_REPORT_DONE

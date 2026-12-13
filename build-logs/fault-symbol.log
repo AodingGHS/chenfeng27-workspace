@@ -1,0 +1,29 @@
+faulting PC 0xfffffff0078c6238 -> _SHA512_Init + 0x10 (S)
+
+== disassembly around the faulting instruction ==
+fffffff0078c6214:      	nop
+fffffff0078c6218:      	ldr	x8, [x8, #0x6e8]
+fffffff0078c621c:      	ldr	x0, [x8, #0x38]
+fffffff0078c6220:      	ldr	x3, [x0, #0x38]
+fffffff0078c6224:      	br	x3
+
+fffffff0078c6228 <_SHA512_Init>:
+fffffff0078c6228:      	mov	x1, x0
+fffffff0078c622c:      	adrp	x8, 0xfffffff0071b4000 <__ZTV5OSSet+0x48>
+fffffff0078c6230:      	nop
+fffffff0078c6234:      	ldr	x8, [x8, #0x6e8]
+fffffff0078c6238:      	ldr	x0, [x8, #0x40]
+fffffff0078c623c:      	ldp	x9, x10, [x0, #0x8]
+fffffff0078c6240:      	add	x9, x9, x10
+fffffff0078c6244:      	sub	x9, x9, #0xc5
+fffffff0078c6248:      	cmn	x9, #0xd2
+fffffff0078c624c:      	b.ls	0xfffffff0078c6258 <_SHA512_Init+0x30>
+fffffff0078c6250:      	ldr	x2, [x8]
+fffffff0078c6254:      	br	x2
+fffffff0078c6258:      	sub	sp, sp, #0x30
+fffffff0078c625c:      	stp	x29, x30, [sp, #0x20]
+fffffff0078c6260:      	add	x29, sp, #0x20
+fffffff0078c6264:      	mov	w8, #0x6e       ; =110
+fffffff0078c6268:      	adrp	x9, 0xfffffff007119000 <__ZL21__CFPLDataEncodeTable+0x6f01>
+fffffff0078c626c:      	add	x9, x9, #0xc1e
+FAULT_SYMBOL_DONE

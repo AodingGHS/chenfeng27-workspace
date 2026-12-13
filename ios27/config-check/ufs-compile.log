@@ -1,0 +1,637 @@
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:39:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOTypes.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/system.h:45:
+In file included from /home/sx/chenfeng-local/ios27/xnu/osfmk/kern/task.h:104:
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/cs_blobs.h:201:2: warning: array designators are a C99 extension [-Wc99-designator]
+  201 |         [CS_LINKAGE_APPLICATION_OOPJIT_INVALID] = NULL,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1033:2: warning: nested designators are a C99 extension [-Wc99-designator]
+ 1033 |         IOOverrideTypedOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:999:2: note: expanded from macro 'IOOverrideTypedOperators'
+  999 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:918:17: note: expanded from macro '__IOOverrideTypedOperators'
+  918 |                 return IOMallocType(type);                        \
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1033:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+ 1033 |         IOOverrideTypedOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:999:2: note: expanded from macro 'IOOverrideTypedOperators'
+  999 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:918:17: note: expanded from macro '__IOOverrideTypedOperators'
+  918 |                 return IOMallocType(type);                        \
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1033:2: note: previous initialization for field 'kt_size' is here
+ 1033 |         IOOverrideTypedOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:999:2: note: expanded from macro 'IOOverrideTypedOperators'
+  999 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:918:17: note: expanded from macro '__IOOverrideTypedOperators'
+  918 |                 return IOMallocType(type);                        \
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1033:2: warning: nested designators are a C99 extension [-Wc99-designator]
+ 1033 |         IOOverrideTypedOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:999:2: note: expanded from macro 'IOOverrideTypedOperators'
+  999 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:922:10: note: expanded from macro '__IOOverrideTypedOperators'
+  922 |                 IOFreeType(mem, type);                            \
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1033:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+ 1033 |         IOOverrideTypedOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:999:2: note: expanded from macro 'IOOverrideTypedOperators'
+  999 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:922:10: note: expanded from macro '__IOOverrideTypedOperators'
+  922 |                 IOFreeType(mem, type);                            \
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1033:2: note: previous initialization for field 'kt_size' is here
+ 1033 |         IOOverrideTypedOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:999:2: note: expanded from macro 'IOOverrideTypedOperators'
+  999 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:922:10: note: expanded from macro '__IOOverrideTypedOperators'
+  922 |                 IOFreeType(mem, type);                            \
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_flags' will be initialized after field 'kt_size_hdr' [-Wreorder-init-list]
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1002:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1002 |         __IOOverrideTypedArrayOperators(type);                     \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:928:2: note: expanded from macro '__IOOverrideTypedArrayOperators'
+  928 |         __IOTypedOperatorNewArrayImpl(type, count)   \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:881:17: note: expanded from macro '__IOTypedOperatorNewArrayImpl'
+  881 |                 static KALLOC_TYPE_VAR_DEFINE(kt_view_var,                 \
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  882 |                     hdr_ty, type, KT_SHARED_ACCT);                         \
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/chenfeng-local/ios27/xnu/bsd/sys/cdefs.h:116:26: note: expanded from macro '__CONCAT'
+  116 | #define __CONCAT(x, y)   x ## y
+      |                          ^
+<scratch space>:143:1: note: expanded from here
+  143 | KALLOC_TYPE_VAR_DEFINE_4
+      | ^
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1700:21: note: expanded from macro 'KALLOC_TYPE_VAR_DEFINE_4'
+ 1700 |             .kt_size_hdr = sizeof(hdr),                                 \
+      |             ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: note: previous initialization for field 'kt_flags' is here
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1002:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1002 |         __IOOverrideTypedArrayOperators(type);                     \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:928:2: note: expanded from macro '__IOOverrideTypedArrayOperators'
+  928 |         __IOTypedOperatorNewArrayImpl(type, count)   \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:881:17: note: expanded from macro '__IOTypedOperatorNewArrayImpl'
+  881 |                 static KALLOC_TYPE_VAR_DEFINE(kt_view_var,                 \
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  882 |                     hdr_ty, type, KT_SHARED_ACCT);                         \
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 5 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1699:18: note: expanded from macro 'KALLOC_TYPE_VAR_DEFINE_4'
+ 1699 |             .kt_flags = KALLOC_TYPE_ADJUST_FLAGS(flags, hdr, type),     \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1662:2: note: expanded from macro 'KALLOC_TYPE_ADJUST_FLAGS'
+ 1662 |         KALLOC_TYPE_CAST_FLAGS((flags | KT_CHANGED | KT_CHANGED2 |               \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1663 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, __VA_ARGS__)? KT_DATA_ONLY: 0) |\
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1664 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_PTR, __VA_ARGS__)? KT_PTR_ARRAY: 0) | \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1665 |         (KALLOC_TYPE_VM_SIZE_CHECK(__VA_ARGS__)? KT_VM : 0)))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1635:39: note: expanded from macro 'KALLOC_TYPE_CAST_FLAGS'
+ 1635 | #define KALLOC_TYPE_CAST_FLAGS(flags) static_cast<kalloc_type_flags_t>(flags)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_flags' will be initialized after field 'kt_size_hdr' [-Wreorder-init-list]
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1002:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1002 |         __IOOverrideTypedArrayOperators(type);                     \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:930:2: note: expanded from macro '__IOOverrideTypedArrayOperators'
+  930 |         __IOTypedOperatorDeleteArrayImpl(type, ptr)  \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:900:17: note: expanded from macro '__IOTypedOperatorDeleteArrayImpl'
+  900 |                 static KALLOC_TYPE_VAR_DEFINE(kt_view_var,            \
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  901 |                     hdr_ty, type, KT_SHARED_ACCT);                    \
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/chenfeng-local/ios27/xnu/bsd/sys/cdefs.h:116:26: note: expanded from macro '__CONCAT'
+  116 | #define __CONCAT(x, y)   x ## y
+      |                          ^
+<scratch space>:167:1: note: expanded from here
+  167 | KALLOC_TYPE_VAR_DEFINE_4
+      | ^
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1700:21: note: expanded from macro 'KALLOC_TYPE_VAR_DEFINE_4'
+ 1700 |             .kt_size_hdr = sizeof(hdr),                                 \
+      |             ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: note: previous initialization for field 'kt_flags' is here
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1002:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1002 |         __IOOverrideTypedArrayOperators(type);                     \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:930:2: note: expanded from macro '__IOOverrideTypedArrayOperators'
+  930 |         __IOTypedOperatorDeleteArrayImpl(type, ptr)  \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:900:17: note: expanded from macro '__IOTypedOperatorDeleteArrayImpl'
+  900 |                 static KALLOC_TYPE_VAR_DEFINE(kt_view_var,            \
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  901 |                     hdr_ty, type, KT_SHARED_ACCT);                    \
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 5 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1699:18: note: expanded from macro 'KALLOC_TYPE_VAR_DEFINE_4'
+ 1699 |             .kt_flags = KALLOC_TYPE_ADJUST_FLAGS(flags, hdr, type),     \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1662:2: note: expanded from macro 'KALLOC_TYPE_ADJUST_FLAGS'
+ 1662 |         KALLOC_TYPE_CAST_FLAGS((flags | KT_CHANGED | KT_CHANGED2 |               \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1663 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, __VA_ARGS__)? KT_DATA_ONLY: 0) |\
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1664 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_PTR, __VA_ARGS__)? KT_PTR_ARRAY: 0) | \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1665 |         (KALLOC_TYPE_VM_SIZE_CHECK(__VA_ARGS__)? KT_VM : 0)))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1635:39: note: expanded from macro 'KALLOC_TYPE_CAST_FLAGS'
+ 1635 | #define KALLOC_TYPE_CAST_FLAGS(flags) static_cast<kalloc_type_flags_t>(flags)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: warning: nested designators are a C99 extension [-Wc99-designator]
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1003:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1003 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:918:17: note: expanded from macro '__IOOverrideTypedOperators'
+  918 |                 return IOMallocType(type);                        \
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1003:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1003 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:918:17: note: expanded from macro '__IOOverrideTypedOperators'
+  918 |                 return IOMallocType(type);                        \
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: note: previous initialization for field 'kt_size' is here
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1003:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1003 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:918:17: note: expanded from macro '__IOOverrideTypedOperators'
+  918 |                 return IOMallocType(type);                        \
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: warning: nested designators are a C99 extension [-Wc99-designator]
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1003:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1003 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:922:10: note: expanded from macro '__IOOverrideTypedOperators'
+  922 |                 IOFreeType(mem, type);                            \
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:36:
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1003:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1003 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:922:10: note: expanded from macro '__IOOverrideTypedOperators'
+  922 |                 IOFreeType(mem, type);                            \
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1038:2: note: previous initialization for field 'kt_size' is here
+ 1038 |         IOOverrideTypedOperatorsSupportingArrayOperators(T);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:1003:2: note: expanded from macro 'IOOverrideTypedOperatorsSupportingArrayOperators'
+ 1003 |         __IOOverrideTypedOperators(type)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:922:10: note: expanded from macro '__IOOverrideTypedOperators'
+  922 |                 IOFreeType(mem, type);                            \
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:479:10: warning: nested designators are a C99 extension [-Wc99-designator]
+  479 |                 data = IOMallocType(T);
+      |                        ^~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:479:10: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+  479 |                 data = IOMallocType(T);
+      |                        ^~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:479:10: note: previous initialization for field 'kt_size' is here
+  479 |                 data = IOMallocType(T);
+      |                        ^~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:396:9: note: expanded from macro 'IOMallocType'
+  396 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  397 |             KT_SHARED_ACCT);                                \
+      |             ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:494:2: warning: nested designators are a C99 extension [-Wc99-designator]
+  494 |         IOFreeType(data, T);
+      |         ^~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:4:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOService.h:44:
+In file included from /home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IORegistryEntry.h:40:
+In file included from /home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSContainers.h:46:
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:494:2: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+  494 |         IOFreeType(data, T);
+      |         ^~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSValueObject.h:494:2: note: previous initialization for field 'kt_size' is here
+  494 |         IOFreeType(data, T);
+      |         ^~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/iokit/IOKit/IOLib.h:402:9: note: expanded from macro 'IOFreeType'
+  402 |         static _KALLOC_TYPE_DEFINE(kt_view_var, type,       \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |            KT_SHARED_ACCT);                                 \
+      |            ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+In file included from /home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:14:
+/home/sx/chenfeng-local/ios27/xnu/osfmk/vm/vm_kern_xnu.h:753:29: warning: bitwise operation between different enumeration types ('kmr_flags_t' and 'kmem_flags_t') is deprecated [-Wdeprecated-enum-enum-conversion]
+  753 | __attribute__((diagnose_if(!KMEM_REALLOC_FLAGS_VALID(flags),
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/vm/vm_kern_xnu.h:700:27: note: expanded from macro 'KMEM_REALLOC_FLAGS_VALID'
+  700 |         (((flags) & (KMR_KOBJECT | KMEM_GUARD_LAST | KMEM_KASAN_GUARD | KMR_DATA)) == KMR_DATA \
+      |                      ~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/vm/vm_kern_xnu.h:753:29: warning: bitwise operation between different enumeration types ('kmr_flags_t' and 'kmem_flags_t') is deprecated [-Wdeprecated-enum-enum-conversion]
+  753 | __attribute__((diagnose_if(!KMEM_REALLOC_FLAGS_VALID(flags),
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/vm/vm_kern_xnu.h:701:29: note: expanded from macro 'KMEM_REALLOC_FLAGS_VALID'
+  701 |         || ((flags) & (KMR_KOBJECT | KMEM_GUARD_LAST | KMEM_KASAN_GUARD | KMR_DATA_SHARED)) == KMR_DATA_SHARED \
+      |                        ~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:100:1: warning: nested designators are a C99 extension [-Wc99-designator]
+  100 | OSDefineMetaClassAndStructors (NativeUfs, IOService)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2080 |             KT_DEFAULT);                                            \
+      |             ~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:481:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  481 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:100:1: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+  100 | OSDefineMetaClassAndStructors (NativeUfs, IOService)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:481:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  481 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:100:1: note: previous initialization for field 'kt_size' is here
+  100 | OSDefineMetaClassAndStructors (NativeUfs, IOService)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2080 |             KT_DEFAULT);                                            \
+      |             ~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:481:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  481 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:2816:1: warning: nested designators are a C99 extension [-Wc99-designator]
+ 2816 | OSDefineMetaClassAndStructors (NativeUfsBlock, IOBlockStorageDevice)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2080 |             KT_DEFAULT);                                            \
+      |             ~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:481:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  481 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1672:6: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1672 |             .kt_zv.zv_name = "site." #type,                             \
+      |             ^~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:2816:1: warning: ISO C++ requires field designators to be specified in declaration order; field 'kt_size' will be initialized after field 'kt_signature' [-Wreorder-init-list]
+ 2816 | OSDefineMetaClassAndStructors (NativeUfsBlock, IOBlockStorageDevice)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:481:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  481 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1675:22: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1675 |             .kt_signature = KALLOC_TYPE_EMIT_SIG(type),                 \
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1649:2: note: expanded from macro 'KALLOC_TYPE_EMIT_SIG'
+ 1649 |         (KALLOC_TYPE_CHECK(KT_SUMMARY_MASK_DATA, sig_type, ##__VA_ARGS__) || \
+      |         ^
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.cpp:2816:1: note: previous initialization for field 'kt_size' is here
+ 2816 | OSDefineMetaClassAndStructors (NativeUfsBlock, IOBlockStorageDevice)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2330:2: note: expanded from macro 'OSDefineMetaClassAndStructors'
+ 2330 |         OSDefineMetaClassAndStructorsWithInit(className,            \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2331 |                         superclassName, )
+      |                         ~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2164:2: note: expanded from macro 'OSDefineMetaClassAndStructorsWithInit'
+ 2164 |         OSDefineDefaultStructors(className, superclassName)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2120:2: note: expanded from macro 'OSDefineDefaultStructors'
+ 2120 |         OSDefineOperatorMethods(className)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/libkern/libkern/c++/OSMetaClass.h:2079:9: note: expanded from macro 'OSDefineOperatorMethods'
+ 2079 |         static KALLOC_TYPE_DEFINE(className ## _ktv, className,     \
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2080 |             KT_DEFAULT);                                            \
+      |             ~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:481:2: note: expanded from macro 'KALLOC_TYPE_DEFINE'
+  481 |         _KALLOC_TYPE_DEFINE(var, type, flags); \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sx/chenfeng-local/ios27/xnu/osfmk/kern/kalloc.h:1674:17: note: expanded from macro '_KALLOC_TYPE_DEFINE'
+ 1674 |             .kt_size = sizeof(type),                                    \
+      |                        ^~~~~~~~~~~~
+21 warnings generated.
+/home/sx/chenfeng-local/ios27/ufs.hMYP6sOb/NativeUfs.o: Mach-O 64-bit arm64e (caps: PAC00) object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+NativeUfs.o
+libChenfengUfsDiag.a: OK

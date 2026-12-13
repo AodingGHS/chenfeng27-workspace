@@ -1,0 +1,8 @@
+prelink-logged.py compiles
+policy seeded: 17 missing owners, 28 stubbed owners
+board.toml: [kernel.prelink] tool + regression_policy added
+kernel.prelink: {'tool': 'scripts/prelink-logged.py', 'regression_policy': 'kits/chenfeng27/prelink-regression.json'}
+To https://github.com/AodingGHS/UniXNU-chenfeng27.git
+   559d10c..f94c168  HEAD -> main
+device main: f94c168a38f922f506b2de8b7f742b5396bc75d9
+HONEST_PRELINK_TOOLING_DONE

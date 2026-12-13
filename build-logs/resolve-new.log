@@ -1,0 +1,25 @@
+0xfffffff00728ab2c -> _handle_debugger_trap + 0x78c
+0xfffffff007289e40 -> _DebuggerTrapWithState + 0xec
+
+== disassembly around the new halt loop ==
+fffffff00728ab10:      	cbnz	w8, 0xfffffff00728ab20 <_handle_debugger_trap+0x780>
+fffffff00728ab14:      	ldr	x1, [x21, #0x650]
+fffffff00728ab18:      	mov	w0, #0x4        ; =4
+fffffff00728ab1c:      	bl	0xfffffff00728b25c <_kdp_machine_reboot_type>
+fffffff00728ab20:      	adrp	x0, 0xfffffff00704f000 <BRK_AUTDA_FAILURE+0xfffffff007042b8e>
+fffffff00728ab24:      	add	x0, x0, #0xf9c
+fffffff00728ab28:      	bl	0xfffffff0072b5a84 <_paniclog_append_noflush>
+fffffff00728ab2c:      	wfe
+fffffff00728ab30:      	b	0xfffffff00728ab2c <_handle_debugger_trap+0x78c>
+fffffff00728ab34:      	adrp	x0, 0xfffffff007056000 <BRK_AUTDA_FAILURE+0xfffffff007049b8e>
+fffffff00728ab38:      	add	x0, x0, #0xe3
+fffffff00728ab3c:      	adrp	x2, 0xfffffff007054000 <BRK_AUTDA_FAILURE+0xfffffff007047b8e>
+fffffff00728ab40:      	add	x2, x2, #0xfde
+fffffff00728ab44:      	mov	w1, #0x257      ; =599
+fffffff00728ab48:      	bl	0xfffffff007a0be68 <_Assert>
+fffffff00728ab4c:      	adrp	x0, 0xfffffff007056000 <BRK_AUTDA_FAILURE+0xfffffff007049b8e>
+fffffff00728ab50:      	add	x0, x0, #0xe3
+fffffff00728ab54:      	adrp	x2, 0xfffffff007056000 <BRK_AUTDA_FAILURE+0xfffffff007049b8e>
+fffffff00728ab58:      	add	x2, x2, #0x778
+fffffff00728ab5c:      	mov	w1, #0x267      ; =615
+RESOLVE_NEW_DONE

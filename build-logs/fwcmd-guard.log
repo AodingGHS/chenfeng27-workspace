@@ -1,0 +1,3 @@
+fwcmd: bias + range guards added
+1322:        panic ("NATIVE_UFS fwcmd: bias not set, refusing to map bus=%08x", read32 (gHost.hc, 0x50));
+FWCMD_GUARD_DONE

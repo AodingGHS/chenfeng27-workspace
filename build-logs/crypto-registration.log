@@ -1,0 +1,45 @@
+===== 1. the build guard that blocked the workaround =====
+163-# A fileset boot replaces com.apple.kernel inside a kernel collection: the
+164-# native executable must carry chained fixups and split-segment records.
+165-EXTRA_MAKE_ARGS+=("XNU_KERNEL_CHAINED_FIXUPS=${XNU_KERNEL_CHAINED_FIXUPS:-0}")
+166-ARM_DT_PLATFORM=${XNU_ARM_DT_PLATFORM:-0}
+167-if [ "$ARM_DT_PLATFORM" != 0 ] && [ "$ARM_DT_PLATFORM" != 1 ]; then
+168-  echo 'XNU_ARM_DT_PLATFORM must be 0 or 1' >&2
+169-  exit 1
+170-fi
+171-if [ "${XNU_ARMCPU:-0}" = 1 ] && { [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ] || \
+172-     { [ "${XNU_ARMVIRT_PLATFORM:-0}" != 1 ] && [ "$ARM_DT_PLATFORM" != 1 ]; }; }; then
+173:  echo 'ArmCpu bring-up requires the real source provider and a real platform driver' >&2
+174-  exit 1
+175-fi
+176-if [ "${XNU_SOURCE_PTHREAD:-0}" = 1 ] && [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ]; then
+177-  echo 'The current pthread source-link recipe requires XNU_SOURCE_CORECRYPTO14=1' >&2
+178-  exit 1
+179-fi
+
+===== 2. who calls register_crypto_functions in XNU =====
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/crypto/register_crypto.c:38:register_crypto_functions(const crypto_functions_t funcs)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/libkern/libkern/crypto/register_crypto.h:284:int register_crypto_functions(const crypto_functions_t funcs);
+
+===== 3. what the corecrypto archives contain =====
+total 3908
+-rw-r--r-- 1 sx sx   87273 Dec 10 19:06 build-report-namespaced.json
+-rw-r--r-- 1 sx sx   87274 Dec 10 19:06 build-report.json
+-rw-r--r-- 1 sx sx    8055 Dec 10 19:06 compile-command-namespaced.json
+-rw-r--r-- 1 sx sx    7968 Dec 10 19:06 compile-command.json
+drwxr-xr-x 3 sx sx    4096 Dec 10 10:49 include
+-rw-r--r-- 1 sx sx  927664 Dec 10 19:06 libcorecrypto_kernel_noasm-namespaced.a
+-rw-r--r-- 1 sx sx  924784 Dec 10 19:06 libcorecrypto_kernel_noasm.a
+-rw-r--r-- 1 sx sx    1087 Dec 10 19:06 link-survey-namespaced.json
+-rw-r--r-- 1 sx sx    2618 Dec 10 19:06 link-survey.json
+-rw-r--r-- 1 sx sx    2869 Dec 10 19:06 namespace.h
+drwxr-xr-x 2 sx sx   77824 Dec 10 19:06 objects
+drwxr-xr-x 2 sx sx   81920 Dec 10 19:06 objects-namespaced
+-rw-r--r-- 1 sx sx 1766434 Dec 10 19:06 project.json
+libcorecrypto_kernel_noasm-namespaced.a                                -
+libcorecrypto_kernel_noasm.a                                           -
+
+===== 4. does the archive carry a constructor =====
+-- libcorecrypto_kernel_noasm-namespaced.a
+-- libcorecrypto_kernel_noasm.a
+CRYPTO_REGISTRATION_DONE

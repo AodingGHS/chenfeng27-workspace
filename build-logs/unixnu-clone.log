@@ -1,0 +1,42 @@
+== clone UniXNU/UniXNU ==
+Cloning into '/home/sx/UniXNU'...
+rc=0
+== clone UniXNU/UniXNU-peridot ==
+Cloning into '/home/sx/UniXNU-peridot'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+rc=0
+== clone UniXNU/UniXNU-shennong ==
+Cloning into '/home/sx/UniXNU-shennong'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+rc=0
+== layout ==
+--- UniXNU ---
+AGENTS.md
+CONTRIBUTING.md
+LICENSE
+README.md
+README.zh-CN.md
+assets
+components.toml
+devices.toml
+docs
+drivers
+examples
+feeds.toml
+kits
+local-tools
+package
+patches
+profiles
+reports
+scripts
+templates
+tests
+unixnu
+unixnu.example.toml
+== unixnu cli ==
+#!/usr/bin/env python3
+import importlib.util
+import os
+import sys
+from pathlib import Path

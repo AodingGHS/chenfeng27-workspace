@@ -1,0 +1,5 @@
+trace 6/7 added, wait bound -> 2000
+1054:  if (++gWaitCalls > 2000ULL) {
+1503:  hostTrace (6, "before power mode query");
+1509:  hostTrace (7, "after power mode query");
+UFS_TRACE67_DONE

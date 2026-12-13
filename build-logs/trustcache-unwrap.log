@@ -1,0 +1,18 @@
+input 087-86698-044.dmg.trustcache 66289 bytes
+outer tag 0x30 length 0x102ec
+  magic tag 0x16 size 4: b'IM4P'
+  type  tag 0x16 size 4: b'trst'
+  vers  tag 0x16 size 1: b'1'
+  body  tag 0x4 size 0x102d8
+bundle /tmp/chenfeng-trustcache.bundle 66264 bytes, first u32: 2
+
+== validate the unwrapped bundle ==
+bundle chenfeng-trustcache.bundle 66264 bytes
+module count: 2
+module 0: start 0x738a369f end 0xce400bd9
+start not aligned
+rc=1
+
+== sha256 of the bundle ==
+b7ab28e0009900326ae685a88748008a9653e6bcbd70674135dac4eb5231ad64  /tmp/chenfeng-trustcache.bundle
+TRUSTCACHE_UNWRAP_DONE

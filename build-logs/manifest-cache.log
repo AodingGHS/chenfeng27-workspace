@@ -1,0 +1,20 @@
+== BuildManifest files under the UniXNU out tree ==
+
+== ipsw-related caches ==
+/home/sx/UniXNU/out/ipsw
+total 16
+drwxr-xr-x 4 sx sx 4096 Dec 10 20:16 .
+drwxr-xr-x 6 sx sx 4096 Dec 10 20:11 ..
+drwxr-xr-x 2 sx sx 4096 Dec 10 10:39 20H392
+drwxr-xr-x 2 sx sx 4096 Dec 10 21:31 21H461
+
+== chenfeng out dirs ==
+total 28
+drwxr-xr-x 6 sx sx 4096 Dec 10 22:07 .
+drwxr-xr-x 6 sx sx 4096 Dec 10 20:11 ..
+-rw-r--r-- 1 sx sx 1720 Dec 10 20:47 .config
+drwxr-xr-x 2 sx sx 4096 Dec 10 22:10 kernel
+drwxr-xr-x 2 sx sx 4096 Dec 10 20:34 logs
+drwxr-xr-x 2 sx sx 4096 Dec 10 22:15 payload
+drwxr-xr-x 9 sx sx 4096 Dec 10 22:15 tree
+MANIFEST_CACHE_DONE

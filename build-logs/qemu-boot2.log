@@ -1,0 +1,10 @@
+===== qemu boot attempt 2 Thu Dec 10 18:51:45 CST 2026 =====
+qemu-system-aarch64: terminating on signal 15 from pid 443 (timeout)
+qemu rc=0
+===== serial size =====
+77 /home/sx/qemu-serial.log
+===== markers =====
+1:UEFI firmware (version 2025.11-3ubuntu7.4 built at 12:58:05 on Oct  8 2026)
+===== tail 40 =====
+UEFI firmware (version 2025.11-3ubuntu7.4 built at 12:58:05 on Oct  8 2026)
+QEMU_BOOT2_DONE Thu Dec 10 18:54:15 CST 2026

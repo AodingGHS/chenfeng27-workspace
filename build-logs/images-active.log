@@ -1,0 +1,10 @@
+active images: 19 / 19
+# 当前可刷镜像（C:\cf\）
+
+由 `scripts/image-index.sh` 生成；`out/vendor_boot-chenfeng-ipad-<name>.img` 与 `C:\cf\vb-<name>.img` 哈希一致。
+
+| 镜像 | sha256 | 说明 |
+|---|---|---|
+| `vb-ring2.img` | `7de49b1528e362da76dba0cb9276d5db9d2b9dcb82e94c2dace075a3137a36bf` | 写门铃后立即读门铃（无 dsb）——最快的定性实验 |
+| `vb-ring3.img` | `b938b54bc44d3d7bd7e5ba5777aa20f11e0e8affbf17124b6a6ab2a93ed29b80` | 写门铃后立即读 IS（无 dsb） |
+IMAGES_ACTIVE_DONE

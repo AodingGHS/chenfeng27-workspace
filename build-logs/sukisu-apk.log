@@ -1,0 +1,9 @@
+=== install ===
+	at com.android.server.pm.PackageInstallerService.createSessionInternal(PackageInstallerService.java:973)
+	at com.android.server.pm.PackageInstallerService.createSession(PackageInstallerService.java:715)
+	at com.android.server.pm.PackageManagerShellCommand.doCreateSession(PackageManager
+
+=== package name ===
+pkg=
+
+SUKISU_APK_DONE

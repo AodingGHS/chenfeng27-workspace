@@ -1,0 +1,14 @@
+added /chosen xnu_platform_stall = 0x81
+=== payload (panic screen on) Fri Dec 11 00:04:55 CST 2026 ===
+payload rc=0
+7:+ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --panic-screen --no-reset
+
+=== vendor_boot Fri Dec 11 00:04:57 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stall.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+d328cc22ae28b059eff1a34ec7dd0af342e4604c07d797a8d003d4f63132bc4c  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stall.img
+
+=== revert the generator change ===
+0
+0 (reverted)
+STALL_BUILD_DONE Fri Dec 11 00:04:59 CST 2026

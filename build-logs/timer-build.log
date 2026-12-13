@@ -1,0 +1,15 @@
+=== kernel with timer probe + pollcap Sat Dec 12 18:39:32 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+594a68dec9f70d228eab9b6bbe3ecbfeb30cd79d17bf838ac9963df892babeb2  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload timer: native-ufs-timer=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-timer.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+0ca7603cb1019e251606238188a43db441aacdc796367e0c17dc52d70e5ee508  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-timer.img
+
+=== payload pollcap: native-ufs-nois=1 native-ufs-pollcap=4000 native-ufs-panic=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pollcap.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+c7c66e229bbc8d10190cea002f6da25543e54e935251d5fd1252875763fbebf9  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pollcap.img
+TIMER_BUILD_DONE Sat Dec 12 18:41:05 CST 2026

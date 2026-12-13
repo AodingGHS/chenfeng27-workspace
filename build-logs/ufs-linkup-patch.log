@@ -1,0 +1,8 @@
+hostUic + link startup added (native-ufs-linkup=1 report / =2 continue to NOP)
+1256:static int hostUic (uint32_t command, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t *code, uint32_t *value)
+1547:  PE_parse_boot_argn ("native-ufs-linkup", &linkup, sizeof (linkup));
+1552:    const int before = hostUic (0x01, 0x1560U << 16, 0, 0, &code, &value);   // DME_GET PA_PWRMODE
+1554:    const int started = hostUic (0x16, 0, 0, 0, &code, &value);              // DME_LINK_STARTUP
+1556:    const int after = hostUic (0x01, 0x1560U << 16, 0, 0, &code, &value);
+1579:    panic ("NATIVE_UFS linkup summary: nop=%x ocs=%x link=%08x is=%08x hcs=%08x db=%08x hce=%08x",
+UFS_LINKUP_PATCH_DONE

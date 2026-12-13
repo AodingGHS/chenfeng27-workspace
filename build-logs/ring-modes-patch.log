@@ -1,0 +1,4 @@
+ring modes 2 (read doorbell) and 3 (read IS) added
+1366:        panic ("NATIVE_UFS ring2: db=%u hcs=%08x utrlsr=%08x",
+1372:        panic ("NATIVE_UFS ring3: is=%08x hcs=%08x", isNow, read32 (gHost.hc, 0x30));
+RING_MODES_DONE

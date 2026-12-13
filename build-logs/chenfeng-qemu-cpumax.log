@@ -1,0 +1,12 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000005200 in ?? ()
+PC:
+$1 = 0x5200
+=> 0x5200:	/tmp/gdb-cfmax.cmd:6: Error in sourced command file:
+Cannot access memory at address 0x5200
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10345 (bash)
+== serial tail ==
+UEFI firmware (version 2025.11-3ubuntu7.4 built at 12:58:05 on Oct  8 2026)
+CHENFENG_QEMU_CPUMAX_DONE Thu Dec 10 20:28:30 CST 2026

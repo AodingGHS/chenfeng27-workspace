@@ -1,0 +1,3 @@
+cpu_nodes rewritten with the full Apple property set; max_cpus added to /cpus
+sha256: 18c99554412d4cc3935100f3a9d5f39fbcb180defb61af171f528f7afd71d1af  /home/sx/UniXNU-chenfeng/scripts/make-chenfeng-adt.py
+ADT_CPU_FULL_EDIT_DONE

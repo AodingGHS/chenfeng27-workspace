@@ -1,0 +1,3 @@
+adopt-break=2 (single query) added
+529:  if (adoptBreak == 2) {
+UFS_ADOPT_QUERY_DONE

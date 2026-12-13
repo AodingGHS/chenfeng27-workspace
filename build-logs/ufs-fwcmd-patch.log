@@ -1,0 +1,3 @@
+native-ufs-fwcmd=1 added
+1314:    PE_parse_boot_argn ("native-ufs-fwcmd", &fwcmd, sizeof (fwcmd));
+UFS_FWCMD_PATCH_DONE

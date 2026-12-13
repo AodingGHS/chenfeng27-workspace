@@ -1,0 +1,45 @@
+wrapper written
+board.toml: archive entry switched
+archives = [
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-arm-driver.py NativeAES",
+  "build-software-aes.sh",
+  "build-libpthread-kernel.py",
+  "build-mockfs-fixture.py",
+  "build-link-stubs.py",
+  "build-platform-power.py",
+]
+=== build Thu Dec 10 20:14:54 CST 2026 ===
+rc=1
+8:== kernel: archive-01-build-corecrypto-14
+10:== kernel: archive-02-build-corecrypto-14
+12:== kernel: archive-03-build-arm-driver
+14:== kernel: archive-04-build-arm-driver
+16:== kernel: archive-05-build-arm-driver
+18:== kernel: archive-06-build-software-aes
+20:== kernel: archive-07-build-libpthread-kernel
+22:== kernel: archive-08-build-mockfs-fixture
+24:== kernel: archive-09-build-link-stubs
+26:== kernel: archive-10-build-platform-power
+== failures ==
+48:ld: symbol(s) not found for architecture arm64
+49:clang: error: linker command failed with exit code 1 (use -v to see invocation)
+58:build-xnu-4k-baseline.sh: line 835: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+59:unixnu: bash failed (2); full log: /home/sx/UniXNU/out/qemu/logs/kernel.log
+== tail ==
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/makedefs/MakeInc.kernel:238: /home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+make[3]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[2]: *** [/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/makedefs/MakeInc.dir:84: build_all] Error 2
+make[2]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
+make[1]: *** [/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work/makedefs/MakeInc.top:524: build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make[1]: Leaving directory '/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work'
+make: *** [Makefile:234: build] Error 2
+make: Leaving directory '/home/sx/UniXNU/out/qemu/tree/.cache/xnu-work'
+build-xnu-4k-baseline.sh: line 835: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+unixnu: bash failed (2); full log: /home/sx/UniXNU/out/qemu/logs/kernel.log
+AES_FIX_DONE Thu Dec 10 20:15:35 CST 2026

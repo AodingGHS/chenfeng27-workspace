@@ -1,0 +1,63 @@
+defconfig updated
+archives updated
+== defconfig ==
+2:# CONFIG_XNU_<NAME> becomes XNU_<NAME> for the kernel build script.
+9:CONFIG_XNU_SOURCE_CORECRYPTO14=y
+10:CONFIG_XNU_SOURCE_PTHREAD=y
+11:CONFIG_XNU_ARM_DT_PLATFORM=y
+12:CONFIG_XNU_ARMCPU=y
+13:CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+16:CONFIG_XNU_BUILD_ARCHIVES=y
+18:# CONFIG_XNU_NATIVE_UFS is not set
+19:# CONFIG_XNU_NATIVE_ADRENO is not set
+20:# CONFIG_XNU_NATIVE_LEGACY_DISPLAY is not set
+21:# CONFIG_XNU_NATIVE_MOBILE_DISPLAY is not set
+24:# CONFIG_XNU_ARMVIRT_PLATFORM is not set
+26:CONFIG_XNU_NATIVE_VIRTIO_CONSOLE=y
+31:CONFIG_XNU_SHENG_PMGR=y
+32:CONFIG_XNU_NATIVE_ARCH_TIMER=y
+33:CONFIG_XNU_NATIVE_PAN=y
+34:CONFIG_XNU_DT_PANIC_REGION=y
+35:CONFIG_XNU_TRUST_CACHE_RUNTIME=y
+36:CONFIG_XNU_NATIVE_CS_HASH_CACHE=y
+38:CONFIG_XNU_EXTRA_LD_ARCHIVES="{tree}/build/link-stubs/libLinkStubs.a"
+== archives ==
+archives = [
+  "build-libpthread-kernel.py",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-arm-driver.py ArmDTPlatform",
+  "build-arm-driver.py ArmCpu",
+  "build-arm-driver.py ArmVirtPlatform",
+  "build-arm-driver.py NativeVirtioConsole",
+  "build-link-stubs.py",
+  "build-platform-power.py",
+  # framebuffer console: hand-built because the shipped recipes are
+  # stale and the toolchain clang crashes on the legacy source
+  # framebuffer console: the kernel draws its own output on the GOP
+  # framebuffer DarwinBoot hands over, which is the only way to see it
+  # without UART.
+]
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+=== build Thu Dec 10 20:23:32 CST 2026 ===
+rc=1
+8:== kernel: archive-01-build-libpthread-kernel
+10:== kernel: archive-02-build-corecrypto-14
+12:== kernel: archive-03-build-corecrypto-14
+14:== kernel: archive-04-build-arm-driver
+16:== kernel: archive-05-build-arm-driver
+18:== kernel: archive-06-build-arm-driver
+20:== kernel: archive-07-build-arm-driver
+22:== kernel: archive-08-build-link-stubs
+24:clang: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/kits/qemu/LinkStubs.c'
+25:clang: error: no input files
+36:unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-08-build-link-stubs.log
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['xcrun', '--sdk', 'iphoneos', 'clang', '-arch', 'arm64', '-mkernel', '-miphoneos-version-min=17.0', '-Os', '-Wall', '-Werror', '-c', PosixPath('/home/sx/UniXNU/out/chenfeng/tree/kits/qemu/LinkStubs.c'), '-o', PosixPath('/home/sx/UniXNU/out/chenfeng/tree/build/link-stubs/LinkStubs.o')]' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-08-build-link-stubs.log
+-rw-r--r-- 1 sx sx 56295424 Dec 10 20:08 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+CHENFENG_PORT2_DONE Thu Dec 10 20:24:00 CST 2026

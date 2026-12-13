@@ -1,0 +1,93 @@
+﻿#define SH_NONE         0x0 /* Device shareable */
+#define SH_DEVICE       0x2 /* Normal memory Inner non shareable - Outer non shareable */
+#define SH_OUTER_MEMORY 0x2 /* Normal memory Inner shareable - Outer shareable */
+#define SH_INNER_MEMORY 0x3 /* Normal memory Inner shareable - Outer non shareable */
+
+
+/*
+ * ARM Page Granule
+ */
+#ifdef __ARM_16K_PG__
+#define ARM_PGSHIFT 14
+#else
+#define ARM_PGSHIFT 12
+#endif
+#define ARM_PGBYTES (1 << ARM_PGSHIFT)
+#define ARM_PGMASK  (ARM_PGBYTES-1)
+
+/*
+ *  L0 Translation table
+ *
+ *  4KB granule size:
+#define ARM_TT_L0_SHIFT      ARM_16K_TT_L0_SHIFT
+#define ARM_TT_L0_INDEX_MASK ARM_16K_TT_L0_INDEX_MASK
+
+/* Native L1 defines */
+#define ARM_TT_L1_SIZE       ARM_16K_TT_L1_SIZE
+#define ARM_TT_L1_OFFMASK    ARM_16K_TT_L1_OFFMASK
+#define ARM_TT_L1_SHIFT      ARM_16K_TT_L1_SHIFT
+#define ARM_TT_L1_INDEX_MASK ARM_16K_TT_L1_INDEX_MASK
+
+/* Native L2 defines */
+#define ARM_TT_L2_SIZE       ARM_16K_TT_L2_SIZE
+#define ARM_TT_L2_OFFMASK    ARM_16K_TT_L2_OFFMASK
+#define ARM_TT_L2_SHIFT      ARM_16K_TT_L2_SHIFT
+#define ARM_TT_L2_INDEX_MASK ARM_16K_TT_L2_INDEX_MASK
+
+/* Native L3 defines */
+#define ARM_TT_L3_SIZE       ARM_16K_TT_L3_SIZE
+#define ARM_TT_L3_OFFMASK    ARM_16K_TT_L3_OFFMASK
+#define ARM_TT_L3_SHIFT      ARM_16K_TT_L3_SHIFT
+#define ARM_TT_L3_INDEX_MASK ARM_16K_TT_L3_INDEX_MASK
+
+#else /* !__ARM_16K_PG__ */
+
+/* Native L0 defines */
+#define ARM_TT_L0_SIZE       ARM_4K_TT_L0_SIZE
+#define ARM_TT_L0_OFFMASK    ARM_4K_TT_L0_OFFMASK
+#define ARM_TT_L0_SHIFT      ARM_4K_TT_L0_SHIFT
+#define ARM_TT_L0_INDEX_MASK ARM_4K_TT_L0_INDEX_MASK
+
+/* Native L1 defines */
+#define ARM_TT_L1_SIZE       ARM_4K_TT_L1_SIZE
+#define ARM_TT_L1_OFFMASK    ARM_4K_TT_L1_OFFMASK
+#define ARM_TT_L1_SHIFT      ARM_4K_TT_L1_SHIFT
+#define ARM_TT_L1_INDEX_MASK ARM_4K_TT_L1_INDEX_MASK
+
+/* Native L2 defines */
+#define ARM_TT_L2_SIZE       ARM_4K_TT_L2_SIZE
+#define ARM_TT_L2_OFFMASK    ARM_4K_TT_L2_OFFMASK
+#define ARM_TT_L2_SHIFT      ARM_4K_TT_L2_SHIFT
+#define ARM_TT_L2_INDEX_MASK ARM_4K_TT_L2_INDEX_MASK
+
+/* Native L3 defines */
+#define ARM_TT_L3_SIZE       ARM_4K_TT_L3_SIZE
+#define ARM_TT_L3_OFFMASK    ARM_4K_TT_L3_OFFMASK
+#define ARM_TT_L3_SHIFT      ARM_4K_TT_L3_SHIFT
+#define ARM_TT_L3_INDEX_MASK ARM_4K_TT_L3_INDEX_MASK
+
+#endif /* !__ARM_16K_PG__ */
+
+/*
+ * Convenience definitions for:
+ * where:
+ *   nG:      notGlobal bit
+ *   SH:      Shareability field
+ *   AP:      access protection
+ *   XN:      eXecute Never bit
+ *   PXN:     Privilege eXecute Never bit
+ *   NS:      Non-Secure bit
+ *   HINT:    16 entry continuguous output hint
+ *   AttrIdx: Memory Attribute Index
+ */
+
+#define TTE_SHIFT                   3                              /* shift width of a tte (sizeof(tte) == (1 << TTE_SHIFT)) */
+#ifdef __ARM_16K_PG__
+#define TTE_PGENTRIES               (16384 >> TTE_SHIFT)           /* number of ttes per page */
+#else
+#define TTE_PGENTRIES               (4096 >> TTE_SHIFT)            /* number of ttes per page */
+#endif
+
+#define ARM_TTE_MAX                 (TTE_PGENTRIES)
+
+#define ARM_TTE_EMPTY               0x0000000000000000ULL          /* unasigned - invalid entry */

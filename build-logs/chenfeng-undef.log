@@ -1,0 +1,26 @@
+0xfffffff0079d8e28 -> _arm_init+0x76c
+0xfffffff00740ede0 -> _handle_uncategorized+0x1f0
+0xfffffff007b7ba90 -> _intstack+0x3a90
+
+== bytes at the undefined pc ==
+fffffff0079d8e10:      	add	x0, x0, #0x744
+fffffff0079d8e14:      	adr	x1, 0xfffffff007a802fc <_force_immediate_debug_halt>
+fffffff0079d8e18:      	nop
+fffffff0079d8e1c:      	mov	w2, #0x4        ; =4
+fffffff0079d8e20:      	bl	0xfffffff00799b720 <_PE_parse_boot_argn>
+fffffff0079d8e24:      	msr	PAN, #0x1
+fffffff0079d8e28:      	adrp	x1, 0xfffffff007167000 <_is_iokit_subsystem+0x2f8>
+fffffff0079d8e2c:      	add	x1, x1, #0xcf8
+fffffff0079d8e30:      	mov	x0, x19
+fffffff0079d8e34:      	bl	0xfffffff007408234 <_arm_vm_init>
+fffffff0079d8e38:      	adrp	x8, 0xfffffff007159000 <_dispatch_table>
+fffffff0079d8e3c:      	nop
+fffffff0079d8e40:      	ldr	w8, [x8, #0x518]
+fffffff0079d8e44:      	cbz	w8, 0xfffffff0079d8e4c <_arm_init+0x790>
+fffffff0079d8e48:      	bl	0xfffffff00740da88 <_patch_low_glo>
+fffffff0079d8e4c:      	bl	0xfffffff00799cfb0 <_PE_consistent_debug_inherit>
+fffffff0079d8e50:      	bl	0xfffffff00799ea10 <_serial_init>
+fffffff0079d8e54:      	mov	x19, x0
+fffffff0079d8e58:      	mov	w0, #0x4        ; =4
+fffffff0079d8e5c:      	bl	0xfffffff0079d12a0 <_kernel_startup_initialize_upto>
+CHENFENG_UNDEF_DONE

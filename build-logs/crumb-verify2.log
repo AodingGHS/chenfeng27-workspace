@@ -1,0 +1,11 @@
+=== prelinked kernel c452934a423bc530
+   _start            : 140006f5  (b start_first_cpu = 140006f5)
+   start_first_cpu   : aa0003e9 f940152a b400026a f940292b 12001d6b 7100817f 540001e1 f9401d2c
+   built object crumb: aa0003e9 f940152a b400026a f940292b 12001d6b 7100817f 540001e1 f9401d2c
+   prelinked == built: True
+
+=== payload.img a393b53c4dabcc62 (67108864 bytes)
+   crumb sequence found at file offsets: ['0x52305c']
+   stage-1 cave found at: ['0x521500']
+      cave 0x521500: entry word at cave-0x78 = 1400001e (b to cave+? = yes)
+CRUMB_VERIFY2_DONE

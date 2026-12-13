@@ -1,0 +1,22 @@
+string found in kernelcache at file offset 0xa5de45
+outer: filetype 2 ncmds 25 segments 18
+   __TEXT                 va=0xfffffff007004000 vmsize=0xc0000 fileoff=0x0 filesize=0xc0000
+   __DATA_CONST           va=0xfffffff0070c4000 vmsize=0xfc000 fileoff=0xc0000 filesize=0xfc000
+   __TEXT_EXEC            va=0xfffffff0071c0000 vmsize=0x6f8000 fileoff=0x1bc000 filesize=0x6f8000
+   __KLD                  va=0xfffffff0078b8000 vmsize=0x4000 fileoff=0x8b4000 filesize=0x4000
+   __LASTDATA_CONST       va=0xfffffff0078bc000 vmsize=0x4000 fileoff=0x8b8000 filesize=0x4000
+   __LAST                 va=0xfffffff0078c0000 vmsize=0x4000 fileoff=0x8bc000 filesize=0x4000
+   __KLDDATA              va=0xfffffff0078c4000 vmsize=0x4000 fileoff=0x8c0000 filesize=0x4000
+   __DATA                 va=0xfffffff0078c8000 vmsize=0xb0000 fileoff=0x8c4000 filesize=0x24000
+   __BOOTDATA             va=0xfffffff007978000 vmsize=0x80000 fileoff=0x8ec000 filesize=0x80000
+   __PRELINK_TEXT         va=0xfffffff00527c000 vmsize=0x6a4000 fileoff=0xa50000 filesize=0x6a4000
+   __PRELINK_INFO         va=0xfffffff007c30000 vmsize=0x318000 fileoff=0x292c000 filesize=0x318000
+   __PLK_TEXT_EXEC        va=0xfffffff005920000 vmsize=0x1380000 fileoff=0x10f4000 filesize=0x1380000
+   __PRELINK_DATA         va=0xfffffff007adc000 vmsize=0x154000 fileoff=0x27d8000 filesize=0x154000
+   __PLK_DATA_CONST       va=0xfffffff006ca0000 vmsize=0x364000 fileoff=0x2474000 filesize=0x364000
+   __PLK_LLVM_COV         va=0xfffffff007c30000 vmsize=0x0 fileoff=0x292c000 filesize=0x0
+   __PLK_LINKEDIT         va=0xfffffff007c30000 vmsize=0x0 fileoff=0x292c000 filesize=0x0
+   __LINKINFO             va=0xfffffff0079f8000 vmsize=0x48000 fileoff=0x96c000 filesize=0x48000
+   __LINKEDIT             va=0xfffffff007a40000 vmsize=0x9c000 fileoff=0x9b4000 filesize=0x98598
+string VA = 0xfffffff005289e45 in __PRELINK_TEXT
+ARMCPU_KC_CHECK_DONE

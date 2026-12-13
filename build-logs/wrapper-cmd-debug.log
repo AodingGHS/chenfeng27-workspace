@@ -1,0 +1,7 @@
+instrumented the tree wrapper
+rc=1
+
+=== errors ===
+1:clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp'
+2:clang-24: error: no input files
+WRAPPER_CMD_DEBUG_DONE

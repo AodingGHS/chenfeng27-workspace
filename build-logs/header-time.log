@@ -1,0 +1,35 @@
+=== storage-abi include ===
+total 8
+drwxr-xr-x 3 sx sx 4096 12-12_08:44 IOKit
+-rw-r--r-- 1 sx sx 4095 12-12_08:44 TargetConditionals.h
+=== iokit DEVELOPMENT ===
+total 30076
+-rw-r--r-- 1 sx sx   71164 12-11_02:43 AppleARMSMP.cpd
+-rw-r--r-- 1 sx sx     808 12-11_02:43 AppleARMSMP.cpo
+-rw-r--r-- 1 sx sx    8374 12-11_02:43 AppleARMSMP.cpo.json
+-rw-r--r-- 1 sx sx   59288 12-11_02:43 DINetBootHook.cpd
+-rw-r--r-- 1 sx sx  152592 12-11_02:43 DINetBootHook.cpo
+-rw-r--r-- 1 sx sx    8416 12-11_02:43 DINetBootHook.cpo.json
+drwxr-xr-x 2 sx sx    4096 12-11_02:43 DriverKit
+=== what does the driver include ===
+4:#include <IOKit/IOService.h>
+5:#include <IOKit/IOPlatformExpert.h>
+6:#include <IOKit/storage/IOBlockStorageDevice.h>
+7:#include <IOKit/storage/IOStorageDeviceCharacteristics.h>
+8:#include <IOKit/storage/IOStorageProtocolCharacteristics.h>
+9:#include <libkern/crypto/sha2.h>
+10:#include <vm/vm_kern.h>
+11:#include <vm/vm_map.h>
+14:#include <vm/vm_kern_xnu.h>
+16:#include <mach/mach_vm.h>
+17:#include <sys/param.h>
+19:#include "verified_root.h"
+20:#include "VerifiedBlockPolicy.h"
+26:#include <libkern/c++/OSNumber.h>
+27:#include <libkern/c++/OSIterator.h>
+28:#include <IOKit/IOBSD.h>
+29:#include <kern/thread.h>
+30:#include <kern/sched_prim.h>
+32:#include <kern/ast.h>   // ast_pending: no C linkage block of its own
+34:#include <machine/machine_routines.h>
+HEADER_TIME_DONE

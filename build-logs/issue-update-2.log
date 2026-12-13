@@ -1,0 +1,22 @@
+ISSUE-UPSTREAM.md section 2 rewritten with the 2026-12-12 device results
+# chenfeng (Xiaomi Civi 4 Pro, SM8635) — UFS bring-up report
+
+Storage is the only blocker for booting UniXNU on this phone. Everything below was reproduced on the
+device; the last section lists what still needs a decision from the project.
+
+## 1. Kernel physical addresses are not device (bus) addresses — fixed
+
+The kernel's physical address space starts at the Apple-style DRAM base `0x800000000`:
+
+```
+NATIVE_UFS dma dump
+segment=8cbec9000 vtophys=8cbec9000 bytes=22000 wide=1
+utrlba=8cbec9000 virt=0xfffffff8b52a6000
+```
+
+The bootloader's own list sits at `0xC22F1000`, so the controller needs `phys - 0x800000000`.
+Programmed with the raw kernel address it fetches from memory that does not exist.
+
+Fix (`native-ufs-dma-bias`, **decimal** — `PE_parse_boot_argn` does not parse 64-bit hex here):
+subtract the base for the queue buffer, `hostContiguous()` and `hostDmaAddress()`.
+ISSUE_UPDATE_DONE

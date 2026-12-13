@@ -1,0 +1,10 @@
+== size ==
+2 /home/sx/UniXNU/out/chenfeng/logs/kernel.log
+== archive steps ==
+== CRYPTO_ARCHIVE context ==
+1-Restored 0 omitted public headers from Apple; blob hashes verified
+2:build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+== tail 30 ==
+Restored 0 omitted public headers from Apple; blob hashes verified
+build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+KERNEL_LOG_DONE

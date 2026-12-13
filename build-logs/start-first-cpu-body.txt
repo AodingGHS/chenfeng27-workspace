@@ -1,0 +1,153 @@
+﻿3:	stp	w15, w15, [x16], #8
+	subs	x17, x17, #1
+	b.ne	3b
+	add	x13, x13, #1
+	subs	x14, x14, #1
+	b.ne	2b
+1:
+
+	// Unlock the core for debugging
+	msr		OSLAR_EL1, xzr
+	msr		DAIFSet, #(DAIFSC_ALL)				// Disable all interrupts
+
+	mov		x20, x0
+	mov		x21, #0
+
+	// Set low reset vector before attempting any loads
+	adrp	x0, EXT(LowExceptionVectorBase)@page
+	add		x0, x0, EXT(LowExceptionVectorBase)@pageoff
+	MSR_VBAR_EL1_X0
+
+
+	// Get the kernel memory parameters from the boot args
+	ldr		x22, [x20, BA_VIRT_BASE]			// Get the kernel virt base
+	ldr		x23, [x20, BA_PHYS_BASE]			// Get the kernel phys base
+	ldr		x24, [x20, BA_MEM_SIZE]				// Get the physical memory size
+	adrp	x25, EXT(bootstrap_pagetables)@page	// Get the start of the page tables
+	ldr		x26, [x20, BA_BOOT_FLAGS]			// Get the kernel boot flags
+
+	// Clear the registers that will be used to store the userspace thread pointer and CPU number.
+	// We may not actually be booting from ordinal CPU 0, so this register will be updated
+	// in ml_parse_cpu_topology(), which happens later in bootstrap.
+	msr		TPIDRRO_EL0, xzr
+	msr		TPIDR_EL0, xzr
+
+	// Set up exception stack pointer
+	adrp	x0, EXT(excepstack_top)@page		// Load top of exception stack
+	add		x0, x0, EXT(excepstack_top)@pageoff
+	add		x0, x0, x22							// Convert to KVA
+	sub		x0, x0, x23
+
+	// Set SP_EL1 to exception stack
+#if defined(KERNEL_INTEGRITY_KTRR) || defined(KERNEL_INTEGRITY_CTRR)
+	bl		EXT(pinst_spsel_1)
+#else
+	msr		SPSel, #1
+#endif
+
+	mov		sp, x0
+
+	// Set up interrupt stack pointer
+	adrp	x0, EXT(intstack_top)@page			// Load top of irq stack
+	add		x0, x0, EXT(intstack_top)@pageoff
+	add		x0, x0, x22							// Convert to KVA
+	sub		x0, x0, x23
+	msr		SPSel, #0							// Set SP_EL0 to interrupt stack
+	mov		sp, x0
+
+	// Load address to the C init routine into link register
+	adrp	lr, EXT(arm_init)@page
+	add		lr, lr, EXT(arm_init)@pageoff
+	add		lr, lr, x22							// Convert to KVA
+	sub		lr, lr, x23
+
+	/*
+	 * Set up the bootstrap page tables with a single block entry for the V=P
+	 * mapping, a single block entry for the trampolined kernel address (KVA),
+	 * and all else invalid. This requires four pages:
+	 *	Page 1 - V=P L1 table
+	 *	Page 2 - V=P L2 table
+	 *	Page 3 - KVA L1 table
+	 *	Page 4 - KVA L2 table
+	 */
+
+	// Invalidate all entries in the bootstrap page tables
+	mov		x0, #(ARM_TTE_EMPTY)				// Load invalid entry template
+	mov		x1, x25								// Start at V=P pagetable root
+	mov		x2, #(BOOTSTRAP_TABLE_BYTES / ARM_PGBYTES)
+	lsl		x2, x2, #(ARM_PGSHIFT - TTE_SHIFT) // Clear the whole reserved pool
+
+Linvalidate_bootstrap:							// do {
+	str		x0, [x1], #(1 << TTE_SHIFT)			//   Invalidate and advance
+	subs	x2, x2, #1							//   entries--
+	b.ne	Linvalidate_bootstrap				// } while (entries != 0)
+
+	/*
+	 * In order to reclaim memory on targets where TZ0 (or some other entity)
+	 * must be located at the base of memory, iBoot may set the virtual and
+	 * physical base addresses to immediately follow whatever lies at the
+	 * base of physical memory.
+	 *
+	 * If the base address belongs to TZ0, it may be dangerous for xnu to map
+	 * it (as it may be prefetched, despite being technically inaccessible).
+	 * In order to avoid this issue while keeping the mapping code simple, we
+	 * may continue to use block mappings, but we will only map the kernelcache
+	 * mach header to the end of memory.
+	 *
+	 * Given that iBoot guarantees that the unslid kernelcache base address
+	 * will begin on an L2 boundary, this should prevent us from accidentally
+	 * mapping TZ0.
+	 */
+	adrp	x0, EXT(_mh_execute_header)@page	// address of kernel mach header
+	add		x0, x0, EXT(_mh_execute_header)@pageoff
+	ldr		w1, [x0, #0x18]						// load mach_header->flags
+	tbz		w1, #0x1f, Lkernelcache_base_found	// if MH_DYLIB_IN_CACHE unset, base is kernel mach header
+	ldr		w1, [x0, #0x20]						// load first segment cmd (offset sizeof(kernel_mach_header_t))
+	cmp		w1, #0x19							// must be LC_SEGMENT_64
+	bne		.
+	ldr		x1, [x0, #0x38]						// load first segment vmaddr
+	sub		x1, x0, x1							// compute slide
+	MOV64	x0, VM_KERNEL_LINK_ADDRESS
+	add		x0, x0, x1							// base is kernel link address + slide
+
+Lkernelcache_base_found:
+	/*
+	 * Adjust physical and virtual base addresses to account for physical
+	 * memory preceeding xnu Mach-O header
+	 * x22 - Kernel virtual base
+	 * x23 - Kernel physical base
+	 * x24 - Physical memory size
+	 */
+	sub		x18, x0, x23
+	sub		x24, x24, x18
+	add		x22, x22, x18
+	add		x23, x23, x18
+
+	/*
+	 * x0  - V=P virtual cursor
+	 * x4  - V=P physical cursor
+	 * x14 - KVA virtual cursor
+	 * x15 - KVA physical cursor
+	 */
+	mov		x4, x0
+	mov		x14, x22
+	mov		x15, x23
+
+	/*
+	 * Allocate L1 tables
+	 * x1 - V=P L1 page
+	 * x3 - KVA L1 page
+	 * x2 - free mem pointer from which we allocate a variable number of L2
+	 * pages. The maximum number of bootstrap page table pages is limited to
+	 * BOOTSTRAP_TABLE_SIZE. For a 2G 4k page device, assuming the worst-case
+	 * slide, we need 1xL1 and up to 3xL2 pages (1GB mapped per L1 entry), so
+	 * 8 total pages for V=P and KVA.
+	 */
+	mov		x1, x25
+	add		x3, x1, PGBYTES
+	mov		x2, x3
+
+	/*
+	 * Setup the V=P bootstrap mapping
+	 * x5 - total number of L2 entries to allocate
+	 */

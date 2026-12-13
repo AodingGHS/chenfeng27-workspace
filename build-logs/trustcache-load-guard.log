@@ -1,0 +1,15 @@
+load_static_trust_cache guarded
+1015:	/* CHENFENG_NO_AMFI_LOAD: the AMFI interface is not registered in this
+1016-	 * boot order (trust_cache_runtime_init() skipped the runtime), so there is
+1017-	 * nothing to load the static cache through. */
+1018-	if (amfi == NULL) {
+1019-		printf("unable to load static trust cache: AMFI interface not available\n");
+1020-		return;
+=== kernel Thu Dec 10 21:28:27 CST 2026 ===
+kernel rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-pr5rtdk2/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 94676fe3f0bec3233c85d3a98ac12ae29464833fee99fe22b9795509c52914d9
+=== payload Thu Dec 10 21:29:00 CST 2026 ===
+payload rc=0
+ESP updated
+TRUSTCACHE_LOAD_GUARD_DONE Thu Dec 10 21:29:01 CST 2026

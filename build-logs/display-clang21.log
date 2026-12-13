@@ -1,0 +1,33 @@
+== copy the scripts dir so we can patch one file ==
+== let build-arm-driver.py take an alternate compiler ==
+override injected
+89:alt = __import__('os').environ.get('UNIXNU_ALT_CLANG')
+== kernel with clang-21 for the display archive Thu Dec 10 18:18:16 CST 2026 ==
+#53 0x00005fab413fa657 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/unixnu-linux/llvm/bin/clang-24+0x277f657)
+#54 0x00005fab41540159 clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/unixnu-linux/llvm/bin/clang-24+0x28c5159)
+#55 0x00005fab3f4ac2dd cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/unixnu-linux/llvm/bin/clang-24+0x8312dd)
+#56 0x00005fab3f4a81c3 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) driver.cpp:0:0
+#57 0x00005fab3f4aa72d int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) driver.cpp:0:0
+#58 0x00005fab412360a9 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const::$_0>(long) Job.cpp:0:0
+#59 0x00005fab4079dc1e llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/unixnu-linux/llvm/bin/clang-24+0x1b22c1e)
+#60 0x00005fab412357c4 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/opt/unixnu-linux/llvm/bin/clang-24+0x25ba7c4)
+#61 0x00005fab411f7d0c clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257cd0c)
+#62 0x00005fab411f86f3 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/opt/unixnu-linux/llvm/bin/clang-24+0x257d6f3)
+#63 0x00005fab41218698 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/opt/unixnu-linux/llvm/bin/clang-24+0x259d698)
+#64 0x00005fab3f4a7a44 clang_main(int, char**, llvm::ToolContext const&) (/opt/unixnu-linux/llvm/bin/clang-24+0x82ca44)
+#65 0x00005fab3f4b75ad main (/opt/unixnu-linux/llvm/bin/clang-24+0x83c5ad)
+#66 0x00007132a962a601 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a601)
+#67 0x00007132a962a718 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a718)
+#68 0x00005fab3f4a5c35 _start (/opt/unixnu-linux/llvm/bin/clang-24+0x82ac35)
+clang-24: error: clang frontend command failed due to signal (use -v to see invocation)
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+Target: arm64-apple-ios17.0.0
+Thread model: posix
+InstalledDir: /opt/unixnu-linux/llvm/bin
+Build config: +assertions
+clang-24: note: diagnostic msg: Error generating preprocessed source(s).
+
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-06-build-arm-driver.log
+KERNEL_RC=1
+-rw-r--r-- 1 sx sx 55967744 Dec 10 11:10 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+DISPLAY_CLANG21_DONE Thu Dec 10 18:18:46 CST 2026

@@ -1,0 +1,64 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+0xfffffff007055eff:	"%s:%d Assertion failed: %s"
+$1 = 0x10b
+0xfffffff007082226:	"!prng_ready"
+$2 = 0x3
+$3 = 0x0
+$4 = 0xfffffff007a0c6b8
+$5 = 0xfffffff0073f8238
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 484 (bash)
+ASSERT_STRINGS2_DONE Thu Dec 10 20:43:51 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff0079cd120
+
+Thread 1 hit Breakpoint 1, 0xfffffff0079cd120 in ?? ()
+0xfffffff003e22653:	"failed to get crypto algorithm: %d"
+$1 = 0x0
+0x57242:	<error: Cannot access memory at address 0x57242>
+$2 = 0xfffffff007882b3c
+$3 = 0x0
+$4 = 0xfffffff0046f122c
+$5 = 0xfffffff0046f0fa4
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 7369 (bash)
+ASSERT_STRINGS2_DONE Thu Dec 10 20:45:30 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+0xfffffff007140dd6:	"\"FIPS Kernel POST Failed (%d)!\" @%s:%d"
+$1 = 0x3375db100040004
+0x0:	<error: Cannot access memory at address 0x0>
+$2 = 0xfffffffa944157c0
+$3 = 0xfffffffa9a4676b8
+$4 = 0xfffffff0079fd92c
+$5 = 0xfffffff0073f86f4
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 3872 (bash)
+ASSERT_STRINGS2_DONE Thu Dec 10 20:48:25 CST 2026
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+0xfffffff0070884a9:	"%s at pc 0x%016llx, lr 0x%016llx (saved state: %p%s)\n\t  x0:  0x%016llx x1:  0x%016llx  x2:  0x%016llx  x3:  0x%016llx\n\t  x4:  0x%016llx x5:  0x%016llx  x6:  0x%016llx  x7:  0x%016llx\n\t  x8:  0x%016llx"...
+$1 = 0x0
+0x1:	<error: Cannot access memory at address 0x1>
+$2 = 0x8600000560400bc4
+$3 = 0x0
+$4 = 0xfffffff007a18a14
+$5 = 0xfffffff007421fd4
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 4192 (bash)
+ASSERT_STRINGS2_DONE Thu Dec 10 20:48:50 CST 2026

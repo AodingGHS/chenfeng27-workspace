@@ -1,0 +1,20 @@
+== what the virtio console driver binds to ==
+96:    if(!compatible || compatible->getLength()!=12 || memcmp(compatible->getBytesNoCopy(),"virtio,mmio",12))return nullptr;
+100:    bool matches=view->getLength()>=0x100 &&
+105:    return matches?IOService::probe(provider,score):nullptr;
+
+== how UniXNU wires a kernel console ==
+/home/sx/UniXNU/scripts/build-arm-driver.py:100:    command += ['-I',str(ROOT/'drivers/VirtioMmioConsole')]
+/home/sx/UniXNU/scripts/probe-accelerator-abi.py:46: try:subprocess.run([*cmd,'--virtio-console-socket',str(path)],cwd=ROOT,check=True,timeout=180)
+/home/sx/UniXNU/scripts/probe-darwinboot-xnu.py:52:parser.add_argument('--virtio-console-socket', type=Path, help='Existing private offline GPU transport Unix socket; QEMU only')
+/home/sx/UniXNU/scripts/probe-darwinboot-xnu.py:603:if args.virtio_console_socket:
+/home/sx/UniXNU/scripts/probe-darwinboot-xnu.py:604:    gdb_command += ['--virtio-console-socket', args.virtio_console_socket]
+/home/sx/UniXNU/scripts/probe-offline-gpu-transport.py:163:            cmd+=['--virtio-console-socket',str(sock)]
+/home/sx/UniXNU/scripts/probe-original-gpu-client-abi.py:46: try:subprocess.run([*cmd,'--virtio-console-socket',str(path)],cwd=ROOT,check=True,timeout=180)
+/home/sx/UniXNU/scripts/probe-original-gpu-provider.py:51: try:subprocess.run([*cmd,'--virtio-console-socket',str(path)],cwd=ROOT,check=True,timeout=180)
+
+== does the XNU build know a serial/console argument ==
+232:NATIVE_VIRTIO_CONSOLE=${XNU_NATIVE_VIRTIO_CONSOLE:-0}
+234:  echo 'XNU_NATIVE_VIRTIO_CONSOLE must be 0 or 1' >&2
+238:  PERSONALITY_CFLAGS="$PERSONALITY_CFLAGS -DXNU_NATIVE_VIRTIO_CONSOLE=1"
+VIRTCONSOLE_PROBE_DONE

@@ -1,0 +1,24 @@
+=== pull patched image ===
+patched: kernelsu_patched_20261027_095051.img
+/data/local/tmp/patched/kernelsu_patched_20261027_095051.img: 1 file pulled, 0 skipped. 35.5 MB/s (8388608 bytes in 0.225s)
+-rwxrwxrwx 1 sx sx 8388608 Dec 14 00:40 /mnt/c/cf/sukisu/init_boot_patched.img
+
+=== compare with stock ===
+04b06733122ffe78c7d23b519b876e5bf9576f7f78d718e5b1fd4728b1d31be3  /mnt/c/cf/sukisu/init_boot_stock.img
+f06752723aca89a177315101bcd644d4364302b4dc9bd3e654072c014788d727  /mnt/c/cf/sukisu/init_boot_patched.img
+patched differs from stock (expected)
+
+=== reboot to bootloader ===
+5a3e2d70	 fastboot
+current-slot: a
+Finished. Total time: 0.004s
+
+=== flash init_boot_a ===
+Sending 'init_boot_a' (8192 KB)                    OKAY [  0.197s]
+Writing 'init_boot_a'                              OKAY [  0.004s]
+Finished. Total time: 0.227s
+
+=== reboot ===
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+SUKISU_FLASH2_DONE

@@ -1,0 +1,74 @@
+== GopFramebuffer driver dir ==
+AGENTS.md
+LICENSE
+NativeGOPPresenter.cpp
+NativeGOPWire.h
+NativeGpuTrace.h
+NativeHalfCodes.h
+NativeLatchSchedule.h
+NativeLegacyDisplay.cpp
+NativeLegacyRequest.h
+NativeMobileDisplay.cpp
+NativeScanReturn.h
+NativeSnapshotPin.h
+NativeTimedPresent.h
+OriginalMobileFramebufferABI.h
+README.md
+Test
+
+== who knows GopFramebuffer in the build scripts ==
+/home/sx/UniXNU/out/chenfeng/tree/scripts/check-mobile-display-provider.py:18:    data=subprocess.check_output(['git','-C',str(ROOT/'drivers/GopFramebuffer'),'show',revision+':'+name],timeout=30)
+/home/sx/UniXNU/out/chenfeng/tree/scripts/check-mobile-display-provider.py:19:    require(hashlib.sha256(data).hexdigest()==build['source_sha256']['drivers/GopFramebuffer/'+name],
+/home/sx/UniXNU/out/chenfeng/tree/scripts/check-system-framebuffer-client.py:21:revision=subprocess.check_output(['git','-C',ROOT/'drivers/GopFramebuffer','rev-parse','HEAD'],text=True).strip()
+/home/sx/UniXNU/out/chenfeng/tree/scripts/check-system-framebuffer-client.py:23:    data=subprocess.check_output(['git','-C',ROOT/'drivers/GopFramebuffer','show',revision+':'+name])
+/home/sx/UniXNU/out/chenfeng/tree/scripts/check-system-framebuffer-client.py:24:    require(hashlib.sha256(data).hexdigest()==sha(ROOT/'drivers/GopFramebuffer'/name),'Exact committed driver source')
+
+== build-arm-driver.py accepted args ==
+#!/usr/bin/env python3
+"""Compile the generic platform expert against the actual source-kernel ABI."""
+import argparse
+import json
+from pathlib import Path
+import struct
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('component', choices=['ArmVirtPlatform', 'ArmDTPlatform', 'ArmCpu', 'NativeAES', 'NativeVirtioBlock', 'NativeRamBlock', 'NativeMobileDisplay', 'NativeVirtioConsole', 'NativeLegacyDisplay', 'NativeGOPPresenter', 'NativeOfflineGPU', 'NativeOfflineAccelerator', 'NativeIOGPUProviderProbe', 'NativeUfs', 'NativeHidInput', 'NativeKeyStoreEvents', 'NativeAdreno'])
+parser.add_argument('--negative-aes-kat', action='store_true', help='Isolated own-source wrong-answer refusal control; never changes original inputs')
+parser.add_argument('--verified-root', action='store_true', help='Authenticate all actual disk reads against an independently signed immutable policy')
+parser.add_argument('--verified-root-bundle', action='store_true', help='Select exactly one capacity-matching policy per device, then independently authenticate it')
+parser.add_argument('--negative-verified-block', action='store_true', help='Negative own-buffer control: corrupt only the completed DMA snapshot')
+args = parser.parse_args()
+if args.verified_root_bundle and not args.verified_root:
+    parser.error('A policy bundle requires verified block mode')
+if args.verified_root_bundle and args.negative_verified_block:
+    parser.error('Select either bundle policy qualification or the isolated DMA snapshot fault')
+if (args.verified_root or args.negative_verified_block) and args.component != 'NativeVirtioBlock':
+    parser.error('Verified block mode requires the concrete read-only block transport')
+if args.negative_verified_block and not args.verified_root:
+    parser.error('The isolated input fault requires verified block mode')
+component = args.component
+recipe = ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/IOPlatformExpert.cpo.json'
+record = json.loads(recipe.read_text().strip().rstrip(','))
+source = ROOT / 'drivers' / ('NativeMobileDisplay' if component in ('NativeLegacyDisplay','NativeGOPPresenter') else 'NativeMetal' if component in ('NativeOfflineGPU','NativeOfflineAccelerator','NativeIOGPUProviderProbe') else component) / {'NativeAdreno':'NativeAdrenoService.cpp'}.get(component, component + '.cpp')
+out = ROOT / 'build' / {'ArmVirtPlatform': 'armvirt-platform', 'ArmDTPlatform': 'armdt-platform', 'ArmCpu': 'armcpu', 'NativeAES': 'native-aes',
+                        'NativeVirtioBlock': 'native-virtio-block', 'NativeRamBlock': 'native-ram-block',
+                        'NativeMobileDisplay': 'native-mobile-display', 'NativeVirtioConsole': 'native-virtio-console',
+                        'NativeLegacyDisplay': 'native-legacy-display', 'NativeGOPPresenter': 'native-gop-presenter', 'NativeOfflineGPU':'native-offline-gpu','NativeOfflineAccelerator':'native-offline-accelerator','NativeIOGPUProviderProbe':'native-original-provider', 'NativeUfs':'native-ufs', 'NativeHidInput':'native-hid-input', 'NativeKeyStoreEvents':'native-keystore-events', 'NativeAdreno':'native-adreno'}[component]
+if args.verified_root:
+    out = ROOT / ('build/native-virtio-block-verified-fault' if args.negative_verified_block else 'build/native-virtio-block-verified')
+    if args.verified_root_bundle:
+        out = ROOT / 'build/native-virtio-block-verified-bundle'
+out.mkdir(parents=True, exist_ok=True)
+if args.negative_aes_kat:
+    if component != 'NativeAES':
+        parser.error('The own-source KAT control requires NativeAES')
+
+== embedded_components doc/usage ==
+/home/sx/UniXNU/scripts/unixnu/kernel.py:119:    providers = ctx.board.get('kernel', {}).get('embedded_components', {})
+/home/sx/UniXNU/scripts/unixnu/kernel.py:121:        raise Error('[kernel] embedded_components must map component IDs to archive commands')
+/home/sx/UniXNU/scripts/unixnu/kernel.py:124:            raise Error(f'[kernel] embedded_components: component {identifier} is not selected')
+/home/sx/UniXNU/scripts/unixnu/kernel.py:126:            raise Error(f'[kernel] embedded_components: {identifier} needs one matching archive command')
+/home/sx/UniXNU/scripts/unixnu/kernel.py:128:            raise Error(f'[kernel] embedded_components: {identifier} also has a standalone recipe')
+GOP_BUILD_DONE

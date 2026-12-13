@@ -1,0 +1,15 @@
+=== kernel with linkstart=2 Sat Dec 12 10:23:19 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+f3866e7da94b525bf7553e2869eb329314399c283a8c472f48b07a881cf9ce5e  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload ls2: native-ufs-linkstart=2 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ls2.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+ba9691c2aa4946db9e3e598f2bff7fb3cc69929d59af8daf65a73bec6dba0168  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ls2.img
+
+=== payload linkstart: native-ufs-linkstart=1 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-linkstart.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+af8b59af9ff7578d6e7c6ccf8a78ed7968debdf9cf94f326ccf33bc64b6cdada  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-linkstart.img
+LS2_BUILD_DONE Sat Dec 12 10:24:48 CST 2026

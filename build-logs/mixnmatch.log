@@ -1,0 +1,13 @@
+== ADT tools: any mix property? ==
+
+== kernel sources mentioning mix-n-match ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS/img4/runtime.h:119: * If the previous stage of secure boot enabled mix-n-match, there is no
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS/img4/runtime.h:128: * The allow-mix-n-match status of the chip. If mix-n-match is enabled, secure
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS/img4/runtime.h:130: * chip environment allows mix-n-match, evaluation will not require an anti-
+
+== AMFI kext strings? (search the prelinked image) ==
+mix-n-match -> 18785403
+mix_n_match -> -1
+MixNMatch -> -1
+amfi-mix -> -1
+MIXNMATCH_DONE

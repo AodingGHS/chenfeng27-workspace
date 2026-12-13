@@ -1,0 +1,19 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== PC with 2 GiB guest RAM ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffff80b092c70  0xfffffff80b092c70
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 337 (bash)
+=== serial tail ===
+DARWINBOOT: video base=0xBF0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+SAMPLE2G_DONE Thu Dec 10 19:31:29 CST 2026

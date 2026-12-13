@@ -1,0 +1,54 @@
+0xfffffff005289000 (page+0x0000): x newSize: 0x%x totalAssignedCache: 0x%x
+0xfffffff00528902a (page+0x002a): MemCache Policy management is disabled
+0xfffffff005289052 (page+0x0052): Request on stream %s for size 0x%x bytes. Current stream size: 0x%x Total assigned cache: 0x%x
+0xfffffff0052890b2 (page+0x00b2): MemCache Policy management is disabled
+0xfffffff0052890da (page+0x00da): Deprioritize on stream %s on request from client
+0xfffffff00528910c (page+0x010c): Invalid arguments. Request ptr is null
+0xfffffff005289134 (page+0x0134): Invalid data stream id: %d
+0xfffffff005289150 (page+0x0150): Datastreams are not configured yet
+0xfffffff005289174 (page+0x0174): Failed to allocate DataStream object for stream %s
+0xfffffff0052891a8 (page+0x01a8): Force updating ds %s to size %d
+0xfffffff0052891c9 (page+0x01c9): enableDataStreamForTest for stream %s size %d from driverInstance %d
+0xfffffff00528920f (page+0x020f): User Client only mode: %d
+0xfffffff00528922a (page+0x022a): Datastreams are not configured yet
+0xfffffff00528924e (page+0x024e): %s:%d: M$PMP CMD %x, %d 
+0xfffffff005289269 (page+0x0269): sendCommandToPMP
+0xfffffff00528927a (page+0x027a): %s:%d: enableDataStream Writing to MCache-PMP for quota group %d, Requested Size :%d, Flags: 0x%x
+0xfffffff0052892de (page+0x02de): sendQuotaRequestToPMP
+0xfffffff0052892f4 (page+0x02f4): "QuotaGroup %d is not supported\n" @%s:%d
+0xfffffff00528931e (page+0x031e): MemCachePolicyManagerPMP.cpp
+0xfffffff00528933b (page+0x033b): %s:%d: M$PMP %x, %x, %llx 
+0xfffffff005289358 (page+0x0358): %s:%d: Failed to get DS configuration
+0xfffffff005289380 (page+0x0380): evaluateDataStream
+0xfffffff005289393 (page+0x0393): %s:%d: Request on stream %s for size 0x%x bytes. Current stream size: 0x%x Total assigned cache: 0x%x
+0xfffffff0052893fb (page+0x03fb): %s:%d: MemCache Policy management is disabled
+0xfffffff00528942b (page+0x042b): "Unexpected allocation policy(%d)\n" @%s:%d
+0xfffffff005289457 (page+0x0457): %s:%d: Deprioritize on stream %s on request from client
+0xfffffff005289491 (page+0x0491): %s:%d: MemCache Policy Management is disabled
+0xfffffff0052894c1 (page+0x04c1): setDataStreamConfig
+0xfffffff0052894d5 (page+0x04d5): "Invalid datastream configuration parameters. config:%s configEntryCount%d\n" @%s:%d
+0xfffffff00528952a (page+0x052a): NULL
+0xfffffff00528952f (page+0x052f): Valid
+0xfffffff005289535 (page+0x0535): "MEMCachePolicyManager: %s:%u REQUIRE failed: %s" @%s:%d
+0xfffffff00528956e (page+0x056e): MCPolicyMgrPMP::MCPolicyMgrPMP(uint32_t, IOService *)
+0xfffffff0052895a4 (page+0x05a4): _ctrl
+0xfffffff0052895aa (page+0x05aa): IODeviceTree:/arm-io/pmp/iop-pmp-nub
+0xfffffff0052895cf (page+0x05cf): IODeviceTree:/arm-io/pmp0/iop-pmp0-nub
+0xfffffff0052895f6 (page+0x05f6): mc_quota_req_ptd_count
+0xfffffff00528960d (page+0x060d): mc_quota_rsp_ptd_count
+0xfffffff005289624 (page+0x0624): mc_cmd_ptd_count
+0xfffffff005289635 (page+0x0635): mc_cmd_ack_ptd_count
+0xfffffff00528964a (page+0x064a): sizeof(memcache_cmd_entry) <= _quotaReqPtdEntryCount * kBytesPerPtdEntry
+0xfffffff005289693 (page+0x0693): _quotaReqPtdEntryCount: %d _quotaRspPtdEntryCount:%d _cmdPtdEntryCount:%d _cmdAckPtdEntryCount:%d
+0xfffffff0052896f6 (page+0x06f6): ptd-ranges
+0xfffffff005289701 (page+0x0701): _mCachePtdDrvToCtrl
+0xfffffff005289715 (page+0x0715): _mCachePtdCtrlToDrv
+0xfffffff005289729 (page+0x0729): _mCachePtdDrvToCtrl && _mCachePtdDrvToCtrl->num_entries && (_mCachePtdDrvToCtrl->num_entries >= _quotaReqPtdEntryCount+_cmdPtdEntryCount)
+0xfffffff0052897b3 (page+0x07b3): _mCachePtdCtrlToDrv && _mCachePtdCtrlToDrv->num_entries && (_mCachePtdCtrlToDrv->num_entries >= _quotaRspPtdEntryCount+_cmdAckPtdEntryCount)
+0xfffffff005289840 (page+0x0840): _quotaReqPtdIdx:0x%x _quotaRspPtdIdx:0x%x _cmdPtdIdx:0x%x _cmdAckPtdIdx:0x%x
+0xfffffff00528988e (page+0x088e): mcache-stream
+0xfffffff00528989c (page+0x089c): data
+0xfffffff0052898a1 (page+0x08a1): site.struct MCDataStreamConfig
+0xfffffff0052898c1 (page+0x08c1): rc == kIOReturnSuccess
+0xfffffff0052898d8 (page+0x08d8): %s:%d: Updating assigned size for stream
+ARMCPU_STRTABLE_DONE

@@ -1,0 +1,28 @@
+== board -> iPad 17.7.11 experiment track ==
+board -> iPad track
+[ipsw]
+url = "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw"
+product = "iPad7,1"
+version = "17.7.11"
+build = "21H461"
+device_class = "j120ap"
+chip_id = 0x8011
+board_id = 12
+fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]
+96:trust_cache_sha256 = [
+97-  "7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7",
+98-]
+=== kernel Thu Dec 10 22:30:51 CST 2026 ===
+kernel rc=1
+subprocess.CalledProcessError: Command '['python3', '/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py', '--candidate', '/home/sx/UniXNU/out/chenfeng/kernel/kernel.macho']' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-09-build-platform-power.log
+=== payload Thu Dec 10 22:31:25 CST 2026 ===
+payload rc=0
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+=== vendor_boot Thu Dec 10 22:31:26 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+858ea34a9246983f8ca1cf0a0948f306783c0a240a45891f4c3cb69cd59cc682  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 22:31 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img
+DEVICE_IPAD_VARIANT_DONE Thu Dec 10 22:31:29 CST 2026

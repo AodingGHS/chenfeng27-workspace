@@ -1,0 +1,5 @@
+--- with -include meta_features.h: rc=1
+<built-in>:1:10: fatal error: 'meta_features.h' file not found |     1 | #include "meta_features.h" |       |          ^~~~~~~~~~~~~~~~~ | 1 error generated. | 
+--- without -include meta_features.h: rc=1
+In file included from /home/sx/UniXNU/out/chenfeng/tree/build/native-ufs/IOBlockStorageDevice.cpp:23: | In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/IOLib.h:49: | In file included from /home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/iokit/IOKit/system.h:36: | In file included from /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/kern/th
+STORAGE_COMPILE_PROBE_DONE

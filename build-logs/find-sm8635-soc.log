@@ -1,0 +1,19 @@
+=== search repositories named sm8635-common ===
+Xiaomi-Pad-7-Pro-Resources/android_device_xiaomi_sm8635-common		public	2026-11-25T18:55:57Z
+Xiaomi-Pad-7-Pro-Resources/android_vendor_xiaomi_sm8635-common		public	2026-11-03T00:18:08Z
+OnePlusOSS/android_kernel_common_oneplus_sm8635		public	2026-10-30T10:36:54Z
+samw662/android_device_motorola_sm8635-common	sm8635 series common device tree	public	2026-11-30T15:22:49Z
+Thanick50/sm8635-common-temp-penfix		public	2026-11-01T01:53:27Z
+feyraftsl/device_xiaomi_sm8635-common		public	2025-07-09T15:02:36Z
+Motorola-SM8635/android_device_motorola_sm8635-common		public	2025-06-24T18:19:00Z
+PerryOnUke/android_device_xiaomi_sm8635-common		public	2026-10-15T10:27:02Z
+drabikp/android_device_motorola_sm8635-common	LineageOS 23.2 common device tree for Motorola SM8635	public	2026-10-14T15:09:42Z
+WaLymT/UniXNU-sm8635-common	Shared Qualcomm SM8635 (cliffs) support for UniXNU device ports	public	2026-11-17T15:15:37Z
+
+=== search repositories mentioning sm8635 in UniXNU context ===
+
+=== direct lookups ===
+WaLymT/UniXNU-sm8635-common                WaLymT/UniXNU-sm8635-common  2026-11-17T15:15:33Z
+yehua123-oos/UniXNU-sm8635-common          {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"}not found
+UniXNU/UniXNU-sm8635-common                {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"}not found
+FIND_SM8635_SOC_DONE

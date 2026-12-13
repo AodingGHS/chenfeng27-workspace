@@ -1,0 +1,10 @@
+installed:
+total 4
+-rwxr-xr-x 1 sx sx 783 Dec 10 10:37 chenfeng_defconfig
+content head:
+# Kernel configuration for chenfeng (Xiaomi Civi 4 Pro, SM8635 "cliffs").
+# CONFIG_XNU_<NAME> becomes XNU_<NAME> for the kernel build script.
+# y and n are 1 and 0, a quoted string or number passes through, {tree} is the build tree.
+#
+# First boot: the minimum that gets XNU to its own console. The native UFS /
+INSTALL_DEFCONFIG_DONE

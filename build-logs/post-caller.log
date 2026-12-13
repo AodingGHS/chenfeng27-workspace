@@ -1,0 +1,34 @@
+0xfffffff0079fc91c -> _cc_kext_random_generate + 0x14
+
+== the panic call site ==
+fffffff0079fc920:      	blr	x9
+fffffff0079fc924:      	cbnz	w0, 0xfffffff0079fc930 <_cc_kext_random_generate+0x28>
+fffffff0079fc928:      	ldp	x29, x30, [sp], #0x10
+fffffff0079fc92c:      	ret
+fffffff0079fc930:      	adrp	x0, 0xfffffff007140000 <__ZL21__CFPLDataEncodeTable+0x22477>
+fffffff0079fc934:      	add	x0, x0, #0xe19
+fffffff0079fc938:      	bl	0xfffffff007a1d734 <_cc14_cc_abort>
+
+fffffff0079fc93c <_cc_kext_random_uniform>:
+fffffff0079fc93c:      	stp	x29, x30, [sp, #-0x10]!
+fffffff0079fc940:      	mov	x29, sp
+fffffff0079fc944:      	bl	0xfffffff0079e47a8 <_ccrng_uniform>
+fffffff0079fc948:      	cbnz	w0, 0xfffffff0079fc954 <_cc_kext_random_uniform+0x18>
+fffffff0079fc94c:      	ldp	x29, x30, [sp], #0x10
+fffffff0079fc950:      	ret
+fffffff0079fc954:      	adrp	x0, 0xfffffff007140000 <__ZL21__CFPLDataEncodeTable+0x22477>
+fffffff0079fc958:      	add	x0, x0, #0xe43
+fffffff0079fc95c:      	bl	0xfffffff007a1d734 <_cc14_cc_abort>
+
+fffffff0079fc960 <_cc_kext_random_kmem_ctx_size>:
+fffffff0079fc960:      	mov	w0, #0xf0       ; =240
+fffffff0079fc964:      	ret
+
+fffffff0079fc968 <_cc_kext_random_kmem_init>:
+fffffff0079fc968:      	sub	sp, sp, #0x60
+fffffff0079fc96c:      	stp	x20, x19, [sp, #0x40]
+fffffff0079fc970:      	stp	x29, x30, [sp, #0x50]
+fffffff0079fc974:      	add	x29, sp, #0x50
+fffffff0079fc978:      	mov	x19, x0
+fffffff0079fc97c:      	adrp	x8, 0xfffffff007b04000 <_netif_gso_functions>
+POST_CALLER_DONE

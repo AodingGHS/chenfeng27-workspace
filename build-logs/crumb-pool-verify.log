@@ -1,0 +1,26 @@
+=== BOOTSTRAP_TABLE_BYTES ===
+205:#define BOOTSTRAP_TABLE_BYTES 139264
+206:#define BOOTSTRAP_TABLE_BYTES_NUM 139264
+expected 34 pages = 0x22000
+
+=== crumb sites in the kernel object ===
+
+=== the pool guard (add x6, x25, #0x22, lsl #12) ===
+fffffff0074262bc: 540000c2     	b.hs	0xfffffff0074262d4 <_flush_dcache_syscall+0x44>
+fffffff00742635c: 54000a62     	b.hs	0xfffffff0074264a8 <_dcache_incoherent_io_flush64+0x198>
+fffffff0074263bc: 540000c2     	b.hs	0xfffffff0074263d4 <_dcache_incoherent_io_flush64+0xc4>
+fffffff007426460: 54fff962     	b.hs	0xfffffff00742638c <_dcache_incoherent_io_flush64+0x7c>
+fffffff007426540: 54000182     	b.hs	0xfffffff007426570 <_dcache_incoherent_io_store64+0x84>
+fffffff007426588: 540009e2     	b.hs	0xfffffff0074266c4 <_dcache_incoherent_io_store64+0x1d8>
+fffffff0074265d8: 540000c2     	b.hs	0xfffffff0074265f0 <_dcache_incoherent_io_store64+0x104>
+fffffff00742667c: 54fff962     	b.hs	0xfffffff0074265a8 <_dcache_incoherent_io_store64+0xbc>
+fffffff007426748: 54000122     	b.hs	0xfffffff00742676c <_cache_sync_page+0x64>
+
+=== crumb prologues ===
+--- mach.development.bcm2837.unstripped.noctf
+   A  mov x9, x0      1 hit(s) ['0x43205c']
+   B/C/D mov x9, x20  3 hit(s) ['0x4322dc', '0x43233c', '0x432448']
+--- payload.img
+   A  mov x9, x0      1 hit(s) ['0x53305c']
+   B/C/D mov x9, x20  3 hit(s) ['0x5332dc', '0x53333c', '0x533448']
+CRUMB_POOL_VERIFY_DONE

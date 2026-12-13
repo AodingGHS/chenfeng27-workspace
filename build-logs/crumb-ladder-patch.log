@@ -1,0 +1,27 @@
+wrote patches/xnu/zzzz-chenfeng-kcrumb.patch (68 lines)
+--- patch (first 20 lines) ---
+diff --git a/osfmk/arm64/start.s b/osfmk/arm64/start.s
+index bca4c7c..27017ad 100644
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -455,6 +455,39 @@ start_cpu:
+ 2:
+ .endmacro
+ 
++/*
++ * chenfeng bring-up breadcrumb: a 512x64 bar at ROW of the framebuffer that
++ * DarwinBoot handed over in boot_args.Video, so a dead early boot still leaves
++ * a mark.  MMU, caches and interrupts are off at every site below, ARGS holds
++ * the boot_args physical address, and x9..x17 are scratch at all of them.
++ * LO/HI are the two 16-bit halves of the 32-bpp pixel.
++ */
++	.macro CHENFENG_CRUMB args, row, lo, hi
++	mov	x9, \args			// boot_args, physical
++	ldr	x10, [x9, #0x28]		// Video.v_baseAddr
++	cbz	x10, 9f
++	ldr	x11, [x9, #0x50]		// Video.v_depth
+--- lines: 68
+--- reverse-check ---
+reverse-check OK
+--- forward-check against a pristine copy of the patched base ---
+CRUMB_LADDER_PATCH_DONE

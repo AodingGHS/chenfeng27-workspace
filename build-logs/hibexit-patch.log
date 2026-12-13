@@ -1,0 +1,4 @@
+native-ufs-hibexit=1|2 added, pristine dump extended (ahit/pid/mid/nutrs/nutmrs/autohs/as64)
+1619:    PE_parse_boot_argn ("native-ufs-hibexit", &hibexit, sizeof (hibexit));
+1636:      if (hibexit == 2) {
+HIBEXIT_PATCH_DONE

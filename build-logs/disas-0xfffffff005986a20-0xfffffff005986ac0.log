@@ -1,0 +1,42 @@
+words: 40   instructions: 40
+fffffff005986a20: mov	w0, #1                          // =0x1
+fffffff005986a24: b	#16
+fffffff005986a28: ldrb	w8, [x19, #233]
+fffffff005986a2c: cbz	w8, #-440
+fffffff005986a30: mov	w0, #0                          // =0x0
+fffffff005986a34: ldp	x29, x30, [sp, #272]
+fffffff005986a38: ldp	x20, x19, [sp, #256]
+fffffff005986a3c: ldp	x22, x21, [sp, #240]
+fffffff005986a40: ldp	x24, x23, [sp, #224]
+fffffff005986a44: ldp	x26, x25, [sp, #208]
+fffffff005986a48: ldp	x28, x27, [sp, #192]
+fffffff005986a4c: add	sp, sp, #288
+fffffff005986a50: ret
+fffffff005986a54: bl	#222572
+fffffff005986a58: stp	x20, x19, [sp, #-32]!
+fffffff005986a5c: stp	x29, x30, [sp, #16]
+fffffff005986a60: add	x29, sp, #16
+fffffff005986a64: ldr	x8, [x0]
+fffffff005986a68: ldr	x8, [x8, #280]
+fffffff005986a6c: blr	x8
+fffffff005986a70: adrp	x8, #20135936
+fffffff005986a74: ldr	x8, [x8, #400]
+fffffff005986a78: ldr	x1, [x8]
+fffffff005986a7c: bl	#226920
+fffffff005986a80: cbz	x0, #56
+fffffff005986a84: mov	x19, x0
+fffffff005986a88: ldr	x8, [x0]
+fffffff005986a8c: ldr	x8, [x8, #160]
+fffffff005986a90: blr	x8
+fffffff005986a94: cmp	w0, #4
+fffffff005986a98: b.ne	#28
+fffffff005986a9c: ldr	x8, [x19]
+fffffff005986aa0: ldr	x8, [x8, #216]
+fffffff005986aa4: mov	x0, x19
+fffffff005986aa8: blr	x8
+fffffff005986aac: ldr	w0, [x0]
+fffffff005986ab0: b	#8
+fffffff005986ab4: mov	w0, #0                          // =0x0
+fffffff005986ab8: ldp	x29, x30, [sp, #16]
+fffffff005986abc: ldp	x20, x19, [sp], #32
+DISAS_DONE

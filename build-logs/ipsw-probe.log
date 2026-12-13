@@ -1,0 +1,16 @@
+gateway: 172.29.192.1
+=== HEAD ===
+HTTP/1.1 200 Connection established
+
+HTTP/2 200 
+server: Tengine
+content-type: binary/octet-stream
+content-length: 6835124840
+date: Fri, 04 Dec 2026 06:16:39 GMT
+x-amz-meta-digest-sha256: c84ad24b6981a859eec499b1802be9ac593acfd3dc0a185a76d06e4d767a1451
+x-amz-meta-digest-sh1: be9ecb93173b55ae26496551542e76465edd460c
+x-amz-version-id: Y4ely76wwMZUkhWXx1Yvv6crWoSUXwjP
+=== range probe (first 1 MiB) ===
+http=206 bytes=1048576 speed=27385113
+-rw-r--r-- 1 sx sx 1048576 Dec 11 12:14 /tmp/ipsw-probe.bin
+IPSW_PROBE_DONE

@@ -1,0 +1,4 @@
+kernel段 gzip 解压后: 3145840 字节
+前 112 字节 = BootShim: True
+其后 = SILICIUM_UEFI.fd: True (len 3145728)
+FINAL_CHECK_DONE

@@ -1,0 +1,57 @@
+=== /data/adb tree ===
+ls: /data/adb/: Permission denied
+---
+ls: /data/adb/ksu: Permission denied
+---
+ls: /data/adb/ksu/bin: Permission denied
+
+=== ksud subcommands ===
+KernelSU userspace cli
+
+Usage: ksud <COMMAND>
+
+Commands:
+  temporary-root  Best-effort userspace temporary root leases (not kernel-enforced)
+  module          Manage KernelSU modules
+  zygisk          Manage built-in Zygisk
+  post-fs-data    Trigger `post-fs-data` event
+  services        Trigger `service` event
+  boot-completed  Trigger `boot-complete` event
+  late-load       Load kernelsu.ko and execute late-load stage scripts
+  soft-reboot     Emulate system reboot
+  insmod          Load a kernel module with kallsyms access
+  install         Install KernelSU userspace component to system
+  unload          Unload KernelSU kernel module (LKM Only)
+  uninstall       Uninstall KernelSU modules and itself(LKM Only)
+  sepolicy        SELinux policy Patch tool
+  profile         Manage App Profiles
+  feature         Manage kernel features
+  extension       Manage kernel extensions (KPM, CPU spoof, umount paths, dynamic manager)
+  boot-patch      Patch boot or init_boot images to apply KernelSU
+  boot-restore    Restore boot or init_boot images patched by KernelSU
+  boot-patch-v2   Patch KernelSU into a boot image
+  boot-kernel     Extract or replace the kernel block without modifying the ramdisk
+  boot-info       Show boot information
+  debug           For developers
+  kernel          Kernel interface
+  resetprop       Resetprop - Magisk-compatible system property tool
+  initrc          Manage initrc injection
+
+=== try su entry points ===
+--- /data/adb/ksu/bin/su
+ls: /data/adb/ksu/bin/su: Permission denied
+/system/bin/sh: /data/adb/ksu/bin/su: inaccessible or not found
+--- /system/bin/su
+ls: /system/bin/su: No such file or directory
+/system/bin/sh: /system/bin/su: inaccessible or not found
+--- /debug_ramdisk/su
+ls: /debug_ramdisk/su: No such file or directory
+/system/bin/sh: /debug_ramdisk/su: inaccessible or not found
+
+=== ksud su ===
+error: unrecognized subcommand 'su'
+
+  tip: some similar subcommands exist: 'sulogd', 'susfs'
+
+=== manager package present? ===
+SUKISU_SU_DONE

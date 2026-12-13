@@ -1,0 +1,41 @@
+=== stall constants ===
+#endif
+
+/* Macros for XNU platform stalls
+ *  The "location" macros specify points where we can stall or panic
+ *  The "action" macros specify the action to take at these points.
+ *  The default action is to stall. */
+#if (DEVELOPMENT || DEBUG)
+#define PLATFORM_STALL_XNU_DISABLE                              (0)
+#define PLATFORM_STALL_XNU_LOCATION_ARM_INIT                    (0x1ULL << 0)
+#define PLATFORM_STALL_XNU_LOCATION_KERNEL_BOOTSTRAP            (0x1ULL << 1)
+#define PLATFORM_STALL_XNU_LOCATION_BSD_INIT                    (0x1ULL << 2)
+#define PLATFORM_STALL_XNU_ACTION_PANIC                         (0x1ULL << 7)
+
+extern uint64_t xnu_platform_stall_value;
+
+void platform_stall_panic_or_spin(uint32_t req);
+
+#endif
+
+#if XNU_KERNEL_PRIVATE
+#define panic(ex, ...)  ({ \
+	__asm__("" ::: "memory"); \
+
+=== chosen node in the ADT generator ===
+247:    chosen = node('chosen', [
+248-        ('random-seed', os.urandom(64)),
+249-        ('unique-chip-id', struct.pack('<Q', args.unique_chip_id)),
+250-        ('chip-id', struct.pack('<I', args.chip_id)),
+251-        # The normal target OS.  The volatile Data RAM disk is described
+252-        # separately by ephemeral-storage below.
+253-        ('osenvironment', b'main\0'),
+254-        # Security status as on a dev-fused, undemoted board (tuple 0,0,1,1),
+255-        # as read by MobileGestalt: mobileactivationd takes its native
+256-        # "Hactivation" branch (activated without an activation record; no
+257-        # SEP and no baseband on this board).
+258-        ('certificate-production-status', struct.pack('<I', 0)),
+259-        ('effective-production-status-ap', struct.pack('<I', 0)),
+260-        ('certificate-security-mode', struct.pack('<I', 1)),
+261-        ('effective-security-mode-sep', struct.pack('<I', 1)),
+STALL_INSPECT_DONE

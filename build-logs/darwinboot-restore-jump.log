@@ -1,0 +1,24 @@
+restored both DarwinEnter calls, keeping breadcrumb + fastboot arming
+
+=== call sites ===
+1424:        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+1425:        DarwinArmFastboot ();
+1426:        DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, WindowSize, Video[0], Video[2] * Video[4]);
+1436:      DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+1437:      DarwinArmFastboot ();
+1438:      DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, HeadSize, Video[0], Video[2] * Video[4]);
+
+=== diff vs HEAD (should be: include, prototypes, breadcrumb+arm+jump) ===
+ DarwinBootPkg/Driver/DarwinBoot.c | 99 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 97 insertions(+), 2 deletions(-)
++STATIC VOID DarwinBreadcrumb (UINT64 FrameBuffer, UINT64 Stride, UINT64 Depth);
++STATIC VOID DarwinArmFastboot (VOID);
++        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
++        DarwinArmFastboot ();
+-        CpuDeadLoop ();
++      DarwinBreadcrumb (Video[0], Video[2], Video[5]);
++      DarwinArmFastboot ();
+-      CpuDeadLoop ();
++DarwinArmFastboot (
++DarwinBreadcrumb (
+DARWINBOOT_RESTORE_JUMP_DONE

@@ -1,0 +1,10 @@
+STATUS section 144 appended
+IMAGES.md refreshed with 18 entries
+1
+# 可刷镜像（C:\cf\）
+
+| 镜像 | sha256 | 说明 |
+|---|---|---|
+| `vb-adoptaddr.img` | `97444cdc7d90638e40ff704927475e251029e7cad6999d83abbaa5cb50db941e` | **下一步首选**：adopt + nois + panic（含指针修复） |
+| `vb-adoptinfo.img` | `41b43de0c9c216cd91499cf3c0d6a8c730e28a07aba9ac9bc37dbdc5350c21bd` | adopt 模式指针快照 |
+STATUS_144_DONE

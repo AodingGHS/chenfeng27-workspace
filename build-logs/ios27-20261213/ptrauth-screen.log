@@ -1,0 +1,39 @@
+=== CommandLineTools clang ===
+-rwxr-xr-x 1 root root 1924 Dec 10 10:35 /opt/unixnu-linux/CommandLineTools/usr/bin/clang
+clang version 24.0.0git (/var/tmp/unixnu-toolchain-itz5920j/llvm-project/clang 58c46bae21181fb4240cf964461bea738d96d50e)
+Target: arm64e-apple-macos26.0
+Thread model: posix
+
+=== test the 4-argument __ptrauth sample with it ===
+compiler_feature.cpp:2:12: error: '__ptrauth' qualifier must take between 1 and 3 arguments
+    2 |     void * __ptrauth(2, 1, 0, "authenticates-null-values") value;
+      |            ^
+1 error generated.
+rc=0
+
+=== also test the 3-argument form as a control ===
+3arg rc=0
+/tmp/cf3.o: Mach-O 64-bit arm64e (caps: PAC00) object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+
+=== list the whole CommandLineTools bin ===
+ObjectDump
+ar
+as
+bitcode_strip
+cc
+check_dylib
+checksyms
+clang
+clang++
+cmpdylib
+codesign_allocate
+ctf_insert
+gm4
+inout
+install
+install_name_tool
+ld
+libtool
+lipo
+makerelocs
+PTRAUTH_SCREEN_DONE

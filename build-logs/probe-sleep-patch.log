@@ -1,0 +1,12 @@
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   430300e..6318e71  HEAD -> main
+probe main: 6318e71ae9ee06d4044c29396ac07c62732604da
+=== series ===
+# Device-specific XNU patches, applied after the arch, SoC and OS series.
+#
+# sheng-platform-sleep.patch defines arm64_platform_sleep_hook in osfmk/arm64/cpu.c.
+# The reused SM8550 ArmCpu driver references that symbol, and the SM8550 SoC series
+# does not carry it (it lives in the sheng device series). Borrowed verbatim for this
+# diagnostic stand-in; a real SM8635 port must supply its own platform-sleep glue.
+sheng-platform-sleep.patch
+PROBE_SLEEP_PATCH_DONE

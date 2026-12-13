@@ -1,0 +1,19 @@
+=== XNU tree present? ===
+/home/sx/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work
+
+=== definitions / declarations in XNU ===
+
+=== sheng repo ===
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:15:+void (*arm64_platform_sleep_hook)(boolean_t boot_cpu) = NULL;
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:23:+		if (arm64_platform_sleep_hook != NULL) {
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:24:+			arm64_platform_sleep_hook(TRUE);
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:34:+		if (arm64_platform_sleep_hook != NULL) {
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:35:+			arm64_platform_sleep_hook(FALSE);
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:61:+	 * sheng: with platform sleep (the CPU driver's arm64_platform_sleep_hook installed) the boot core resumes with no other core running,
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:65:+	extern void (*arm64_platform_sleep_hook)(boolean_t boot_cpu);
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:66:+	if (arm64_platform_sleep_hook != NULL) {
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:90:+extern "C" void (*arm64_platform_sleep_hook)(boolean_t boot_cpu); // osfmk/arm64/cpu.c (sheng board patch)
+/home/sx/UniXNU-sheng/patches/xnu-12377/sheng-platform-sleep.patch:101:+			if (gSleepDisabledFlag && arm64_platform_sleep_hook != NULL) {
+
+=== other device repos ===
+FIND_SLEEP_HOOK2_DONE

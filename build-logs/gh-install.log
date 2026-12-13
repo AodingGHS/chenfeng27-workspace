@@ -1,0 +1,7 @@
+=== download gh 2.107.0 ===
+curl rc=0
+-rw-r--r-- 1 sx sx 15217140 Dec 13 10:31 /tmp/gh.I8xKAi/gh.tar.gz
+binary: /tmp/gh.I8xKAi/gh_2.107.0_linux_amd64/bin/gh
+gh version 2.107.0 (2026-12-10)
+https://github.com/cli/cli/releases/tag/v2.107.0
+GH_INSTALL_DONE

@@ -1,0 +1,27 @@
+FOUND  Mu_Basecore/MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+FOUND  Mu_Basecore/FatPkg/EnhancedFatDxe/Fat.inf
+MISSING Common/Mu/FatPkg/EnhancedFatDxe/Fat.inf
+FOUND  Mu_Basecore/MdePkg/Library/DxeHobLib/DxeHobLib.inf
+FOUND  Mu_Basecore/MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+== any Fat.inf under repo ==
+./Mu_Basecore/FatPkg/EnhancedFatDxe/Fat.inf
+./Binaries/nitrogen/FatPkg/EnhancedFatDxe/Fat.inf
+./Binaries/gta4l/FatPkg/EnhancedFatDxe/Fat.inf
+./Binaries/miatoll/FatPkg/EnhancedFatDxe/Fat.inf
+./Binaries/onyx/FatPkg/EnhancedFatDxe/Fat.inf
+== FatPkg dirs ==
+Binaries/9707f/FatPkg
+Binaries/a52q/FatPkg
+Binaries/a52sxq/FatPkg
+Binaries/alioth/FatPkg
+Binaries/annibale/FatPkg
+Binaries/aston/FatPkg
+Binaries/b4q/FatPkg
+Binaries/b5q/FatPkg
+Binaries/bale_b/FatPkg
+Binaries/beryllium/FatPkg
+== PartitionDxe ==
+./Mu_Basecore/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+./Binaries/nitrogen/QcomPkg/Drivers/PartitionDxe/PartitionDxe.inf
+./Binaries/gta4l/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+CHECK_PKGS_DONE

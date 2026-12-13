@@ -1,0 +1,50 @@
+== search for mix in the whole xnu work tree (sources only) ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS/img4/runtime.h:119: * If the previous stage of secure boot enabled mix-n-match, there is no
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS/img4/runtime.h:128: * The allow-mix-n-match status of the chip. If mix-n-match is enabled, secure
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/EXTERNAL_HEADERS/img4/runtime.h:130: * chip environment allows mix-n-match, evaluation will not require an anti-
+
+== ExTERNAL img4 runtime declarations ==
+ * The research fusing status. Indicates whether the chip is intended for
+ * security research to be performed by external parties. Authoritative
+ * manifests will specify a research fusing state which is equal to that of the
+ * chip.
+ *
+ * Boolean.
+ *
+ * This identifier was never recognized by SecureROM and has been obsoleted by
+ * {@link IMG4_IDENTIFIER_ESDM}.
+ *
+ * @const IMG4_IDENTIFIER_CHMH
+ * The chained manifest hash from the previous stage of secure boot as described
+ * in 2.2.11. An authoritative manifest will either
+ *
+ *     - specify a manifest hash which is equal to that of the previous secure
+ *       boot stage's manifest
+ *     - itself have a manifest hash which is equal to that of the previous
+ *       secure boot stage's manifest
+ *
+ * If the previous stage of secure boot enabled mix-n-match, there is no
+ * constraint on the previous stage's manifest hash.
+ *
+ * Manifests which specify this property cannot be used to create new trust
+ * chains -- they may only extend existing ones.
+ *
+ * Digest.
+ *
+ * @const IMG4_IDENTIFIER_AMNM
+ * The allow-mix-n-match status of the chip. If mix-n-match is enabled, secure
+ * boot will permit different manifests to be used at each stage of boot. If the
+ * chip environment allows mix-n-match, evaluation will not require an anti-
+ * replay token to be specified, and any chained manifest hash constraints are
+ * ignored.
+ *
+ * Boolean.
+ *
+ * @const IMG4_IDENTIFIER_EUOU
+ * The engineering-use-only-unit status of the chip. This is in effect an alias
+ * for the {@link IMG4_IDENTIFIER_IUOU} property. Either property being present
+ * in the environment will satisfy a manifest's iuob constraint.
+ *
+
+== who calls img4_chip_get_allow_mix_n_match ==
+MIXNMATCH2_DONE

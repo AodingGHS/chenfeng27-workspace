@@ -1,0 +1,15 @@
+
+=== ufswd10: native-ufs-probe=10 native-ufs-dma=1 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=10 native-ufs-dma=1 -v serial=3 debug=0x14e kt_fixed_zones=120 offline
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufswd10.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+c8e6a3a5eecff20af1d95e5971b41a64050cb691e69d97319b580199f90d662d  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufswd10.img
+
+=== ufswd9: native-ufs-probe=9 ===
+payload rc=0
+== kernel args: cpus=1 native-ufs-probe=9 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufswd9.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+f39eb948bb3e0d041e57cd583c8519c55c7369c138b3c5759486f262267bd35d  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufswd9.img
+
+=== revert board.toml + generator ===
+UFS_WD_BUILD_DONE Fri Dec 11 09:17:29 CST 2026

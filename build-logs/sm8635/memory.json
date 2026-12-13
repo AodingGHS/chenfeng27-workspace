@@ -1,0 +1,1825 @@
+{
+  "summary": {
+    "msm_id": [
+      614,
+      65536
+    ],
+    "dtbo_index": 1,
+    "fixed": 47,
+    "dynamic": 11,
+    "unresolved": [
+      "demura_region_0",
+      "demura_region_1"
+    ],
+    "dram_bytes": null,
+    "runtime_verified": false,
+    "android_ufs_enabled": true,
+    "outside_mu": [
+      "hyp_mem_database_region@825a0000",
+      "global_sync_region@82600000",
+      "qdss_apps_region@82800000",
+      "xbl_ramdump_region@84a00000",
+      "dsm_partition_1_region@86b00000",
+      "wlan_msa_region@a6400000",
+      "trust_ui_vm_region@f3800000",
+      "oem_vm_region@f7c00000",
+      "llcc_lpi_region@ff800000"
+    ]
+  },
+  "base_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f",
+  "dtbo_sha256": "9f6cf4939ff9a508dfde6ba3034a83bd16a407652d18c06051b0cce8cb92d788",
+  "framebuffer": {
+    "photo": "1797123318261.jpg",
+    "width": 1236,
+    "height": 2750,
+    "depth": 32,
+    "row_bytes": 4944,
+    "start": "0xe3940000",
+    "end_exclusive": "0xe4637560",
+    "frame_bytes": 13596000
+  },
+  "mu_sha256": "c2685853e5c1816788665f9513c783ac05bda756ba02463961786934ed974db7",
+  "fixed": [
+    {
+      "name": "gunyah_hyp_region@80000000",
+      "start": "0x80000000",
+      "end_exclusive": "0x80e00000",
+      "mu_intersections": [
+        "RSRV0"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 14680064,
+      "mu_descriptors": [
+        {
+          "name": "RSRV0",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x80000000",
+          "end_exclusive": "0x80e00000",
+          "bytes": 14680064
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "cpusys_vm_region@80e00000",
+      "start": "0x80e00000",
+      "end_exclusive": "0x81200000",
+      "mu_intersections": [
+        "RSRV0"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/gh-secure-vm-loader@2",
+          "enabled": true
+        }
+      ],
+      "bytes": 4194304,
+      "mu_descriptors": [
+        {
+          "name": "RSRV0",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x80e00000",
+          "end_exclusive": "0x81200000",
+          "bytes": 4194304
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "tags_region@81200000",
+      "start": "0x81200000",
+      "end_exclusive": "0x816e0000",
+      "mu_intersections": [
+        "RSRV0"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 5111808,
+      "mu_descriptors": [
+        {
+          "name": "RSRV0",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81200000",
+          "end_exclusive": "0x816e0000",
+          "bytes": 5111808
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "dump_display_region@816e0000",
+      "start": "0x816e0000",
+      "end_exclusive": "0x816e0800",
+      "mu_intersections": [
+        "RSRV1"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 2048,
+      "mu_descriptors": [
+        {
+          "name": "RSRV1",
+          "hob": "AddMem",
+          "resource": "SYS_MEM",
+          "memory_type": "Reserv",
+          "start": "0x816e0000",
+          "end_exclusive": "0x816e0800",
+          "bytes": 2048
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "xbl_dtlog_region@81a00000",
+      "start": "0x81a00000",
+      "end_exclusive": "0x81a40000",
+      "mu_intersections": [
+        "XBL_DT"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 262144,
+      "mu_descriptors": [
+        {
+          "name": "XBL_DT",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81a00000",
+          "end_exclusive": "0x81a40000",
+          "bytes": 262144
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "aop_image_region@81c00000",
+      "start": "0x81c00000",
+      "end_exclusive": "0x81c60000",
+      "mu_intersections": [
+        "AOP"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 393216,
+      "mu_descriptors": [
+        {
+          "name": "AOP",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81c00000",
+          "end_exclusive": "0x81c60000",
+          "bytes": 393216
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "aop_cmd_db_region@81c60000",
+      "start": "0x81c60000",
+      "end_exclusive": "0x81c80000",
+      "mu_intersections": [
+        "AOP"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 131072,
+      "mu_descriptors": [
+        {
+          "name": "AOP",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81c60000",
+          "end_exclusive": "0x81c80000",
+          "bytes": 131072
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "aop_config_region@81c80000",
+      "start": "0x81c80000",
+      "end_exclusive": "0x81ca0000",
+      "mu_intersections": [
+        "AOP"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 131072,
+      "mu_descriptors": [
+        {
+          "name": "AOP",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81c80000",
+          "end_exclusive": "0x81ca0000",
+          "bytes": 131072
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "tme_crash_dump_region@81ca0000",
+      "start": "0x81ca0000",
+      "end_exclusive": "0x81ce0000",
+      "mu_intersections": [
+        "TME"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 262144,
+      "mu_descriptors": [
+        {
+          "name": "TME",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81ca0000",
+          "end_exclusive": "0x81ce0000",
+          "bytes": 262144
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "tme_log_region@81ce0000",
+      "start": "0x81ce0000",
+      "end_exclusive": "0x81ce4000",
+      "mu_intersections": [
+        "TME"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 16384,
+      "mu_descriptors": [
+        {
+          "name": "TME",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81ce0000",
+          "end_exclusive": "0x81ce4000",
+          "bytes": 16384
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "uefi_log_region@81ce4000",
+      "start": "0x81ce4000",
+      "end_exclusive": "0x81cf4000",
+      "mu_intersections": [
+        "UEFI_Log"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 65536,
+      "mu_descriptors": [
+        {
+          "name": "UEFI_Log",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81ce4000",
+          "end_exclusive": "0x81cf4000",
+          "bytes": 65536
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "chipinfo_region@81cf4000",
+      "start": "0x81cf4000",
+      "end_exclusive": "0x81cf5000",
+      "mu_intersections": [
+        "CHIPINFO"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 4096,
+      "mu_descriptors": [
+        {
+          "name": "CHIPINFO",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81cf4000",
+          "end_exclusive": "0x81cf5000",
+          "bytes": 4096
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "secdata_apss_region@81cff000",
+      "start": "0x81cff000",
+      "end_exclusive": "0x81d00000",
+      "mu_intersections": [
+        "SECDATA_APSS"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 4096,
+      "mu_descriptors": [
+        {
+          "name": "SECDATA_APSS",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81cff000",
+          "end_exclusive": "0x81d00000",
+          "bytes": 4096
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "smem_region@81d00000",
+      "start": "0x81d00000",
+      "end_exclusive": "0x81f00000",
+      "mu_intersections": [
+        "SMEM"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 2097152,
+      "mu_descriptors": [
+        {
+          "name": "SMEM",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81d00000",
+          "end_exclusive": "0x81f00000",
+          "bytes": 2097152
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "adsp_mhi_region@81f00000",
+      "start": "0x81f00000",
+      "end_exclusive": "0x81f20000",
+      "mu_intersections": [
+        "ADSP_MHI"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 131072,
+      "mu_descriptors": [
+        {
+          "name": "ADSP_MHI",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x81f00000",
+          "end_exclusive": "0x81f20000",
+          "bytes": 131072
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "pvm_fw_region@824a0000",
+      "start": "0x824a0000",
+      "end_exclusive": "0x825a0000",
+      "mu_intersections": [
+        "PvmFw"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 1048576,
+      "mu_descriptors": [
+        {
+          "name": "PvmFw",
+          "hob": "AddMem",
+          "resource": "SYS_MEM",
+          "memory_type": "Reserv",
+          "start": "0x824a0000",
+          "end_exclusive": "0x825a0000",
+          "bytes": 1048576
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "hyp_mem_database_region@825a0000",
+      "start": "0x825a0000",
+      "end_exclusive": "0x82600000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0x825a0000",
+          "0x82600000"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 393216,
+      "mu_descriptors": [],
+      "missing_bytes": 393216,
+      "coverage": "none"
+    },
+    {
+      "name": "global_sync_region@82600000",
+      "start": "0x82600000",
+      "end_exclusive": "0x82700000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0x82600000",
+          "0x82700000"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/ipclite",
+          "enabled": true
+        }
+      ],
+      "bytes": 1048576,
+      "mu_descriptors": [],
+      "missing_bytes": 1048576,
+      "coverage": "none"
+    },
+    {
+      "name": "tz_stat_region@82700000",
+      "start": "0x82700000",
+      "end_exclusive": "0x82800000",
+      "mu_intersections": [
+        "TZ_STAT"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 1048576,
+      "mu_descriptors": [
+        {
+          "name": "TZ_STAT",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x82700000",
+          "end_exclusive": "0x82800000",
+          "bytes": 1048576
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "qdss_apps_region@82800000",
+      "start": "0x82800000",
+      "end_exclusive": "0x84800000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0x82800000",
+          "0x84800000"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/tmc_modem",
+          "enabled": true
+        },
+        {
+          "path": "/soc/tmc@1004f000",
+          "enabled": true
+        }
+      ],
+      "bytes": 33554432,
+      "mu_descriptors": [],
+      "missing_bytes": 33554432,
+      "coverage": "none"
+    },
+    {
+      "name": "xbl_ramdump_region@84a00000",
+      "start": "0x84a00000",
+      "end_exclusive": "0x84c00000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0x84a00000",
+          "0x84c00000"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 2097152,
+      "mu_descriptors": [],
+      "missing_bytes": 2097152,
+      "coverage": "none"
+    },
+    {
+      "name": "dsm_partition_1_region@86b00000",
+      "start": "0x86b00000",
+      "end_exclusive": "0x8a200000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0x86b00000",
+          "0x8a200000"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 57671680,
+      "mu_descriptors": [],
+      "missing_bytes": 57671680,
+      "coverage": "none"
+    },
+    {
+      "name": "mpss_region@8bc00000",
+      "start": "0x8bc00000",
+      "end_exclusive": "0x98900000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-mss@04080000",
+          "enabled": true
+        }
+      ],
+      "bytes": 214958080,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x8bc00000",
+          "end_exclusive": "0x98900000",
+          "bytes": 214958080
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "q6_mpss_dtb_region@98900000",
+      "start": "0x98900000",
+      "end_exclusive": "0x98980000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-mss@04080000",
+          "enabled": true
+        }
+      ],
+      "bytes": 524288,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x98900000",
+          "end_exclusive": "0x98980000",
+          "bytes": 524288
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "ipa_fw_region@98980000",
+      "start": "0x98980000",
+      "end_exclusive": "0x98990000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 65536,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x98980000",
+          "end_exclusive": "0x98990000",
+          "bytes": 65536
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "ipa_gsi_region@98990000",
+      "start": "0x98990000",
+      "end_exclusive": "0x9899a000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 40960,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x98990000",
+          "end_exclusive": "0x9899a000",
+          "bytes": 40960
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "gpu_microcode_region@9899a000",
+      "start": "0x9899a000",
+      "end_exclusive": "0x9899c000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/qcom,kgsl-3d0@3d00000/zap-shader",
+          "enabled": true
+        }
+      ],
+      "bytes": 8192,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9899a000",
+          "end_exclusive": "0x9899c000",
+          "bytes": 8192
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "video_region@9899c000",
+      "start": "0x9899c000",
+      "end_exclusive": "0x9919c000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/qcom,vidc@aa00000",
+          "enabled": true
+        }
+      ],
+      "bytes": 8388608,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9899c000",
+          "end_exclusive": "0x9919c000",
+          "bytes": 8388608
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "cvp_region@9919c000",
+      "start": "0x9919c000",
+      "end_exclusive": "0x9989c000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/qcom,cvp@ab00000",
+          "enabled": true
+        }
+      ],
+      "bytes": 7340032,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9919c000",
+          "end_exclusive": "0x9989c000",
+          "bytes": 7340032
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "cdsp_region@99900000",
+      "start": "0x99900000",
+      "end_exclusive": "0x9ad00000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-cdsp@32300000",
+          "enabled": true
+        }
+      ],
+      "bytes": 20971520,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x99900000",
+          "end_exclusive": "0x9ad00000",
+          "bytes": 20971520
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "q6_cdsp_dtb_region@9ad00000",
+      "start": "0x9ad00000",
+      "end_exclusive": "0x9ad80000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-cdsp@32300000",
+          "enabled": true
+        }
+      ],
+      "bytes": 524288,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9ad00000",
+          "end_exclusive": "0x9ad80000",
+          "bytes": 524288
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "camera_region@9b300000",
+      "start": "0x9b300000",
+      "end_exclusive": "0x9bb00000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/qcom,icp@ac00000",
+          "enabled": true
+        }
+      ],
+      "bytes": 8388608,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9b300000",
+          "end_exclusive": "0x9bb00000",
+          "bytes": 8388608
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "wpss_region@9bb00000",
+      "start": "0x9bb00000",
+      "end_exclusive": "0x9d400000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-wpss@9bb00000",
+          "enabled": true
+        }
+      ],
+      "bytes": 26214400,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9bb00000",
+          "end_exclusive": "0x9d400000",
+          "bytes": 26214400
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "adspslpi_region@9d400000",
+      "start": "0x9d400000",
+      "end_exclusive": "0xa1900000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-adsp@03000000",
+          "enabled": true
+        }
+      ],
+      "bytes": 72351744,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0x9d400000",
+          "end_exclusive": "0xa1900000",
+          "bytes": 72351744
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "q6_adsp_dtb_region@a1900000",
+      "start": "0xa1900000",
+      "end_exclusive": "0xa1980000",
+      "mu_intersections": [
+        "PIL_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/remoteproc-adsp@03000000",
+          "enabled": true
+        }
+      ],
+      "bytes": 524288,
+      "mu_descriptors": [
+        {
+          "name": "PIL_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xa1900000",
+          "end_exclusive": "0xa1980000",
+          "bytes": 524288
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "wlan_msa_region@a6400000",
+      "start": "0xa6400000",
+      "end_exclusive": "0xa7000000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0xa6400000",
+          "0xa7000000"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 12582912,
+      "mu_descriptors": [],
+      "missing_bytes": 12582912,
+      "coverage": "none"
+    },
+    {
+      "name": "ramoops_region",
+      "start": "0xa7000000",
+      "end_exclusive": "0xa7400000",
+      "mu_intersections": [
+        "FD_Reserved",
+        "UEFI_FD"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "unspecified",
+      "alignment": null,
+      "references": [],
+      "bytes": 4194304,
+      "mu_descriptors": [
+        {
+          "name": "FD_Reserved",
+          "hob": "AddMem",
+          "resource": "SYS_MEM",
+          "memory_type": "BsData",
+          "start": "0xa7000000",
+          "end_exclusive": "0xa7100000",
+          "bytes": 1048576
+        },
+        {
+          "name": "UEFI_FD",
+          "hob": "AddMem",
+          "resource": "SYS_MEM",
+          "memory_type": "BsData",
+          "start": "0xa7100000",
+          "end_exclusive": "0xa7400000",
+          "bytes": 3145728
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "xbl_sc_region@d8000000",
+      "start": "0xd8000000",
+      "end_exclusive": "0xd8040000",
+      "mu_intersections": [
+        "RSRV2"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 262144,
+      "mu_descriptors": [
+        {
+          "name": "RSRV2",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xd8000000",
+          "end_exclusive": "0xd8040000",
+          "bytes": 262144
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "cpucp_fw_region@d8040000",
+      "start": "0xd8040000",
+      "end_exclusive": "0xd8200000",
+      "mu_intersections": [
+        "RSRV2"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 1835008,
+      "mu_descriptors": [
+        {
+          "name": "RSRV2",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xd8040000",
+          "end_exclusive": "0xd8200000",
+          "bytes": 1835008
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "reserved_region@d8200000",
+      "start": "0xd8200000",
+      "end_exclusive": "0xd82e0000",
+      "mu_intersections": [
+        "RSRV2"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 917504,
+      "mu_descriptors": [
+        {
+          "name": "RSRV2",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xd8200000",
+          "end_exclusive": "0xd82e0000",
+          "bytes": 917504
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "qtee_region@d82e0000",
+      "start": "0xd82e0000",
+      "end_exclusive": "0xd8800000",
+      "mu_intersections": [
+        "RSRV2"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 5373952,
+      "mu_descriptors": [
+        {
+          "name": "RSRV2",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xd82e0000",
+          "end_exclusive": "0xd8800000",
+          "bytes": 5373952
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "tatags_region@d8800000",
+      "start": "0xd8800000",
+      "end_exclusive": "0xe1bb0000",
+      "mu_intersections": [
+        "TZApps_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 154861568,
+      "mu_descriptors": [
+        {
+          "name": "TZApps_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xd8800000",
+          "end_exclusive": "0xe1bb0000",
+          "bytes": 154861568
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "reserved_region@e1bb0000",
+      "start": "0xe1bb0000",
+      "end_exclusive": "0xe1d40000",
+      "mu_intersections": [
+        "DARE_TZ_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 1638400,
+      "mu_descriptors": [
+        {
+          "name": "DARE_TZ_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xe1bb0000",
+          "end_exclusive": "0xe1d40000",
+          "bytes": 1638400
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "splash_region",
+      "start": "0xe3940000",
+      "end_exclusive": "0xe6440000",
+      "mu_intersections": [
+        "Display_Reserved"
+      ],
+      "outside_mu_ddr_rows": [],
+      "mode": "unspecified",
+      "alignment": null,
+      "references": [],
+      "bytes": 45088768,
+      "mu_descriptors": [
+        {
+          "name": "Display_Reserved",
+          "hob": "AddMem",
+          "resource": "MEM_RES",
+          "memory_type": "Reserv",
+          "start": "0xe3940000",
+          "end_exclusive": "0xe6440000",
+          "bytes": 45088768
+        }
+      ],
+      "missing_bytes": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "trust_ui_vm_region@f3800000",
+      "start": "0xf3800000",
+      "end_exclusive": "0xf7c00000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0xf3800000",
+          "0xf7c00000"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/gh-secure-vm-loader@0",
+          "enabled": true
+        }
+      ],
+      "bytes": 71303168,
+      "mu_descriptors": [],
+      "missing_bytes": 71303168,
+      "coverage": "none"
+    },
+    {
+      "name": "oem_vm_region@f7c00000",
+      "start": "0xf7c00000",
+      "end_exclusive": "0xfc800000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0xf7c00000",
+          "0xfc800000"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/gh-secure-vm-loader@1",
+          "enabled": true
+        }
+      ],
+      "bytes": 79691776,
+      "mu_descriptors": [],
+      "missing_bytes": 79691776,
+      "coverage": "none"
+    },
+    {
+      "name": "llcc_lpi_region@ff800000",
+      "start": "0xff800000",
+      "end_exclusive": "0xffb80000",
+      "mu_intersections": [],
+      "outside_mu_ddr_rows": [
+        [
+          "0xff800000",
+          "0xffb80000"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [],
+      "bytes": 3670016,
+      "mu_descriptors": [],
+      "missing_bytes": 3670016,
+      "coverage": "none"
+    }
+  ],
+  "dynamic": [
+    {
+      "name": "mem_dump_region",
+      "size": "0x1800000",
+      "allocation_bounds": [
+        [
+          "0x100000000",
+          "0xfffffffeffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/mem_dump",
+          "enabled": true
+        }
+      ],
+      "window_class": "above_or_at_4g"
+    },
+    {
+      "name": "cdsp_eva_region",
+      "size": "0x400000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/qcom,cvp@ab00000/qcom,msm-cvp,mem_cdsp",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "linux,cma",
+      "size": "0x2000000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/remoteproc-mss@04080000",
+          "enabled": true
+        },
+        {
+          "path": "/soc/dma_dev",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "adsp_heap_region",
+      "size": "0xc00000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/qcom,msm-adsprpc-mem",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "secure_cdsp_region",
+      "size": "0x2800000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/qcom,dma-heaps/qcom,secure_cdsp",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "qseecom_region",
+      "size": "0x1800000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/qseecom@c1700000",
+          "enabled": true
+        },
+        {
+          "path": "/soc/qcom,dma-heaps/qcom,qseecom",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "qseecom_ta_region",
+      "size": "0x3400000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/qcom,dma-heaps/qcom,qseecom_ta",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "debug_kinfo_region",
+      "size": "0x1000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "mode": "no-map",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/google,debug-kinfo",
+          "enabled": true
+        }
+      ],
+      "window_class": "crosses_4g"
+    },
+    {
+      "name": "non_secure_display_region",
+      "size": "0xa400000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/qcom,dma-heaps/qcom,display",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "va_md_mem_region",
+      "size": "0x1000000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": null,
+      "references": [
+        {
+          "path": "/soc/va_mini_dump",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    },
+    {
+      "name": "vm_comm_mem_region",
+      "size": "0x400000",
+      "allocation_bounds": [
+        [
+          "0x0",
+          "0xffffffff"
+        ]
+      ],
+      "mode": "reusable",
+      "alignment": 4194304,
+      "references": [
+        {
+          "path": "/soc/gh-secure-vm-loader@0",
+          "enabled": true
+        },
+        {
+          "path": "/soc/gh-secure-vm-loader@1",
+          "enabled": true
+        },
+        {
+          "path": "/soc/dmesg-dump",
+          "enabled": true
+        },
+        {
+          "path": "/soc/qcom,gunyah-panic-notifier",
+          "enabled": true
+        }
+      ],
+      "window_class": "below_4g"
+    }
+  ],
+  "note": "Static table intersections only. Gaps do not establish free memory or a firmware fault.",
+  "audit": {
+    "fixed_union_bytes": 866068480,
+    "covered_union_bytes": 604055552,
+    "mu_static_ddr": [
+      {
+        "name": "RSRV0",
+        "start": "0x80000000",
+        "end_exclusive": "0x816e0000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "RSRV1",
+        "start": "0x816e0000",
+        "end_exclusive": "0x81a00000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "XBL_DT",
+        "start": "0x81a00000",
+        "end_exclusive": "0x81a40000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "XBL_Ramdump",
+        "start": "0x81a40000",
+        "end_exclusive": "0x81c00000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "AOP",
+        "start": "0x81c00000",
+        "end_exclusive": "0x81ca0000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "TME",
+        "start": "0x81ca0000",
+        "end_exclusive": "0x81ce4000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "UEFI_Log",
+        "start": "0x81ce4000",
+        "end_exclusive": "0x81cf4000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "CHIPINFO",
+        "start": "0x81cf4000",
+        "end_exclusive": "0x81cf5000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "SECDATA_APSS",
+        "start": "0x81cff000",
+        "end_exclusive": "0x81d00000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "SMEM",
+        "start": "0x81d00000",
+        "end_exclusive": "0x81f00000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "ADSP_MHI",
+        "start": "0x81f00000",
+        "end_exclusive": "0x81f20000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "PvmFw",
+        "start": "0x824a0000",
+        "end_exclusive": "0x825a0000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "TZ_STAT",
+        "start": "0x82700000",
+        "end_exclusive": "0x82800000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "PIL_Reserved",
+        "start": "0x8bc00000",
+        "end_exclusive": "0xa2a00000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "DBI_Dump",
+        "start": "0xa2a00000",
+        "end_exclusive": "0xa3900000",
+        "hob": "NoHob",
+        "resource": "MMAP_IO",
+        "memory_type": "Conv"
+      },
+      {
+        "name": "FD_Reserved",
+        "start": "0xa7000000",
+        "end_exclusive": "0xa7100000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "UEFI_FD",
+        "start": "0xa7100000",
+        "end_exclusive": "0xa7400000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "UEFI_FD_Reserved",
+        "start": "0xa7400000",
+        "end_exclusive": "0xa7600000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "Info_Blk",
+        "start": "0xa7601000",
+        "end_exclusive": "0xa7602000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "RtData"
+      },
+      {
+        "name": "MMU_PageTables",
+        "start": "0xa7602000",
+        "end_exclusive": "0xa7605000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "Log_Buffer",
+        "start": "0xa7605000",
+        "end_exclusive": "0xa760d000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "RtData"
+      },
+      {
+        "name": "UEFI_Stack",
+        "start": "0xa760d000",
+        "end_exclusive": "0xa764d000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "SEC_Heap",
+        "start": "0xa764d000",
+        "end_exclusive": "0xa76d9000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "Sched_Heap",
+        "start": "0xa76d9000",
+        "end_exclusive": "0xa7ad9000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "FV_Region",
+        "start": "0xa7ad9000",
+        "end_exclusive": "0xa7ed9000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "UEFI_RESV",
+        "start": "0xa7ed9000",
+        "end_exclusive": "0xa8000000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "BsData"
+      },
+      {
+        "name": "DXE_Heap",
+        "start": "0xa8000000",
+        "end_exclusive": "0xc3a00000",
+        "hob": "AddMem",
+        "resource": "SYS_MEM",
+        "memory_type": "Conv"
+      },
+      {
+        "name": "Display_Demura",
+        "start": "0xd3a00000",
+        "end_exclusive": "0xd6500000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "RSRV2",
+        "start": "0xd8000000",
+        "end_exclusive": "0xd8800000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "TZApps_Reserved",
+        "start": "0xd8800000",
+        "end_exclusive": "0xe1bb0000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "DARE_TZ_Reserved",
+        "start": "0xe1bb0000",
+        "end_exclusive": "0xe1d40000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      },
+      {
+        "name": "Display_Reserved",
+        "start": "0xe3940000",
+        "end_exclusive": "0xe6440000",
+        "hob": "AddMem",
+        "resource": "MEM_RES",
+        "memory_type": "Reserv"
+      }
+    ],
+    "missing_union_bytes": 262012928,
+    "missing_intervals": 9,
+    "fully_outside": 9,
+    "partially_outside": 0,
+    "missing_by_mode": {
+      "no-map": 77463552,
+      "reusable": 184549376
+    },
+    "fixed_overlaps": [],
+    "mu_overlaps": [],
+    "mu_non_reserv_intersections": [
+      "ramoops_region"
+    ],
+    "dynamic_requested_bytes": {
+      "above_or_at_4g": 25165824,
+      "below_4g": 364904448,
+      "crosses_4g": 4096
+    },
+    "historical_21H461": {
+      "xnu_span": {
+        "start": "0x8c007c000",
+        "end_exclusive": "0xac007c000",
+        "fixed": [],
+        "mu": []
+      },
+      "efi_type4": {
+        "start": "0xc22f1000",
+        "end_exclusive": "0xc22f5000",
+        "fixed": [],
+        "mu": [
+          "DXE_Heap"
+        ]
+      }
+    }
+  }
+}

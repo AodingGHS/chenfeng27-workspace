@@ -1,0 +1,10 @@
+=== kernel with stage=0 Sat Dec 12 18:50:53 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+4cc84316ea22ec1d598260e365a7d0a1ef52ac64e9e7ecc6c86daf014664a844  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload stage0: native-ufs-stage=0 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stage0.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+ba7dd130b64535103bc4a0b2bbc9f83c95b55e72a889ce0ed839e604d448164c  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stage0.img
+STAGE0_BUILD_DONE Sat Dec 12 18:52:23 CST 2026

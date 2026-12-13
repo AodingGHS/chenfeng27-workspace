@@ -1,0 +1,31 @@
+T=/home/sx/UniXNU/out/chenfeng/tree
+local drivers:
+drwxr-xr-x 3 sx sx 4096 Dec 11 18:03 /home/sx/chenfeng-local/drivers/NativeUfs
+drwxr-xr-x 2 sx sx 4096 Dec 12 09:04 /home/sx/chenfeng-local/drivers/ShengUfs
+
+tree drivers (before):
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:09 /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:09 /home/sx/UniXNU/out/chenfeng/tree/drivers/ShengUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+
+=== force both links to the local NativeUfs directory ===
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:09 /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:09 /home/sx/UniXNU/out/chenfeng/tree/drivers/ShengUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+
+=== wrapper run ===
+rc=1
+--- log head ---
+linux/llvm/bin/clang-24+0x39879ca)
+#49 0x00006306a4114a7e clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*) (/opt/unixnu-linux/llvm/bin/clang-24+0x3986a7e)
+#50 0x00006306a4112e50 clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&) (/opt/unixnu-linux/llvm/bin/clang-24+0x3984e50)
+#51 0x00006306a41060de clang::ParseAST(clang::Sema&, bool, bool) (/opt/unixnu-linux/llvm/bin/clang-24+0x39780de)
+#52 0x00006306a2f98706 clang::FrontendAction::Execute() (/opt/unixnu-linux/llvm/bin/clang-24+0x280a706)
+#53 0x00006306a2f0d657 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/unixnu-linux/llvm/bin/clang-24+0x277f657)
+--- errors ---
+22:clang-24: error: clang frontend command failed due to signal (use -v to see invocation)
+--- objects ---
+total 40
+-rw-r--r-- 1 sx sx 32115 09:09 compile.log
+-rw-r--r-- 1 sx sx  7862 09:09 compile-command.json
+--- archive ---
+-rw-r--r-- 1 sx sx 512188 Dec 12 09:04 /home/sx/UniXNU/out/chenfeng/tree/build/sheng-ufs/libShengUfs.a
+TREE_LINKS_FIX_DONE

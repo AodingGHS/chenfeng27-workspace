@@ -1,0 +1,33 @@
+== fips / post references in the UniXNU tree ==
+./kits/XnuPrelink/fileset_segmented.py:308:        emitted bytes, which fipspost_get_hmac reads through MH_DYLIB_IN_CACHE (section address + slide).
+./out/chenfeng/tree/scripts/seal-source-crypto-kernel.py:4:Implements the source fipspost_get_hmac/hmacfiletool build contract: HMAC-SHA256
+./out/chenfeng/tree/scripts/test-corecrypto14-post.py:45:if (bad['kernel_sha256'] != hashlib.sha256(corrupted).hexdigest() or 'FIPS Kernel POST Failed' not in reason
+./out/feeds/corecrypto-2023-5ef10490/windows/updateprojects.py:153:filesToRemove = ["cc_fips/src/fipspost_get_hmac.c"]
+./docs/.vitepress/device-records/enchilada-dragon120820.toml:80:  "[HOST 2026-11-14] Complete the native-only crypto bootstrap candidate instead of merely removing the unmapped AES class: select source mode with the pinned real software corecrypto provider and normal POST/HMAC seal. Apply source-corecrypto14-bootstrap followed by SWEET patch0208 so exactly one EARLY_BOOT PRNG provider is selected; initialize the existing bootseed via early_random before the real provider consumes and erases it. Keep register_and_init_prng assertions, default-only fips_mode, failure panics and genuine algorithms; no stub, fake device key or selftest bypass. Production-source preprocessing and local replay regressions pass, but full linking, final seal, positive POST, deliberate HMAC-corruption rejection and device crypto-consumer tests remain required. This supersedes the earlier step that intentionally left prelinked mode unchanged; it does not establish Apple hardware UID/SEP or passcode protection.",
+./scripts/seal-source-crypto-kernel.py:4:Implements the source fipspost_get_hmac/hmacfiletool build contract: HMAC-SHA256
+./scripts/test-corecrypto14-post.py:45:if (bad['kernel_sha256'] != hashlib.sha256(corrupted).hexdigest() or 'FIPS Kernel POST Failed' not in reason
+
+== corecrypto source location per the build recipe ==
+4:Apple source, generated headers and objects remain ignored. This does not
+35:    raise SystemExit('Unexpected corecrypto source revision')
+38:OUT.mkdir(parents=True, exist_ok=True)
+52:    if entry.get('sourceTree') == 'SOURCE_ROOT' or key not in parents:
+54:    if entry.get('sourceTree') != '<group>':
+55:        raise ValueError(f'Unsupported source tree: {entry}')
+62:sources = [resolve(objects[key]['fileRef']) for key in phase['files']
+64:for source in sources:
+65:    if not source.is_file() or not source.resolve().is_relative_to(SOURCE.resolve()):
+66:        raise SystemExit(f'Missing or unexpected source path: {source}')
+68:include.mkdir(parents=True, exist_ok=True)
+97:object_dir = OUT / f'objects{variant}'
+98:object_dir.mkdir(exist_ok=True)
+101:def compile_one(source):
+102:    relative = str(source.relative_to(SOURCE))
+103:    name = hashlib.sha256(relative.encode()).hexdigest()[:12] + '-' + source.stem
+104:    destination = object_dir / (name + '.o')
+105:    result = subprocess.run([*command, '-c', source, '-o', destination], stdout=subprocess.PIPE,
+107:    (object_dir / (name + '.log')).write_text(result.stdout)
+108:    return {'source': relative, 'object': destination.name, 'exit_code': result.returncode,
+
+== where cc_kext_random lives ==
+FIPS_SEARCH_DONE

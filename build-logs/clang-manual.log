@@ -1,0 +1,12 @@
+-rw-r--r-- 1 sx sx 7862 Dec 12 08:55 /home/sx/UniXNU/out/chenfeng/tree/build/native-ufs/compile-command.json
+=== command (head) ===
+/opt/unixnu-linux/llvm/bin/clang-24 -xc++ /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp -o /home/sx/UniXNU/out/chenfeng/tree/build/native-ufs/NativeUfs.o --target=arm64-apple-ios17.0 -mllvm -disable-atexit-based-global-dtor-lowering --driver-mode=g++ -c -std=gnu++2b -fsized-deall
+
+=== run it, full stderr ===
+rc=1
+clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp'
+clang-24: error: no input files
+...
+1:clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp'
+2:clang-24: error: no input files
+CLANG_MANUAL_DONE

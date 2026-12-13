@@ -1,0 +1,16 @@
+ADT zeroed
+=== board.toml: cpus=1 + reset before native_apfs_load_probe ===
+probe: reset before _native_apfs_load_probe in _bsd_init
+
+=== payload Fri Dec 11 01:38:41 CST 2026 ===
+payload rc=1
+7:+ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/patch-xnu-entry-probe.py /home/sx/UniXNU/out/chenfeng/payload/stage/EFI/UniXNU/Payloads/kernel.macho --reset-delay 10 --reset-after _native_apfs_load_probe --in _bsd_init --occurrence 1 --reset-before
+8:_bsd_init has 0 call(s) to _native_apfs_load_probe, not 1
+
+=== vendor_boot Fri Dec 11 01:38:43 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-apfs.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+47525559401f9b679627cda97c91835ce31b79f475afac264a10112a34c7b987  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-apfs.img
+
+=== revert board.toml + generator ===
+APFS_PROBE_BUILD_DONE Fri Dec 11 01:38:45 CST 2026

@@ -1,0 +1,61 @@
+=== dtbo_stock present? ===
+-rwxrwxrwx 1 sx sx 20971520 Dec 11 19:17 /mnt/e/新建文件夹 (2)/out/dtbo_stock.img
+
+=== our sm8635.dtsi ufs node ===
+        ufs: ufshc@1d84000 {
+            compatible = "qcom,ufshc";
+            unixnu,adt-name = "ufshc";
+            reg = <0 0x1d84000 0 0x3000>, <0 0x1d88000 0 0x8000>,
+                  <0 0x1d90000 0 0x9000>, <0 0x1da5000 0 0x2000>,
+                  <0 0x1da4000 0 0x10>;
+            reg-names = "ufs_mem", "ufs_ice", "ufs_ice_hwkm", "mcq_sqd", "mcq_vs";
+            interrupts = <0 0x109 4>;
+            status = "disabled";
+        };
+    };
+
+=== peridot board dts: ufs enables ===
+60-
+61-// Storage is described but has no driver yet; see the storage area of porting.toml.
+62:&ufs { status = "okay"; };
+63:&ufsphy { status = "okay"; };
+64-&apps_smmu { status = "okay"; };
+65-
+66-// GPU bring-up: the platform publishes an IOPlatformDevice for each of these, and
+67-// NativeAdreno735 claims only the node at 0x3d00000. Enabled so the ADT carries them.
+68-&gpu { status = "okay"; };
+69-&gmu { status = "okay"; };
+70-&gpu_smmu { status = "okay"; };
+
+=== peridot board.toml storage/UFS hints ===
+16-
+17-# ArmDTPlatform and ArmCpu come from the ARM64 profile. DarwinBoot and
+18:# XnuPrelink are required to boot. Storage, display and input components are
+19-# added once their board recipes exist; see the porting record for the order.
+20-[components]
+21:include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot", "ShengUfs"]
+22-
+23-[kernel]
+24-defconfig = "peridot_defconfig"
+25-config_fragments = ["arch:configs/common.config", "soc:configs/sm8635.config", "os:configs/ipados.config"]
+--
+27-# The arm64 profile lists these explicitly, and an explicit list disables the
+28-# automatic addition of every selected component that has a build step, so the
+29:# storage components have to be named here too. Keep this equal to
+30:# profiles/arch/arm64/profile.toml plus the two storage additions; VirtioMmioBlock
+31:# comes first because ShengUfs depends on it.
+32-archives = [
+33-  "build-corecrypto-14.py",
+34-  "build-corecrypto-14.py --namespace",
+35-  "component:ArmDTPlatform",
+--
+40-  "build-libpthread-kernel.py",
+41-  "component:VirtioMmioBlock",
+42:  "component:ShengUfs",
+43:  "build-ufs-bindings.py",
+44-]
+45-
+46-# [kernel.prelink] is inherited from the OS profile: the iPadOS 17.7.11
+47-# kernelcache pin, slide, early_security_init address and roots list all belong
+--
+UFS_ENABLE_PREP_DONE

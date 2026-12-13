@@ -1,0 +1,7 @@
+TransferPoll.h: gPollLimit bound added
+NativeUfs.cpp: native-ufs-pollcap + native-ufs-timer
+/home/sx/chenfeng-local/drivers/NativeUfs/TransferPoll.h:13:static unsigned gPollLimit = 0;
+/home/sx/chenfeng-local/drivers/NativeUfs/TransferPoll.h:20:    if (gPollLimit && state.polls > gPollLimit) return UfsTransferEnd::Timeout;
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1579:    PE_parse_boot_argn ("native-ufs-timer", &timer, sizeof (timer));
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1664:  PE_parse_boot_argn ("native-ufs-pollcap", &gPollLimit, sizeof (gPollLimit));
+TIMER_POLLCAP_DONE

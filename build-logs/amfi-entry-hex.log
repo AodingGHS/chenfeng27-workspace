@@ -1,0 +1,4 @@
+slide: -16777216
+com.apple.driver.AppleMobileFileIntegrity: start 0xfffffff00470b798  pre-slide 0xfffffff00570b798  stop 0xfffffff00470b7b4
+com.apple.driver.ApplePMGR: start 0xfffffff004685ca8  pre-slide 0xfffffff005685ca8  stop 0xfffffff004685cf4
+AMFI_ENTRY_HEX_DONE

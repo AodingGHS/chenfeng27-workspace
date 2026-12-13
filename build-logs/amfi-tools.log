@@ -1,0 +1,16 @@
+== scripts mentioning AMFI ==
+audit-amfi-pmgr-contract.py
+== tree scripts mentioning AMFI ==
+audit-amfi-pmgr-contract.py
+== prelink kit: how early_security_init is validated/used ==
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:117:def emit(native_data, original_data, roots, slide, early_security_init=None):
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:137:    early_security_init = early_security_init or {}
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:138:    if early_security_init:
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:146:    report['early_security_initializers'] = {}
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:147:    for identifier, address in early_security_init.items():
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:156:        report['early_security_initializers'][identifier] = address + slide
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:257:        if identifier in early_security_init:
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:258:            entry['_NativePrelinkEarlySecurityInit'] = early_security_init[identifier] + slide
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:326:    for request in args.early_security_init:
+/home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py:371:                                    stub_symbol=stub_symbol, early_security_init=initializers or None)
+AMFI_TOOLS_DONE

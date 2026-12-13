@@ -1,0 +1,42 @@
+== stuart_update ==
+SECTION - Init Self Describing Environment
+SECTION - Loading Plugins
+SECTION - Start Invocable Tool
+SECTION - Initial update of environment
+UpdatingERROR - Mono is required to run NuGet on non-Windows platforms but was not found on the PATH. Follow the Mono install instructions at https://www.mono-project.com/download/stable/#download-lin and also install ca-certificates-mono, which becomes available once those steps are completed.
+WARNING - [SDE] Failed to fetch NugetDependecy: mu_nasm@20016.1.1: Mono is required to run NuGet but was not found. See install instructions: https://www.mono-project.com/download/stable/#download-lin
+..SECTION - 	Updated/Verified 2 dependencies
+SECTION - Second pass update of environment
+. Done
+UpdatingERROR - Mono is required to run NuGet on non-Windows platforms but was not found on the PATH. Follow the Mono install instructions at https://www.mono-project.com/download/stable/#download-lin and also install ca-certificates-mono, which becomes available once those steps are completed.
+WARNING - [SDE] Failed to fetch NugetDependecy: mu_nasm@20016.1.1: Mono is required to run NuGet but was not found. See install instructions: https://www.mono-project.com/download/stable/#download-lin
+SECTION - 	Updated/Verified 2 dependencies
+ERROR - We were unable to successfully update 1 dependencies in environment
+SECTION - Summary
+ERROR - Error
+. Done
+UPDATE_RC=1
+== stuart_build ==
+INFO - Log Started: Thursday, December 10, 2026 08:48AM
+INFO - Cmd to run is: stuart TARGET=RELEASE ENABLE_SECUREBOOT=0 FD_BASE=0xa7100000 FD_SIZE=0x300000 FD_BLOCKS=0x300 DEVICE_MODEL=0
+SECTION - Init Self Describing Environment
+INFO - Computing path for Mu-Basetools located at /home/sx/mu-silicium/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+INFO - /home/sx/mu-silicium/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+INFO - Computing path for Mu-Basetools located at /home/sx/mu-silicium/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+INFO - /home/sx/mu-silicium/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+ERROR - Dependency 'mu_nasm' is not met!
+INFO - Computing path for Mu-Basetools located at /home/sx/mu-silicium/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+INFO - /home/sx/mu-silicium/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+Traceback (most recent call last):
+  File "/home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/DeviceBuild.py", line 204, in <module>
+    Edk2PlatformBuild().Invoke()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/base_abstract_invocable.py", line 237, in Invoke
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: External Dependencies in the environment are out of date. Consider running stuart_update to possibly resolve this issue.
+BUILD_RC=1
+== artifacts ==
+ls: cannot access 'Build/chenfengPkg/RELEASE_CLANGPDB/FV/': No such file or directory
+BUILD_DONE

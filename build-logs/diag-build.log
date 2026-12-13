@@ -1,0 +1,32 @@
+dsc: diag added
+fdf: diag added
+== build RELEASE ==
+INFO - build...
+INFO - /home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc(211): warning: /home/sx/mu-silicium/Mu_Basecore/ArmPkg/Library/ArmPsciResetSystemLib/ArmPsciResetSystemLib.inf does not support LIBRARY_CLASS HwResetSystemLib
+INFO - .########################################
+INFO - ###########
+INFO - 
+INFO - build.py...
+INFO - /home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/Diag/ChenfengDiagDxe.inf(...): error 4000: No [Depex] section or no valid expression in [Depex] section for [DXE_DRIVER] module
+INFO - 
+INFO - 
+INFO - 
+INFO - - Failed -
+INFO - Build end time: 09:37:39, Dec.10 2026
+INFO - Build total time: 00:00:02
+INFO - 
+INFO - ------------------------------------------------
+INFO - --------------Cmd Output Finished---------------
+INFO - --------- Running Time (mm:ss): 00:02 ----------
+INFO - ----------- Return Code: 0x00000001 ------------
+INFO - ------------------------------------------------
+ERROR - Compiler #4000 from /home/sx/mu-silicium/Platforms/Xiaomi/chenfengPkg/Diag/ChenfengDiagDxe.inf(...): No [Depex] section or no valid expression in [Depex] section for [DXE_DRIVER] module
+CRITICAL - Build failed
+PROGRESS - End time: 2026-12-10 09:37:39.391175	 Total time Elapsed: 0:00:02
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+ERROR - Error
+rc=1
+ls: cannot access 'Mu-chenfeng.img': No such file or directory
+-rw-r--r-- 1 sx sx 3145728 Dec 10 09:21 Build/chenfengPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd
+DIAG_BUILD_DONE

@@ -1,0 +1,13 @@
+adapted: compatible + provider gate
+
+=== probe values supported by this driver ===
+2890:  if (probe == 2) {
+2893:  if (probe == 8) {
+2896:  if (probe == 7) {
+2899:  if (probe == 6) {
+2905:  if (probe == 10) {
+2922:  if (probe == 11) {
+2955:  if (probe == 14) {
+2964:  if (probe == 13) {
+2977:  if (probe == 12) {
+UFS_ADAPT_SHENG_DONE

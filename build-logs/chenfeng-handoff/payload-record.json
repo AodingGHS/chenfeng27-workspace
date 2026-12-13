@@ -1,0 +1,14 @@
+{
+  "kernel_sha256": "882a309ca96bc5e5fc91a9bb3ce5111e34c58facf0937493033a2a1f2e5db99b",
+  "payload_kernel_sha256": "85dc529f62a8b1ec78f3827ce5680bdf5022cf3e8d994ca1e75333195d64ccea",
+  "adt_sha256": "ecbbc1edcd6a8f3a8978de6884eb57938c7f2aeee56c973992d14a804f728a7c",
+  "kernel_args": "cpus=1 pmgr=2 native-ufs-root=1 native-ufs-wait=3 native-ufs-handoff=1 native-ufs-panic=1 -v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1",
+  "trust_cache_sha256": "7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7",
+  "gpu_addon_sha256": null,
+  "data_ramdisk_sha256": null,
+  "skip_setup": false,
+  "panic_screen": true,
+  "payload_sha256": "99be883e6744bfc489b8969174e31cedf1025469494a003839f8975d4df36614",
+  "payload_bytes": 67108864,
+  "hardware_tested": false
+}

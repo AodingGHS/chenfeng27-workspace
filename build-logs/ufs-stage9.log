@@ -1,0 +1,26 @@
+=== board.toml: cpus=1 for the build ===
+cpus=1 set
+=== ADT: zero CPU values ===
+ADT zeroed
+=== force a full XNU rebuild ===
+removed build/xnu
+
+=== pass 1 Fri Dec 11 02:43:08 CST 2026 ===
+pass1 rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-sctue8u7/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 3ec746d333183919fa92c5a2abeea9411b6e1097868e057efdb8bd4f9e9d27c4
+29:clang: error: linker command failed with exit code 1 (use -v to see invocation)
+  bundle id: 0  ufshc: 0
+
+=== pass 2 Fri Dec 11 02:45:30 CST 2026 ===
+pass2 rc=0
+a5ed54a3530ed898a4b351ecf24628e4a5d5c726278fc19665ff0b73192407c4  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+  bundle id: 0  ufshc: 0
+
+=== payload + vendor_boot Fri Dec 11 02:46:11 CST 2026 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs3.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+a9a71ab917a5471fe27d8de349bc865fbc5353190f2b47cfd404331c80300f16  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs3.img
+
+=== revert cpus=1 + generator ===
+UFS_STAGE9_DONE Fri Dec 11 02:46:15 CST 2026

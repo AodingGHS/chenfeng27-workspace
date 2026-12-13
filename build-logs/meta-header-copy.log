@@ -1,0 +1,13 @@
+source: /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT/meta_features.h
+-rw-r--r-- 1 sx sx 27 Dec 11 02:43 /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT/meta_features.h
+-rw-r--r-- 1 sx sx 27 Dec 12 09:09 /home/sx/UniXNU/out/chenfeng/tree/meta_features.h
+
+=== retest the wrapper ===
+rc=1
+linux/llvm/bin/clang-24+0x39879ca)
+#49 0x00005f9db0671a7e clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*) (/opt/unixnu-linux/llvm/bin/clang-24+0x3986a7e)
+#50 0x00005f9db066fe50 clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&) (/opt/unixnu-linux/llvm/bin/clang-24+0x3984e50)
+#51 0x00005f9db06630de clang::ParseAST(clang::Sema&, bool, bool) (/opt/unixnu-linux/llvm/bin/clang-24+0x39780de)
+22:clang-24: error: clang frontend command failed due to signal (use -v to see invocation)
+-rw-r--r-- 1 sx sx 512188 Dec 12 09:04 /home/sx/UniXNU/out/chenfeng/tree/build/sheng-ufs/libShengUfs.a
+META_HEADER_COPY_DONE

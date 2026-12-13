@@ -1,0 +1,11 @@
+CompletionWait.h: added native-ufs-wait=3 (poll only, never sleeps)
+NativeUfs.cpp: added native-ufs-uic=1|2 (DME_SET PA_PWRMODE + attribute cross-check)
+/home/sx/chenfeng-local/drivers/NativeUfs/CompletionWait.h:18:static constexpr uint32_t kUfsWaitPoll = 3;
+/home/sx/chenfeng-local/drivers/NativeUfs/CompletionWait.h:23:  if (mode == kUfsWaitPoll) return UfsWaitStep::Pause;
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1218:static uint32_t hostDme (uint32_t opcode, uint32_t attribute, uint32_t selector, uint32_t setValue, uint32_t *value)
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1493:    PE_parse_boot_argn ("native-ufs-uic", &uic, sizeof (uic));
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1497:      const uint32_t setCode = hostDme (0x02, 0x1560, 0, uic == 1 ? 0x11U : 0x10U, &value);
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1498:      const uint32_t txGear = hostDme (0x01, 0x1563, 0, 0, &value);
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1500:      const uint32_t rxGear = hostDme (0x01, 0x1564, 0, 0, &value);
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1502:      const uint32_t pwr = hostDme (0x01, 0x1560, 0, 0, &value);
+UIC_WAIT_PATCH_DONE

@@ -1,0 +1,29 @@
+-rw-r--r-- 1 sx sx 55959552 Dec 10 20:26 /home/sx/qemu-esp/EFI/UniXNU/Payloads/kernel.macho
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007413fa4 in ?? ()
+PC:
+$1 = 0xfffffff007413fa4
+=> 0xfffffff007413fa4:	b	0xfffffff007413fa4
+   0xfffffff007413fa8:	stp	x29, x30, [sp, #-16]!
+   0xfffffff007413fac:	mov	x29, sp
+   0xfffffff007413fb0:	mov	w0, #0x0                   	// #0
+$2 = 0x86000005
+$3 = 0x0
+$4 = 0x0
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 10235 (bash)
+== serial tail ==
+UNIXNU: config: 2 entries, 1 drivers, 0 dt patches, 0 acpi tables, 0 slices, 0 kits loaded, 0 skipped
+DARWINBOOT: loader v2 installed EL1
+UNIXNU: driver \EFI\UniXNU\Drivers\DarwinBoot.efi (config): started
+UNIXNU: ui: graphics 800x600, scale 1, landscape layout, default theme
+UNIXNU: menu: shown 2 entries, default 0 'xnu', timeout 2000 ms, input yes, rotate 0 ms
+UNIXNU: menu: timeout, booting default 0
+UNIXNU: boot: entry 'xnu' (chenfeng QEMU: XNU entry)
+UNIXNU: xnu: handing off 0 staged kext(s) to loader
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2 amfi_get_out_of_my_way=1 cs_enforcement_disable=1
+DARWINBOOT: inputs validated; exiting boot services
+CHENFENG_QEMU_TEST_DONE Thu Dec 10 20:27:05 CST 2026

@@ -1,0 +1,46 @@
+== chenfeng defconfig before ==
+# Kernel configuration for chenfeng (Xiaomi Civi 4 Pro, SM8635 "cliffs").
+# CONFIG_XNU_<NAME> becomes XNU_<NAME> for the kernel build script.
+# y and n are 1 and 0, a quoted string or number passes through, {tree} is the build tree.
+#
+# First boot: the minimum that gets XNU to its own console. The native UFS /
+# display / GPU personalities are switched on once the kernel entry is proven,
+# because each one adds a driver that can fault before the console exists.
+
+CONFIG_XNU_SOURCE_CORECRYPTO14=y
+CONFIG_XNU_SOURCE_PTHREAD=y
+CONFIG_XNU_ARM_DT_PLATFORM=y
+CONFIG_XNU_ARMCPU=y
+CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+# Without this the static-library recipes in [kernel] archives never run and the
+# link stops on the missing crypto archive.
+CONFIG_XNU_BUILD_ARCHIVES=y
+
+# CONFIG_XNU_NATIVE_UFS is not set
+# CONFIG_XNU_NATIVE_ADRENO is not set
+# CONFIG_XNU_NATIVE_LEGACY_DISPLAY is not set
+# CONFIG_XNU_NATIVE_MOBILE_DISPLAY is not set
+# QEMU virt platform expert: lets the kernel boot and print in QEMU
+# without any phone-side hardware.
+CONFIG_XNU_ARMVIRT_PLATFORM=y
+# QEMU console: virtio-mmio console, so kernel output reaches a socket
+CONFIG_XNU_NATIVE_VIRTIO_CONSOLE=y
+
+== copy the qemu bridge/stub recipes into the chenfeng device repo ==
+copied build-link-stubs.py
+copied build-platform-power.py
+copied package/LinkStubs.c
+copied package/ShengPlatformPower.cpp
+__pycache__
+build-arm-driver.py
+build-link-stubs.py
+build-platform-power.py
+d22ap_identity.py
+extract-d22ap-identity.py
+make-chenfeng-adt.py
+make-display-archive.py
+patch-xnu-entry-probe.py
+xnu-panic-screen.c
+LinkStubs.c
+ShengPlatformPower.cpp
+CHENFENG_PORT1_DONE

@@ -1,0 +1,25 @@
+=== ADT: zero values ===
+ADT zeroed
+
+=== board.toml: boot one CPU only ===
+added cpus=1 to the kernel args
+kernel_args = [
+  "cpus=1",
+  "-v",
+  "serial=3",
+  "debug=0x14e",
+  "kt_fixed_zones=120",
+
+=== payload (kernel unchanged) Fri Dec 11 01:24:49 CST 2026 ===
+payload rc=0
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+
+=== vendor_boot Fri Dec 11 01:24:52 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpus1.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+dcbf8a480af7b9add87b84c00c8e9a7eff591e7e47206ff9b80d185f03c5fb65  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpus1.img
+
+=== revert board.toml and the generator ===
+0
+CPUS1_BUILD_DONE Fri Dec 11 01:24:54 CST 2026

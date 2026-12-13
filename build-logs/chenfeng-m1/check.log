@@ -1,0 +1,35 @@
+image: /mnt/c/cf/userdata.img 9382658048 bytes (8.74 GiB)
+manifest magic: 474e4853 544f4f52  (SHNGROOT)
+version=1 entries=2 imageBytes=9382658048 (8.738 GiB)
+manifest sha256: match
+  [0] OS               window   offset=0x100000 size=6077580800 (5.660 GiB)
+  [1] SystemOS         window   offset=0x16a600000 size=3303014400 (3.076 GiB)
+
+windows=2 objects=0
+image is consistent with RootLayout.h: OK
+ffb728753bd0de8e50ce194ae0a2c8e498415e9b035b5dd864c99a6071eb890f  NativeUfs.cpp
+578f821371c6964776f20189d586a42b82105f4e736da9805af54d16189dcae0  RootQueue.h
+74af01324fc6c23076c09621ba61b5c4f423f2e6aa131ea18b6f7d3ceec3a373  RootCommands.h
+a188e7886917d5b8e02f6e7dbab648f5b6ca798584557f1216f5abfcdde67ea9  RootLayout.h
+d728b38f1dcf62d6a02dfbae5471936491b458134572de711d7f3c51e6c1459e  CompletionWait.h
+43fd7ac522d174fa4a01d176d3f81c0a2bb6c534a37b16e1895981c40aa6da66  TransferPoll.h
+=== TransferPoll ===
+PASS TransferPoll
+=== CompletionWait ===
+PASS CompletionWait
+=== RootLayout ===
+PASS RootLayout
+=== RootDiagnostics ===
+PASS RootDiagnostics
+=== RootPublication ===
+PASS RootPublication
+Linux test copy: match UINT64_MAX type with uint64_t(0)
+=== RootWindowRead ===
+PASS RootWindowRead
+Host bridge only: supply missing unsupported return code
+=== RootCommands ===
+PASS RootCommands
+=== ChenfengM1 ===
+PASS ChenfengM1
+=== VerifiedTableCache ===
+PASS VerifiedTableCache

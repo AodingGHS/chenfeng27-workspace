@@ -1,0 +1,21 @@
+== repo copy (patched?) ==
+== tree copy (what is actually compiled) ==
+== are they the same file? ==
+-rw-r--r-- 1 sx sx 73227 Dec 10 10:53 /home/sx/UniXNU/drivers/ArmCpu/ArmCpu.cpp
+-rw-r--r-- 1 sx sx 73227 Dec 10 10:53 /home/sx/UniXNU/out/chenfeng/tree/drivers/ArmCpu/ArmCpu.cpp
+== driver dirs ==
+Adreno740
+AdrenoMetal
+AppleKeyStoreState
+ArmCpu
+ArmDTPlatform
+ArmVirtPlatform
+DarwinBoot
+GopFramebuffer
+QcomBaseband
+QcomGeniSpi
+RamBlock
+SoftwareAES
+VirtioMmioBlock
+VirtioMmioConsole
+DRIVERS_SYNC_DONE

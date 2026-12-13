@@ -1,0 +1,8 @@
+re-indented the patched lines
+yaml ok, jobs: ['build']
+steps: 15
+summary tail lines: ['  # `xcodebuild -version | head -n 1` aborts with NSFileHandleOperationException on', '  version="$(xcodebuild -version)"', '  echo "${version%%$\'\\n\'*}"']
+To https://github.com/AodingGHS/UniXNU.git
+   2c84881..fdac5e3  HEAD -> main
+fork main: fdac5e3742354504e6513ee7e94b4a91f5b3e49f
+GH_FORK_WORKFLOW_FIX2_DONE

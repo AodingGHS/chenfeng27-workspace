@@ -1,0 +1,14 @@
+=== sync the patched scripts into the tree ===
+88:# The XNU build passes -include meta_features.h; its only copies live in the per-subsystem
+90:_mf = ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT/meta_features.h'
+
+=== compile the driver ===
+step1 rc=1
+clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/drivers/ShengUfs/NativeUfs.cpp'
+clang-24: error: no input files
+
+
+step2 rc=1
+0
+-rw-r--r-- 1 sx sx 872984 Dec 11 20:25 /home/sx/UniXNU/out/chenfeng/tree/build/sheng-ufs/libShengUfs.a
+DRIVER_COMPILE_PROBE2_DONE

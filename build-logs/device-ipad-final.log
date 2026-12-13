@@ -1,0 +1,16 @@
+=== payload Thu Dec 10 22:40:16 CST 2026 ===
+payload rc=0
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+payload kernel: cc865e0affe43fbd83314c5fec73c203f9d3c9717d0c1000ad60144f4bb810da
+trust cache   : 7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7
+=== vendor_boot Thu Dec 10 22:40:18 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+d9b98d7ce0632b208f705edb60705bab8d39a8eb98eac3e9098dbb91b471fb9e  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 22:40 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img
+=== restore the bring-up patches for future builds ===
+zzzz-chenfeng-bringup.patch
+zzzz-chenfeng-bzero.patch
+zzzz-chenfeng-kstack.patch
+DEVICE_IPAD_FINAL_DONE Thu Dec 10 22:40:20 CST 2026

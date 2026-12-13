@@ -1,0 +1,24 @@
+== files mentioning mu_nasm in venv ==
+== dirs under extdep Linux-x86 ==
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/GenFv
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/LzmaCompress
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/VfrCompile
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/GenSec
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/TianoCompress
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/BrotliCompress
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/GenFfs
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/VolInfo
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/EfiRom
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/GenFw
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/GenCrc32
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/GenStm
+Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86/DevicePath
+== any LocalNugetCache / extdep folders ==
+== python: find NugetDependency class ==
+/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/nuget_publishing.py
+/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/edk2_logging.py
+/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/bin/nuget.py
+/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/environment/external_dependency.py
+/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/environment/extdeptypes/az_cli_universal_dependency.py
+/home/sx/mu-silicium/.venv/lib/python3.14/site-packages/edk2toolext/environment/extdeptypes/nuget_dependency.py

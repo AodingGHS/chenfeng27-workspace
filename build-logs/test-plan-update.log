@@ -1,0 +1,14 @@
+TEST-PLAN.md updated: 69 lines
+# 真机测试计划（UTP 攻克）
+
+所有镜像都在 `C:\cf\`，用 `scripts/run-image.ps1` 或 `scripts/watch-fastboot.ps1` 刷入。
+每次开机流程：长按电源+音量下进 fastboot → 刷镜像 → `fastboot boot C:\cf\uefi.img` → **拍屏幕**。
+
+## 第 0 步（值守脚本当前目标）：`vb-ring.img`  ← 最根本的一次判定
+
+**做法**：完全不碰固件的列表状态（不 stop、不改 UTRLBA/UTRLRSR），直接对固件槽 0 敲一次门铃，
+用纯 `IODelay` 有界轮询，然后 panic 打印结果。
+
+| 屏幕 | 结论 | 下一步 |
+|---|---|---|
+TEST_PLAN_UPDATE_DONE

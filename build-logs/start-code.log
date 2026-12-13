@@ -1,0 +1,62 @@
+   0xfffffff0074244a0:	udf	#0
+   0xfffffff0074244a4:	udf	#0
+   0xfffffff0074244a8:	udf	#0
+   0xfffffff0074244ac:	udf	#0
+   0xfffffff0074244b0:	udf	#0
+   0xfffffff0074244b4:	udf	#0
+   0xfffffff0074244b8:	udf	#0
+   0xfffffff0074244bc:	udf	#0
+   0xfffffff0074244c0:	udf	#0
+   0xfffffff0074244c4:	udf	#0
+   0xfffffff0074244c8:	udf	#0
+   0xfffffff0074244cc:	udf	#0
+   0xfffffff0074244d0:	udf	#0
+   0xfffffff0074244d4:	udf	#0
+   0xfffffff0074244d8:	udf	#0
+   0xfffffff0074244dc:	udf	#0
+   0xfffffff0074244e0:	udf	#0
+   0xfffffff0074244e4:	udf	#0
+   0xfffffff0074244e8:	udf	#0
+   0xfffffff0074244ec:	udf	#0
+   0xfffffff0074244f0:	udf	#0
+   0xfffffff0074244f4:	udf	#0
+   0xfffffff0074244f8:	udf	#0
+   0xfffffff0074244fc:	udf	#0
+   0xfffffff007424500:	ldr	x1, [x0, #40]
+   0xfffffff007424504:	ldr	x2, [x0, #56]
+   0xfffffff007424508:	ldr	x3, [x0, #72]
+   0xfffffff00742450c:	mul	x2, x2, x3
+   0xfffffff007424510:	lsr	x2, x2, #4
+   0xfffffff007424514:	and	x2, x2, #0xfffffffffffffff8
+   0xfffffff007424518:	mov	x4, #0x1                   	// #1
+   0xfffffff00742451c:	mul	x5, x2, x4
+   0xfffffff007424520:	add	x1, x1, x5
+   0xfffffff007424524:	mov	w6, #0xff                  	// #255
+   0xfffffff007424528:	movk	w6, #0xff00, lsl #16
+   0xfffffff00742452c:	stp	w6, w6, [x1], #8
+   0xfffffff007424530:	subs	x2, x2, #0x8
+   0xfffffff007424534:	b.hi	0xfffffff00742452c  // b.pmore
+   0xfffffff007424538:	dsb	sy
+   0xfffffff00742453c:	b	0xfffffff00742605c
+   0xfffffff007424540:	udf	#0
+   0xfffffff007424544:	udf	#0
+   0xfffffff007424548:	udf	#0
+   0xfffffff00742454c:	udf	#0
+   0xfffffff007424550:	udf	#0
+   0xfffffff007424554:	udf	#0
+   0xfffffff007424558:	udf	#0
+   0xfffffff00742455c:	udf	#0
+   0xfffffff007424560:	ldr	x1, [x20, #40]
+   0xfffffff007424564:	ldr	x2, [x20, #56]
+=== registers ===
+x0             0xfffffffbf1f47bc0  -17415504960
+x1             0x0                 0
+x2             0xc                 12
+x3             0xfffffff0556fb900  -67286091520
+x19            0x3454593d          877943101
+x20            0xfffffff007ac26f8  -68590754056
+x21            0xfffffff0557d3f80  -67285205120
+x22            0xc0ffee11          3237998097
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 469 (bash)
+START_CODE_DONE Thu Dec 10 20:41:17 CST 2026

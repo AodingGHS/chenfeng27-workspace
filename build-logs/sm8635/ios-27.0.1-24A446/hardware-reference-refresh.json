@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "kind": "added",
+      "node": "//soc/iommu@15000000",
+      "detail": "{'compatible': b'qcom,sm8635-smmu-500\\x00qcom,smmu-500\\x00arm,mmu-500\\x00', 'reg': b'\\x00\\x00\\x00\\x00\\x15\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00 \\x00\\x00', '#iommu-cells': b'\\x00\\x00\\x00\\x02', 'status': b'disabled\\x00'}"
+    },
+    {
+      "kind": "added",
+      "node": "//soc/phy@1d80000",
+      "detail": "{'compatible': b'qcom,ufs-phy-qmp-v4-cliffs\\x00', 'unixnu,adt-name': b'ufsphy\\x00', 'reg': b'\\x00\\x00\\x00\\x00\\x01\\xd8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00 \\x00', '#phy-cells': b'\\x00\\x00\\x00\\x00', 'lanes-per-direction': b'\\x00\\x00\\x00\\x02', 'status': b'disabled\\x00'}"
+    },
+    {
+      "kind": "changed",
+      "node": "//soc/ufshc@1d84000",
+      "detail": "{'before': {}, 'after': {'iommus': b'\\x00\\x00\\x00\\x02\\x00\\x00\\x00`\\x00\\x00\\x00\\x00', 'phys': b'\\x00\\x00\\x00\\x03'}}"
+    }
+  ],
+  "bytes": 2676
+}

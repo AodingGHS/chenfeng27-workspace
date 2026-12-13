@@ -1,0 +1,31 @@
+added CONFIG_XNU_BUILD_ARCHIVES=y
+34:CONFIG_XNU_BUILD_ARCHIVES=y
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration qemu_defconfig -> /home/sx/UniXNU/out/qemu/.config
+=== build Thu Dec 10 20:14:04 CST 2026 ===
+rc=1
+== archive steps ==
+8:== kernel: archive-01-build-corecrypto-14
+10:== kernel: archive-02-build-corecrypto-14
+12:== kernel: archive-03-build-arm-driver
+14:== kernel: archive-04-build-arm-driver
+16:== kernel: archive-05-build-arm-driver
+18:== kernel: archive-06-build-native-aes-bindings
+== failures ==
+21:Traceback (most recent call last):
+28:subprocess.CalledProcessError: Command '['xcrun', 'ar', 'rcs', PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/libSoftwareAES.a'), PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/NativeAES.o'), PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/original-bindings.o')]' returned non-zero exit status 1.
+29:unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/qemu/logs/archive-06-build-native-aes-bindings.log
+== tail ==
+== kernel: archive-06-build-native-aes-bindings
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/build-native-aes-bindings.py
+ar: /home/sx/UniXNU/out/qemu/tree/build/software-aes/NativeAES.o: No such file or directory
+Traceback (most recent call last):
+  File "/home/sx/UniXNU/out/qemu/tree/scripts/build-native-aes-bindings.py", line 31, in <module>
+    subprocess.run(['xcrun', 'ar', 'rcs', archive, out / 'NativeAES.o', out / 'original-bindings.o'], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['xcrun', 'ar', 'rcs', PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/libSoftwareAES.a'), PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/NativeAES.o'), PosixPath('/home/sx/UniXNU/out/qemu/tree/build/software-aes/original-bindings.o')]' returned non-zero exit status 1.
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/qemu/logs/archive-06-build-native-aes-bindings.log
+QEMU_BUILD_ARCHIVES_DONE Thu Dec 10 20:14:29 CST 2026

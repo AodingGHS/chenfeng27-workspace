@@ -1,0 +1,7 @@
+report: 116 lines
+total 12
+-rwxrwxrwx 1 sx sx  628 Dec 13 10:04 av-fetch2.log
+-rwxrwxrwx 1 sx sx 1267 Dec 13 10:04 availability-1572b.log
+-rwxrwxrwx 1 sx sx 2341 Dec 13 10:04 env-status.log
+-rwxrwxrwx 1 sx sx  944 Dec 13 10:04 ptrauth-screen.log
+IOS27_REPORT_DONE

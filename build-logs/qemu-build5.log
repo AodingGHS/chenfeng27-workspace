@@ -1,0 +1,15 @@
+=== build with the patched ArmCpu Thu Dec 10 20:15:48 CST 2026 ===
+rc=0
+== tail ==
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/build-mockfs-fixture.py
+== kernel: archive-09-build-link-stubs
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/build-link-stubs.py
+== kernel: archive-10-build-platform-power
++ python3 /home/sx/UniXNU/out/qemu/tree/scripts/build-platform-power.py
++ bash /home/sx/UniXNU/out/qemu/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
++ python3 /home/sx/UniXNU/out/qemu/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/qemu/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.AppleFSCompression.AppleFSCompressionTypeZlib --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleARMWatchdogTimer --root com.apple.driver.AppleAudioClockLibs --root com.apple.driver.AppleEffaceableStorage --root com.apple.driver.AppleIISController --root com.apple.driver.AppleM2ScalerCSCDriver --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.driver.IODARTFamily --root com.apple.filesystems.apfs --root com.apple.iokit.CoreAnalyticsFamily --root com.apple.iokit.IOAVFamily --root com.apple.iokit.IOAudio2Family --root com.apple.iokit.IOCECFamily --root com.apple.iokit.IOCryptoAcceleratorFamily --root com.apple.iokit.IOGPUFamily --root com.apple.iokit.IOHDCPFamily --root com.apple.iokit.IOMobileGraphicsFamily --root com.apple.iokit.IOReportFamily --root com.apple.iokit.IOSlowAdaptiveClockingFamily --root com.apple.iokit.IOStorageFamily --root com.apple.iokit.IOSurface --root com.apple.kec.Libm --root com.apple.kec.corecrypto --root com.apple.kext.AppleMatch --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --root com.apple.security.sandbox --root com.apple.iokit.IOHIDFamily --root com.apple.iokit.IOHIDEventDriver --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0 --output /home/sx/UniXNU/out/qemu/kernel/.prelink-q1f51gvx/kernel.macho
+== kernel: /home/sx/UniXNU/out/qemu/kernel/kernel.macho sha256 df38537ca91a7dbfdbe52d462c2cd6ab3ace2b260dfdacb7de8a1bc0b07df4a5
+-rw-r--r-- 1 sx sx 50970624 Dec 10 20:16 /home/sx/UniXNU/out/qemu/kernel/kernel.macho
+QEMU_BUILD5_DONE Thu Dec 10 20:16:24 CST 2026

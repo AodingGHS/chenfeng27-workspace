@@ -1,0 +1,39 @@
+log: /home/sx/UniXNU/out/qemu/logs/kernel.log
+-rw-r--r-- 1 sx sx 136 Dec 10 20:13 /home/sx/UniXNU/out/qemu/logs/kernel.log
+== first lines ==
+Restored 0 omitted public headers from Apple; blob hashes verified
+build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+== archive mentions ==
+2:build-xnu-4k-baseline.sh: line 608: test -f "$CRYPTO_ARCHIVE" failed
+== tree scripts present? ==
+absent-service
+add-gpu-plugin-data.py
+addon-add-dir.py
+analyze-corecrypto-edges.py
+analyze-metal-prime.py
+appsync
+audit-aes-interface.py
+audit-amfi-pmgr-contract.py
+audit-fork-branches.py
+audit-image4-ignition.py
+audit-metal-api-surface.py
+audit-mobile-graphics-legacy.py
+audit-mobile-graphics-userclient.py
+audit-native-cache-slide.py
+audit-storage-interface.py
+audit-target-accelerator-base.py
+audit-target-air-inputs.py
+audit-target-cache-leaf.py
+audit-target-display-query.py
+audit-target-dyld-cache.py
+audit-target-iogpu-client-contract.py
+audit-target-iogpu-provider.py
+audit-target-iogpu-start-contract.py
+audit-target-iogpu-userclient.py
+audit-target-kext-bindings.py
+audit-target-libm-inline-data.py
+audit-target-metal-constants.py
+audit-target-metal-device.py
+audit-target-metal-discovery.py
+audit-target-metal-shared-events.py
+QEMU_LOG_CHECK_DONE

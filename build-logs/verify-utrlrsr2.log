@@ -1,0 +1,6 @@
+=== stores to 0x5c inside hostBringUp's window ===
+
+=== context around the first 0x5c store ===
+
+=== also check 0x60 stores (should only be the reset/stop path) ===
+VERIFY_UTRLRSR2_DONE

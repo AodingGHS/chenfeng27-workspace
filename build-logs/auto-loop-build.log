@@ -1,0 +1,29 @@
+=== UEFI (BCB then boot; marker path derived) Fri Dec 11 12:09:20 CST 2026 ===
+PROGRESS - End time: 2026-12-11 12:09:33.090896	 Total time Elapsed: 0:00:06
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+ERROR - Error
+399:INFO - /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c:1059:1: error: unused function 'ResetToFastboot' [-Werror,-Wunused-function]
+ls: cannot access 'Mu-chenfeng.img': No such file or directory
+cp: cannot stat 'Mu-chenfeng.img': No such file or directory
+sha256sum: /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-auto.img: No such file or directory
+
+=== kernel Fri Dec 11 12:09:33 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+f39334f4d9d386ec7382e6ca01f64e3101cd53eff7f98ede80b380dec7df40b3  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== autofw2: native-ufs-fwfmt=2 native-ufs-autocode=1 ===
+payload rc=0
+fastboot             5 2026-12-11  12:10 
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-autofw2.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+77095833579bf406f05d11c8dec915a0eaf42a4b4bfe4ea0279f59775b90fc1e  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-autofw2.img
+
+=== autofw3: native-ufs-fwfmt=3 native-ufs-autocode=1 ===
+payload rc=0
+fastboot             5 2026-12-11  12:10 
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-autofw3.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+0cd07e545e5012180c36dc1fac44c6242d7083a1c982e3270765953f10cc2ac1  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-autofw3.img
+
+=== revert board.toml ===
+AUTO_LOOP_BUILD_DONE Fri Dec 11 12:11:02 CST 2026

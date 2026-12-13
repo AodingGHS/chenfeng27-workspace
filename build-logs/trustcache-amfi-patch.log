@@ -1,0 +1,15 @@
+kern_trustcache.c patched
+106:		/* CHENFENG_NO_AMFI_TRUSTCACHE: in this boot order AMFI registers its
+107-		 * interface after this initialiser runs. Skip the trust cache runtime
+108-		 * instead of halting the kernel; enforcement is simply absent. */
+109-		printf("trust_cache_runtime_init: no AMFI interface yet; trust cache disabled\n");
+110-		return;
+111-	} else if (amfi->TrustCache.version < 2) {
+112-		panic("amfi interface is stale: %u", amfi->TrustCache.version);
+=== kernel Thu Dec 10 21:24:30 CST 2026 ===
+kernel rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-57tal1u7/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 e702bf0fcf8c9a29611bbaf96f555968169db2e1f454609fbe7ac9720e3ae16b
+=== payload Thu Dec 10 21:25:03 CST 2026 ===
+payload rc=0
+TRUSTCACHE_AMFI_PATCH_DONE Thu Dec 10 21:25:05 CST 2026

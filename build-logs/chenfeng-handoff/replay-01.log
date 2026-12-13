@@ -1,0 +1,2 @@
+PASS CFUM boot 1: EFI type 4, 16 KiB, exact boundaries
+PASS CFUM producer/consumer: padded map, unaligned ADT, range, overlap, retry, version, capacity and overflow

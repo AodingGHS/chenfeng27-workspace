@@ -1,0 +1,132 @@
+qemu-system-aarch64: terminating on signal 15 from pid 340 (bash)
+== exception log size ==
+5744 /home/sx/qemu-int.log
+== the data abort entries (last ones) ==
+5706:Taking exception 4 [Data Abort] on CPU 0
+5708:...with ESR 0x25/0x9600004f
+5709:...with FAR 0xfffffff66ab9b000
+5711:...with ELR 0xfffffff007a1fee4
+5714:Taking exception 4 [Data Abort] on CPU 0
+5716:...with ESR 0x25/0x9600004f
+5717:...with FAR 0xfffffff66ab9c000
+5719:...with ELR 0xfffffff007a1fee4
+5722:Taking exception 4 [Data Abort] on CPU 0
+5724:...with ESR 0x25/0x9600004f
+5725:...with FAR 0xfffffff66ab9d000
+5727:...with ELR 0xfffffff007a1fee4
+5730:Taking exception 4 [Data Abort] on CPU 0
+5732:...with ESR 0x25/0x9600004f
+5733:...with FAR 0xfffffff66ab9e000
+5735:...with ELR 0xfffffff007a1fee4
+5738:Taking exception 4 [Data Abort] on CPU 0
+5740:...with ESR 0x25/0x96000005
+5741:...with FAR 0x0
+5743:...with ELR 0xfffffff004a92828
+== last 40 lines of the int log ==
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1febc
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff66ab9b000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff66ab9c000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff66ab9d000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff66ab9e000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x96000005
+...with FAR 0x0
+...with SPSR 0x60400204
+...with ELR 0xfffffff004a92828
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+QEMU_DINT_DONE Thu Dec 10 22:07:04 CST 2026
+qemu-system-aarch64: terminating on signal 15 from pid 39777 (bash)
+== exception log size ==
+5723 /home/sx/qemu-int.log
+== the data abort entries (last ones) ==
+5685:Taking exception 4 [Data Abort] on CPU 0
+5687:...with ESR 0x25/0x9600004f
+5688:...with FAR 0xfffffff808bbe000
+5690:...with ELR 0xfffffff007a1fee4
+5693:Taking exception 4 [Data Abort] on CPU 0
+5695:...with ESR 0x25/0x9600004f
+5696:...with FAR 0xfffffff808bbf000
+5698:...with ELR 0xfffffff007a1fee4
+5701:Taking exception 4 [Data Abort] on CPU 0
+5703:...with ESR 0x25/0x9600004f
+5704:...with FAR 0xfffffff808bc0000
+5706:...with ELR 0xfffffff007a1fee4
+5709:Taking exception 4 [Data Abort] on CPU 0
+5711:...with ESR 0x25/0x9600004f
+5712:...with FAR 0xfffffff808bc1000
+5714:...with ELR 0xfffffff007a1fee4
+5717:Taking exception 4 [Data Abort] on CPU 0
+5719:...with ESR 0x25/0x96000005
+5720:...with FAR 0x0
+5722:...with ELR 0xfffffff004a92828
+== last 40 lines of the int log ==
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1febc
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff808bbe000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff808bbf000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff808bc0000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x9600004f
+...with FAR 0xfffffff808bc1000
+...with SPSR 0x20400204
+...with ELR 0xfffffff007a1fee4
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+Exception return from AArch64 EL1 to AArch64 EL1 PC 0xfffffff007a1fee4
+Taking exception 4 [Data Abort] on CPU 0
+...from EL1 to EL1
+...with ESR 0x25/0x96000005
+...with FAR 0x0
+...with SPSR 0x60400204
+...with ELR 0xfffffff004a92828
+...to EL1 PC 0xfffffff007420000 PSTATE 0x4003c5
+QEMU_DINT_DONE Thu Dec 10 22:13:10 CST 2026

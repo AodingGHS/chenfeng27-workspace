@@ -1,0 +1,37 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+--- caller window (Image4) ---
+   0xfffffff0046f11c0:	adrp	x19, 0xfffffff005cad000
+   0xfffffff0046f11c4:	add	x19, x19, #0x510
+   0xfffffff0046f11c8:	ldr	x8, [x20]
+   0xfffffff0046f11cc:	ldr	x8, [x8, #40]
+   0xfffffff0046f11d0:	mov	x0, x20
+   0xfffffff0046f11d4:	blr	x8
+   0xfffffff0046f11d8:	ldur	x8, [x29, #-40]
+   0xfffffff0046f11dc:	adrp	x9, 0xfffffff005cab000
+   0xfffffff0046f11e0:	ldr	x9, [x9, #2336]
+   0xfffffff0046f11e4:	ldr	x9, [x9]
+   0xfffffff0046f11e8:	cmp	x9, x8
+   0xfffffff0046f11ec:	b.ne	0xfffffff0046f1208  // b.any
+   0xfffffff0046f11f0:	mov	x0, x19
+   0xfffffff0046f11f4:	ldp	x29, x30, [sp, #112]
+   0xfffffff0046f11f8:	ldp	x20, x19, [sp, #96]
+   0xfffffff0046f11fc:	ldp	x22, x21, [sp, #80]
+   0xfffffff0046f1200:	add	sp, sp, #0x80
+   0xfffffff0046f1204:	ret
+   0xfffffff0046f1208:	bl	0xfffffff0046f9da0
+   0xfffffff0046f120c:	stp	x21, x0, [sp]
+   0xfffffff0046f1210:	adrp	x0, 0xfffffff003e22000
+   0xfffffff0046f1214:	add	x0, x0, #0x605
+   0xfffffff0046f1218:	bl	0xfffffff0046fa028
+   0xfffffff0046f121c:	str	x0, [sp]
+--- registers of the panic call ---
+$1 = 0x6e
+$2 = 0x64
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 446 (bash)
+IMAGE4_CODE_DONE Thu Dec 10 20:56:38 CST 2026

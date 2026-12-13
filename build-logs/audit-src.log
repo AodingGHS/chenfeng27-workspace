@@ -1,0 +1,65 @@
+== head ==
+#!/usr/bin/env python3
+"""Audit the unchanged target AMFI -> PMGR boundary; no hardware access."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'kits/XnuPrelink'))
+from native_prelink import backed_offset, exports, macho
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--candidate', type=Path, default=ROOT /
+                    'build/xnu-prelink/native-owner-ufs-rootauth3-candidate.macho')
+args = parser.parse_args()
+if not args.candidate.exists():
+    # Build products are pruned: a later candidate built from the same original kernelcache carries the same original
+    # AppleMobileFileIntegrity/ApplePMGR instructions; the instruction contracts below are checked against it.
+    later = sorted((ROOT / 'build/xnu-prelink').glob('native-owner-ufs-cpu-desktop-*-candidate.macho'), key=lambda f: f.stat().st_mtime)
+    require(later, 'No reference candidate available')
+    args.candidate = later[-1]
+data = args.candidate.read_bytes()
+plan = json.loads(args.candidate.with_suffix('.json').read_text())
+meta = macho(data)
+symbols = exports(data, meta)
+
+
+def read(va, size):
+    at = backed_offset(meta['segments'], va, size, len(data))
+    return data[at:at + size]
+
+
+def words(va, expected):
+    require(struct.unpack('<' + 'I' * len(expected), read(va, 4 * len(expected))) ==
+            expected, f'Instruction contract changed at {va:#x}')
+
+
+def pointer(va):
+    return struct.unpack('<Q', read(va, 8))[0]
+
+
+hashes = {
+    'com.apple.driver.AppleMobileFileIntegrity':
+        'a1088aaabc259418ed503d08df29b6146470b8c962696c688122a1f60a141db6',
+    'com.apple.driver.ApplePMGR':
+        '2c433279d004803b7ef02948e550ad6b77aa3f84b02a06a357e00fa738310a99',
+}
+for module, digest in hashes.items():
+    extent, = [e for e in plan['extents'] if e['module'] == module and
+               e['segment'] == '__TEXT_EXEC']
+    require(hashlib.sha256(read(extent['va'], extent['size'])).hexdigest() ==
+            plan['original_executable_sha256'][module] == digest,
+
+== where the message comes from ==
+/home/sx/UniXNU/out/chenfeng/tree/scripts/audit-amfi-pmgr-contract.py:61:            f'Original executable differs: {module}')
+AUDIT_SRC_DONE

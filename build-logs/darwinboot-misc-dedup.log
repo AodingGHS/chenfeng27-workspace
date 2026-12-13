@@ -1,0 +1,9 @@
+removed the duplicated allocation
+    Size = BlockIo->Media->BlockSize;
+    //
+    // Preserve everything else in the sectors: only the 32-byte command field
+    // of each bootloader_message is replaced.  Zeroing a whole 4 KiB sector
+    // would also wipe slot_suffix at offset 2048, which the bootloader uses to
+    // pick the slot.
+    //
+DARWINBOOT_MISC_DEDUP_DONE

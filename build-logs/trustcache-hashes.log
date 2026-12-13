@@ -1,0 +1,22 @@
+== trust cache files and their sha256 ==
+087-86593-047.dmg.trustcache                                 9cc478fe3525e2683b5b9ea1eea0851eaebebdab21d206556233400e59d2e361
+087-86698-044.dmg.trustcache                                 63e01c03b31e1532a5581a24865490673f0b5c297b0199fe0095637c6100ef4b
+
+== how the payload driver consumes trust_cache_sha256 ==
+8:"build kernel"), --trust-cache, --data-ramdisk and the platform seed --unique-chip-id.
+151:        allowed = spec.get('trust_cache_sha256')
+155:            raise Error(f'{trust} is not one of the trust caches this board accepts (board.toml [payload] trust_cache_sha256)')
+212:        shutil.copyfile(trust, payloads / 'kernel.macho.trustcache')
+236:            command.append('--trust-cache')
+285:                   'trust_cache_sha256': sha256_file(trust) if trust else None, 'gpu_addon_sha256': sha256_file(addon) if addon else None,
+
+== payload build options mentioning trust cache ==
+                    [--trust-cache FILE] [--owner-trust-cache FILE]
+                    [--skip-setup] [--data-ramdisk FILE] [--init-data]
+--
+  --trust-cache FILE    trust cache bundle for the payload
+  --owner-trust-cache FILE
+                        owner-signed trust cache bundle that carries the
+                        original caches and extra modules; replaces --trust-
+                        cache and skips the board allow-list
+TRUSTCACHE_HASHES_DONE

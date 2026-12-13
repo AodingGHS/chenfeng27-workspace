@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Build the native UFS (ShengUfs) driver with the verified-root block support
+# and place the archive at the canonical path the kernel link expects.
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+python3 "$ROOT/scripts/build-arm-driver.py" NativeUfs --verified-root
+mkdir -p "$ROOT/build/sheng-ufs"
+cp -f "$ROOT/build/native-ufs/libNativeUfs.a" "$ROOT/build/sheng-ufs/libShengUfs.a"
+ls -l "$ROOT/build/sheng-ufs/libShengUfs.a"
+UFS_WRAPPER2_DONE

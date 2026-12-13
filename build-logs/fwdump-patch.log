@@ -1,0 +1,3 @@
+native-ufs-fwdump=1 added
+1408:    PE_parse_boot_argn ("native-ufs-fwdump", &fwdump, sizeof (fwdump));
+FWDUMP_PATCH_DONE

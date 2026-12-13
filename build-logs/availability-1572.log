@@ -1,0 +1,22 @@
+=== verify the pinned checkout ===
+HEAD 149b1777f3e8c2133042d8e188f72e3adf6a7110
+  AvailabilityVersions-157.2
+
+=== install a stable tool path (old cache untouched) ===
+total 32
+-rwxr-xr-x 1 sx sx 24685 Dec 13 10:00 availability
+-rwxr-xr-x 1 sx sx    81 Dec 13 10:00 availability.pl
+
+=== tool version behaviour ===
+ios versions: 26 tokens, last: '/home/sx/chenfeng-local/ios27/availability-157.2/availability.dsl'
+macos last: '/home/sx/chenfeng-local/ios27/availability-157.2/availability.dsl'
+sets: 1 groups
+
+=== old cached tool for comparison (not modified) ===
+old ios last: 18.0
+
+=== hashes for the record ===
+62bd918c5a58cd5853cfd10af5469530ab464f6a4dc6fe3a917fcc22701305fd  ~/chenfeng-local/ios27/availability-157.2/availability
+007117983c4ae9b3474cc4260b9b75f1de67e505f3a5aa6f3d7055ef76a362ac  ~/chenfeng-local/ios27/availability-157.2/availability.pl
+605beedbd41e84b702a450d99b02803167126fe4fb28e972eb6adc00f2b7cd19  ~/chenfeng-local/ios27/availability-157.2/ios-versions.txt
+AVAILABILITY_1572_DONE

@@ -1,0 +1,26 @@
+archives updated
+"lba_bytes" = 4096
+
+["kernel"]
+"defconfig" = "chenfeng27_defconfig"
+"archives" = [
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "build-libpthread-kernel.py",
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
+  "build-fileset-release-reference.py --tree .",
+]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["firmware"]
+# TODO: this board boots the existing Mu-chenfeng UEFI image; no DSC/fd is built for it yet.
+"config" = "chenfeng"
+"dsc" = "Platforms/Xiaomi/chenfengPkg/chenfeng.dsc"
+To https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git
+   7a1042f..bd24b73  HEAD -> main
+probe main: bd24b739a2c8dba0e614cf8bad3f579cfadaeed3
+PROBE_FILESET_REF_DONE

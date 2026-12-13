@@ -1,0 +1,17 @@
+0xfffffff0046f122c -> com.apple.security.AppleImage4 __TEXT_EXEC + 0xd22c (size 0x1619c)
+0xfffffff0079ded64 -> outside every prelinked extent
+0xfffffff806c5e000 -> outside every prelinked extent
+
+modules and their text VAs:
+  0xfffffff003dce600  com.apple.iokit.IOSlowAdaptiveClockingFamily
+  0xfffffff003dcf280  com.apple.iokit.IOStorageFamily
+  0xfffffff003dd1240  com.apple.iokit.IOReportFamily
+  0xfffffff003dd1d40  com.apple.driver.AppleARMPlatform
+  0xfffffff003debd40  com.apple.iokit.CoreAnalyticsFamily
+  0xfffffff003dfc480  com.apple.kec.corecrypto
+  0xfffffff003e14940  com.apple.iokit.IOCryptoAcceleratorFamily
+  0xfffffff003e15480  com.apple.kext.CoreTrust
+  0xfffffff003e16dc0  com.apple.security.AppleImage4
+  0xfffffff0040e3f00  com.apple.driver.AppleEffaceableStorage
+  0xfffffff0040fb000  com.apple.filesystems.apfs
+RESOLVE_EXTENTS_DONE

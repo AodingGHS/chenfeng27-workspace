@@ -1,0 +1,4 @@
+native-ufs-irqtest=1 added
+1475:    PE_parse_boot_argn ("native-ufs-irqtest", &irqTest, sizeof (irqTest));
+1500:      panic ("NATIVE_UFS irqtest: gen %u->%u irqs=%u\n"
+UFS_IRQTEST_PATCH_DONE

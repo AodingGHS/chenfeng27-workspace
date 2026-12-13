@@ -1,0 +1,448 @@
+	mov	x3, #0                          // =0x0
+	mov	x4, #0                          // =0x0
+	bl	#226708
+	cbz	x0, #224
+	mov	x23, x0
+	ldr	x1, [x19]
+	ldr	x8, [x0]
+	ldr	x8, [x8, #384]
+	blr	x8
+	mov	x20, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #136]
+	blr	x8
+	cbz	x0, #32
+	ldr	w8, [x21, #240]
+	add	w8, w8, #1
+	str	w8, [x21, #240]
+	ldr	x8, [x20]
+	ldr	x8, [x8, #136]
+	mov	x0, x20
+	b	#-32
+	ldr	x8, [x23]
+	ldr	x8, [x8, #280]
+	adrp	x22, #-7327744
+	add	x22, x22, #4010
+	mov	x0, x23
+	mov	x1, x22
+	blr	x8
+	adrp	x8, #20135936
+	ldr	x8, [x8, #400]
+	ldr	x1, [x8]
+	str	x1, [sp, #80]
+	bl	#226660
+	cbz	x0, #128
+	mov	x24, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #160]
+	blr	x8
+	ldr	x8, [x24]
+	cmp	w0, #4
+	b.ne	#136
+	ldr	x8, [x8, #216]
+	mov	x0, x24
+	blr	x8
+	ldr	w27, [x0]
+	cbz	w27, #156
+	ldr	w8, [x21, #240]
+	cmp	w8, w27
+	b.ls	#72
+	adrp	x9, #-7327744
+	add	x9, x9, #3967
+	stp	x8, x27, [sp, #8]
+	str	x9, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #13
+	bl	#227516
+	mov	w19, #0                         // =0x0
+	str	w27, [x21, #240]
+	b	#36
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #3906
+	b	#1432
+	ldr	w27, [x21, #240]
+	mov	w19, #1                         // =0x1
+	ldrb	w8, [x21, #233]
+	cbnz	w8, #136
+	ldr	x8, [x21, #200]
+	cbz	x8, #92
+	adrp	x0, #-7323648
+	add	x0, x0, #73
+	b	#96
+	ldr	x8, [x8, #160]
+	mov	x0, x24
+	blr	x8
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	stp	x22, x0, [sp, #8]
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #4019
+	b	#1356
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #4071
+	bl	#227380
+	mov	w19, #0                         // =0x0
+	ldr	w27, [x21, #240]
+	b	#-100
+	ldr	x8, [x21, #208]
+	cbz	x8, #1644
+	adrp	x0, #-7323648
+	add	x0, x0, #149
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	bl	#227336
+	mov	w19, #0                         // =0x0
+	mov	x8, x27
+	ubfiz	x24, x8, #3, #32
+	mov	x0, x24
+	bl	#225480
+	cbz	x0, #1244
+	str	x23, [sp, #40]
+	str	x0, [sp, #72]
+	mov	w1, #202                        // =0xca
+	mov	x2, x24
+	bl	#227340
+	ldr	x8, [x20]
+	ldr	x8, [x8, #120]
+	mov	x0, x20
+	blr	x8
+	ldr	x8, [x20]
+	ldr	x8, [x8, #136]
+	mov	x0, x20
+	blr	x8
+	str	x27, [sp, #56]
+	cbz	x0, #1248
+	mov	x28, x0
+	mov	w24, #0                         // =0x0
+	mov	x26, #0                         // =0x0
+	stur	wzr, [x29, #-84]
+	sub	w8, w27, #1
+	str	x8, [sp, #64]
+	cmp	w27, #2
+	mov	w9, #12                         // =0xc
+	mov	w8, #8                          // =0x8
+	csel	w8, w8, w9, lo
+	str	x8, [sp, #48]
+	ldr	x23, [sp, #80]
+	cbnz	x26, #56
+	ldr	x8, [x28]
+	ldr	x8, [x8, #280]
+	mov	x0, x28
+	adrp	x22, #-7323648
+	add	x22, x22, #272
+	mov	x1, x22
+	blr	x8
+	mov	x1, x23
+	bl	#226216
+	cmp	x0, #0
+	adrp	x8, #-7327744
+	add	x8, x8, #3533
+	csel	x26, x8, x22, eq
+	ldr	x8, [x28]
+	ldr	x8, [x8, #280]
+	mov	x0, x28
+	mov	x1, x26
+	blr	x8
+	mov	x1, x23
+	bl	#226172
+	mov	x25, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #160]
+	blr	x8
+	cmp	w0, #4
+	b.eq	#60
+	ldr	x8, [x25]
+	ldr	x8, [x8, #160]
+	mov	x0, x25
+	blr	x8
+	mov	w8, #4                          // =0x4
+	stp	x0, x8, [sp, #24]
+	stp	x24, x26, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #279
+	bl	#227044
+	mov	w19, #0                         // =0x0
+	ldr	x8, [x25]
+	ldr	x8, [x8, #216]
+	mov	x0, x25
+	blr	x8
+	ldr	w22, [x0]
+	cmp	w22, w27
+	b.hs	#152
+	mov	w8, #1                          // =0x1
+	lsl	w8, w8, w22
+	ldur	w9, [x29, #-84]
+	orr	w9, w8, w9
+	stur	w9, [x29, #-84]
+	ldr	x8, [sp, #72]
+	add	x23, x8, x22, lsl #3
+	ldr	w8, [x23]
+	mov	w9, #51914                      // =0xcaca
+	movk	w9, #51914, lsl #16
+	cmp	w8, w9
+	b.ne	#152
+	ldr	x8, [x28]
+	ldr	x8, [x8, #280]
+	mov	x0, x28
+	adrp	x27, #-7323648
+	add	x27, x27, #487
+	mov	x1, x27
+	blr	x8
+	ldr	x1, [sp, #80]
+	bl	#225980
+	cbz	x0, #148
+	mov	x25, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #160]
+	blr	x8
+	ldr	x8, [sp, #48]
+	cmp	w0, w8
+	b.hs	#704
+	stp	x0, x8, [sp, #24]
+	stp	x22, x27, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #564
+	b	#112
+	ldr	x8, [sp, #64]
+	stp	x26, x8, [sp, #24]
+	mov	x8, x24
+	stp	x22, x8, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #357
+	bl	#226824
+	mov	w19, #0                         // =0x0
+	b	#592
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	stp	x8, x22, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #441
+	bl	#226792
+	mov	w19, #0                         // =0x0
+	ldr	x23, [sp, #80]
+	b	#556
+	stp	x27, x22, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #631
+	bl	#226752
+	mov	w19, #0                         // =0x0
+	adrp	x27, #-7327744
+	add	x27, x27, #3795
+	ldr	x8, [x28]
+	ldr	x8, [x8, #280]
+	mov	x0, x28
+	mov	x1, x27
+	blr	x8
+	ldr	x1, [sp, #80]
+	bl	#225764
+	cbz	x0, #172
+	mov	x25, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #160]
+	blr	x8
+	cmp	w0, #12
+	b.eq	#64
+	mov	x27, x0
+	mov	w8, #12                         // =0xc
+	stp	x27, x8, [sp, #24]
+	adrp	x8, #-7327744
+	add	x8, x8, #3795
+	stp	x22, x8, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #564
+	bl	#226636
+	mov	w19, #0                         // =0x0
+	cmp	w27, #12
+	b.lo	#120
+	ldr	x8, [x25]
+	ldr	x8, [x8, #216]
+	mov	x0, x25
+	blr	x8
+	ldr	w8, [x0, #8]
+	ldr	w9, [x23]
+	mov	w10, #51914                     // =0xcaca
+	movk	w10, #51914, lsl #16
+	cmp	w9, w10
+	ccmp	w9, w8, #4, ne
+	b.eq	#76
+	stp	x8, x9, [sp, #24]
+	adrp	x8, #-7327744
+	add	x8, x8, #3795
+	stp	x8, x22, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #680
+	b	#28
+	stp	x27, x22, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7323648
+	add	x0, x0, #631
+	bl	#226512
+	mov	w19, #0                         // =0x0
+	ldr	x8, [x28]
+	ldr	x8, [x8, #280]
+	mov	x0, x28
+	adrp	x1, #-7327744
+	add	x1, x1, #3817
+	blr	x8
+	ldr	x23, [sp, #80]
+	mov	x1, x23
+	bl	#225524
+	cbz	x0, #192
+	mov	x25, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #160]
+	blr	x8
+	cmp	w0, #12
+	b.eq	#64
+	mov	x27, x0
+	mov	w8, #12                         // =0xc
+	stp	x27, x8, [sp, #24]
+	adrp	x8, #-7331840
+	add	x8, x8, #3817
+	stp	x22, x8, [sp, #8]
+	adrp	x8, #-7331840
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #564
+	bl	#226396
+	mov	w19, #0                         // =0x0
+	cmp	w27, #12
+	b.lo	#100
+	ldr	x8, [x25]
+	ldr	x8, [x8, #216]
+	mov	x0, x25
+	blr	x8
+	ldr	w8, [x0, #8]
+	ldr	x9, [sp, #72]
+	add	x9, x9, x22, lsl #3
+	ldr	w9, [x9, #4]
+	mov	w10, #51914                     // =0xcaca
+	movk	w10, #51914, lsl #16
+	cmp	w9, w10
+	ccmp	w9, w8, #4, ne
+	b.eq	#48
+	stp	x8, x9, [sp, #24]
+	adrp	x8, #-7331840
+	add	x8, x8, #3817
+	stp	x8, x22, [sp, #8]
+	adrp	x8, #-7331840
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #745
+	bl	#226292
+	mov	w19, #0                         // =0x0
+	ldr	x27, [sp, #56]
+	b	#56
+	ldr	w8, [x21, #240]
+	cmp	w8, #2
+	ldr	x27, [sp, #56]
+	b.lo	#40
+	adrp	x8, #-7331840
+	add	x8, x8, #3817
+	stp	x8, x22, [sp, #8]
+	adrp	x8, #-7331840
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #631
+	b	#-596
+	add	w24, w24, #1
+	ldr	x8, [x20]
+	ldr	x8, [x8, #136]
+	mov	x0, x20
+	blr	x8
+	mov	x28, x0
+	cbnz	x0, #-1000
+	b	#196
+	ldr	x8, [x25]
+	ldr	x8, [x8, #216]
+	mov	x0, x25
+	blr	x8
+	ldr	w8, [x0]
+	str	w8, [x23]
+	ldr	w8, [x21, #240]
+	cmp	w8, #2
+	b.lo	#-584
+	ldr	x8, [x25]
+	ldr	x8, [x8, #216]
+	mov	x0, x25
+	blr	x8
+	ldr	w8, [x0, #8]
+	ldr	x9, [sp, #72]
+	add	x9, x9, x22, lsl #3
+	str	w8, [x9, #4]
+	ldr	w9, [x23]
+	add	w9, w9, #1
+	cmp	w8, w9
+	adrp	x27, #-7331840
+	add	x27, x27, #3795
+	b.eq	#-632
+	adrp	x8, #-7331840
+	add	x8, x8, #3967
+	stp	x8, x22, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #498
+	bl	#226080
+	mov	w19, #0                         // =0x0
+	b	#-664
+	adrp	x8, #-7331840
+	add	x8, x8, #3967
+	str	x8, [sp]
+	adrp	x0, #-7327744
+	add	x0, x0, #231
+	bl	#226048
+	mov	w19, #0                         // =0x0
+	and	w0, w19, #0x1
+	ldp	x29, x30, [sp, #176]
+	ldp	x20, x19, [sp, #160]
+	ldp	x22, x21, [sp, #144]
+	ldp	x24, x23, [sp, #128]
+	ldp	x26, x25, [sp, #112]
+	ldp	x28, x27, [sp, #96]
+	add	sp, sp, #192
+	ret
+	stur	wzr, [x29, #-84]
+	tbz	w19, #0, #212
+	ldr	x10, [sp, #72]
+	cbz	w27, #212
+	mov	w22, #0                         // =0x0
+	mov	x24, #0                         // =0x0
+	mov	w8, w27
+	mov	w25, #51914                     // =0xcaca
+	movk	w25, #51914, lsl #16
+	lsl	x26, x8, #1
+	adrp	x27, #-7327744
+	add	x27, x27, #487
+	adrp	x28, #-7331840
+	add	x28, x28, #3967
+	mov	w19, #1                         // =0x1

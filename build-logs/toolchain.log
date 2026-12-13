@@ -1,0 +1,106 @@
+=== start Thu Dec 10 10:16:22 CST 2026 ===
+user=root uid=0
+TargetConditionals.h
+cc
+clang
+clang++
+codesign
+gm4
+iig-port-darwin-target.patch
+install
+llvm-xnu-builtin-type.patch
+plutil
+=== setup-toolchain.py (prefix /opt/unixnu-linux) ===
+make[3]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/src'
+make[4]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/src'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/src'
+make[3]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/src'
+make[2]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/src'
+Making install in doc/man
+make[2]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/doc/man'
+make[3]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/doc/man'
+make[3]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/opt/unixnu-linux/CommandLineTools/usr/share/man/man1'
+ /usr/bin/install -c -m 644 man1/ld64.1 man1/ld.1 man1/ld-classic.1 man1/unwinddump.1 '/opt/unixnu-linux/CommandLineTools/usr/share/man/man1'
+make[3]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/doc/man'
+make[2]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64/doc/man'
+make[2]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64'
+make[3]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64'
+make[2]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64'
+make[1]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/ld64'
+Making install in man
+make[1]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/man'
+make[2]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/man'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/opt/unixnu-linux/CommandLineTools/usr/share/man/man1'
+ /usr/bin/install -c -m 644 dyld.1 strings.1 lipo.1 as.1 nm.1 otool.1 ranlib.1 segedit.1 size.1 strip.1 libtool.1 cmpdylib.1 pagestuff.1 redo_prebinding.1 nmedit.1 install_name_tool.1 codesign_allocate.1 ctf_insert.1 bitcode_strip.1 llvm-otool.1 nm-classic.1 size-classic.1 otool-classic.1 indr.1 checksyms.1 seg_addr_table.1 check_dylib.1 mtoc.1 '/opt/unixnu-linux/CommandLineTools/usr/share/man/man1'
+ /usr/bin/mkdir -p '/opt/unixnu-linux/CommandLineTools/usr/share/man/man3'
+ /usr/bin/install -c -m 644 dyld.3 NSModule.3 NSObjectFileImage.3 dyld_debug.3 kld.3 arch.3 get_end.3 end.3 getsectbyname.3 getsectbynamefromheader.3 getsectdata.3 getsectdatafromheader.3 getsegbyname.3 NSObjectFileImage_priv.3 redo_prebinding.3 '/opt/unixnu-linux/CommandLineTools/usr/share/man/man3'
+ /usr/bin/mkdir -p '/opt/unixnu-linux/CommandLineTools/usr/share/man/man5'
+ /usr/bin/install -c -m 644 Mach-O.5 a.out.5 ranlib.5 stab.5 '/opt/unixnu-linux/CommandLineTools/usr/share/man/man5'
+make[2]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/man'
+make[1]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools/man'
+make[1]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools'
+make[2]: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools'
+make[1]: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/cctools-port/cctools'
++ git init -q /var/tmp/unixnu-toolchain-itz5920j/bootstrap_cmds
++ git -C /var/tmp/unixnu-toolchain-itz5920j/bootstrap_cmds fetch -q --depth 1 https://github.com/apple-oss-distributions/bootstrap_cmds.git bootstrap_cmds-138
++ git -C /var/tmp/unixnu-toolchain-itz5920j/bootstrap_cmds checkout -q --force FETCH_HEAD
++ bison -y -d parser.y
++ flex -o lexxer.c lexxer.l
++ /usr/lib/llvm-21/bin/clang -Ulinux -DMIG_VERSION="bootstrap_cmds-138" -idirafter /opt/unixnu-linux/CommandLineTools/SDKs/MacOSX.sdk/usr/include/foreign -o /opt/unixnu-linux/CommandLineTools/usr/libexec/migcom error.c global.c header.c lexxer.c y.tab.c routine.c server.c statement.c string.c type.c user.c utils.c mig.c
+server.c:76:85: warning: backslash and newline separated by space [-Wbackslash-newline-escape]
+   76 |     fatal("mach_msg2 KernelServer support for this code block is unimplemented."); \   
+      |                                                                                     ^
+1 warning generated.
++ git init -q /var/tmp/unixnu-toolchain-itz5920j/iig-port
++ git -C /var/tmp/unixnu-toolchain-itz5920j/iig-port fetch -q --depth 1 https://github.com/Nyktis/iig-port ea6d147d668ca15d490da638012243fcd705f30d
++ git -C /var/tmp/unixnu-toolchain-itz5920j/iig-port checkout -q --force FETCH_HEAD
++ patch -d /var/tmp/unixnu-toolchain-itz5920j/iig-port -p1 --batch --forward -i /home/sx/UniXNU/scripts/linux/iig-port-darwin-target.patch
+patching file iig.cpp
++ /usr/bin/llvm-config --cxxflags --ldflags
++ /usr/lib/llvm-21/bin/clang++ -I/usr/lib/llvm-21/include -std=c++17 -fno-exceptions -funwind-tables -D_GNU_SOURCE -DEXPERIMENTAL_KEY_INSTRUCTIONS -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -L/usr/lib/llvm-21/lib -std=c++17 -DUNIXNU_CLANG_RESOURCE_DIR="/usr/lib/llvm-21/lib/clang/21" /var/tmp/unixnu-toolchain-itz5920j/iig-port/iig.cpp -Wl,-rpath,/usr/lib/llvm-21/lib -lclang -ldl -o /opt/unixnu-linux/XcodeDefault.xctoolchain/usr/bin/iig
++ git init -q /var/tmp/unixnu-toolchain-itz5920j/lzfse
++ git -C /var/tmp/unixnu-toolchain-itz5920j/lzfse fetch -q --depth 1 https://github.com/lzfse/lzfse e634ca58b4821d9f3d560cdc6df5dec02ffc93fd
++ git -C /var/tmp/unixnu-toolchain-itz5920j/lzfse checkout -q --force FETCH_HEAD
++ make -C /var/tmp/unixnu-toolchain-itz5920j/lzfse install INSTALL_PREFIX=/opt/unixnu-linux CC=cc
+make: Entering directory '/var/tmp/unixnu-toolchain-itz5920j/lzfse'
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_encode.c -o build/obj/lzfse_encode.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_decode.c -o build/obj/lzfse_decode.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_encode_base.c -o build/obj/lzfse_encode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_decode_base.c -o build/obj/lzfse_decode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzvn_encode_base.c -o build/obj/lzvn_encode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzvn_decode_base.c -o build/obj/lzvn_decode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_fse.c -o build/obj/lzfse_fse.o
+ld -r -o ./build/obj/liblzfse_master.o ./build/obj/lzfse_encode.o  ./build/obj/lzfse_decode.o ./build/obj/lzfse_encode_base.o ./build/obj/lzfse_decode_base.o ./build/obj/lzvn_encode_base.o ./build/obj/lzvn_decode_base.o ./build/obj/lzfse_fse.o
+ar rvs build/bin/liblzfse.a ./build/obj/liblzfse_master.o
+ar: creating build/bin/liblzfse.a
+a - ./build/obj/liblzfse_master.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_main.c -o build/obj/lzfse_main.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -o build/bin/lzfse ./build/obj/lzfse_main.o ./build/bin/liblzfse.a
+install ./src/lzfse.h /opt/unixnu-linux/include/lzfse.h
+install ./build/bin/liblzfse.a /opt/unixnu-linux/lib/liblzfse.a
+install ./build/bin/lzfse /opt/unixnu-linux/bin/lzfse
+make: Leaving directory '/var/tmp/unixnu-toolchain-itz5920j/lzfse'
+toolchain ready in /opt/unixnu-linux
+TOOLCHAIN_RC=0
+=== done Thu Dec 10 10:37:37 CST 2026 ===
+total 32
+drwxr-xr-x 8 root root 4096 Dec 10 10:37 .
+drwxr-xr-x 3 root root 4096 Dec 10 10:16 ..
+drwxr-xr-x 4 root root 4096 Dec 10 10:37 CommandLineTools
+drwxr-xr-x 3 root root 4096 Dec 10 10:37 XcodeDefault.xctoolchain
+drwxr-xr-x 2 root root 4096 Dec 10 10:37 bin
+drwxr-xr-x 2 root root 4096 Dec 10 10:37 include
+drwxr-xr-x 2 root root 4096 Dec 10 10:37 lib
+drwxr-xr-x 4 root root 4096 Dec 10 10:35 llvm
+lzfse
+TOOLCHAIN_DONE

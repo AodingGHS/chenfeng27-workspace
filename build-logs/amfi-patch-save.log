@@ -1,0 +1,23 @@
+=== current kernel-side changes ===
+ M libkern/amfi/amfi.c
+ M osfmk/arm64/arm_vm_init.c
+
+=== save as zzzz-chenfeng-amfi.patch ===
+wrote patches/xnu/zzzz-chenfeng-amfi.patch (61 lines)
+lines: 61
+
+=== hunks ===
+1:diff --git a/libkern/amfi/amfi.c b/libkern/amfi/amfi.c
+5:@@ -2,7 +2,15 @@
+22:diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+26:@@ -1650,7 +1650,16 @@ arm_vm_prot_finalize(boot_args * args __unused)
+44:@@ -1720,7 +1729,16 @@ arm_vm_prot_finalize(boot_args * args __unused)
+
+=== dry-run the build's patch loop ===
+BROKEN: offline-owner-root-binding-audit.patch
+BROKEN: offline-owner-systemos-mount.patch
+BROKEN: sheng-platform-power.patch
+BROKEN: zzy-native-gpu-addon-mount.patch
+BROKEN: zzy-staged-system-apps.patch
+broken: 1
+AMFI_PATCH_SAVE_DONE

@@ -1,0 +1,30 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== submodules: drivers/DarwinBoot has local changes, not updated
+== tree /home/sx/UniXNU/out/chenfeng/tree
+== kernel preflight: 0 selected components - archive inputs present
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-libpthread-kernel
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py
+== kernel: archive-03-build-corecrypto-14
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: archive-04-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: archive-05-build-arm-driver
++ python3 /home/sx/UniXNU/out/chenfeng/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: archive-06-build-native-ufs
++ bash /home/sx/UniXNU/out/chenfeng/tree/scripts/build-native-ufs.sh
+In file included from /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs/NativeUfs.cpp:11:
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/osfmk/arm/pmap/pmap.h:83:9: error: 'NBBY' macro redefined [-Werror,-Wmacro-redefined]
+   83 | #define NBBY (8)
+      |         ^
+/home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd/sys/types.h:189:9: note: previous definition is here
+  189 | #define NBBY            __DARWIN_NBBY           /* bits in a byte */
+      |         ^
+1 error generated.
+
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-06-build-native-ufs.log

@@ -1,0 +1,8 @@
+guards added: 4
+1156:  const uint32_t idr2 = gHost.smmu ? read32 (gHost.smmu, 0x28) : 0;
+1453:  uint32_t idr1 = gHost.smmu ? read32 (gHost.smmu, 0x24) : 0;
+1454:  gHost.cb = gHost.smmu ? gHost.smmu + ((1U << (((idr1 >> 28) & 7) + 1)) + (report[0] >> 16)) * 4096 : 0;
+1456:    gRootDiagnostic.gfsrBefore = gHost.smmu ? read32 (gHost.smmu, 0x48) : 0;
+1458:    gRootDiagnostic.smmuId2 = gHost.smmu ? read32 (gHost.smmu, 0x28) : 0;
+1463:    const uint32_t idr2 = gHost.smmu ? read32 (gHost.smmu, 0x28) : 0;
+UFS_SMMU_GUARDS_DONE

@@ -1,0 +1,6 @@
+removed late gNoIS declaration from NativeUfs.cpp
+header now declares gNoIS
+/home/sx/chenfeng-local/drivers/NativeUfs/RootCommands.h:48:static unsigned gNoIS = 0;
+/home/sx/chenfeng-local/drivers/NativeUfs/RootCommands.h:58:  uint32_t interrupt () { return gNoIS ? 0U : read32 (gHost.hc, 0x20); }
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp:1508:  PE_parse_boot_argn ("native-ufs-nois", &gNoIS, sizeof (gNoIS));
+NOIS_FIX_DONE

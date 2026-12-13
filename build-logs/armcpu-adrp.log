@@ -1,0 +1,23 @@
+adrp instructions decoded: 50290
+adrp to the string page: 106
+   __PLK_TEXT_EXEC 0xfffffff0049840c0
+   __PLK_TEXT_EXEC 0xfffffff0049843f4
+   __PLK_TEXT_EXEC 0xfffffff0049844b8
+   __PLK_TEXT_EXEC 0xfffffff004984564
+   __PLK_TEXT_EXEC 0xfffffff0049845bc
+   __PLK_TEXT_EXEC 0xfffffff004984668
+   __PLK_TEXT_EXEC 0xfffffff0049846c8
+   __PLK_TEXT_EXEC 0xfffffff004984798
+   __PLK_TEXT_EXEC 0xfffffff004984864
+   __PLK_TEXT_EXEC 0xfffffff004984944
+   __PLK_TEXT_EXEC 0xfffffff004984a1c
+   __PLK_TEXT_EXEC 0xfffffff004984a40
+   __PLK_TEXT_EXEC 0xfffffff004984b70
+   __PLK_TEXT_EXEC 0xfffffff004984c2c
+   __PLK_TEXT_EXEC 0xfffffff004984fe8
+   __PLK_TEXT_EXEC 0xfffffff00498514c
+   __PLK_TEXT_EXEC 0xfffffff004985250
+   __PLK_TEXT_EXEC 0xfffffff0049852ac
+   __PLK_TEXT_EXEC 0xfffffff00498538c
+   __PLK_TEXT_EXEC 0xfffffff0049853f0
+ARMCPU_ADRP_DONE

@@ -1,0 +1,23 @@
+=== llvm-nm / nm / objdump on the host ===
+  llvm-nm -> /usr/bin/llvm-nm
+  llvm-objdump -> /usr/bin/llvm-objdump
+  nm -> /usr/bin/nm
+  objdump -> /usr/bin/objdump
+
+=== toolchain bin ===
+clang
+clang++
+clang-24
+clang-cl
+clang-cpp
+clang-dxc
+lzfse
+
+=== find llvm-nm ===
+
+=== kernel + noctf presence ===
+total 57008
+-rw-r--r-- 1 sx sx  7229815 Dec 11 02:46 kernel.json
+-rw-r--r-- 1 sx sx 51138560 Dec 11 02:46 kernel.macho
+-rw-r--r-- 1 sx sx      342 Dec 10 20:31 kernel.macho.crypto-hmac.json
+UFS_TOOLS_DONE

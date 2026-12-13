@@ -1,0 +1,26 @@
+lrwxrwxrwx 1 sx sx 17 Dec 10 20:16 /home/sx/toolchain/lld-link -> /usr/bin/lld-link
+=== run-qemu Thu Dec 10 20:19:40 CST 2026 ===
+Build total time: 00:00:00
+
+Traceback (most recent call last):
+  File "/home/sx/UniXNU-qemu/scripts/build-darwinboot-efi.py", line 35, in <module>
+    subprocess.run(['build', '-p', 'DarwinBootPkg/DarwinBoot.dsc', '-a', 'AARCH64', '-b', 'DEBUG', '-t', 'CLANGPDB',
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    '-n', str(os.cpu_count() or 4)], cwd=work, env=env, check=True, stdout=subprocess.DEVNULL)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['build', '-p', 'DarwinBootPkg/DarwinBoot.dsc', '-a', 'AARCH64', '-b', 'DEBUG', '-t', 'CLANGPDB', '-n', '16']' returned non-zero exit status 14.
+Traceback (most recent call last):
+  File "/home/sx/UniXNU-qemu/scripts/run-qemu.py", line 85, in <module>
+    subprocess.run(['python3', ROOT / 'scripts/build-darwinboot-efi.py'], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', PosixPath('/home/sx/UniXNU-qemu/scripts/build-darwinboot-efi.py')]' returned non-zero exit status 1.
+rc=0
+run dir: 
+== serial tail ==
+QEMU_REF_RUN3_DONE Thu Dec 10 20:19:40 CST 2026

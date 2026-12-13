@@ -1,0 +1,18 @@
+prng patch: second registration re-initialises instead of returning
+267:	/* CHENFENG_SINGLE_PRNG: the source provider registers the kernel PRNG
+268-	 * during EARLY_BOOT and the original com.apple.kec.corecrypto kext
+269-	 * registers it again at its kmod_start. Let the second registration
+270-	 * proceed: the kext hands over its own context, and cckprng_generate()
+271-	 * is later called with that context, so re-initialising is what keeps
+272-	 * both sides consistent. Only the "one registrant" assertion is dropped. */
+273-	if (__improbable(prng_ready)) {
+=== kernel Thu Dec 10 20:50:30 CST 2026 ===
+kernel rc=0
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-7qc65swc/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 2188276db9acb5c9c84bef2a65478bb42d9d651de39f9073d8dd30770494e7c8
+=== payload Thu Dec 10 20:51:04 CST 2026 ===
+payload rc=0
+-rw-r--r-- 1 sx sx 56291328 Dec 10 20:51 /tmp/reinit-k.macho
+ESP updated
+PRNG_REINIT_DONE Thu Dec 10 20:51:06 CST 2026

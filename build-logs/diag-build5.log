@@ -1,0 +1,22 @@
+INFO - ------------------------------------------------
+PROGRESS - Running Post Build
+INFO - ---------------------------------------------------------
+INFO - -----------Postbuild Image Validation Starting-----------
+INFO - ---------------------------------------------------------
+INFO - PE_VALIDATION_PATH not set, Using default configuration
+INFO - Review ImageValidation/Readme.md for configuration options.
+INFO - ---------------------------------------------------------
+INFO - -----------Postbuild Image Validation Finished-----------
+INFO - ------------------0055 Images Verified-------------------
+INFO - -------------- Running Time (mm:ss): 00:00 --------------
+INFO - ---------------------------------------------------------
+CRITICAL - Copying Symbols to flat directory
+INFO - Writing BuildToolsReports to /home/sx/mu-silicium/Build/chenfengPkg/RELEASE_CLANGPDB/BUILD_TOOLS_REPORT
+PROGRESS - End time: 2026-12-10 09:51:44.358442	 Total time Elapsed: 0:00:10
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+rc=0
+-rw-r--r-- 1 sx sx 17928192 Dec 10 09:51 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 17928192 Dec 10 09:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+DIAG_BUILD5_DONE

@@ -1,0 +1,6 @@
+probeReport added; fwfmt 2 -> code 1, fwfmt 3 -> code 2+ocs
+513:    if (autoMode ()) probeReport (1);
+529:    if (autoMode ()) probeReport (2 + (*reinterpret_cast<volatile uint32_t *> (utrd + 8) & 0x0fU));
+1374:static bool autoMode (void)
+1385:static void probeReport (unsigned code)
+UFS_AUTOCODE_DONE

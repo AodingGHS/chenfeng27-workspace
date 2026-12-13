@@ -1,0 +1,12 @@
+total 60388
+-rwxrwxrwx 1 sx sx   509994 Dec 10 09:23 BUILD_REPORT.TXT
+-rwxrwxrwx 1 sx sx      112 Dec 10 08:55 BootShim.bin
+-rwxrwxrwx 1 sx sx       85 Dec 10 08:55 FVMAIN.Fv.map
+-rwxrwxrwx 1 sx sx 18042880 Dec 10 09:33 Mu-chenfeng-debug.img
+-rwxrwxrwx 1 sx sx 17924096 Dec 10 09:28 Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx  1150976 Dec 10 09:23 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx  3145728 Dec 10 09:27 SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx  3145728 Dec 10 09:33 SILICIUM_UEFI_debug.fd
+-rwxrwxrwx 1 sx sx  1136708 Dec 10 09:23 chenfeng-kernel
+-rwxrwxrwx 1 sx sx 16777216 Dec 10 09:28 chenfeng-payload.img
+COLLECT_DEBUG_DONE

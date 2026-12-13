@@ -1,0 +1,16 @@
+=== 1. back to the NativeUfs component name this build uses ===
+drwxr-xr-x 3 sx sx 4096 Dec 11 18:03 /home/sx/chenfeng-local/drivers/NativeUfs
+/home/sx/chenfeng-local/drivers/NativeUfs/NativeUfs.cpp
+wrapper back to NativeUfs
+8:# board uses is NativeUfs; build-arm-driver.py resolves the source as drivers/<id>/.
+16:python3 "$ROOT/scripts/build-arm-driver.py" NativeUfs
+
+=== 2. only drop -include when it names meta_features.h ===
+include branch narrowed to meta_features.h
+30:# the XNU build passes -include meta_features.h; each subsystem's DEVELOPMENT dir carries a copy,
+33:    p = objroot / d / 'meta_features.h'
+42:# self-contained flags: the XNU build injects -include meta_features.h from a directory that
+
+=== 3. tree link ===
+lrwxrwxrwx 1 sx sx 41 Dec 12 09:27 /home/sx/UniXNU/out/chenfeng/tree/drivers/NativeUfs -> /home/sx/chenfeng-local/drivers/NativeUfs
+REVERT_RENAME_DONE

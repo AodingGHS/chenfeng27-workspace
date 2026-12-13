@@ -1,0 +1,16 @@
+panic=0xfffffff007a0c664
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0c664
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0c664 in ?? ()
+=== panic on A710 ===
+0xfffffff007088495:	"%s at pc 0x%016llx, lr 0x%016llx (saved state: %p%s)\n\t  x0:  0x%016llx x1:  0x%016llx  x2:  0x%016llx  x3:  0x%016llx\n\t  x4:  0x%016llx x5:  0x%016llx  x6:  0x%016llx  x7:  0x%016llx\n\t  x8:  0x%016llx"...
+$1 = 0xfffffff0078db198
+$2 = 0x1
+$3 = 0x96000005604003c4
+$4 = 0xfffffff007a189f4
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 17468 (bash)
+CHENFENG_A710_PANIC_DONE Thu Dec 10 20:33:12 CST 2026

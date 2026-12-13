@@ -1,0 +1,28 @@
+=== files ===
+AGENTS.md
+ArmCpu.cpp
+ArmCpuSleep.h
+Info.plist
+LICENSE
+README.md
+tests
+tools
+
+=== property lookups in the native ArmCpu driver ===
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:102:// Boot-arg armcpu-idle-latency-us: the time a core needs to leave idle, given to the kernel as the processor's power gate latency.
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:250:// The cluster type the ADT gives this core (cluster-type 'E' or 'P'), so each cluster registers as its own processor set.
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:596:  PE_parse_boot_argn ("armcpu-idle-latency-us", &idleLatencyUs, sizeof (idleLatencyUs));
+/home/sx/chenfeng-local/drivers/ArmCpu/README.md:40:`armcpu-idle-latency-us=N` registers every core with that time as its power
+
+=== what the driver reads from the DT ===
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:395:  OSData *type = OSDynamicCast (OSData, provider->getProperty ("device_type"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:396:  OSData *reg = OSDynamicCast (OSData, provider->getProperty ("reg"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:423:  OSData *ranges = OSDynamicCast (OSData, soc->getProperty ("ranges"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:424:  OSData *reg = OSDynamicCast (OSData, gic->getProperty ("reg"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:425:  OSData *compatible = OSDynamicCast (OSData, gic->getProperty ("compatible"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:436:  OSData *strideProperty = OSDynamicCast (OSData, gic->getProperty ("redistributor-stride"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:437:  if (strideProperty != nullptr && strideProperty->getLength () == sizeof (uint64_t)) {
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:438:    memcpy (&gRedistStride, strideProperty->getBytesNoCopy (), sizeof (uint64_t));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:599:  OSData *reg = OSDynamicCast (OSData, provider->getProperty ("reg"));
+/home/sx/chenfeng-local/drivers/ArmCpu/ArmCpu.cpp:715:  OSData *method = OSDynamicCast (OSData, psci->getProperty ("method"));
+ARMCPU_DRIVER_PROPS_DONE

@@ -1,0 +1,11 @@
+payload.img first 16: eb 58 90 4d 54 4f 4f 34 30 34 39 00 02 01 20 00 b'\xebX\x90MTOO4049\x00\x02\x01 \x00'
+
+chenfeng-payload-xnu.img: head magic b'\xebX\x90MTOO4'
+  kernel_size=3748912 ramdisk_size=2097410
+
+vendor_boot-chenfeng-xnu.img: head magic b'VNDRBOOT'
+  kernel_size=4 ramdisk_size=4096
+  header_version=4
+  ramdisk_addr=0x8000 vendor_ramdisk_size=33554432 page_size=256
+  body first 16 at 0x900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+INSPECT_VB_DONE

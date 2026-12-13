@@ -1,0 +1,176 @@
+===== boot and let it run 30 s, then sample the PC =====
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 1 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffffa4d1cac70  0xfffffffa4d1cac70
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc90c
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 2 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffffa4d1cac70  0xfffffffa4d1cac70
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc90c
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 562 (bash)
+===== serial tail =====
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C64C000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+GDB_SAMPLE_DONE Thu Dec 10 19:22:24 CST 2026
+===== boot and let it run 30 s, then sample the PC =====
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 1 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffffbf205ec70  0xfffffffbf205ec70
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc90c
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 2 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffffbf205ec70  0xfffffffbf205ec70
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc90c
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 5479 (bash)
+===== serial tail =====
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+GDB_SAMPLE_DONE Thu Dec 10 19:41:38 CST 2026
+===== boot and let it run 30 s, then sample the PC =====
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 1 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffff0c89f71b0  0xfffffff0c89f71b0
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc924
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 2 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffff0c89f71b0  0xfffffff0c89f71b0
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc924
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 8838 (bash)
+===== serial tail =====
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+GDB_SAMPLE_DONE Thu Dec 10 19:48:42 CST 2026
+===== boot and let it run 30 s, then sample the PC =====
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 1 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffff6c433f1b0  0xfffffff6c433f1b0
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc924
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0xfffffff007276b2c in ?? ()
+=== sample 2 ===
+pc             0xfffffff007276b2c  0xfffffff007276b2c
+sp             0xfffffff6c433f1b0  0xfffffff6c433f1b0
+lr             0xfffffff007276b2c  -68599452884
+=> 0xfffffff007276b2c:	wfe
+   0xfffffff007276b30:	b	0xfffffff007276b2c
+   0xfffffff007276b34:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b38:	add	x0, x0, #0x6db
+   0xfffffff007276b3c:	adrp	x2, 0xfffffff007049000
+   0xfffffff007276b40:	add	x2, x2, #0x5d6
+   0xfffffff007276b44:	mov	w1, #0x257                 	// #599
+   0xfffffff007276b48:	bl	0xfffffff0079cc924
+   0xfffffff007276b4c:	adrp	x0, 0xfffffff00704a000
+   0xfffffff007276b50:	add	x0, x0, #0x6db
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 12215 (bash)
+===== serial tail =====
+DARWINBOOT: ARM64 va=0xFFFFFFF003DC8000 pa=0x481C8000 args=0x4C644000 entry=0x4B810488 owned=0x20000000
+DARWINBOOT: video base=0x7F0F0000 display=1 row=3200 width=800 height=600 depth=32
+DARWINBOOT: command line: -v serial=3 debug=0x14e kt_fixed_zones=120 boot-progress=2
+DARWINBOOT: inputs validated; exiting boot services
+GDB_SAMPLE_DONE Thu Dec 10 19:52:04 CST 2026

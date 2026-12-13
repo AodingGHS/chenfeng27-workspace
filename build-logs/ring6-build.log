@@ -1,0 +1,20 @@
+=== kernel with ring 4/5/6 Sat Dec 12 18:27:57 CST 2026 ===
+pass1 rc=0
+pass2 rc=0
+50fdfcd62687dcbd72b3af79cbf0570173b93414cf419ff707f94db6bc168fde  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload ring6: native-ufs-ring=6 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring6.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+333489ad8b9be841b2630518ef0aa1bf62dc3240245232e99714ed42aec8710b  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring6.img
+
+=== payload ring5: native-ufs-ring=5 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring5.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+0a4b554d0b6fb5a43b1cc9636692fed839e37ab44991981547c5dd061833328c  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring5.img
+
+=== payload ring4: native-ufs-ring=4 ===
+payload rc=0
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring4.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+c1a2ed1191ca5ba81bbeeaaf0451949db2f6b4b08b2b82f7c19337d6fc5ef56c  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring4.img
+RING6_BUILD_DONE Sat Dec 12 18:29:37 CST 2026

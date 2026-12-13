@@ -1,0 +1,99 @@
+=== git state of the DarwinBoot submodule ===
+ M DarwinBootPkg/Driver/DarwinBoot.c
+
+=== diff of DarwinBoot.c (working tree vs HEAD) ===
+diff --git a/DarwinBootPkg/Driver/DarwinBoot.c b/DarwinBootPkg/Driver/DarwinBoot.c
+index 0d76d14..0a8256e 100644
+--- a/DarwinBootPkg/Driver/DarwinBoot.c
++++ b/DarwinBootPkg/Driver/DarwinBoot.c
+@@ -11,6 +11,7 @@
+ #include <Guid/HobList.h>
+ #include <Protocol/UniXNULoader.h>
+ #include <Protocol/BlockIo.h>
++#include <Protocol/PartitionInfo.h>
+ #include <Protocol/Decompress.h>
+ #include <Protocol/LoadedImage.h>
+ #include <Protocol/GraphicsOutput.h>
+@@ -60,6 +61,8 @@ STATIC EFI_HANDLE  mImage;
+ UINT64 EFIAPI DarwinCurrentEl (VOID);
+ VOID EFIAPI DarwinEnter (UINT64 Args, UINT64 Entry, UINT64 Memory, UINT64 Size, UINT64 VideoBase, UINT64 VideoBytes);
+ VOID EFIAPI DarwinFlush (UINT64 Memory, UINT64 Size);
++STATIC VOID DarwinBreadcrumb (UINT64 FrameBuffer, UINT64 Stride, UINT64 Depth);
++STATIC VOID DarwinArmFastboot (VOID);
+ 
+ #define READ_SYSREG(Name)  ({ UINT64 Value_; __asm__ volatile ("mrs %0, " #Name : "=r" (Value_)); Value_; })
+ 
+@@ -1418,7 +1421,10 @@ Boot (
+     Status = gBS->ExitBootServices (mImage, Key);
+     if (!EFI_ERROR (Status)) {
+       if (Excluded == NULL) {
+-        DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, WindowSize, Video[0], Video[2] * Video[4]);
++        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
++      DarwinArmFastboot ();
++      /* DARWINBOOT_NOJUMP: hold here instead of jumping */
++      CpuDeadLoop ();
+         CpuDeadLoop ();
+       }
+       // The usable memory behind the head leaves the data cache as the head does in DarwinEnter. An excluded
+@@ -1429,7 +1435,10 @@ Boot (
+         Cursor = DarwinRangeBase (Excluded, Index) + DarwinRangeSize (Excluded, Index);
+       }
+       if (Address + WindowSize > Cursor) { DarwinFlush (Cursor, Address + WindowSize - Cursor); }
+-      DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, HeadSize, Video[0], Video[2] * Video[4]);
++      DarwinBreadcrumb (Video[0], Video[2], Video[5]);
++      DarwinArmFastboot ();
++      /* DARWINBOOT_NOJUMP: hold here instead of jumping */
++      CpuDeadLoop ();
+       CpuDeadLoop ();
+     }
+     if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+@@ -1450,6 +1459,96 @@ Fail:
+   return Status;
+ }
+ 
++//
++// Arm the Android bootloader command block in the "misc" partition with
++// "bootonce-bootloader".  Every reset after this point (the entry probe's SMC
++// reset, a fault, a watchdog) then comes back up in fastboot instead of the
++// ABL menu, so the next image can be flashed without touching the buttons.
++// The command is one-shot: the bootloader clears it when it consumes it, and
++// this loader re-arms it on every boot.
++//
++STATIC
++VOID
++DarwinArmFastboot (
++  VOID
++  )
++{
++  EFI_STATUS                   Status;
++  EFI_HANDLE                   *Handles;
++  UINTN                        Count;
++  UINTN                        Index;
++  EFI_PARTITION_INFO_PROTOCOL  *Info;
++  EFI_BLOCK_IO_PROTOCOL        *BlockIo;
++  UINT8                        *Sector;
++  UINTN                        Size;
++  STATIC CONST CHAR8           Command[] = "bootonce-bootloader";
++
++  Handles = NULL;
++  Count   = 0;
++  Status  = gBS->LocateHandleBuffer (ByProtocol, &gEfiPartitionInfoProtocolGuid, NULL, &Count, &Handles);
++  if (EFI_ERROR (Status)) {
++    Print (L"DARWINBOOT: no partition info protocol (%r); fastboot not armed\n", Status);
++    return;
++  }
+
+=== DarwinEnter call sites in the working tree ===
+62:VOID EFIAPI DarwinEnter (UINT64 Args, UINT64 Entry, UINT64 Memory, UINT64 Size, UINT64 VideoBase, UINT64 VideoBytes);
+1385:      CpuDeadLoop ();
+1419:      CpuDeadLoop ();
+1426:      /* DARWINBOOT_NOJUMP: hold here instead of jumping */
+1427:      CpuDeadLoop ();
+1428:        CpuDeadLoop ();
+1430:      // The usable memory behind the head leaves the data cache as the head does in DarwinEnter. An excluded
+1440:      /* DARWINBOOT_NOJUMP: hold here instead of jumping */
+1441:      CpuDeadLoop ();
+1442:      CpuDeadLoop ();
+1444:    if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+1446:  CpuDeadLoop ();
+DARWINBOOT_NOJUMP_DONE

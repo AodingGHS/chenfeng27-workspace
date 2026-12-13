@@ -1,0 +1,21 @@
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000000000 in ?? ()
+Hardware assisted breakpoint 1 at 0xfffffff007a0be34
+
+Thread 1 hit Breakpoint 1, 0xfffffff007a0be34 in ?? ()
+=== panic args ===
+$1 = 0xfffffff007140db2
+0xfffffff007140db2:	"\"FIPS Kernel POST Failed (%d)!\" @%s:%d"
+$2 = 0x139d8d00040004
+$3 = 0x0
+$4 = 0xfffffffbe446e1c0
+$5 = 0xfffffffbe44c36b8
+$6 = 0x100000000
+$7 = 0x74736f705f7473
+$8 = 0x0
+--- lr ---
+$9 = 0xfffffff0079fc91c
+[Inferior 1 (process 1) detached]
+qemu-system-aarch64: terminating on signal 15 from pid 3784 (bash)
+PANIC_ARGS2_DONE Thu Dec 10 20:07:16 CST 2026

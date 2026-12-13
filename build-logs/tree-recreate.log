@@ -1,0 +1,16 @@
+== delete the broken work tree so the next build recreates it ==
+removed .cache/xnu-work
+fakeroot
+firmware
+libdispatch-work
+libpthread-work
+linux
+=== rebuild from a fresh work tree Thu Dec 10 21:43:23 CST 2026 ===
+kernel rc=1
+14:clang-24: error: no such file or directory: '/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c'
+15:clang-24: error: no input files
+clang-24: error: no input files
+
+unixnu: python3 failed (1); full log: /home/sx/UniXNU/out/chenfeng/logs/archive-01-build-libpthread-kernel.log
+-rw-r--r-- 1 sx sx 51073024 Dec 10 21:34 /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+TREE_RECREATE_DONE Thu Dec 10 21:43:25 CST 2026

@@ -1,0 +1,39 @@
+== DRIVERKIT knobs in the build script ==
+
+== the guard around IOUserServer.cpp in makedefs ==
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.def:74:else ifeq ($(PLATFORM),DriverKit)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.def:1022:    # only whitelisted headers install outside of the DriverKit Runtime hierarchy
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.def:1079:DKIT_INCFRAME = DriverKit.framework
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.def:1091:# DriverKit SDK frameworks use shallow bundle structure
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.cmd:155:ifeq ($(PLATFORM),DriverKit)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.cmd:158:		export COHORT_NAME := $(shell echo $(SDK_NAME) | sed -e 's|DriverKit.\([a-zA-Z]*\)$(SDKVERSION)\([.Internal]*\).sdk|\1\2|g' | tr A-Z a-z)
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.cmd:166:	export PLATFORM := DriverKit
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.cmd:168:	export DRIVERKITROOT ?= /System/DriverKit
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.cmd:175:	ifeq (DriverKit,$(shell echo $(SDKROOT_RESOLVED) | sed 's|^.*/\([^./1-9]*\)\(\.[^./1-9]*\)\{0,1\}[1-9][^/]*\.sdk$$|\1|'))
+/home/sx/UniXNU/out/chenfeng/tree/.cache/xnu-work/makedefs/MakeInc.cmd:176:		export PLATFORM := DriverKit
+
+== is IOUserServer.o in the object list? ==
+
+== prelink plan: what it needs ==
+122:def unique_kernel_binding(address, original_exports, native_by_name):
+123-    names = original_exports.get(address, [])
+124-    choices = {new for name in names for new in native_by_name.get(name, set())}
+125-    if len(choices) != 1:
+126-        raise ValueError(f'Kernel target {address:#x} has {len(choices)} native address candidates: {names}')
+127-    return next(iter(choices))
+128-
+129-
+130-def plan(native_data, original_data, roots, slide):
+131-    if slide % 4096:
+132-        raise ValueError('Rebasing must preserve native 4K alignment')
+133-    native, original = macho(native_data), macho(original_data)
+134-    if native['kind'] != 2 or original['kind'] != 2:
+135-        raise ValueError('Expected MH_EXECUTE kernel images')
+136-    parent = original['segments']
+137-    info = next(s for s in parent if s['name'] == '__PRELINK_INFO')
+138-    at = backed_offset(parent, info['va'], info['filesize'], len(original_data))
+139-    metadata = unserialize_xml(original_data[at:at + info['filesize']])
+140-    entries = {}
+141-    for entry in metadata['_PrelinkInfoDictionary']:
+142-        identifier = entry['CFBundleIdentifier']
+DRIVERKIT_DONE

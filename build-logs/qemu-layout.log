@@ -1,0 +1,6 @@
+lrwxrwxrwx 1 sx sx 32 Dec 10 20:17 /home/sx/package -> /home/sx/UniXNU/out/qemu/package
+lrwxrwxrwx 1 sx sx 32 Dec 10 20:17 /home/sx/payload -> /home/sx/UniXNU/out/qemu/payload
+lrwxrwxrwx 1 sx sx 28 Dec 10 20:17 /home/sx/run -> /home/sx/UniXNU/out/qemu/run
+-rw-r--r-- 1 sx sx 201326592 Dec 10 20:17 /home/sx/payload/payload.img
+/home/sx/package/Build/Out/AARCH64-DEBUG/UniXNU.efi
+QEMU_LAYOUT_DONE

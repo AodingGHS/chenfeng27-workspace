@@ -1,0 +1,26 @@
+=== build package Thu Dec 10 20:16:37 CST 2026 ===
+package rc=1
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/qemu/tree
+== package: UniXNU
++ bash /home/sx/UniXNU/out/qemu/tree/package/build.sh -b DEBUG -t CLANGPDB
+error: MdePkg submodules are missing; run in /home/sx/UniXNU/out/feeds/mu_basecore-89034cbb:
+  git submodule update --init --depth 1 MdePkg/Library/BaseFdtLib/libfdt MdePkg/Library/MipiSysTLib/mipisyst BaseTools/Source/C/BrotliCompress/brotli
+unixnu: bash failed (1); full log: /home/sx/UniXNU/out/qemu/logs/package.log
+=== build payload Thu Dec 10 20:16:38 CST 2026 ===
+payload rc=1
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /home/sx/UniXNU
+== tree /home/sx/UniXNU/out/qemu/tree
+== payload
+== kernel args: -apfs_shared_datavolume -v serial=3 debug=0x14e kt_fixed_zones=120 armcpu-diagnostics=1 sheng-pmgr=2 -no_slto_panic ml-timeout-lock-panic-scale=40 offline-mobile-graphics-load=1 offline-legacy-register=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-unit-scale=1 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-key-events=1 sheng-aks=1 offline-hid-input=1 offline-hid-home=1 sheng-touch-hid=1
+unixnu: the platform seed is not stored in any repository: pass --unique-chip-id HEX (or UNIXNU_UNIQUE_CHIP_ID)
+total 24
+drwxr-xr-x 2 sx sx 4096 Dec 10 20:16 kernel
+drwxr-xr-x 2 sx sx 4096 Dec 10 20:16 logs
+drwxr-xr-x 2 sx sx 4096 Dec 10 20:16 package
+drwxr-xr-x 2 sx sx 4096 Dec 10 20:16 payload
+drwxr-xr-x 2 sx sx 4096 Dec 10 20:16 toolchain
+drwxr-xr-x 9 sx sx 4096 Dec 10 20:16 tree
+QEMU_PACKAGE_PAYLOAD_DONE Thu Dec 10 20:16:38 CST 2026

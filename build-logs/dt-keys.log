@@ -1,0 +1,17 @@
+im4p 33719 308283b31604494d3450160464747265
+fields: [('0x16', b'IM4P'), ('0x16', b'dtre'), ('0x16', b'Embedd'), ('0x4', b'bvx2\xb4 '), ('0x30', b'\x02\x01\x01\x02\x03\x02')]
+dtb 33650 b'bvx2'
+wrote /tmp/d22ap.dtb
+chip-rev                         -1
+chip-id                          -1
+board-id                         -1
+unique-chip-id                   -1
+manifest-properties              -1
+AMNM                             -1
+security-domain                  -1
+certificate-security-mode        -1
+target-type                      -1
+amfi-only-platform-code          -1
+crypto-hash-method               -1
+effective-security-mode          -1
+DT_KEYS_DONE

@@ -1,0 +1,12 @@
+=== wake + launch manager ===
+	at android.os.Binder.execTransactInternal(Binder.java:1433)
+	at android.os.Binder.execTransact(Binder.java:1372)
+Starting: Intent { cmp=com.sukisu.nova/.MainActivity }
+Error type 3
+Error: Activity class {com.sukisu.nova/com.sukisu.nova.MainActivity} does not exist.
+
+=== screenshot ===
+-rwxrwxrwx 1 sx sx 0 Dec 14 00:42 /mnt/c/cf/sukisu/screen.png
+
+=== current focus ===
+SUKISU_SCREEN_DONE

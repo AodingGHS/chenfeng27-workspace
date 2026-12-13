@@ -1,0 +1,4 @@
+added native-ufs-dma=1/2 to start from the smaller layouts
+1259:  const unsigned firstAttempt = dmaMode == 1 ? 2 : dmaMode == 2 ? 1 : 0;
+1260:  for (unsigned attempt = firstAttempt; attempt < 3 && !gHost.virt; ++attempt) {
+UFS_DMA_MODE_PATCH_DONE

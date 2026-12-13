@@ -1,0 +1,5 @@
+appended section 58 (6896 bytes)
+| `scripts/crumb-kernel-build2.sh` | 两遍构建 + payload + vendor_boot |
+| `scripts/crumb-verify.sh` / `crumb-verify2.sh` | 反汇编入口、确认面包屑进了 prelinked 内核和 `payload.img` |
+| `scripts/crumb-save-patch2.sh` | 把改动固化成 `patches/xnu/zzzz-chenfeng-kcrumb.patch` |
+STATUS_APPEND_DONE

@@ -1,0 +1,38 @@
+== submodule file counts ==
+Binaries                                                        22014 files
+Common/Mu                                                        1206 files
+Common/Mu_OEM_Sample                                              148 files
+Mu_Basecore                                                     47710 files
+Silicium-ACPI                                                       1 files
+Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl              1 files
+== sizes ==
+622M	Binaries
+8.0K	Silicium-ACPI
+21M	Common/Mu
+710M	Mu_Basecore
+2.4G	.
+== peridot binary dir ==
+9707f
+README.md
+a52q
+a52sxq
+alioth
+annibale
+aston
+b4q
+b5q
+bale_b
+beryllium
+bitra
+caprip
+caymanslm
+cebu
+cepheus
+cheeseburger
+citrus
+clean_up.py
+dm2q
+== aarch64 gcc/clang toolchain sanity ==
+Ubuntu clang version 21.1.8 (6ubuntu1)
+== python in venv ==
+Python 3.14.4

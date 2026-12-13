@@ -1,0 +1,28 @@
+	add	x23, x8, x22, lsl #3
+	ldr	w8, [x23]
+	mov	w9, #51914                      // =0xcaca
+	movk	w9, #51914, lsl #16
+	cmp	w8, w9
+	b.ne	#152
+	ldr	x8, [x28]
+	ldr	x8, [x8, #280]
+	mov	x0, x28
+	adrp	x27, #-7323648
+	add	x27, x27, #487
+	mov	x1, x27
+	blr	x8
+	ldr	x1, [sp, #80]
+	bl	#225980
+	cbz	x0, #148
+	mov	x25, x0
+	ldr	x8, [x0]
+	ldr	x8, [x8, #160]
+	blr	x8
+	ldr	x8, [sp, #48]
+	cmp	w0, w8
+	b.hs	#704
+	stp	x0, x8, [sp, #24]
+	stp	x22, x27, [sp, #8]
+	adrp	x8, #-7327744
+	add	x8, x8, #3967
+	str	x8, [sp]

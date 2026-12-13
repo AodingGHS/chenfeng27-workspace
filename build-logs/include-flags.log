@@ -1,0 +1,20 @@
+total args 467
+include-ish count 15
+   -include
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+   -I
+
+dash-only flags: --driver-mode=g++ --target=arm64-apple-ios17.0 --target=arm64-apple-ios17.0.0 -O2 -Weverything -Wimplicit-int-conversion -Wno-anon-enum-enum-conversion -Wno-bad-function-cast -Wno-bitwise-instead-of-logical -Wno-c++-compat -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-cast-qual -Wno-conditional-uninitialized -Wno-covered-switch-default -Wno-declaration-after-statement -Wno-deprecated-volatile -Wno-disabled-macro-expansion -Wno-documentation-unknown-command -Wno-error=c99-designator -Wno-error=cast-function-type-strict -Wno-error=enum-enum-conversion -Wno-error=incompatible-function-pointer-types-strict -Wno-error=reorder-init-list -Wno-exit-time-destructors -Wno-extra-semi-stmt -Wno-format-non-iso -Wno-global-constructors -Wno-language-extension-token -Wno-missing-designated-field-init
+INCLUDE_FLAGS_DONE

@@ -1,0 +1,95 @@
+=== chosen construction ===
+90:def node(name, properties=(), children=()):
+183:    return nodes
+247:    chosen = node('chosen', [
+334:    ], [chosen, defaults, options, cpus, psci, arm_io, buttons, product])
+
+=== the chosen block (with line numbers) ===
+240:     options = node('options', [])
+241: 
+242:     memory_map = node('memory-map', ([("PackedRAMDisk" if args.packed_data_ramdisk else "RAMDisk", bytes(16))]
+243:                                       if (args.data_ramdisk or args.packed_data_ramdisk) else []) +
+244:                                      ([('TrustCache', bytes(16))] if args.trust_cache else []) +
+245:                                      ([('GpuAddon', bytes(16))] if args.gpu_addon else []))
+246: 
+247:     chosen = node('chosen', [
+248:         ('random-seed', os.urandom(64)),
+249:         ('unique-chip-id', struct.pack('<Q', args.unique_chip_id)),
+250:         ('chip-id', struct.pack('<I', args.chip_id)),
+251:         # The normal target OS.  The volatile Data RAM disk is described
+252:         # separately by ephemeral-storage below.
+253:         ('osenvironment', b'main\0'),
+254:         # Security status as on a dev-fused, undemoted board (tuple 0,0,1,1),
+255:         # as read by MobileGestalt: mobileactivationd takes its native
+256:         # "Hactivation" branch (activated without an activation record; no
+257:         # SEP and no baseband on this board).
+258:         ('certificate-production-status', struct.pack('<I', 0)),
+259:         ('effective-production-status-ap', struct.pack('<I', 0)),
+260:         ('certificate-security-mode', struct.pack('<I', 1)),
+261:         ('effective-security-mode-sep', struct.pack('<I', 1)),
+262:         # This property describes the actual volatile Data RAM disk.  A
+263:         # persistent one is not ephemeral: with the property datamigrator
+264:         # skips every migration, so the staged system apps never install.
+265:         *([('ephemeral-storage', struct.pack('<I', 1))]
+266:           if (args.data_ramdisk or args.packed_data_ramdisk) and not args.persistent_data else []),
+267:         *([('darwinboot-memory-size', struct.pack('<Q', args.owned_memory_size))]
+268:           if args.owned_memory_size else []),
+269:         ('dram-base', struct.pack('<Q', args.dram_base)),
+270:         ('dram-size', struct.pack('<Q', args.dram_size)),
+271:         # Image4 hash algorithm.  The target device tree specifies sha2-384 in
+272:         # /chosen; this selects the algorithm only and asserts nothing about
+273:         # Apple silicon or fuses.
+274:         ('crypto-hash-method', b'sha2-384\0'),
+275:         *([('root-matching', ('<dict><key>IOProviderClass</key><string>IOMedia</string>'
+276:                                '<key>IOPropertyMatch</key><dict><key>UUID</key><string>' +
+277:                                args.root_match_volume_uuid.upper() + '</string></dict></dict>\0').encode())]
+278:           if args.root_match_volume_uuid else []),
+279:         # Strict policy for the original AMFI: platform code only.  This keeps
+280:         # AMFI enforcing; it does not relax it.
+281:         ('amfi-only-platform-code', struct.pack('<I', 1)),
+282:         *([('text-fixups', b''.join(f.encode() + b'\0' for f in args.text_fixup))] if args.text_fixup else []),
+283:         *empty_nvram_proxy(),
+284:     ], [memory_map,
+285:         # Read by the original AppleImage4 at start-up.  AMNM is the
+286:         # allow-mix-n-match flag of the image4 manifest; without it the kext
+287:         # panics with "failed to get mix-n-match policy".
+288:         node('manifest-properties', [('AMNM', struct.pack('<I', 1))])])
+289: 
+290:     cpus = node('cpus', [('max_cpus', struct.pack('<I', len(cpu_regs)))], children=cpu_nodes(cpu_regs))
+291:     psci = node('psci', [('compatible', b'arm,psci-1.0\0'), ('method', args.psci_method.encode() + b'\0')])
+292: 
+293:     arm_io = node('arm-io', [
+294:         ('device_type', b'arm-io\0'),
+295:         ('compatible', b'chenfeng-io\0arm-io\0'),
+296:         ('#address-cells', struct.pack('<I', 2)),
+297:         ('#size-cells', struct.pack('<I', 2)),
+298:         ('ranges', struct.pack('<QQQ', 0, ARMIO_BASE, ARMIO_SIZE)),
+299:     ], [
+300:         node('intc', [('compatible', b'arm,gic-v3'),
+
+=== root node ===
+320:         node('wdt', [('no-pmu', struct.pack('<I', 1))]),
+321:     ])
+322: 
+323:     tree = node('device-tree', [
+324:         # hw.model / hw.machine / hw.target come from the root identity
+325:         # properties of the tree; libMobileGestalt prefix-matches hw.product
+326:         # against iPhone/iPod/iPad, so the iPhone identity needs them here.
+327:         ('model', identity['model']),
+328:         ('target-type', identity['target-type']),
+329:         ('target-sub-type', identity['target-sub-type']),
+330:         ('manufacturer', identity['manufacturer']),
+331:         ('compatible', identity['compatible'] + BOARD_COMPATIBLE),
+332:         ('#address-cells', struct.pack('<I', 2)),
+333:         ('#size-cells', struct.pack('<I', 2)),
+334:     ], [chosen, defaults, options, cpus, psci, arm_io, buttons, product])
+335: 
+336:     args.output.parent.mkdir(parents=True, exist_ok=True)
+337:     args.output.write_bytes(tree)
+338:     print(f'chenfeng ADT: {len(tree)} bytes, dram {args.dram_base:#x}+{args.dram_size:#x}, '
+339:           f'{len(cpu_regs)} cores, timebase {TIMEBASE}')
+340: 
+341: 
+342: if __name__ == '__main__':
+343:     main()
+ADT_SOURCE_DONE

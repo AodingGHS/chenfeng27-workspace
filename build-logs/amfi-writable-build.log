@@ -1,0 +1,27 @@
+=== patch libkern/amfi/amfi.c: keep the interface pointer writable ===
+amfi pointer moved out of __DATA_CONST
+
+=== ADT: zero values ===
+ADT zeroed
+
+=== pass 1: kernel, PMGR stub Fri Dec 11 01:11:21 CST 2026 ===
+pass1 rc=0
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-6m2zf5_b/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 d8ec709f290198e8799e94fa03bf4fe7567ddece0870ed5df93e856a00813ed7
+
+=== pass 2: real PMGR bridge Fri Dec 11 01:12:02 CST 2026 ===
+pass2 rc=0
+7af72097125490d94e0d46a1f30b2922c95fdbd3ff4d213667c11934fe183406  /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho
+
+=== payload Fri Dec 11 01:12:41 CST 2026 ===
+payload rc=0
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+
+=== vendor_boot Fri Dec 11 01:12:43 CST 2026 ===
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== vendor_boot: /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-amfi-rw.img (100663296 bytes), ramdisk 67108864 bytes at 0x1000, address 0x2000000
+21b489c6a75f1ad8bc6f043bf9382077f4088d9c5545c060c61087e1473b8335  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-amfi-rw.img
+
+=== revert the generator ===
+AMFI_RW_BUILD_DONE Fri Dec 11 01:12:45 CST 2026

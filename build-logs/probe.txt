@@ -1,0 +1,43 @@
+time: 2026-12-12T00:02:11+08:00
+--- stock ramdisk top level ---
+acct
+apex
+bin
+bugreports
+config
+d
+data
+data_mirror
+debug_ramdisk
+default.prop
+dev
+etc
+init
+init.recovery.hardware.rc
+init.recovery.qcom.rc
+linkerconfig
+metadata
+miui.factoryreset.fstab
+miui.factoryreset.rc
+mnt
+--- stock modules count ---
+6
+--- display/touch modules in stock ---
+--- stock init.recovery.qcom.rc insmod ---
+29:    insmod /vendor/lib/modules/q6_pdr_dlkm.ko
+30:    insmod /vendor/lib/modules/q6_notifier_dlkm.ko
+31:    insmod /vendor/lib/modules/snd_event_dlkm.ko
+32:    insmod /vendor/lib/modules/gpr_dlkm.ko
+33:    insmod /vendor/lib/modules/spf_core_dlkm.ko
+34:    insmod /vendor/lib/modules/adsp_loader_dlkm.ko
+--- stock recovery binary / twres? ---
+[
+acpi
+adbd
+base64
+basename
+blockdev
+brctl
+cal
+cat
+chattr

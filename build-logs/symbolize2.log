@@ -1,0 +1,11 @@
+pc 0xfffffff007a25bf0 -> __ZN12_GLOBAL__N_111hostBringUpEPPKc + 0x5b8
+lr 0xfffffff007a25bc4 -> __ZN12_GLOBAL__N_111hostBringUpEPPKc + 0x58c
+
+nearest symbols around the fault:
+  0xfffffff007a24964 _native_ufs_stats_text
+  0xfffffff007a24d9c __ZN14NativeUfsBlock4freeEv
+  0xfffffff007a24fa8 __ZN9NativeUfs5startEP9IOService
+  0xfffffff007a25638 __ZN12_GLOBAL__N_111hostBringUpEPPKc
+  0xfffffff007a26ce8 __ZN12_GLOBAL__N_114findRootLayoutEPNS_10RootLayoutEPPKc
+  0xfffffff007a27524 __ZN12_GLOBAL__N_15be32wEPKh
+SYMBOLIZE2_DONE

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<stdin>", line 25, in <module>
+AssertionError
+=== sanity ===
+14:#include <Protocol/PartitionInfo.h>
+65:STATIC VOID DarwinArmFastboot (VOID);
+1431:      DarwinArmFastboot ();
+1478:DarwinArmFastboot (
+1497:  Status  = gBS->LocateHandleBuffer (ByProtocol, &gEfiPartitionInfoProtocolGuid, NULL, &Count, &Handles);
+1513:      if (EFI_ERROR (gBS->HandleProtocol (Handles[Index], &gEfiPartitionInfoProtocolGuid, (VOID **)&Info)) ||
+1529:      if (!EFI_ERROR (gBS->HandleProtocol (Handles[FirstBoot], &gEfiPartitionInfoProtocolGuid, (VOID **)&Info)) &&
+1537:    if (EFI_ERROR (gBS->HandleProtocol (Handles[Index], &gEfiPartitionInfoProtocolGuid, (VOID **)&Info)) ||
+1436:        DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+1437:        DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, WindowSize, Video[0], Video[2] * Video[4]);
+1447:      DarwinBreadcrumb (Video[0], Video[2], Video[5]);
+1448:      DarwinEnter (ArgsAddress, Address + Kernel.Entry - Kernel.Base, Address, HeadSize, Video[0], Video[2] * Video[4]);
+
+=== diff stat vs HEAD ===
+ DarwinBootPkg/Driver/DarwinBoot.c | 197 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 195 insertions(+), 2 deletions(-)
+DARWINBOOT_CLEAN_DONE

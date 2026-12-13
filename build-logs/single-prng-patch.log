@@ -1,0 +1,25 @@
+prng_random.c patched: second registration becomes a no-op
+268:		/* CHENFENG_SINGLE_PRNG: the source provider registers the kernel
+269-		 * PRNG during EARLY_BOOT, then the original com.apple.kec.corecrypto
+270-		 * kext registers it a second time at its kmod_start. Keep the first
+271-		 * provider instead of asserting (a x86-style "only one registrant"
+272-		 * assumption that Apple's own boot order satisfies, ours does not). */
+273-		return;
+274-	}
+275-
+276-	entropy_init();
+bootstrap -> source
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== configuration chenfeng_defconfig -> /home/sx/UniXNU/out/chenfeng/.config
+=== kernel Thu Dec 10 20:47:36 CST 2026 ===
+kernel rc=0
+== ipsw: remote https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw
++ python3 /home/sx/UniXNU/out/chenfeng/tree/kits/NativePrelink/emit_prelink.py --kernel /home/sx/UniXNU/out/chenfeng/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /home/sx/UniXNU/out/ipsw/20H392/kernelcache.decompressed --slide=-0x1000000 --root com.apple.driver.AppleARMPlatform --root com.apple.filesystems.apfs --root com.apple.kec.corecrypto --output /home/sx/UniXNU/out/chenfeng/kernel/.prelink-n3kpkj_d/kernel.macho
+== kernel: /home/sx/UniXNU/out/chenfeng/kernel/kernel.macho sha256 62caf41c00488d67687854f12e2017f153c14f60b6b4cc619d781e7dc9706f66
+=== payload Thu Dec 10 20:48:10 CST 2026 ===
+payload rc=0
+== payload: /home/sx/UniXNU/out/chenfeng/payload/payload.img (64 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+-rw-r--r-- 1 sx sx 56291328 Dec 10 20:48 /tmp/single-k.macho
+ESP updated with the single-PRNG kernel
+SINGLE_PRNG_PATCH_DONE Thu Dec 10 20:48:11 CST 2026
