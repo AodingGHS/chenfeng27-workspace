@@ -1,26 +1,26 @@
 {
   "workflow_default": {
     "os_profile": "ios-27.0.1-24A446",
-    "output": "/tmp/out-c7jvw58l/chenfeng27/ios-27.0.1-24A446/chenfeng27",
+    "output": "/tmp/out-ae28zg32/chenfeng27/ios-27.0.1-24A446/chenfeng27",
     "product": "iPhone17,1",
     "version": "27.0.1",
     "build": "24A446",
     "device_class": "d93ap",
     "arch": "arm64e",
-    "soc_commit": "e1bedbdcc8aad41e8e9674b2ead170bf068bdd24",
+    "soc_commit": "d7b53b929791099341af3ad858e44911bd1a0e0d",
     "kernel": "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf",
     "kernelcache_sha256": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
     "regression_policy": "kits/chenfeng27/prelink-regression.json"
   },
   "reference": {
     "os_profile": "ipados-27.0.1-24A446",
-    "output": "/tmp/out-y_h72hns/chenfeng27/ipados-27.0.1-24A446/chenfeng27",
+    "output": "/tmp/out-ayxdqkum/chenfeng27/ipados-27.0.1-24A446/chenfeng27",
     "product": "iPad17,3",
     "version": "27.0.1",
     "build": "24A446",
     "device_class": "j820ap",
     "arch": "arm64e",
-    "soc_commit": "e1bedbdcc8aad41e8e9674b2ead170bf068bdd24",
+    "soc_commit": "d7b53b929791099341af3ad858e44911bd1a0e0d",
     "kernel": "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf",
     "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
     "regression_policy": "kits/chenfeng27/prelink-regression.json"
@@ -30,7 +30,7 @@
     "missing OS profile: rejected (SelectionError)",
     "mismatched prelink policy: rejected (SelectionError)"
   ],
-  "soc_commit": "e1bedbdcc8aad41e8e9674b2ead170bf068bdd24",
-  "device_repo_head": "f94c168a38f922f506b2de8b7f742b5396bc75d9",
+  "soc_commit": "d7b53b929791099341af3ad858e44911bd1a0e0d",
+  "device_repo_head": "51d3cda03a8f05864f8dcd7dedd849b426bafe85",
   "workflow_default_is_target": true
 }
