@@ -21,3 +21,27 @@
 运行 `wsl.exe -e python3 -B ios27/check_loader_header.py`。[脚本](../../../ios27/check_loader_header.py) 从本地加载器抽取 ParseKernelHeader、ParseKernel 和 PlaceImage，用 [主机适配代码](../../../ios27/loader_header_host.cpp) 在临时目录编译，错误码替换为源码行号，仅用于定位。计算起点使用加载器的对齐公式，未调用 EFI 分配。详见 [逐文件数据](loader-header.json)。
 
 WSL 23 项测试通过，包含预期拒绝原厂文件及两份旧对照的检查。下一次应对实际 SM8635 预链接产物及配套 ADT 重做解析，记录真实加载器申请结果和最终内存图。
+
+## 2026-12-14 就地 PlaceImage 全路径校验（CI，无二进制上传）
+
+run `49167114658`（`steps=kernel`、`xcode=26.6`）在「Remove proprietary inputs」之前，用设备仓的
+`scripts/verify-loader/run.sh` 把 DarwinBoot 的 ParseKernel/ParseKernelHeader/PlaceImage 编成 harness
+（`xcrun clang++`），对真实 `kernel.macho` 就地执行并写入 `loader-header-verify.log`。
+
+结果：
+
+```
+size:  93634560 bytes
+sha256: 0839e9a06ec38f723cee6670bfcf0f68faff754284af3d75d8d9ac13b6010d95
+va=0xfffffff007004000  end=0xfffffff00c950000  entry=0xfffffff00ad82488
+pa=0x8c0004000  span=0x594c000
+===== loader verify result: PASS =====
+```
+
+- PlaceImage 返回 0，无成员头解析失败、对齐错误或截断；
+- 跨度 `0x594c000`（93,634,560 字节）完全落入 MR3 type-7 描述符 `[0x8c0000000, 0xb00000000)`，
+  `pa=0x8c0004000`，与 MR2 249.5 MiB 保留区零重叠（首个保留区 `0xaeef00000` 在窗口之后）；
+- artifact 仅含 `*.log` 文本，无 `kernel.macho` 或其它闭源二进制。
+
+与旧对照一致：预链接 fileset 的 `com.apple.kernel` 成员入口 == 根入口，DarwinBoot 现有解析逻辑
+无需改动。至此「加载器头校验」阻塞彻底闭环。
