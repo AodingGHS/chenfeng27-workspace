@@ -20,8 +20,14 @@ def audit(log):
     policy = json.loads((DEVICE/"package/prelink-regression.json").read_bytes())
     soc, = [x for x in read(DEVICE/"feeds.toml")["source"] if x["name"]=="sm8635"]
     pin = reference["kernel"]["prelink"]["kernelcache_sha256"]
-    if profile["ipsw"] != reference["ipsw"] or profile["kernel"]["prelink"] != {
-            "kernel":NATIVE, "kernelcache_sha256":pin} or profile["os"]["name"]!=NAME:
+    prelink = profile["kernel"]["prelink"]
+    identity = {"kernel": NATIVE, "kernelcache_sha256": pin}
+    extra_keys = set(prelink) - set(identity)
+    # prelink gained roots + extra_args (fileset pairing) after the first identity snapshot; the
+    # identity-critical keys must still match, and no other key may drift in silently.
+    if (profile["ipsw"] != reference["ipsw"] or profile["os"]["name"] != NAME
+            or {k: prelink[k] for k in identity} != identity
+            or extra_keys != {"roots", "extra_args"}):
         raise ValueError("iPhone profile and input pins disagree")
     urls = re.findall(r"== ipsw: remote (\S+)",log)
     builds = re.findall(r"== kernel: \S+/out/chenfeng27/([^/]+)/chenfeng27/kernel/kernel\.macho sha256 ([0-9a-f]{64})",log)
