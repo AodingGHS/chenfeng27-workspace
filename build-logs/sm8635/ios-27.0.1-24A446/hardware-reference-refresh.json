@@ -2,9 +2,9 @@
   "changes": [
     {
       "kind": "changed",
-      "node": "//memory@8c0000000",
-      "detail": "{'before': {'reg': b'\\x00\\x00\\x00\\x08\\xc0\\x00\\x00\\x00\\x00\\x00\\x00\\x00 \\x00\\x00\\x00'}, 'after': {'reg': b'\\x00\\x00\\x00\\x08\\xc0\\x00\\x00\\x00\\x00\\x00\\x00\\x02\\x00\\x00\\x00\\x00'}}"
+      "node": "//framebuffer@e3940000",
+      "detail": "{'before': {'reg': b'\\x00\\x00\\x00\\x00\\xe3\\x94\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xcf\\x87\\xa0'}, 'after': {'reg': b'\\x00\\x00\\x00\\x00\\xe3\\x94\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xcfu`'}}"
     }
   ],
-  "bytes": 2752
+  "bytes": 2956
 }

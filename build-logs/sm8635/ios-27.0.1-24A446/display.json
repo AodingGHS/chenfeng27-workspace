@@ -1,0 +1,15 @@
+{
+  "base": "0xe3940000",
+  "size": "0x2b00000",
+  "width": 1236,
+  "height": 2750,
+  "depth": 32,
+  "stride": 4944,
+  "frame_bytes": 13596000,
+  "end_exclusive": "0xe4637560",
+  "inside_splash": true,
+  "dts_matches": true,
+  "outside_dram_window": true,
+  "gop_handoff": "boot_args.Video[6]",
+  "early_console": "video_console.c + PE_create_console (already wired)"
+}

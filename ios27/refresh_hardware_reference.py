@@ -73,7 +73,7 @@ def main(destination=DEST, repo=None):
     # every changed key must live under the ufs nodes or the new memory node, and no node may be
     # removed.
     allowed = ("ufshc@1d84000", "phy@1d80000", "iommu@15000000", "apps_smmu", "ufsphy",
-               "memory@8c0000000")
+               "memory@8c0000000", "framebuffer@e3940000")
     for kind, key, detail in changes:
         assert kind != "removed", f"unexpected removal: {key}"
         assert any(u in key for u in allowed), f"change outside the known nodes: {key} {detail}"
