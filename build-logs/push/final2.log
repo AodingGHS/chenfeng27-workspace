@@ -1,2 +1,32 @@
 final at 2026-12-14T10:14:23+08:00
 === workspace: commit the remaining logs ===
+ create mode 100644 build-logs/push/unixnu-check.log
+ create mode 100644 build-logs/push/unixnu-check.sh
+To https://github.com/AodingGHS/chenfeng27-workspace.git
+   0873464..172595c  main -> main
+workspace HEAD: 172595c push: record repo check logs
+workspace changes: 1
+
+=== fork reachability (AodingGHS/UniXNU) ===
+92c7e6d09ec7011ee19bf87eb9c4de41ab5cfe4b	refs/heads/archive/pre-message-format-20261117/fix/runtime-panic-report
+9276d21b05b1e527d30338d74f9395ad429317f7	refs/heads/archive/pre-message-format-20261117/integrate/development-runtime-2507
+772d1849a769bbf3b216eb97d08ada64f9b70601	refs/heads/archive/pre-message-format-20261117/main
+c5c4b45022aa79cff0e8f58f4cc4c67880843ce4	refs/heads/debug/staged-row-panic
+0652072ce6e722b9fb632f31e15431cba058561f	refs/heads/docs/boot-args-thermal-sched-gpu
+ls-remote rc=0
+
+=== upstream clone state summary ===
+HEAD: 0ae5817 Merge pull request #353 from UniXNU/docs/boot-args-thermal-sched-gpu
+changes: 11
+ M drivers/DarwinBoot
+ D patches/xnu/native-4k-bootstrap-capacity.patch
+ M scripts/build-arm-driver.py
+ M scripts/unixnu/payload.py
+?? patches/xnu/zzzz-chenfeng-amfi.patch
+?? patches/xnu/zzzz-chenfeng-bringup.patch
+?? patches/xnu/zzzz-chenfeng-bzero.patch
+?? patches/xnu/zzzz-chenfeng-entry.patch
+?? patches/xnu/zzzz-chenfeng-kstack.patch
+?? patches/xnu/zzzz-chenfeng-noipi.patch
+?? scripts/build-native-ufs.sh
+FINAL2_DONE

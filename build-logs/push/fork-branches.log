@@ -1,0 +1,39 @@
+fork branches at 2026-12-14T10:14:41+08:00
+=== AodingGHS/UniXNU branches (filtered) ===
+archive/pre-message-format-20261117/fix/runtime-panic-report
+archive/pre-message-format-20261117/main
+fix/bluetooth-main-integration
+fix/main-consumer-optimizations-555b
+fix/main-runtime-development-d923
+fix/metal-pin-main-integration
+main
+test/metal-main-comparison
+
+=== total branches ===
+17
+
+=== ~/UniXNU: are the local changes already recorded in the workspace? ===
+--- zzzz-chenfeng-amfi
+./build-logs/push/fork-branches.sh
+./scripts/amfi-patch-save.sh
+--- zzzz-chenfeng-bringup
+./build-logs/push/fork-branches.sh
+./scripts/device-ipad-final.sh
+./scripts/device-ipad-variant3.sh
+--- zzzz-chenfeng-entry
+./build-logs/push/fork-branches.sh
+./build-logs/status-60.md
+./scripts/crumb-patch-consolidate.sh
+--- build-native-ufs
+./ANALYSIS.md
+./BOOT-ROADMAP.md
+./build-logs/push/fork-branches.sh
+
+=== ~/UniXNU local diff stat (what would be committed) ===
+ drivers/DarwinBoot                             |  0
+ patches/xnu/native-4k-bootstrap-capacity.patch | 61 --------------------------
+ scripts/build-arm-driver.py                    | 11 ++++-
+ scripts/unixnu/payload.py                      |  5 +++
+ 4 files changed, 15 insertions(+), 62 deletions(-)
+untracked: 7
+FORK_BRANCHES_DONE
