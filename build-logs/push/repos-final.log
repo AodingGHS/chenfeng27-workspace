@@ -1,3 +1,30 @@
 repos final check at 2026-12-14T10:13:53+08:00
 
 === 1) workspace: commit the remaining push helpers ===
+ create mode 100644 build-logs/push/repos-final.log
+ create mode 100644 build-logs/push/repos-final.sh
+To https://github.com/AodingGHS/chenfeng27-workspace.git
+   78e2f66..0873464  main -> main
+workspace HEAD: 0873464 push: record the push helper and log
+workspace changes: 1
+
+=== 2) device repos: unpushed commits? ===
+--- UniXNU-chenfeng27-probe
+  head: f8f3ade chore: keep Python bytecode out of the repository
+  ahead=0 behind=0
+  nothing to push
+--- UniXNU-chenfeng27
+  head: a108e04 chenfeng27: record the clean first-screen UEFI image choice (no diagnostic staging)
+  ahead=0 behind=0
+  nothing to push
+--- UniXNU-sm8635-common
+  head: d7b53b9 sm8635: document the UFS iommus/phys and ufsphy/apps_smmu additions in the hardware scope
+  ahead=0 behind=0
+  nothing to push
+
+=== 3) ~/UniXNU (upstream clone) - read only ===
+head: 0ae5817 Merge pull request #353 from UniXNU/docs/boot-args-thermal-sched-gpu
+changes: 11
+origin	https://github.com/UniXNU/UniXNU.git (fetch)
+origin	https://github.com/UniXNU/UniXNU.git (push)
+REPOS_FINAL_DONE

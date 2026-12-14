@@ -1,0 +1,37 @@
+~/UniXNU check at 2026-12-14T10:14:13+08:00
+=== remotes ===
+origin	https://github.com/UniXNU/UniXNU.git (fetch)
+origin	https://github.com/UniXNU/UniXNU.git (push)
+
+=== branches ===
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+current: main
+
+=== local changes ===
+ m drivers/DarwinBoot
+ D patches/xnu/native-4k-bootstrap-capacity.patch
+ M scripts/build-arm-driver.py
+ M scripts/unixnu/payload.py
+?? patches/xnu/zzzz-chenfeng-amfi.patch
+?? patches/xnu/zzzz-chenfeng-bringup.patch
+?? patches/xnu/zzzz-chenfeng-bzero.patch
+?? patches/xnu/zzzz-chenfeng-entry.patch
+?? patches/xnu/zzzz-chenfeng-kstack.patch
+?? patches/xnu/zzzz-chenfeng-noipi.patch
+?? scripts/build-native-ufs.sh
+
+=== diff stat ===
+ drivers/DarwinBoot                             |  0
+ patches/xnu/native-4k-bootstrap-capacity.patch | 61 --------------------------
+ scripts/build-arm-driver.py                    | 11 ++++-
+ scripts/unixnu/payload.py                      |  5 +++
+ 4 files changed, 15 insertions(+), 62 deletions(-)
+
+=== unpushed commits vs origin ===
+0
+
+=== is there a fork remote (AodingGHS)? ===
+no AodingGHS remote configured
+UNIXNU_CHECK_DONE
