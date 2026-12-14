@@ -1,0 +1,26 @@
+push at 2026-12-14T10:13:27+08:00
+
+=== final staged summary ===
+ scripts/xnu-boot-flow.sh                          |   18 +
+ scripts/xnu-entry.sh                              |   12 +
+ 641 files changed, 57975 insertions(+), 1009 deletions(-)
+
+ create mode 100644 scripts/workflow-edit.sh
+ create mode 100644 scripts/workflow-read.sh
+ create mode 100644 scripts/write-policy.sh
+ create mode 100644 scripts/xnu-boot-flow.sh
+ create mode 100644 scripts/xnu-entry.sh
+commit rc=0
+
+=== push ===
+To https://github.com/AodingGHS/chenfeng27-workspace.git
+   3f6883d..78e2f66  main -> main
+push rc=0
+
+=== post state ===
+78e2f66 p0-6a1: bounded key drain + page telemetry; flush P0-4..P0-6A session work
+3f6883d phase3: pre-flight confirmation (slot rule, verified rollback image path)
+?? build-logs/push/commit-push.log
+?? build-logs/push/commit-push.sh
+remaining changes: 2
+PUSH_DONE
