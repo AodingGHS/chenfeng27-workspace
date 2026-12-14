@@ -1,0 +1,16 @@
+===== H2: feeds.toml pin =====
+feeds.toml pin -> 1de4265
+
+===== H4: copy the context patch into patches/xnu-12377/ =====
+total 4
+-rwxrwxrwx 1 sx sx 278 Dec 13 20:46 series
+-rwxrwxrwx 1 sx sx 964 Dec 14 03:45 sm8635-boot-progress-context.patch
+
+===== commit + push sm8635-common =====
+   1de4265..962df21  main -> main
+soc main: 962df21f85fa2e79307dc5494d9d0dfbcddc981b
+
+===== commit + push chenfeng27 =====
+   f671575..00f7a0e  main -> main
+device main: 00f7a0ea0fea7b0589dc98686a903473132d360d
+FIX_H2_H4_DONE

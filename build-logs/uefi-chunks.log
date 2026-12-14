@@ -1,0 +1,130 @@
+=== bootimg.py uefi-chunks encoder ===
+                raise Error(f'dtb node {node["path"]} property {prop["name"]} did not round-trip')
+    return work.read_bytes()
+
+
+def settings(ctx, uefi):
+    fw = ctx.board.get('firmware', {})
+    config = load_toml(uefi / 'Resources/Configs' / f'{fw["config"]}.toml') if fw.get('config') else {}
+    values = dict(DEFAULTS)
+    values.update(config.get('boot_image', {}))
+    values.update(ctx.board.get('bootimg', {}).get('image', {}))
+    fd = config.get('uefi_fd', {})
+    return values, fd.get('base'), fd.get('size'), config.get('boot_shim', {}).get('requires_kernel_header', True), config
+
+
+def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
+    log('bootimg')
+    image, base, size, requires_header, config = settings(ctx, uefi)
+    template = ctx.board.get('bootimg', {}).get('template')
+    mkbootimg = uefi / 'Resources/Scripts/mkbootimg.py'
+    if not mkbootimg.is_file():
+        raise Error(f'{mkbootimg} missing: --uefi must be a Mu-Silicium checkout')
+    if not fd or not Path(fd).is_file():
+        raise Error(f'firmware volume not found: {fd}; run ./unixnu build firmware --uefi {uefi}')
+    # A qualified template supplies its own validated appended device tree.
+    if not template and (not dtb or not Path(dtb).is_file()):
+        raise Error(f'device tree (--dtb) not found: {dtb}')
+    firmware = Path(fd).read_bytes()
+    if base is None or size is None:
+        raise Error('the Mu-Silicium device config has no [uefi_fd] base and size')
+    if len(firmware) != size:
+        raise Error(f'firmware volume is {len(firmware):#x} bytes, the device config says {size:#x}')
+    out = Path(output) if output else ctx.work / 'boot/boot.img'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    compatibility = {}
+    with tempfile.TemporaryDirectory(prefix='unixnu-bootimg-') as scratch_name:
+        scratch = Path(scratch_name)
+        if template:
+            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
+            image.update(template_image)
+            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
+        else:
+            shim = compile_shim(uefi, base, size, requires_header, scratch)
+            tree = patch_dtb(Path(dtb).read_bytes(), ctx.board.get('bootimg', {}).get('dtb_node', []), scratch)
+            if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
+                raise Error('invalid compiled device tree')
+        combined = shim + firmware
+        # [bootimg.image] kernel_compression selects the kernel encoding. The
+        # default keeps the gzip convention; "none" writes the uncompressed
+        # BootShim and firmware blob, which is useful when a vendor ABL is
+        # suspected of mishandling the compressed stream.
+        compression = str(image.get('kernel_compression', 'gzip')).lower()
+        if compression not in ('gzip', 'none'):
+            raise Error(f'unsupported kernel_compression: {compression}')
+        kernel = (gzip.compress(combined, mtime=0) if compression == 'gzip' else combined) + tree
+        kernel_path = scratch / (('Image.gz-dtb' if compression == 'gzip' else 'Image-dtb'))
+        kernel_path.write_bytes(kernel)
+        if ramdisk:
+            ramdisk_path = Path(ramdisk)
+            if not ramdisk_path.is_file():
+                raise Error(f'ramdisk not found: {ramdisk_path}')
+        else:
+            ramdisk_path = scratch / 'ramdisk'
+            ramdisk_path.write_bytes(b'')
+        decoded_size = ramdisk_path.stat().st_size
+        encoding = image.get('ramdisk_compression', 'none')
+        if encoding == 'uefi-chunks' and decoded_size:
+            packed_ramdisk = scratch / 'ramdisk.packed'
+            ramdisk_codec.encode(ramdisk_path, packed_ramdisk, uefi, ctx.tree if hasattr(ctx, 'tree') else ctx.work)
+            ramdisk_path = packed_ramdisk
+        elif encoding not in ('none', 'uefi-chunks'):
+            raise Error(f'unsupported ramdisk_compression: {encoding}')
+        maximum = image.get('ramdisk_max_bytes')
+        if maximum and ramdisk_path.stat().st_size > maximum:
+            raise Error(f'encoded ramdisk exceeds the board limit of {maximum} bytes')
+        candidate = scratch / 'boot.img'
+        command = ['python3', mkbootimg, '--kernel', kernel_path, '--ramdisk', ramdisk_path, '-o', candidate]
+        for key in MKBOOTIMG_FLAGS:
+            if key in image:
+                command += [f'--{key}', str(image[key])]
+        run(command, capture=True)
+        limit = ctx.board.get('bootimg', {}).get('max_image_bytes')
+        if limit is not None and (not isinstance(limit, int) or limit <= 0 or candidate.stat().st_size > limit):
+            raise Error(f'boot image is {candidate.stat().st_size} bytes, exceeding the qualified limit {limit}')
+        report = verify(candidate, combined, tree, ramdisk_path, image, compression)
+        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size)
+        # Publish only the fully verified image; a failed repack leaves the previous image intact.
+        with tempfile.NamedTemporaryFile(prefix='.boot-', dir=out.parent, delete=False) as handle:
+            pending = Path(handle.name)
+        try:
+            shutil.copyfile(candidate, pending)
+            pending.replace(out)
+        finally:
+            pending.unlink(missing_ok=True)
+    report.update(image_sha256=sha256_file(out), image_bytes=out.stat().st_size, fd_sha256=sha256_file(fd),
+                  dtb_sha256=hashlib.sha256(tree).hexdigest(), shim_bytes=len(shim), hardware_tested=False,
+                  compatibility=compatibility, selected_fd_sha256=hashlib.sha256(firmware).hexdigest())
+    (out.parent / 'boot.json').write_text(json.dumps(report, indent=2) + '\n')
+    log(f'bootimg: {out} ({out.stat().st_size} bytes)')
+    return out
+
+
+
+=== how the payload ramdisk (FAT) is built ===
+1:"""Boot payload: the FAT volume that becomes the ramdisk of the boot image.
+5:trust cache and the Data ramdisk seed. The loader (DarwinBoot) is part of the firmware volume.
+8:"build kernel"), --trust-cache, --data-ramdisk and the platform seed --unique-chip-id.
+9:The volume is written with mtools, without mounting, so it is the same on every run.
+27:    return out, out / 'payload.img', out / 'payload.json'
+68:        raise Error('CONFIG_XNU_OWNER_DATA_MOUNT requires --data-ramdisk FILE (or [build] data_ramdisk); '
+93:    """Publish only a FAT volume whose complete file set was accepted by mtools."""
+95:        tool(tool_name, 'brew install mtools')
+102:    # mtools. A percentage of logical file sizes is not a filesystem limit.
+156:    data = expand(args.data_ramdisk) if getattr(args, 'data_ramdisk', None) else None
+159:        raise Error(f'Data ramdisk not found: {data}')
+162:            raise Error('--skip-setup edits the Data seed: pass the original one with --data-ramdisk FILE')
+234:            command.append('--packed-data-ramdisk' if adt.get('packed_data_ramdisk') else '--data-ramdisk')
+262:            log('payload: [payload.install] without --data-ramdisk; the install entry carries no Data seed')
+286:                   'data_ramdisk_sha256': sha256_file(data) if data else None, 'skip_setup': bool(getattr(args, 'skip_setup', False)), 'panic_screen': bool(spec.get('panic_screen')),
+
+=== parse the stock vendor_boot to measure overhead ===
+image bytes: 100663296 = 96.00 MiB
+magic: b'VNDRBOOT'
+ramdisk: 67108864  dtb: 950183  table: 108  bootconfig: 205
+vbmeta_start: 68071424
+footer: b'AVBf'
+vbmeta_offset: 68071424  vbmeta_size: 640  original_image_size: 68071424
+overhead (image - ramdisk): 33554432
+max ramdisk that fits: 67108864
+UEFI_CHUNKS_DONE

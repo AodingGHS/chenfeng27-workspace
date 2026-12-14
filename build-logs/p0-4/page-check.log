@@ -1,0 +1,52 @@
+at 2026-12-14T08:16:17+08:00
+
+=== page function in the source ===
+34:FillRect (
+58:DrawText (
+146:  DrawText (Ui, (Ui->Width - W) / 2, Y, Text, Scale, Foreground, mBackground, Ui->Width);
+321:  DrawText (Ui, Left + (Width - W) / 2, Y, Fit, Scale, Foreground, mBackground, 0);
+401:    FillRect (Ui, (Ui->Width - Inner / 5) / 2, Y, Inner / 5, Rule, mAccent);
+439:  FillRect (Ui, 0, Y, Ui->Width, PORTRAIT_STATUS_ROWS * Pitch, mBackground);
+474:  FillRect (Ui, 0, 0, Ui->Width, Ui->Height, mBackground);
+485:  FillRect (Ui, Ui->Margin, Ui->FooterTop - Fch, Inner, MAX ((UINTN)1, Ui->Scale / 2), mRule);
+583:  FillRect (Ui, X, Y, Width, Ui->CardHeight, Bg);
+585:    FillRect (Ui, X, Y, Ui->Scale * 2, Ui->CardHeight, mMarker);
+
+=== the page's footer string in the app EFI ===
+  MISSING: CONTINUE TO MENU IN
+  MISSING: PRESS ANY KEY
+  found: CHENFENG P0-4 DIAG
+  found: TRACE       NO TRACE
+app bytes: 104448
+
+=== the Ui.c fill helper name ===
+#define STATUS_LINES  3
+
+STATIC
+VOID
+FillRect (
+  IN UNIXNU_UI                          *Ui,
+  IN UINTN                          X,
+  IN UINTN                          Y,
+  IN UINTN                          W,
+  IN UINTN                          H,
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Color
+  )
+{
+  if ((X >= Ui->Width) || (Y >= Ui->Height)) {
+    return;
+  }
+
+  W = MIN (W, Ui->Width - X);
+  H = MIN (H, Ui->Height - Y);
+  Ui->Gop->Blt (Ui->Gop, &Color, EfiBltVideoFill, 0, 0, X, Y, W, H, 0);
+}
+
+//
+
+=== Ui mode log strings (the app logs its mode) ===
+  found: ui: graphics
+  found: ui: text console
+  found: ui: headless
+  found: ui: graphics %ux%u
+PAGE_CHECK_DONE

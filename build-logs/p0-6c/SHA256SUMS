@@ -1,0 +1,5 @@
+18de7f7f53f3f13e5d9eeb4ac3198191edbfdbb69408ad6290cb0ca7ba6da379  ../../out/Mu-chenfeng-p06a1-visibility.img
+a87766e458a1c28f4e5d34161a9ae05947600128988eaff78c3ab6766b5e5d5a  ../../out/Mu-chenfeng-p06c-volumes.img
+96924bdf4cdfd8cb33bb4f2815d4979481baa46d31945e1f621dad11bffea014  extracted/UniXNU.efi
+f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29  extracted/UniXNURamDiskDxe.efi
+c35fff41db417f6915fa4d9606da0ac867ad9aa57c4a956df1e8771381c5facd  source.diff

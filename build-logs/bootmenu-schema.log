@@ -1,0 +1,30 @@
+=== unixnu.toml parser in Mu / handoff ===
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.inf
+
+=== entry/action/type schema references ===
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/BootArgs.h:31:STATIC_ASSERT (sizeof (DARWIN_BOOT_ARGS) == 0x480, "boot_args ABI");
+
+=== the existing payload/unixnu.toml (menu schema sample) ===
+# UniXNU 启动配置（最小冒烟测试版）
+# 作用：验证 ramdisk(FAT) -> UniXNURamDiskDxe -> DiskIoDxe -> FAT -> 读本文件 -> 菜单
+# 出现标题 CHENFENG-TEST 和条目 "PAYLOAD OK" 就说明整条链路通了。
+version = 1
+
+[boot]
+timeout = 20
+default = "payload-ok"
+
+[ui]
+title = "CHENFENG-TEST"
+logo = true
+layout = "auto"
+
+[[entry]]
+id = "payload-ok"
+title = "PAYLOAD OK - chenfeng ramdisk works"
+type = "action"
+action = "reset"
+
+=== DarwinBoot protocol struct (BootArgs field) ===
+BOOTMENU_SCHEMA_DONE

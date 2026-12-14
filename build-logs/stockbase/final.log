@@ -1,0 +1,26 @@
+final at 2026-12-14T07:51:38+08:00
+
+=== two stock bases: DTB / table / bootconfig / footer ===
+true stock : addr=0x1000000 ramdisk=37785508
+handoff-chk: addr=0x2000000 ramdisk=67108864
+stockbase  : addr=0x1000000 ramdisk=29060032
+
+dtb: true==handoff True, true==stockbase True (sizes 950183/950183/950183)
+table: true==handoff False, true==stockbase False (sizes 108/108/108)
+bootconfig: true==handoff True, true==stockbase True (sizes 205/205/205)
+footer magic: true=b'AVBf' handoff=b'AVBf' stockbase=b'AVBf'
+
+=> the stockbase image differs from the C round ONLY in ramdisk_addr (and in the ramdisk content? see below)
+
+=== stockbase vs C round: full byte-diff regions ===
+sizes: 100663296 100663296
+differing bytes: 1
+  header ramdisk_addr: C=33554432(0x2000000) stockbase=16777216(0x1000000)
+
+=== final artifacts ===
+-rwxrwxrwx 1 sx sx 100663296 Dec 14 07:51 out/vendor_boot-chenfeng27-firstboot-stockbase.img
+6468f13804c0e6fb673f5f7a55024ac77bb697793f3d28a0b8678294244616c6  out/vendor_boot-chenfeng27-firstboot-stockbase.img
+170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5  out/firstboot/kernel.macho
+08fde453257e11e82952ea060cedefb8fd2d445be4cfdd0400b63ae4cea00983  out/firstboot/ramdisk2-paked.ramdisk
+8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250  out/Mu-chenfeng-firstboot.img
+STOCKBASE_FINAL_DONE

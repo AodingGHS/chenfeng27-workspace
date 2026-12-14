@@ -1,0 +1,164 @@
+input api at 2026-12-14T08:05:20+08:00
+
+=== Internal.h input/key API ===
+73:  CHAR8        *Key;        ///< Member name inside a table; NULL for array items.
+105:  IN CONST CHAR8  *Key
+111:  IN CONST CHAR8  *Key,
+118:  IN CONST CHAR8  *Key,
+125:  IN CONST CHAR8  *Key,
+657:  Enter picks the shown one. No input device at all cancels. Keys pressed before the question appeared are discarded.
+
+=== the input implementation ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:40:  if (gST->ConIn == NULL) {
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:166:  if (gST->ConIn != NULL) {
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:167:    Events[EventCount++] = gST->ConIn->WaitForKey;
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:181:    Status = gBS->WaitForEvent (EventCount, Events, &Signaled);
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:205:      if (EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:418:  if ((gST->ConIn == NULL) || (CountInputDevices () == 0)) {
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:437:  while (!EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:448:    if (EFI_ERROR (gBS->WaitForEvent (1, &gST->ConIn->WaitForKey, &Index))) {
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c:452:    if (EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
+
+=== Menu.c: the countdown implementation ===
+62:DrawCountdown (
+90:  IN BOOLEAN    Countdown
+94:  EFI_EVENT      Timer;
+114:  if (!Countdown) {
+138:  if (Ui->Notice[0] != L'\0') {
+139:    UniXNUUiDrawStatus (Ui, 2, Ui->Notice);
+157:  Status = gBS->CreateEvent (EVT_TIMER, TPL_CALLBACK, NULL, NULL, &Timer);
+162:  gBS->SetTimer (Timer, TimerPeriodic, EFI_TIMER_PERIOD_MILLISECONDS (TICK_MS));
+165:  Events[EventCount++] = Timer;
+177:      DrawCountdown (Ui, Config, RemainingMs, HasInput);
+245:  gBS->SetTimer (Timer, TimerCancel, 0);
+246:  gBS->CloseEvent (Timer);
+289:  CHAR16                       SavedNotice[sizeof (Ui->Notice) / sizeof (Ui->Notice[0])];
+291:  if (Ui->Mode != UniXNUUiGraphics) {
+365:  CopyMem (SavedNotice, Ui->Notice, sizeof (SavedNotice));
+366:  Ui->Notice[0] = L'\0';
+374:    Content.Y      = (UINT32)Ui->ContentTop;
+375:    Content.Width  = Ui->Width;
+376:    Content.Height = (UINT32)((Ui->ContentBottom > Ui->ContentTop) ? Ui->ContentBottom - Ui->ContentTop : 0);
+381:                            Ui->Gop,
+388:  CopyMem (Ui->Notice, SavedNotice, sizeof (SavedNotice));
+436:  gBS->Stall (500000);
+
+=== the Ui API list (Internal.h 553-660) ===
+/**
+  Decide whether the menu uses the portrait layout. Landscape never does and
+  portrait always does. Auto does when Width * 1000 < PortraitBelow * Height,
+  an exact integer comparison of the aspect ratio.
+**/
+BOOLEAN
+UniXNUUiChoosePortrait (
+  IN UNIXNU_LAYOUT  Layout,
+  IN UINTN          PortraitBelow,
+  IN UINT32         Width,
+  IN UINT32         Height
+  );
+
+VOID
+UniXNUUiInit (
+  IN  UNIXNU_CONFIG  *Config,
+  OUT UNIXNU_UI      *Ui
+  );
+
+VOID
+UniXNUUiDrawFrame (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config
+  );
+
+VOID
+UniXNUUiDrawEntry (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config,
+  IN UINTN      Index,
+  IN BOOLEAN    Selected
+  );
+
+VOID
+UniXNUUiDrawStatus (
+  IN UNIXNU_UI         *Ui,
+  IN UINTN         Line,
+  IN CONST CHAR16  *Text
+  );
+
+VOID
+UniXNUUiOcLikeInit (
+  IN  UNIXNU_CONFIG  *Config,
+  OUT UNIXNU_UI      *Ui
+  );
+
+VOID
+UniXNUUiOcLikeDrawFrame (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config
+  );
+
+VOID
+UniXNUUiOcLikeDrawEntry (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config,
+  IN UINTN          Index,
+  IN BOOLEAN        Selected
+  );
+
+VOID
+UniXNUUiOcLikeDrawStatus (
+  IN UNIXNU_UI      *Ui,
+  IN UINTN          Line,
+  IN CONST CHAR16   *Text
+  );
+
+VOID
+UniXNULogoRender (
+  OUT EFI_GRAPHICS_OUTPUT_BLT_PIXEL  *Buffer,
+  IN  UINTN                          Size,
+  IN  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Background
+  );
+
+// ---------------------------------------------------------------------------
+// Menu (Menu.c)
+// ---------------------------------------------------------------------------
+
+/**
+  Show the menu and return the chosen entry index.
+
+  @param[in] Countdown  FALSE disables the timeout (after a failed boot).
+**/
+UINTN
+UniXNUMenuRun (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config,
+  IN BOOLEAN    Countdown
+  );
+
+/**
+  Show the Tools menu, run the selected plugin, and return when the user
+  chooses Back. Tools are discovered through the menu plugin protocol, so no
+  tool is hardcoded here.
+**/
+VOID
+UniXNUMenuRunTools (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config
+  );
+
+/**
+  Ask the user to confirm an entry that has a `confirm` text. Without choices only the Enter key (the power key on a device with
+  hardware keys) confirms and any other key cancels. With choices, Up/Down step through them and a final Cancel (selected first),
+  Enter picks the shown one. No input device at all cancels. Keys pressed before the question appeared are discarded.
+
+  @retval TRUE   Confirmed.
+  @retval FALSE  Cancelled.
+**/
+BOOLEAN
+UniXNUMenuConfirm (
+  IN  UNIXNU_UI      *Ui,
+  IN  UNIXNU_ENTRY   *Entry,
+  OUT UINTN      *Choice
+  );
+
+#endif
+INPUT_API_DONE

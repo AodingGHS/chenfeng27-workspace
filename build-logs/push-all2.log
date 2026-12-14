@@ -1,0 +1,16 @@
+files staged: 3353
+staged bytes: 687636
+largest staged:
+52039	0	build-logs/run/nm6.txt
+52039	0	build-logs/run/nm5.txt
+52039	0	build-logs/run/nm4.txt
+52039	0	build-logs/run/nm.txt
+25697	0	build-logs/twrp12-build.log
+20322	0	ios27/BuildManifest.plist
+9035	0	build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/kernel-bootstrap.log
+7059	0	STATUS.md
+https://github.com/AodingGHS/chenfeng27-workspace
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+workspace main: 498e8bed66277b1721a3787f6eb57031d93eb2ad
+PUSH_ALL2_DONE

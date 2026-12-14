@@ -1,0 +1,23 @@
+=== final artifacts ===
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:48 out/SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx  93683712 Dec 14 07:02 out/firstboot/kernel.macho
+-rwxrwxrwx 1 sx sx 100663296 Dec 14 07:02 out/vendor_boot-chenfeng27-firstboot.img
+
+=== sha256 ===
+bf819d6388e2cb1e386d5ef4fe8df2a3442737196d9288cceb3ccf16771f84ae  out/vendor_boot-chenfeng27-firstboot.img
+170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5  out/firstboot/kernel.macho
+80cd55461fb7a114730ca482f78444bfd41779d2e7d585ea3ece861de1b88c7c  out/SILICIUM_UEFI.fd
+4fe658245119b89cb19c7d56594103e36d0cf31419f61fca9a2532064aecf4cb  out/Mu-chenfeng-memory-review3.img
+
+=== kernel.macho identity vs the private run log ===
+local bytes : 93683712
+local sha256: 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+log size    : 93683712
+log sha256  : 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+
+=== public repo unchanged? ===
+89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+
+=== private artifacts deleted? ===
+0
+FIRSTBOOT_FINAL_DONE

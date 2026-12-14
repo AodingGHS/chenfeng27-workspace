@@ -1,0 +1,45 @@
+=== fork HEAD ===
+89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+89ce9fe ci: verify the produced kernel's loader layout in place before collecting logs
+fdad1c3 tests: scope the liblzma skip patch to this module and keep the memlimit in the AUTO fallback
+981921a profiles: give the iPhone 27.0.1 profile roots verified in its own kernelcache and the fileset pairing arguments
+
+=== submodules ===
+[submodule "drivers/ArmCpu"]
+	path = drivers/ArmCpu
+	url = https://github.com/UniXNU/ArmCpu.git
+[submodule "drivers/ArmDTPlatform"]
+	path = drivers/ArmDTPlatform
+	url = https://github.com/UniXNU/ArmDTPlatform.git
+[submodule "drivers/ArmVirtPlatform"]
+	path = drivers/ArmVirtPlatform
+	url = https://github.com/UniXNU/ArmVirtPlatform.git
+[submodule "drivers/DarwinBoot"]
+	path = drivers/DarwinBoot
+	url = https://github.com/UniXNU/DarwinBoot.git
+[submodule "drivers/SoftwareAES"]
+	path = drivers/SoftwareAES
+	url = https://github.com/UniXNU/SoftwareAES.git
+[submodule "drivers/Adreno740"]
+	path = drivers/Adreno740
+	url = https://github.com/UniXNU/Adreno740.git
+[submodule "drivers/QcomGeniSpi"]
+	path = drivers/QcomGeniSpi
+
+=== workflow checkout step (submodules?) ===
+91:      - name: Check out UniXNU
+92-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+93-        with:
+94-          persist-credentials: false
+95-
+96-      - name: Check out the device repository
+97-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+98-        with:
+99-          repository: ${{ inputs.device_repository }}
+
+=== private repo exists? ===
+does not exist
+
+=== fork .git size ===
+35M	/home/sx/UniXNU-fork/.git
+PRIVATE_PREP_DONE

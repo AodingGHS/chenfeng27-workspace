@@ -1,0 +1,66 @@
+inspect at 2026-12-14T07:59:39+08:00
+
+=== BaseUefiDecompressLib.inf ===
+## @file
+#  UEFI Decompress Library implementation.
+#
+#  Copyright (c) 2007 - 2018, Intel Corporation. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BaseUefiDecompressLib
+  MODULE_UNI_FILE                = BaseUefiDecompressLib.uni
+  FILE_GUID                      = 9ae5147d-b240-467f-a484-b024fdc42ee0
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = UefiDecompressLib
+
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+
+[Sources]
+  BaseUefiDecompressLibInternals.h
+  BaseUefiDecompressLib.c
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  BaseMemoryLib
+
+
+=== the .c files + sizes ===
+-rw-r--r-- 1 sx sx 22154 Dec 10 08:43 /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.c
+-rw-r--r-- 1 sx sx  8473 Dec 10 08:43 /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiTianoCustomDecompressLib.c
+
+=== includes used by BaseUefiDecompressLib.c ===
+10:#include "BaseUefiDecompressLibInternals.h"
+
+=== the exported API (UefiDecompress / UefiDecompressGetInfo) ===
+849:UefiDecompress (
+850-  IN CONST VOID  *Source,
+851-  IN OUT VOID    *Destination,
+852-  IN OUT VOID    *Scratch  OPTIONAL
+853-  )
+854-{
+855-  return UefiTianoDecompress (Source, Destination, Scratch, 1);
+856-}
+
+=== BaseLib / BaseMemoryLib functions the library references ===
+      4 /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.c:SetMem
+
+=== the Tiano/UEFI decompress internal entry points ===
+678:UefiDecompressGetInfo (
+849:UefiDecompress (
+LIB_INSPECT_DONE

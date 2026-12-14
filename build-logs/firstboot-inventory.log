@@ -1,0 +1,62 @@
+=== dt.generate signature + ADT writing ===
+290:def generate(dtb, config, *, unique_chip_id=None, data=False, trust=False, addon=False, root_policies=False):
+291-    root = read_fdt(Path(dtb).read_bytes())
+292-    entries = list(root.walk())
+293-    handles = {}
+294-    for entry in entries:
+295-        if 'phandle' in entry.properties:
+296-            handle = entry.scalar('phandle')
+297-            if not handle or handle in handles:
+298-                raise Error('FDT phandles must be unique and nonzero')
+299-            handles[handle] = entry
+300-    payload, platform = config.get('payload', {}), config.get('adt', {})
+301-    options = payload.get('adt', {})
+302-    memory = [entry for entry in root.children if entry.strings('device_type') == ['memory'] and entry.enabled()]
+303-    if len(memory) != 1 or len(registers(memory[0])) != 1:
+304-        raise Error('ADT handoff requires one contiguous DRAM range')
+305-    dram_base, dram_size = registers(memory[0])[0]
+306-    if payload.get('dram_size') is not None and int(str(payload['dram_size']), 0) != dram_size:
+307-        raise Error('payload.dram_size differs from the hardware DTS')
+308-    # xnu-12377 takes 4 x 64 seed bytes on ARM and panics with fewer; older kernels read the first 64.
+309-    chosen = [('random-seed', os.urandom(256)), ('dram-base', struct.pack('<Q', dram_base)),
+310-              ('dram-size', struct.pack('<Q', dram_size)), *empty_nvram_proxy()]
+
+=== how kernel.macho.adt / adt file is produced (grep .adt) ===
+/home/sx/UniXNU-fork/scripts/unixnu/payload.py:222:        (payloads / 'kernel.macho.adt').write_bytes(generate(
+/home/sx/UniXNU-fork/scripts/unixnu/payload.py:226:        command = ['python3', ctx.tree / adt['tool'], '--output', payloads / 'kernel.macho.adt', '--dram-size', str(spec['dram_size'])]
+/home/sx/UniXNU-fork/scripts/unixnu/payload.py:284:                   'adt_sha256': sha256_file(payloads / 'kernel.macho.adt'), 'kernel_args': line,
+
+=== payload.py vendor_boot / compression ===
+221:        dtb = compile_hardware(ctx)
+223:            dtb, ctx.board, unique_chip_id=seed, data=bool(data), trust=bool(trust), addon=bool(addon),
+
+=== supported ramdisk compression values ===
+
+=== current payload/unixnu.toml ===
+# UniXNU 启动配置（最小冒烟测试版）
+# 作用：验证 ramdisk(FAT) -> UniXNURamDiskDxe -> DiskIoDxe -> FAT -> 读本文件 -> 菜单
+# 出现标题 CHENFENG-TEST 和条目 "PAYLOAD OK" 就说明整条链路通了。
+version = 1
+
+[boot]
+timeout = 20
+default = "payload-ok"
+
+[ui]
+title = "CHENFENG-TEST"
+logo = true
+layout = "auto"
+
+[[entry]]
+id = "payload-ok"
+title = "PAYLOAD OK - chenfeng ramdisk works"
+type = "action"
+action = "reset"
+
+=== vendor_boot stock image ===
+-rwxrwxrwx 1 sx sx         0 Dec 13 08:34 /mnt/e/新建文件夹 (2)/out/<device-serial>-before-cfum-vendor_boot_a.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 02:48 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-handoff-check.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:55 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adopt.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 18:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adopt9.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 00:06 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptaddr-v2.img
+FIRSTBOOT_INVENTORY_DONE

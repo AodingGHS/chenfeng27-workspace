@@ -1,0 +1,26 @@
+{
+  "ramdisk_bytes": 29272960,
+  "ramdisk_address": 16777216,
+  "dtb_offset": 29278208,
+  "table_offset": 30228480,
+  "bootconfig_offset": 30232576,
+  "vbmeta_offset": 30236672,
+  "packed_sha": "c7a616128515b3cb26e7d2952dbffc3acaebbd313f8567beef898bdbdef9b7bf",
+  "fat_sha": "5c4e40e8d5ac3682cbc74b3472b95b09b51dd10e4d943e48b0873ceda3da6a3f",
+  "payload": {
+    "EFI/UniXNU/kernel.macho.trustcache": "80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4",
+    "EFI/UniXNU/kernel.macho.adt": "b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e",
+    "EFI/UniXNU/kernel.macho": "170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5",
+    "EFI/UniXNU/unixnu.toml": "e7bb96c7e8644535f267f7900645f4599ecf47de086445ca20931bf3b18d1858"
+  },
+  "sha256": "2cb62ec6708dbcdafeb48e287eff9cd077ee3ed8e7db27d4427f82eee983db11",
+  "size": 100663296,
+  "inputs": {
+    "ramdisk2.img": "33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940",
+    "vendor_boot-chenfeng27-firstboot-stockbase.img": "6468f13804c0e6fb673f5f7a55024ac77bb697793f3d28a0b8678294244616c6",
+    "vendor_boot-stock.img": "0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab",
+    "Mu-chenfeng-p06c-volumes.img": "a87766e458a1c28f4e5d34161a9ae05947600128988eaff78c3ab6766b5e5d5a"
+  },
+  "replay_sha": "54c5dd24da993fe5fe80e378a232069165207f040d70dda79d3135e26118b77b",
+  "clusters": 97526
+}

@@ -1,0 +1,73 @@
+ui mode at 2026-12-14T08:15:43+08:00
+
+=== UniXNUUiInit: mode selection + GOP locate ===
+648:UniXNUUiInit (
+649-  IN  UNIXNU_CONFIG  *Config,
+650-  OUT UNIXNU_UI      *Ui
+651-  )
+652-{
+653-  EFI_STATUS  Status;
+654-
+655-  ZeroMem (Ui, sizeof (*Ui));
+656-  Ui->Mode  = UniXNUUiHeadless;
+657-  Ui->Theme = Config->Theme;
+658-
+659-  if ((Config->Console == UniXNUConsoleAuto) || (Config->Console == UniXNUConsoleGraphics)) {
+660-    Status = EFI_NOT_FOUND;
+661-    if (gST->ConsoleOutHandle != NULL) {
+662-      Status = gBS->HandleProtocol (gST->ConsoleOutHandle, &gEfiGraphicsOutputProtocolGuid, (VOID **)&Ui->Gop);
+663-    }
+664-
+665-    if (EFI_ERROR (Status)) {
+666-      Status = gBS->LocateProtocol (&gEfiGraphicsOutputProtocolGuid, NULL, (VOID **)&Ui->Gop);
+667-    }
+668-
+669-    if (!EFI_ERROR (Status) && (Ui->Gop->Mode != NULL) && (Ui->Gop->Mode->Info != NULL)) {
+670-      Ui->Mode   = UniXNUUiGraphics;
+671-      Ui->Width  = Ui->Gop->Mode->Info->HorizontalResolution;
+672-      Ui->Height = Ui->Gop->Mode->Info->VerticalResolution;
+673-      Ui->Portrait = UniXNUUiChoosePortrait (Config->Layout, Config->PortraitBelow, Ui->Width, Ui->Height);
+674-      if (Ui->Theme == UniXNUThemeOcLike) {
+675-        UniXNUUiOcLikeInit (Config, Ui);
+676-      } else if (Ui->Portrait) {
+677-        //
+678-        // The column is as wide as the short side: about 33 characters of
+679-        // the normal size across a 1080 pixel panel.
+680-        //
+681-        Ui->Margin = Ui->Width / 12;
+682-        Ui->Scale  = (Config->Scale > 0) ? Config->Scale : MAX (1, Ui->Width / 270);
+683-      } else {
+684-        Ui->Scale = (Config->Scale > 0) ? Config->Scale : MAX (1, Ui->Height / 540);
+685-      }
+686-    }
+687-  }
+688-
+
+=== the mode enum ===
+520-  UniXNUUiText,
+521-  UniXNUUiHeadless
+522:} UNIXNU_UI_MODE;
+523-
+524-typedef struct {
+525:  UNIXNU_UI_MODE                      Mode;
+526-  EFI_GRAPHICS_OUTPUT_PROTOCOL    *Gop;
+527-  UINT32                          Width;
+528-  UINT32                          Height;
+529-  UINTN                           Scale;
+530-  BOOLEAN                         Portrait;         ///< Column layout for a tall panel.
+531-  UNIXNU_THEME                    Theme;
+532-  UINTN                           Margin;           ///< Portrait side margin.
+533-  UINTN                           CardTop;          ///< Top of the TUI card surface (oc-like).
+534-  UINTN                           CardHeight;       ///< Portrait entry card height / TUI card height.
+535-  UINTN                           StatusTop;        ///< Top of status line 0 (oc-like).
+
+=== does the firmware DSC/FDF include a GOP driver? ===
+
+=== the Mu GOP driver in the FV build log ===
+BootGraphicsLib.inf
+BootGraphicsProviderLib.inf
+BootGraphicsResourceTableDxe.inf
+ConSplitterDxe.inf
+GraphicsConsoleDxe.inf
+GraphicsConsoleHelper.inf
+UI_MODE_DONE

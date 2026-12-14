@@ -1,0 +1,23 @@
+total 76
+-rwxrwxrwx 1 sx sx 67685 Dec 14 05:20 DarwinBoot.c
+-rwxrwxrwx 1 sx sx  2238 Dec 14 05:20 loader_header_host.cpp
+-rwxrwxrwx 1 sx sx  4084 Dec 14 05:20 run.sh
+
+=== local smoke test against the legacy kernel.macho (g++, Linux) ===
+===== loader verify: kernel.macho =====
+size: 51269632 bytes
+sha256: d2223365fc75a506ece5cc1ad25c5865d5b4e0d52deaee3fd33a0822f3a1a9dc
+compiling with: g++
+running PlaceImage full-path check...
+18446744005059788800 18446744005127491584 18446744005111956616 15 37581471744 37649186816 37649190912 67731456
+  [OK] pa == start + offset: (37581471744, 37581471744)
+  [OK] pa + window <= descriptor_end: (46171406336, 47244640256)
+  [OK] va <= entry < end: (18446744005059788800, 18446744005111956616, 18446744005127491584)
+  [OK] pa + span <= args: (37649174528, 37649186816)
+  [OK] tree == args + 4096: (37649190912, 37649190912)
+  [OK] tree <= pa+used <= pa+window-2MB: (37649190912, 37649203200, 46169309184)
+  [OK] window reservation-free: (46958379008, 46171406336)
+VERIFY PASS
+===== loader verify result: PASS =====
+exit=0
+COPY_VERIFY_LOADER_DONE

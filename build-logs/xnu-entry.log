@@ -1,0 +1,122 @@
+=== Config.c: xnu entry fields (1100-1220) ===
+
+  if (!TomlGetBoolean (Table, "enabled", TRUE)) {
+    return;
+  }
+
+  Entry = GrowArray ((VOID **)&Config->Entries, &Config->EntryCount, sizeof (UNIXNU_ENTRY));
+  if (Entry == NULL) {
+    return;
+  }
+
+  Entry->Id     = AsciiDup (TomlGetString (Table, "id", NULL));
+  Entry->Title  = UniXNUAsciiToUnicode (TomlGetString (Table, "title", TomlGetString (Table, "id", "Untitled")));
+  Entry->Volume = Config->Volume;
+  AsciiSPrint (Origin, sizeof (Origin), "entry %a", (Entry->Id != NULL) ? Entry->Id : "?");
+
+  Type = TomlGetString (Table, "type", "efi");
+  if (AsciiStrCmp (Type, "efi") == 0) {
+    Entry->Type = UniXNUEntryEfi;
+  } else if (AsciiStrCmp (Type, "linux") == 0) {
+    Entry->Type = UniXNUEntryLinux;
+  } else if (AsciiStrCmp (Type, "xnu") == 0) {
+    Entry->Type = UniXNUEntryXnu;
+  } else if (AsciiStrCmp (Type, "action") == 0) {
+    Entry->Type = UniXNUEntryAction;
+    Action      = TomlGetString (Table, "action", "");
+    if (AsciiStrCmp (Action, "reset") == 0) {
+      Entry->Action = UniXNUActionReset;
+    } else if (AsciiStrCmp (Action, "shutdown") == 0) {
+      Entry->Action = UniXNUActionShutdown;
+    } else if (AsciiStrCmp (Action, "exit") == 0) {
+      Entry->Action = UniXNUActionExit;
+    } else if (AsciiStrCmp (Action, "tools") == 0) {
+      Entry->Action = UniXNUActionTools;
+    } else {
+      ConfigError (Config, "%a: unknown action '%a'", Origin, Action);
+    }
+  } else {
+    ConfigError (Config, "%a: unknown type '%a'", Origin, Type);
+  }
+
+  Path = TomlGetString (Table, "path", NULL);
+  if ((Entry->Type != UniXNUEntryAction) && (Path == NULL)) {
+    ConfigError (Config, "%a: needs 'path'", Origin);
+  }
+
+  Entry->Path   = MakePath (UNIXNU_CONFIG_DIR, Path);
+  Entry->Args   = UniXNUAsciiToUnicode (TomlGetString (Table, "args", NULL));
+  Entry->Confirm = UniXNUAsciiToUnicode (TomlGetString (Table, "confirm", NULL));
+  {
+    TOML_NODE  *Titles = TomlGet (Table, "confirm_titles");
+    TOML_NODE  *Extra  = TomlGet (Table, "confirm_args");
+    TOML_NODE  *T;
+    TOML_NODE  *A;
+    UINTN      N;
+
+    if ((Titles != NULL) && (Extra != NULL) && (Titles->Type == TomlArray) && (Extra->Type == TomlArray) &&
+        (TomlCount (Titles) == TomlCount (Extra)) && (TomlCount (Titles) > 0) && (Entry->Confirm != NULL))
+    {
+      N                    = TomlCount (Titles);
+      Entry->ConfirmTitles = AllocateZeroPool (N * sizeof (CHAR16 *));
+      Entry->ConfirmArgs   = AllocateZeroPool (N * sizeof (CHAR16 *));
+      if ((Entry->ConfirmTitles != NULL) && (Entry->ConfirmArgs != NULL)) {
+        for (T = Titles->Child, A = Extra->Child; (T != NULL) && (A != NULL); T = T->Next, A = A->Next) {
+          if ((T->Type != TomlString) || (A->Type != TomlString)) {
+            break;
+          }
+
+          Entry->ConfirmTitles[Entry->ConfirmCount] = UniXNUAsciiToUnicode (T->String);
+          Entry->ConfirmArgs[Entry->ConfirmCount]   = UniXNUAsciiToUnicode (A->String);
+          Entry->ConfirmCount++;
+        }
+      }
+    } else if ((Titles != NULL) || (Extra != NULL)) {
+      ConfigError (Config, "entry '%a': confirm_titles and confirm_args must be arrays of strings of equal length, with confirm", (Entry->Id != NULL) ? Entry->Id : "?");
+    }
+  }
+  Entry->Initrd = MakePath (UNIXNU_CONFIG_DIR, TomlGetString (Table, "initrd", NULL));
+  List = TomlGet (Table, "kext");
+  if (List != NULL) {
+    if ((Entry->Type != UniXNUEntryXnu) || (List->Type != TomlArray) || !List->TableArray) {
+      ConfigError (Config, "%a: [[entry.kext]] requires type xnu and an array of tables", Origin);
+      Entry->KextConfigError = TRUE;
+    } else {
+      for (Item = List->Child; Item != NULL; Item = Item->Next) {
+        AddKext (Config, Item, Config->Volume, UNIXNU_CONFIG_DIR, Origin, FALSE,
+                 &Entry->Kexts, &Entry->KextCount, &Entry->KextConfigError);
+      }
+    }
+  }
+
+  if (TomlGetString (Table, "dtb", NULL) != NULL) {
+    if (AsciiStrCmp (TomlGetString (Table, "dtb", NULL), "firmware") == 0) {
+      Entry->Dtb = AllocateCopyPool (sizeof (L"firmware"), L"firmware");
+    } else {
+      Entry->Dtb = MakePath (UNIXNU_CONFIG_DIR, TomlGetString (Table, "dtb", NULL));
+    }
+  }
+
+  List = TomlGet (Table, "dt_patch");
+  for (Item = (List != NULL) ? List->Child : NULL; Item != NULL; Item = Item->Next) {
+    AddDtPatch (Config, Item, Config->Volume, UNIXNU_CONFIG_DIR, Origin, &Entry->Patches, &Entry->PatchCount);
+  }
+
+  //
+  // [entry.chosen]: each key becomes a /chosen property, applied last.
+  //
+  List = TomlGet (Table, "chosen");
+  for (Item = (List != NULL && List->Type == TomlTable) ? List->Child : NULL; Item != NULL; Item = Item->Next) {
+    VOID   *Bytes;
+    UINTN  Size;
+
+
+=== UniXNUEntryXnu usage ===
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/UiOcLike.c:1015:    case UniXNUEntryXnu:    return L"XNU";
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1141:    Entry->Type = UniXNUEntryXnu;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1199:    if ((Entry->Type != UniXNUEntryXnu) || (List->Type != TomlArray) || !List->TableArray) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c:198:    case UniXNUEntryXnu:
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Internal.h:198:  UniXNUEntryXnu
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:153:    if (Entry->Type != UniXNUEntryXnu) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:164:  if (Entry->Type == UniXNUEntryXnu) {
+XNU_ENTRY_DONE

@@ -1,0 +1,15 @@
+placeholder kernel: 93634560
+ADT: 10552
+trustcache: 91753
+
+=== build the FAT image (mkfs.fat + mcopy) ===
+FAT size: 94137344 bytes
+-rwxrwxrwx 1 sx sx 94137344 Dec 14 06:19 out/firstboot/ramdisk.img
+
+=== pack the vendor_boot with the uncompressed FAT ramdisk (conservative) ===
+stock partition: 100663296 ramdisk: 94137344 dtb: 950183
+packed image bytes: 2 = 0.000 MiB
+limit (96 MiB): 100663296
+margin: 100663294 bytes (96.00 MiB)
+fits: True
+VENDOR_DRYRUN_DONE

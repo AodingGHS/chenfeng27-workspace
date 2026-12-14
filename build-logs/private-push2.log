@@ -1,0 +1,15 @@
+=== shallow? ===
+true
+=== commit count ===
+11
+
+=== unshallow from origin ===
+shallow after: false
+commit count after: 1173
+
+=== push to the private repo ===
+To https://github.com/AodingGHS/UniXNU-private-build.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'private-build/main'.
+private main: 89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+PRIVATE_PUSH2_DONE

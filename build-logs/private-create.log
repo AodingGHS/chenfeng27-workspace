@@ -1,0 +1,12 @@
+=== create the private repository (if needed) ===
+https://github.com/AodingGHS/UniXNU-private-build
+
+=== push the fork HEAD ===
+To https://github.com/AodingGHS/UniXNU-private-build.git
+ ! [remote rejected] HEAD -> main (failed)
+error: failed to push some refs to 'https://github.com/AodingGHS/UniXNU-private-build.git'
+private main: 
+
+=== verify the public repo is untouched ===
+public main: 89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+PRIVATE_CREATE_DONE

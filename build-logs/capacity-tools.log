@@ -1,0 +1,18 @@
+=== TianoCompress availability ===
+not on PATH
+
+=== mkfs.fat / mtools ===
+/usr/sbin/mkfs.fat
+/usr/sbin/mkfs.vfat
+/usr/bin/mcopy
+
+=== arithmetic: kernel + ADT + trustcache + FAT vs capacity ===
+kernel:          93,634,560 (89.30 MiB)
+ADT est:             15,000
+trustcache:          91,753
+FAT overhead:       200,000
+raw payload:     93,941,313 (89.59 MiB)
+capacity:        99,696,640 (95.08 MiB)
+margin:           5,755,327 (5.49 MiB)
+fits uncompressed: True
+CAPACITY_TOOLS_DONE

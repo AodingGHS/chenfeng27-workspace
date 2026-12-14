@@ -1,0 +1,15 @@
+vendor_boot-chenfeng-handoff-check.img: total=100663296 ramdisk_size=67108864 ramdisk_addr=0x2000000 end=0x6000000 dtb=950183 table=108/1 bootconfig=205
+   bootconfig bytes: b'androidboot.hardware=qcom\nandroidboot.memcg=1\nandroidboot.usbcontroller=a600000.dwc3\nandroidboot.load_modules_parallel=true\nandroidboot.vendor.qspa=true\nandroidboot.hypervisor.protected_vm.supported=false\n'
+vendor_boot-chenfeng-ipad-firstboot.img: total=100663296 ramdisk_size=67108864 ramdisk_addr=0x2000000 end=0x6000000 dtb=950183 table=108/1 bootconfig=205
+   bootconfig bytes: b'androidboot.hardware=qcom\nandroidboot.memcg=1\nandroidboot.usbcontroller=a600000.dwc3\nandroidboot.load_modules_parallel=true\nandroidboot.vendor.qspa=true\nandroidboot.hypervisor.protected_vm.supported=false\n'
+vendor_boot-chenfeng27-firstboot.img: total=100663296 ramdisk_size=94286848 ramdisk_addr=0x2000000 end=0x79eb400 dtb=950183 table=108/1 bootconfig=205
+   bootconfig bytes: b'androidboot.hardware=qcom\nandroidboot.memcg=1\nandroidboot.usbcontroller=a600000.dwc3\nandroidboot.load_modules_parallel=true\nandroidboot.vendor.qspa=true\nandroidboot.hypervisor.protected_vm.supported=false\n'
+<device-serial>-before-cfum-vendor_boot_a.img: empty/too small (0)
+
+=== TianoCompress availability ===
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/BinWrappers/PosixLike/TianoCompress
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/UserManuals/TianoCompress_Utility_Man_Page.rtf
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/Source/C/TianoCompress
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/Source/C/TianoCompress/TianoCompress.c
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/Source/C/TianoCompress/TianoCompress.h
+RAMDISK_LOAD_CHECK_DONE

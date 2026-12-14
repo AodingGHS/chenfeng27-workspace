@@ -1,0 +1,65 @@
+{
+ "task": "P0-6A",
+ "built_at": "2026-12-14T08:42+08:00",
+ "baseline": {
+  "name": "diag2 (reconstructed and verified bit-identical)",
+  "image": "out/Mu-chenfeng-p04-diag2.img",
+  "image_sha256": "a0204738a54cf74cc0d1c65406080da48a1799ba992985b7d8ec476df1f97aa7",
+  "app_sha256": "1e4f82a0f7cf99715a99b3cfe65a68098d7010535565d65824511edc88202794",
+  "drv_sha256": "f604c3815fe12a5737c0a1128fa7c98449d18ad7d6c204cceec3af2e5e59a7e1",
+  "reproduced_app_sha256": "n/a (baseline build log: build-baseline.log)"
+ },
+ "reproduction_check": {
+  "method": "extract app/driver from out/Mu-chenfeng-p04-diag2.img (LZMA FV) and rebuild the reconstructed source",
+  "extracted_app": "1e4f82a0f7cf99715a99b3cfe65a68098d7010535565d65824511edc88202794",
+  "rebuilt_app": "1e4f82a0f7cf99715a99b3cfe65a68098d7010535565d65824511edc88202794",
+  "extracted_drv": "f604c3815fe12a5737c0a1128fa7c98449d18ad7d6c204cceec3af2e5e59a7e1",
+  "rebuilt_drv": "f604c3815fe12a5737c0a1128fa7c98449d18ad7d6c204cceec3af2e5e59a7e1",
+  "result": "IDENTICAL (bit-reproducible; the P0-6A image is built on the real diag2 source)"
+ },
+ "p06a_image": {
+  "path": "out/Mu-chenfeng-p06a-visibility.img",
+  "bytes": 1159168,
+  "sha256": "33705f6709b2702528d27c103ccd7c2500f550ced68d8618a5c38867ded552bc",
+  "app_sha256": "45b3e474459af06da34b45323daea797e16ee369272d8efee2241e04860497b5",
+  "app_bytes": 104960,
+  "drv_sha256": "fd5a784578df5932da2a8d7e60b260aca69ea10ebf87db7e94bc91282ee9361c",
+  "drv_bytes": 9216,
+  "build_id": 60601,
+  "page_lines": 20,
+  "struct_size": 376
+ },
+ "changes_vs_baseline": [
+  "driver: mDiag.BuildId 20261214 -> 60601",
+  "render: no-trace fallback BuildId -> 60601",
+  "Ui.c page: >=10 s forced first-screen hold, residual keys drained and ignored during the hold, countdown rounds up and cannot undercut 10 s"
+ ],
+ "abi": {
+  "producer": "UniXNURamDiskDxe (installs gUniXNUDiagProtocolGuid, Trace -> static mDiag)",
+  "consumer": "UniXNU app (LocateProtocol, CopyMem sizeof(UNIXNU_DIAG_TRACE))",
+  "v1_size": 376,
+  "v2_size": 400,
+  "same_image": "producer and consumer in each image are built from the same header",
+  "cross_version_risk": "only if an app and a driver from different header versions are mixed; not the case in any shipped image"
+ },
+ "host_tests": {
+  "formatter": {
+   "scenarios": 15,
+   "result": "PASS",
+   "log": "build-logs/p0-6a/formatter-test.log"
+  },
+  "page": {
+   "scenarios": 13,
+   "result": "PASS",
+   "log": "build-logs/p0-6a/page-host-test.log"
+  }
+ },
+ "constraints_respected": {
+  "phone_not_touched": true,
+  "kernel_not_changed": true,
+  "compressed_image_not_changed": true,
+  "vendor_boot_not_changed": true,
+  "diag2_to_diag5_preserved": true,
+  "p04diag_tree_preserved": true
+ }
+}

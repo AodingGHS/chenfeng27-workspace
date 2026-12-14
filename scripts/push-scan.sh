@@ -31,6 +31,6 @@ grep -rInE 'ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|github_pat_|AKIA[0-9A-Z]{16
   2>/dev/null | grep -vE 'ghp_[A-Za-z0-9]{0,19}$' | head -30 || echo "  (none found)"
 echo
 echo "=== serial-like identifiers in context-from-phone ==="
-grep -rInE '5a3e2d70|24053PY09C|[0-9A-F]{15,}' "$W/context-from-phone" 2>/dev/null | head -10 || echo "  (none)"
+grep -rInE '<device-serial>|24053PY09C|[0-9A-F]{15,}' "$W/context-from-phone" 2>/dev/null | head -10 || echo "  (none)"
 echo
 echo "PUSH_SCAN_DONE"

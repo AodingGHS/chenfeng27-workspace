@@ -1,0 +1,24 @@
+=== C:\cf\restore\vendor_boot-stock.img structure (via /mnt/c) ===
+bytes: 100663296 (96 MiB: True )
+magic: b'VNDRBOOT'
+sha256: 0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab
+ramdisk size: 37785508
+header version/page: (4, 4096)
+footer magic: b'AVBf'
+dtb size: 950183
+dtb magic at 37789696 : d00dfeed
+
+=== misc-fixed.img ===
+-rwxrwxrwx 1 sx sx 4194304 Dec 11 19:16 /mnt/c/cf/restore/misc-fixed.img
+ff2d688bf1f88b2a968b043a12a73d347ca422a2e6aeff90de3c57046ed26f82
+
+=== the rollback script ===
+#requires -Version 5
+<#
+  Restore the Xiaomi Civi 4 Pro (chenfeng) to a bootable Android state.
+
+  What this undoes (everything this project changed on the device):
+    * vendor_boot_a / vendor_boot_b  <- stock image
+    * misc                          <- reconstructed bootloader_control (A/B slot metadata)
+    * userdata / metadata           <- wiped (the 8.7 GiB XNU root image lives there)
+ROLLBACK_VERIFY_DONE

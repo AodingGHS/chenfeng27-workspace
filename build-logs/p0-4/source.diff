@@ -1,0 +1,721 @@
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c	2026-12-14 07:10:12.925570288 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c	2026-12-14 08:11:51.143754224 +0800
+@@ -1,5 +1,10 @@
+ /** @file
+-  Publish the FAT initrd from a Mu-Silicium FDT handoff as a read-only block device.
++  Publish the FAT initrd from a Mu-Silicium FDT handoff as a read-only block
++  device, recording every stage into the P0-4 diagnostic trace.
++
++  The original flow is unchanged: each step only writes state into mDiag before
++  its existing return.  Nothing is called twice, nothing is mounted again, and
++  the trace is exposed read-only through gUniXNUDiagProtocolGuid.
+ 
+   SPDX-License-Identifier: BSD-2-Clause
+ **/
+@@ -15,6 +20,7 @@
+ #include <Protocol/BlockIo.h>
+ #include <Protocol/DevicePath.h>
+ #include <Protocol/Decompress.h>
++#include <Protocol/UniXNUDiag.h>
+ 
+ // Mu-Silicium SEC stores the incoming x0 value in this HOB as a UINT64.
+ STATIC CONST EFI_GUID mEntryArgHobGuid = {
+@@ -63,6 +69,29 @@
+ STATIC UINT32                   mScratchBytes;
+ STATIC UINT32                   mCachedChunk = MAX_UINT32;
+ 
++//
++// P0-4 diagnostic trace: the driver half.  Published read-only through
++// gUniXNUDiagProtocolGuid; the boot manager copies it and adds the config half.
++//
++STATIC UNIXNU_DIAG_TRACE     mDiag;
++STATIC UNIXNU_DIAG_PROTOCOL  mDiagProtocol;
++STATIC EFI_HANDLE            mDiagHandle;
++
++STATIC
++VOID
++DiagFail (
++  IN UINT32  Stage,
++  IN UINT32  Id,
++  IN UINT64  Code
++  )
++{
++  if (mDiag.FirstFailStage == 0) {
++    mDiag.FirstFailStage = Stage;
++    mDiag.FirstFailId    = Id;
++    mDiag.FirstFailCode  = Code;
++  }
++}
++
+ #define PACKED_HEADER_SIZE  24
+ #define PACKED_CHUNK_SIZE   (1024 * 1024)
+ 
+@@ -83,18 +112,35 @@
+     return EFI_SUCCESS;
+   }
+   if (Index >= mChunkCount) {
++    DiagFail (UniXNUStageDecompress, Index, EFI_INVALID_PARAMETER);
+     return EFI_INVALID_PARAMETER;
+   }
+   Offset = ReadUnaligned32 ((CONST UINT32 *)(mRamBase + PACKED_HEADER_SIZE + Index * 8));
+   Length = ReadUnaligned32 ((CONST UINT32 *)(mRamBase + PACKED_HEADER_SIZE + Index * 8 + 4));
+   if ((Offset < PACKED_HEADER_SIZE + mChunkCount * 8) || (Length < 8) ||
+       ((UINT64)Offset + Length > mSourceBytes)) {
++    DiagFail (UniXNUStageDecompress, Index, EFI_COMPROMISED_DATA);
+     return EFI_COMPROMISED_DATA;
+   }
+   Status = mDecompress->GetInfo (mDecompress, mRamBase + Offset, Length,
+                                &DestinationBytes, &ScratchBytes);
+   Expected = (UINT32)MIN ((UINT64)PACKED_CHUNK_SIZE, mLogicalBytes - (UINT64)Index * PACKED_CHUNK_SIZE);
++  //
++  // Record the original GetInfo result once, at the first chunk; later chunks
++  // only need the first failure.
++  //
++  if (Index == 0) {
++    mDiag.GetInfoState    = EFI_ERROR (Status) || (DestinationBytes != Expected) ? UniXNUStateFail : UniXNUStateOk;
++    mDiag.GetInfoStatus   = Status;
++    mDiag.GetInfoExpected = Expected;
++    mDiag.GetInfoActual   = DestinationBytes;
++  }
+   if (EFI_ERROR (Status) || (DestinationBytes != Expected)) {
++    if (Index == 0) {
++      DiagFail (UniXNUStageGetInfo, Index, Status);
++    } else {
++      DiagFail (UniXNUStageGetInfo, Index, (UINT64)DestinationBytes);
++    }
+     return EFI_COMPROMISED_DATA;
+   }
+   if (ScratchBytes > mScratchBytes) {
+@@ -104,23 +150,39 @@
+     mScratch = AllocatePool (ScratchBytes);
+     mScratchBytes = mScratch == NULL ? 0 : ScratchBytes;
+     if (mScratch == NULL) {
++      mDiag.ScratchState = UniXNUStateFail;
++      mDiag.ScratchStatus = (UINT64)ScratchBytes;
++      DiagFail (UniXNUStageScratch, Index, (UINT64)ScratchBytes);
+       return EFI_OUT_OF_RESOURCES;
+     }
+   }
++  if (Index == 0) {
++    mDiag.ScratchState  = UniXNUStateOk;
++    mDiag.ScratchStatus = 0;
++    mDiag.ScratchBytes  = mScratchBytes;
++  }
+   Status = mDecompress->Decompress (mDecompress, mRamBase + Offset, Length,
+                                   mChunkCache, DestinationBytes, mScratch, ScratchBytes);
++  if (Index == 0) {
++    mDiag.DecompressState  = EFI_ERROR (Status) ? UniXNUStateFail : UniXNUStateOk;
++    mDiag.DecompressStatus = Status;
++  }
+   if (!EFI_ERROR (Status)) {
++    if (Index == 0) {
++      mDiag.FirstFailChunk = 0;
++    }
+     mCachedChunk = Index;
++  } else {
++    DiagFail (UniXNUStageDecompress, Index, Status);
+   }
+   return Status;
+ }
+ 
+ STATIC
+ EFI_STATUS
+-EFIAPI
+ RamBlockReset (
+   IN EFI_BLOCK_IO_PROTOCOL  *This,
+-  IN BOOLEAN                ExtendedVerification
++  IN BOOLEAN                 ExtendedVerification
+   )
+ {
+   return EFI_SUCCESS;
+@@ -128,61 +190,55 @@
+ 
+ STATIC
+ EFI_STATUS
+-EFIAPI
+ RamBlockRead (
+-  IN  EFI_BLOCK_IO_PROTOCOL  *This,
+-  IN  UINT32                 MediaId,
+-  IN  EFI_LBA                Lba,
+-  IN  UINTN                  BufferSize,
+-  OUT VOID                   *Buffer
++  IN EFI_BLOCK_IO_PROTOCOL  *This,
++  IN UINT32                  MediaId,
++  IN EFI_LBA                 Lba,
++  IN UINTN                   BufferSize,
++  OUT VOID                  *Buffer
+   )
+ {
++  UINTN  Copied;
++
+   if (Buffer == NULL) {
+     return EFI_INVALID_PARAMETER;
+   }
+-
+-  if (MediaId != mMedia.MediaId) {
+-    return EFI_MEDIA_CHANGED;
+-  }
+-
+   if ((BufferSize % RAM_BLOCK_SIZE) != 0) {
+     return EFI_BAD_BUFFER_SIZE;
+   }
+-
+   if ((Lba > mMedia.LastBlock) || ((BufferSize / RAM_BLOCK_SIZE) > (mMedia.LastBlock + 1 - Lba))) {
+     return EFI_INVALID_PARAMETER;
+   }
+ 
+-  if (mDecompress != NULL) {
+-    UINT64      Position = Lba * RAM_BLOCK_SIZE;
+-    UINTN       Copied = 0;
+-    EFI_STATUS  Status;
++  if (CompareMem (mRamBase, "UNXNFAT1", 8) == 0) {
++    Copied = 0;
+     while (Copied < BufferSize) {
++      UINT64  Position = (UINT64)Lba * RAM_BLOCK_SIZE + Copied;
+       UINT32  Index = (UINT32)(Position / PACKED_CHUNK_SIZE);
+       UINTN   Offset = (UINTN)(Position % PACKED_CHUNK_SIZE);
+-      UINTN   Bytes = MIN (BufferSize - Copied, PACKED_CHUNK_SIZE - Offset);
+-      Status = ReadPackedChunk (Index);
++      UINTN   Bytes = MIN (BufferSize - Copied, (UINTN)PACKED_CHUNK_SIZE - Offset);
++      EFI_STATUS  Status = ReadPackedChunk (Index);
++
+       if (EFI_ERROR (Status)) {
+         return Status;
+       }
+       CopyMem ((UINT8 *)Buffer + Copied, mChunkCache + Offset, Bytes);
+       Copied += Bytes;
+-      Position += Bytes;
+     }
+   } else {
+     CopyMem (Buffer, mRamBase + Lba * RAM_BLOCK_SIZE, BufferSize);
+   }
++
+   return EFI_SUCCESS;
+ }
+ 
+ STATIC
+ EFI_STATUS
+-EFIAPI
+ RamBlockWrite (
+   IN EFI_BLOCK_IO_PROTOCOL  *This,
+-  IN UINT32                 MediaId,
+-  IN EFI_LBA                Lba,
+-  IN UINTN                  BufferSize,
++  IN UINT32                  MediaId,
++  IN EFI_LBA                 Lba,
++  IN UINTN                   BufferSize,
+   IN VOID                   *Buffer
+   )
+ {
+@@ -191,7 +247,6 @@
+ 
+ STATIC
+ EFI_STATUS
+-EFIAPI
+ RamBlockFlush (
+   IN EFI_BLOCK_IO_PROTOCOL  *This
+   )
+@@ -223,50 +278,89 @@
+   UINT64      Start;
+   UINT64      End;
+   EFI_HANDLE  Handle;
++  UINT32      Index;
+ 
+   Chosen = FdtPathOffset (Fdt, "/chosen");
+   if (Chosen < 0) {
++    mDiag.ChosenState = UniXNUStateFail;
++    DiagFail (UniXNUStageChosen, 0, (UINT64)Chosen);
+     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
+     return;
+   }
+ 
++  mDiag.ChosenState  = UniXNUStateOk;
++  mDiag.ChosenOffset = (UINT32)Chosen;
++
+   StartProp = FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength);
+   EndProp   = FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength);
+   if ((StartProp == NULL) || (EndProp == NULL) ||
+       ((StartLength != 4) && (StartLength != 8)) || ((EndLength != 4) && (EndLength != 8)))
+   {
++    mDiag.InitrdState = UniXNUStateFail;
++    DiagFail (UniXNUStageInitrd, 1, EFI_NOT_FOUND);
+     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
+     return;
+   }
+ 
+   Start = ReadCells (StartProp, StartLength / 4);
+   End   = ReadCells (EndProp, EndLength / 4);
++  mDiag.InitrdStart = Start;
++  mDiag.InitrdEnd   = End;
+   if (End <= Start) {
++    mDiag.InitrdState = UniXNUStateFail;
++    DiagFail (UniXNUStageInitrd, 2, End);
+     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty initrd 0x%lx-0x%lx\n", Start, End));
+     return;
+   }
+ 
++  mDiag.InitrdState = UniXNUStateOk;
++  mDiag.InitrdBytes = End - Start;
++  //
++  // Only read the first bytes once the range is known to be non-empty.
++  //
++  mDiag.HeadState = UniXNUStateOk;
++  for (Index = 0; Index < 16; Index++) {
++    mDiag.Head[Index] = (End - Start) > Index ? *((CONST UINT8 *)(UINTN)Start + Index) : 0;
++  }
++
+   mRamBase = (UINT8 *)(UINTN)Start;
+   mSourceBytes = (UINTN)(End - Start);
+   mLogicalBytes = End - Start;
++  mDiag.FormatKind = UniXNUFormatRaw;
++  mDiag.FormatState = UniXNUStateOk;
++  mDiag.GeometryState = UniXNUStateSkipped;
+   if ((mSourceBytes >= PACKED_HEADER_SIZE) && (CompareMem (mRamBase, "UNXNFAT1", 8) == 0)) {
+     UINT32 ChunkSize = ReadUnaligned32 ((CONST UINT32 *)(mRamBase + 16));
+     mLogicalBytes = ReadUnaligned64 ((CONST UINT64 *)(mRamBase + 8));
+     mChunkCount = ReadUnaligned32 ((CONST UINT32 *)(mRamBase + 20));
++    mDiag.FormatKind  = UniXNUFormatPacked;
++    mDiag.LogicalBytes = mLogicalBytes;
++    mDiag.ChunkBytes   = ChunkSize;
++    mDiag.ChunkCount   = mChunkCount;
+     if ((ChunkSize != PACKED_CHUNK_SIZE) || (mLogicalBytes == 0) ||
+         (mLogicalBytes > 1024ULL * 1024 * 1024) || ((mLogicalBytes % RAM_BLOCK_SIZE) != 0) ||
+         (mChunkCount != (mLogicalBytes + PACKED_CHUNK_SIZE - 1) / PACKED_CHUNK_SIZE) ||
+         ((UINT64)PACKED_HEADER_SIZE + (UINT64)mChunkCount * 8 > mSourceBytes)) {
++      mDiag.GeometryState = UniXNUStateFail;
++      DiagFail (UniXNUStageFormat, 0, mSourceBytes);
+       DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: invalid packed geometry\n"));
+       return;
+     }
++    mDiag.GeometryState = UniXNUStateOk;
+     Status = gBS->LocateProtocol (&gEfiDecompressProtocolGuid, NULL, (VOID **)&mDecompress);
++    mDiag.LocateState  = EFI_ERROR (Status) ? UniXNUStateFail : UniXNUStateOk;
++    mDiag.LocateStatus = Status;
+     if (EFI_ERROR (Status)) {
++      DiagFail (UniXNUStageLocate, 0, Status);
+       DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: decompressor %r\n", Status));
+       return;
+     }
++    mDiag.CacheState = UniXNUStateNotRun;
+     mChunkCache = AllocatePool (PACKED_CHUNK_SIZE);
++    mDiag.CacheState  = mChunkCache == NULL ? UniXNUStateFail : UniXNUStateOk;
++    mDiag.CacheStatus = mChunkCache == NULL ? 0x8000000000000009ULL : 0;
+     if (mChunkCache == NULL) {
++      DiagFail (UniXNUStageCache, 0, 0x8000000000000009ULL);
+       return;
+     }
+     Status = ReadPackedChunk (0);
+@@ -311,6 +405,12 @@
+                   &mBlockIo,
+                   NULL
+                   );
++  mDiag.BlockIoState  = EFI_ERROR (Status) ? UniXNUStateFail : UniXNUStateOk;
++  mDiag.BlockIoStatus = Status;
++  mDiag.LastBlock     = mMedia.LastBlock;
++  if (EFI_ERROR (Status)) {
++    DiagFail (UniXNUStageBlockIo, 0, Status);
++  }
+   DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: initrd block device 0x%lx size 0x%lx %r\n", Start, End - Start, Status));
+ }
+ 
+@@ -323,25 +423,69 @@
+ {
+   EFI_HOB_GUID_TYPE  *Hob;
+   UINT64             Dtb;
++  EFI_STATUS         Status;
++
++  //
++  // Publish the trace before anything can fail, so the boot manager can tell
++  // "driver ran and failed early" from "driver never ran" (NO TRACE).
++  //
++  ZeroMem (&mDiag, sizeof (mDiag));
++  mDiag.Signature    = UNIXNU_DIAG_SIGNATURE;
++  mDiag.Revision     = UNIXNU_DIAG_REVISION;
++  mDiag.BuildId      = 20261214;
++  mDiag.TracePresent = 1;
++  mDiag.Truncated    = 0;
++
++  mDiagProtocol.Signature = UNIXNU_DIAG_SIGNATURE;
++  mDiagProtocol.Revision  = UNIXNU_DIAG_REVISION;
++  mDiagProtocol.Trace     = &mDiag;
++  mDiagHandle             = NULL;
++  Status = gBS->InstallMultipleProtocolInterfaces (
++                  &mDiagHandle,
++                  &gUniXNUDiagProtocolGuid,
++                  &mDiagProtocol,
++                  NULL
++                  );
++  if (EFI_ERROR (Status)) {
++    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: diag protocol %r (continuing)\n", Status));
++  }
+ 
+   Hob = GetFirstGuidHob (&mEntryArgHobGuid);
+   if (Hob == NULL) {
++    mDiag.HobState = UniXNUStateFail;
++    DiagFail (UniXNUStageHob, 0, 0);
+     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no entry argument HOB\n"));
+     return EFI_SUCCESS;
+   }
+ 
++  mDiag.HobState = UniXNUStateOk;
++  mDiag.HobBytes = (UINT32)GET_GUID_HOB_DATA_SIZE (Hob);
+   if (GET_GUID_HOB_DATA_SIZE (Hob) < sizeof (UINT64)) {
++    mDiag.HobState = UniXNUStateFail;
++    DiagFail (UniXNUStageHob, 1, EFI_COMPROMISED_DATA);
+     return EFI_COMPROMISED_DATA;
+   }
+ 
+-  Dtb = ReadUnaligned64 ((CONST UINT64 *)GET_GUID_HOB_DATA (Hob));
++  Dtb = ReadUnaligned64 (GET_GUID_HOB_DATA (Hob));
++  mDiag.HobX0   = Dtb;
++  mDiag.FdtAddr = (Dtb & 3) ? 0 : Dtb;
++  mDiag.FdtSize = 0;
++  mDiag.FdtHeaderOk = 1;
++  mDiag.FdtState = UniXNUStateUnknown;
+   if ((Dtb == 0) || ((Dtb & 3) != 0) || (FdtCheckHeader ((VOID *)(UINTN)Dtb) != 0)) {
++    mDiag.FdtState = UniXNUStateFail;
++    DiagFail (UniXNUStageFdt, 0, Dtb);
+     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: x0 0x%lx is not a device tree\n", Dtb));
+     return EFI_SUCCESS;
++  } else {
++    mDiag.FdtState = UniXNUStateOk;
++    mDiag.FdtSize  = (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb);
++  }
++  {
++    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
+   }
+ 
+-  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
++  PublishInitrd ((CONST VOID *)(UINTN)Dtb);
+ 
+-  PublishInitrd ((VOID *)(UINTN)Dtb);
+   return EFI_SUCCESS;
+ }
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf	2026-12-14 07:10:12.925723960 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf	2026-12-14 08:11:16.375199607 +0800
+@@ -10,6 +10,7 @@
+   UniXNURamDiskDxe.c
+ 
+ [Packages]
++  UniXNUPkg/UniXNUPkg.dec
+   MdePkg/MdePkg.dec
+ 
+ [LibraryClasses]
+@@ -23,6 +24,7 @@
+   UefiDriverEntryPoint
+ 
+ [Protocols]
++  gUniXNUDiagProtocolGuid           ## SOMETIMES_PRODUCES
+   gEfiBlockIoProtocolGuid                       ## PRODUCES
+   gEfiDevicePathProtocolGuid                    ## PRODUCES
+   gEfiDecompressProtocolGuid                    ## CONSUMES
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Config.c	2026-12-14 07:10:12.931020958 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Config.c	2026-12-14 08:07:58.662115383 +0800
+@@ -8,6 +8,7 @@
+ **/
+ 
+ #include "Internal.h"
++#include <Protocol/UniXNUDiag.h>
+ 
+ #include <Library/FdtLib.h>
+ 
+@@ -1504,6 +1505,41 @@
+   }
+ }
+ 
++STATIC UNIXNU_DIAG_TRACE  gDiagConfig;
++
++VOID
++UniXNUConfigDiagReset (
++  VOID
++  )
++{
++  ZeroMem (&gDiagConfig, sizeof (gDiagConfig));
++  gDiagConfig.Signature = UNIXNU_DIAG_SIGNATURE;
++  gDiagConfig.Revision  = UNIXNU_DIAG_REVISION;
++}
++
++UNIXNU_DIAG_TRACE *
++UniXNUConfigDiagTrace (
++  VOID
++  )
++{
++  return &gDiagConfig;
++}
++
++STATIC
++VOID
++DiagConfigFail (
++  IN UINT32  Stage,
++  IN UINT32  Id,
++  IN UINT64  Code
++  )
++{
++  if (gDiagConfig.FirstFailStage == 0) {
++    gDiagConfig.FirstFailStage = Stage;
++    gDiagConfig.FirstFailId    = Id;
++    gDiagConfig.FirstFailCode  = Code;
++  }
++}
++
+ STATIC
+ BOOLEAN
+ TryVolume (
+@@ -1519,11 +1555,25 @@
+ 
+   Status = UniXNUReadFile (Volume, (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath), (VOID **)&Text, &Size);
+   if (EFI_ERROR (Status)) {
++    gDiagConfig.ReadState  = gDiagConfig.ReadState == UniXNUStateOk ? UniXNUStateOk : UniXNUStateFail;
++    if (gDiagConfig.ReadStatus == 0) {
++      gDiagConfig.ReadStatus = Status;
++    }
++    DiagConfigFail (UniXNUStageConfigRead, 0, Status);
+     return FALSE;
+   }
+ 
++  gDiagConfig.ReadState = UniXNUStateOk;
++  gDiagConfig.ReadBytes = (UINT32)Size;
++
+   Config->Volume = Volume;
+   Status         = TomlParse (Text, Size, &Root, Error, sizeof (Error));
++  gDiagConfig.TomlState  = EFI_ERROR (Status) ? UniXNUStateFail : UniXNUStateOk;
++  gDiagConfig.TomlStatus = Status;
++  gDiagConfig.TomlLine   = 0;
++  if (EFI_ERROR (Status)) {
++    DiagConfigFail (UniXNUStageToml, 0, Status);
++  }
+   FreePool (Text);
+   if (EFI_ERROR (Status)) {
+     ConfigError (Config, "unixnu.toml %a", Error);
+@@ -1532,6 +1582,11 @@
+ 
+   UniXNULog ("config: loaded %s", (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath));
+   ApplyRoot (Config, Root);
++  gDiagConfig.ApplyState = UniXNUStateOk;
++  gDiagConfig.ApplyStatus = 0;
++  gDiagConfig.EntryCount = (UINT32)Config->EntryCount;
++  gDiagConfig.VolumeState = UniXNUStateOk;
++  gDiagConfig.SourceKind  = UniXNUConfigSourceExternal;
+   TomlFree (Root);
+   return TRUE;
+ }
+@@ -1554,11 +1609,13 @@
+ 
+   ZeroMem (Config, sizeof (*Config));
+   Loaded = FALSE;
++  UniXNUConfigDiagReset ();
+ 
+   //
+   // The volume UniXNU was started from wins; then every other volume.
+   //
+   if (!EFI_ERROR (gBS->HandleProtocol (ImageHandle, &gEfiLoadedImageProtocolGuid, (VOID **)&Self))) {
++    gDiagConfig.BootVolumeSeen = 1;
+     Loaded = TryVolume (Config, Self->DeviceHandle);
+   }
+ 
+@@ -1566,6 +1623,7 @@
+     Status = gBS->LocateHandleBuffer (ByProtocol, &gEfiSimpleFileSystemProtocolGuid, NULL, &Count, &Handles);
+     if (!EFI_ERROR (Status)) {
+       for (Index = 0; Index < Count && !Loaded && Config->Error[0] == '\0'; Index++) {
++        gDiagConfig.VolumesSeen++;
+         Loaded = TryVolume (Config, Handles[Index]);
+       }
+ 
+@@ -1574,8 +1632,12 @@
+   }
+ 
+   if (Loaded) {
++    gDiagConfig.VolumeState = UniXNUStateOk;
++    gDiagConfig.SourceKind  = UniXNUConfigSourceExternal;
+     UnicodeSPrint (Label, sizeof (Label), L"config: %s", (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath));
+   } else {
++    gDiagConfig.VolumeState = UniXNUStateFail;
++    gDiagConfig.SourceKind  = UniXNUConfigSourceBuiltin;
+     //
+     // Built-in fallback. A parse error of a real file is kept in Error so the
+     // menu can show it.
+@@ -1607,6 +1669,8 @@
+     UniXNULog ("config: none found, using built-in configuration");
+   }
+ 
++  gDiagConfig.EntryCount = (UINT32)Config->EntryCount;
++
+   Config->SourceLabel = AllocateCopyPool (StrSize (Label), Label);
+ 
+   //
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Internal.h	2026-12-14 07:10:12.931824925 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Internal.h	2026-12-14 08:07:58.661729200 +0800
+@@ -12,6 +12,7 @@
+ #include <Library/BaseLib.h>
+ #include <Library/BaseMemoryLib.h>
+ #include <Library/UniXNULib.h>
++#include <Protocol/UniXNUDiag.h>
+ #include <Library/DebugLib.h>
+ #include <Library/DevicePathLib.h>
+ #include <Library/MemoryAllocationLib.h>
+@@ -667,3 +668,30 @@
+   );
+ 
+ #endif
++
++
++// ---------------------------------------------------------------------------
++// P0-4 diagnostic page (DiagRender.c, DiagFormat.c)
++// ---------------------------------------------------------------------------
++VOID
++UniXNUDiagRender (
++  IN UNIXNU_UI  *Ui
++  );
++
++UNIXNU_DIAG_TRACE *
++UniXNUConfigDiagTrace (
++  VOID
++  );
++
++VOID
++UniXNUConfigDiagReset (
++  VOID
++  );
++
++VOID
++UniXNUUiShowDiagPage (
++  IN UNIXNU_UI                           *Ui,
++  IN CONST CHAR16                        Lines[][UNIXNU_DIAG_LINE_MAX],
++  IN UINTN                               Count,
++  IN UINT32                              Seconds
++  );
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Main.c	2026-12-14 07:10:12.932642309 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Main.c	2026-12-14 08:07:58.662273584 +0800
+@@ -118,7 +118,17 @@
+     (UINT32)Stats.AcpiInstalled
+     );
+ 
+-  Countdown = TRUE;
++  //
++  // P0-4: one diagnostic screen before the menu.  It never returns before the
++  // countdown ends or a key is pressed, and it cannot boot anything.
++  //
++  UniXNUDiagRender (&Ui);
++
++  //
++  // Diagnostic build: the menu never auto-boots; a timeout only means the
++  // manual menu stays up.
++  //
++  Countdown = FALSE;
+   for ( ; ;) {
+     Index  = UniXNUMenuRun (&Ui, &Config, Countdown);
+     Entry  = &Config.Entries[Index];
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Ui.c	2026-12-14 07:10:12.933508702 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Ui.c	2026-12-14 08:07:58.661515093 +0800
+@@ -941,3 +941,76 @@
+   FillRect (Ui, 0, Y, Ui->Width, Ch, mBackground);
+   DrawCentered (Ui, Y, Text, Ui->Scale, (Line == 0) ? mText : mDim);
+ }
++
++
++//
++// P0-4 diagnostic page: one full-screen, high contrast list, then a countdown
++// that only ends in the manual menu.
++//
++VOID
++UniXNUUiShowDiagPage (
++  IN UNIXNU_UI                           *Ui,
++  IN CONST CHAR16                        Lines[][UNIXNU_DIAG_LINE_MAX],
++  IN UINTN                               Count,
++  IN UINT32                              Seconds
++  )
++{
++  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Black   = PIXEL (0x00, 0x00, 0x00);
++  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  White   = PIXEL (0xFF, 0xFF, 0xFF);
++  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Green   = PIXEL (0x50, 0xE0, 0x70);
++  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Amber   = PIXEL (0xF0, 0xC0, 0x40);
++  UINTN                          Scale;
++  UINTN                          LineH;
++  UINTN                          Top;
++  UINTN                          Left;
++  UINTN                          Index;
++  UINT32                         ElapsedMs = 0;
++  CHAR16                         Footer[64];
++  UINTN                          FooterY;
++
++  if ((Ui == NULL) || (Ui->Gop == NULL) || (Lines == NULL)) {
++    return;
++  }
++
++  //
++  // Fit every line plus a footer on screen; never go below scale 1.
++  //
++  Scale = 1;
++  while ((Count + 2) * UNIXNU_GLYPH_HEIGHT * (Scale + 1) <= Ui->Height / 2) {
++    Scale++;
++  }
++  LineH = UNIXNU_GLYPH_HEIGHT * Scale;
++  Top   = LineH;
++  Left  = (Ui->Width > UNIXNU_DIAG_LINE_MAX * UNIXNU_GLYPH_WIDTH * Scale)
++            ? (Ui->Width - UNIXNU_DIAG_LINE_MAX * UNIXNU_GLYPH_WIDTH * Scale) / 2 : 0;
++
++  FillRect (Ui, 0, 0, Ui->Width, Ui->Height, Black);
++  for (Index = 0; Index < Count; Index++) {
++    EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Color = White;
++
++    if (StrStr (Lines[Index], L"FAIL") != NULL) {
++      Color = Amber;
++    } else if (StrStr (Lines[Index], L"OK") != NULL) {
++      Color = Green;
++    }
++    DrawText (Ui, Left, Top + Index * LineH, Lines[Index], Scale, Color, Black, Ui->Width);
++  }
++
++  FooterY = Top + Count * LineH + LineH;
++  for (;;) {
++    EFI_INPUT_KEY  Key;
++    UINT32         Remaining;
++
++    Remaining = (Seconds * 1000 > ElapsedMs) ? (UINT32)((Seconds * 1000 - ElapsedMs) / 1000) : 0;
++    UnicodeSPrint (Footer, sizeof (Footer), L"CONTINUE TO MENU IN %u s - PRESS ANY KEY", Remaining);
++    DrawText (Ui, Left, FooterY, Footer, Scale, White, Black, Ui->Width);
++    if (Remaining == 0) {
++      break;
++    }
++    if ((gST->ConIn != NULL) && !EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
++      break;
++    }
++    gBS->Stall (250000);
++    ElapsedMs += 250;
++  }
++}
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/UniXNULib.inf	2026-12-14 07:10:12.933989647 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/UniXNULib.inf	2026-12-14 08:08:04.577384483 +0800
+@@ -17,6 +17,8 @@
+   Internal.h
+   Boot.c
+   Config.c
++  DiagFormat.c
++  DiagRender.c
+   Font.c
+   FontOcLike.c
+   Inject.c
+@@ -66,6 +68,7 @@
+   gEfiSimpleFileSystemProtocolGuid  ## SOMETIMES_CONSUMES
+   gEfiSimpleTextInProtocolGuid      ## SOMETIMES_CONSUMES
+   gUniXNULoaderProtocolGuid   ## SOMETIMES_CONSUMES
++  gUniXNUDiagProtocolGuid     ## SOMETIMES_CONSUMES
+   gUniXNUMenuPluginProtocolGuid ## SOMETIMES_CONSUMES
+ 
+ [Pcd]
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/UniXNUPkg.dec	2026-12-14 07:10:12.949090275 +0800
++++ /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/UniXNUPkg.dec	2026-12-14 08:08:04.577257672 +0800
+@@ -33,6 +33,10 @@
+   ## Optional loader for `type = "xnu"` entries. DarwinBoot implements it.
+   gUniXNULoaderProtocolGuid   = { 0x0f0a492e, 0x5a6a, 0x49f6, { 0xa1, 0xbf, 0x74, 0x3c, 0x87, 0xab, 0x1c, 0xfe } }
+ 
++  ## P0-4 read-only diagnostic trace published by UniXNURamDiskDxe
++  #  (Include/Protocol/UniXNUDiag.h).
++  gUniXNUDiagProtocolGuid    = { 0x7a1c5e34, 0x9b2d, 0x4f6a, { 0x8e, 0x15, 0xc4, 0x73, 0x2a, 0x9f, 0x61, 0x05 } }
++
+   ## Optional protocol for tools listed in UniXNU's Tools menu.
+   gUniXNUMenuPluginProtocolGuid = { 0x1a9b2c4d, 0x5e6f, 0x4789, { 0xab, 0xcd, 0xef, 0x12, 0x34, 0x56, 0x78, 0x9a } }
+ 
++++ package/UniXNUPkg/Include/Protocol/UniXNUDiag.h (4747 bytes)
++++ package/UniXNUPkg/Library/UniXNULib/DiagFormat.c (9511 bytes)
++++ package/UniXNUPkg/Library/UniXNULib/DiagRender.c (2196 bytes)

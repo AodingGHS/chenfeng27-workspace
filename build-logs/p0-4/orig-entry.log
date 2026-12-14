@@ -1,0 +1,36 @@
+orig entry at 2026-12-14T08:07:29+08:00
+
+=== original entry tail (lines 316-347) ===
+
+EFI_STATUS
+EFIAPI
+UniXNURamDiskDxeEntry (
+  IN EFI_HANDLE        ImageHandle,
+  IN EFI_SYSTEM_TABLE  *SystemTable
+  )
+{
+  EFI_HOB_GUID_TYPE  *Hob;
+  UINT64             Dtb;
+
+  Hob = GetFirstGuidHob (&mEntryArgHobGuid);
+  if (Hob == NULL) {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no entry argument HOB\n"));
+    return EFI_SUCCESS;
+  }
+
+  if (GET_GUID_HOB_DATA_SIZE (Hob) < sizeof (UINT64)) {
+    return EFI_COMPROMISED_DATA;
+  }
+
+  Dtb = ReadUnaligned64 ((CONST UINT64 *)GET_GUID_HOB_DATA (Hob));
+  if ((Dtb == 0) || ((Dtb & 3) != 0) || (FdtCheckHeader ((VOID *)(UINTN)Dtb) != 0)) {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: x0 0x%lx is not a device tree\n", Dtb));
+    return EFI_SUCCESS;
+  }
+
+  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
+
+  PublishInitrd ((VOID *)(UINTN)Dtb);
+  return EFI_SUCCESS;
+}
+ORIG_ENTRY_DONE

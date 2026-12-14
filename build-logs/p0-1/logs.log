@@ -1,0 +1,337 @@
+read time: 2026-12-14T07:32:42+08:00
+
+############ A: build-logs/firstboot-package.log ############
+=== inputs ===
+-rwxrwxrwx 1 sx sx     10552 Dec 14 06:20 /mnt/e/新建文件夹 (2)/build-logs/firstboot/kernel.macho.adt
+-rwxrwxrwx 1 sx sx       510 Dec 14 06:20 /mnt/e/新建文件夹 (2)/build-logs/firstboot/unixnu.toml
+-rwxrwxrwx 1 sx sx     91753 Dec 13 08:59 /mnt/e/新建文件夹 (2)/ios27/inputs/24A446/d93ap/StaticTrustCache
+-rwxrwxrwx 1 sx sx  93683712 Dec 14 07:02 /mnt/e/新建文件夹 (2)/out/firstboot/kernel.macho
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 02:48 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-handoff-check.img
+
+=== trustcache identity (iPhone 24A446 / d93ap, not 17.7.11/iPad) ===
+path: /mnt/e/新建文件夹 (2)/ios27/inputs/24A446/d93ap/StaticTrustCache
+80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4  /mnt/e/新建文件夹 (2)/ios27/inputs/24A446/d93ap/StaticTrustCache
+bytes: 91753
+first 16 bytes: 30830166641604494d34501604747273
+
+=== build the FAT payload ===
+files total: 93786527 -> FAT size: 94187008
+-rwxrwxrwx 1 sx sx 94187008 Dec 14 07:02 /mnt/e/新建文件夹 (2)/out/firstboot/ramdisk.img
+
+=== pack the vendor_boot ===
+wrote /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img 100663296 bytes
+ramdisk_address: 0x2000000
+
+=== readback verification ===
+  [OK] header magic VNDRBOOT 
+  [OK] image == partition 96 MiB 100663296
+  [OK] content end <= 96 MiB 95150720 (margin 5512576)
+  [OK] stock DTB d00dfeed 
+  [OK] stock DTB intact 
+  [OK] AVBf footer 
+  [OK] AVB vbmeta retargeted 95150080
+  [OK] FAT file kernel.macho 
+  [OK] FAT file kernel.macho.adt 
+  [OK] FAT file kernel.macho.trustcache 
+  [OK] FAT file unixnu.toml 
+  FAT listing:
+     Volume in drive : is UNIXNU     
+     Volume Serial Number is 4111-4CDA
+    Directory for ::/
+    KERNEL~1 MAC  93683712 2026-12-14   7:02  kernel.macho
+    KERNEL~1 ADT     10552 2026-12-14   7:02  kernel.macho.adt
+    KERNEL~1 TRU     91753 2026-12-14   7:02  kernel.macho.trustcache
+    UNIXNU~1 TOM       510 2026-12-14   7:02  unixnu.toml
+            4 files          93 786 527 bytes
+                                172 032 bytes free
+READBACK PASS
+FIRSTBOOT_PACKAGE_DONE
+
+############ A sha (firstboot-final.log) ############
+4:-rwxrwxrwx 1 sx sx 100663296 Dec 14 07:02 out/vendor_boot-chenfeng27-firstboot.img
+6:=== sha256 ===
+7:bf819d6388e2cb1e386d5ef4fe8df2a3442737196d9288cceb3ccf16771f84ae  out/vendor_boot-chenfeng27-firstboot.img
+14:local sha256: 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+16:log sha256  : 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+
+############ B: build-logs/firstboot-package2.log ############
+files total: 93786617 -> FAT size: 94286848
+--- FAT listing
+ Volume in drive : is UNIXNU     
+ Volume Serial Number is 82E3-98D8
+Directory for ::/EFI/UniXNU
+
+.            <DIR>     2026-12-14   7:20 
+..           <DIR>     2026-12-14   7:20 
+UNIXNU~1 TOM       469 2026-12-14   7:20  unixnu.toml
+KERNEL~1 MAC  93683712 2026-12-14   7:20  kernel.macho
+KERNEL~1 ADT     10552 2026-12-14   7:20  kernel.macho.adt
+KERNEL~1 TRU     91753 2026-12-14   7:20  kernel.macho.trustcache
+        6 files          93 786 486 bytes
+                            262 144 bytes free
+
+wrote /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img 100663296 bytes
+--- sha256
+04039b68e12c893d313e7bc511258c3b4a9fbb2be7fc3c16013b5279a969f050  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img
+FIRSTBOOT_PACKAGE2_DONE
+
+############ C: build-logs/firstboot-package3.log ############
+=== input FAT ===
+-rwxrwxrwx 1 sx sx 94286848 Dec 14 07:20 /mnt/e/新建文件夹 (2)/out/firstboot/ramdisk2.img
+
+=== compress with UNXNFAT1 (TianoCompress) ===
+packed ramdisk: 29060032 bytes (27.71 MiB)
+magic: b'UNXNFAT1'
+
+=== pack the vendor_boot with the packed ramdisk ===
+wrote /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img 100663296 bytes
+ramdisk_size=29060032 (27.71 MiB) addr=0x2000000 end=0x3bb6bc0
+end within 0x6000000: True
+
+=== verify the packed geometry (header + first chunk) ===
+magic: b'UNXNFAT1' logical size: 94286848 chunk: 1048576 count: 90
+expected logical: 94286848 match: True
+chunk count expected: 90 match: True
+
+=== sha256 ===
+51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img
+08fde453257e11e82952ea060cedefb8fd2d445be4cfdd0400b63ae4cea00983  /mnt/e/新建文件夹 (2)/out/firstboot/ramdisk2-paked.ramdisk
+FIRSTBOOT_PACKAGE3_DONE
+
+############ Mu UEFI build record ############
+1640:INFO - test -e /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi && GenSec -s EFI_SECTION_PE32 -o /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/FV/Ffs/1B64AF87-8415-4B57-9B16-680D70913B9FDarwinBoot/1B64AF87-8415-4B57-9B16-680D70913B9FSEC2.1.pe32 /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.efi
+1641:INFO - GenSec -s EFI_SECTION_USER_INTERFACE -n DarwinBoot -o /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/FV/Ffs/1B64AF87-8415-4B57-9B16-680D70913B9FDarwinBoot/1B64AF87-8415-4B57-9B16-680D70913B9FSEC3.ui
+1642:INFO - GenFfs -t EFI_FV_FILETYPE_DRIVER -g 1B64AF87-8415-4B57-9B16-680D70913B9F -o /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/FV/Ffs/1B64AF87-8415-4B57-9B16-680D70913B9FDarwinBoot/1B64AF87-8415-4B57-9B16-680D70913B9F.ffs -oi /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/FV/Ffs/1B64AF87-8415-4B57-9B16-680D70913B9FDarwinBoot/1B64AF87-8415-4B57-9B16-680D70913B9FSEC2.1.pe32 -oi /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/FV/Ffs/1B64AF87-8415-4B57-9B16-680D70913B9FDarwinBoot/1B64AF87-8415-4B57-9B16-680D70913B9FSEC3.ui
+1821:PROGRESS - Running Post Build
+1834:PROGRESS - End time: 2026-12-14 07:11:22.875895	 Total time Elapsed: 0:00:24
+1837:PROGRESS - Success
+1838:b3d99f691ab425fa915eb085be3d8d4533d2952969027fed834ac12f43ed32ea  Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBoot.efi
+1839:8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-firstboot.img
+
+############ vendor_boot candidates: header + ramdisk head ############
+224 files of exactly 100,663,296 bytes:
+  /mnt/e/新建文件夹 (2)/out/boot_stock.img: magic b'ANDROID!' (not VNDRBOOT)
+  vendor_boot-chenfeng-handoff-check.img     4f12d7bdf41eb5e7 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adopt.img        8b729fa833429c07 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adopt9.img       6a53dcd14627bcf2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adoptaddr-v2.img 7985fc310089e7a3 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adoptaddr.img    97444cdc7d90638e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adoptinfo.img    41b43de0c9c216cd v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adoptnois.img    5711c0d5ccb46b7b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-adtmin.img       a28a9613491cdc0b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-amfi-rw.img      21b489c6a75f1ad8 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-autofw2.img      77095833579bf406 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-autofw3.img      0cd07e545e501218 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-bias1.img        31bb71d229251568 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-bias2.img        7706ca572fd56add v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-biasdump.img     77bb274416ed7c2d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-capped.img       291c7690c6a4e3c3 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-cpufull.img      df7435027aad1bac v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-cpus1.img        dcbf8a480af7b9ad v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-crumb.img        d9b98d7ce0632b20 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-dcwr.img         57d324bebb2d26a7 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-dmadump.img      2653ad2afaee5d93 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-doorbell.img     3b0fe3d498985324 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-fbreboot.img     9a144881bce109d2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-firstboot.img    924ad979c4427103 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-fix.img          dc07b3394bb95f01 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-fwcmd.img        f738fbc00ec4f806 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-fwdump.img       95554156d07e4a88 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-hibe.img         3e17f5f0f83e976a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-hibe2.img        7f43641456bc2ec5 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-irqtest.img      458f4f03ef729277 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-kcrumb.img       79fa09aeb21f7f35 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-kdata.img        25d0c2ca39009107 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ladder.img       9fe713651371a6ad v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-linkinfo.img     690b9c15aee0c643 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-linkstart.img    af8b59af9ff7578d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ls2.img          ba9691c2aa4946db v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ls2tm.img        e728e940018dc298 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mdroot.img       6ac17c85560e9534 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mdroot2.img      6ac17c85560e9534 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mdroot3.img      3615785ce19a9c73 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mdroot4-iosroot.img 38f980bcd4e81c24 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mdroot4-loadinit.img 38f980bcd4e81c24 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mdroot4.img      9c74cb5d37a77d4e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-mountpanic.img   2ab54165dabaaf5a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-nodr.img         c98d3b08f015fc59 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-noipi.img        caf17a8479734ef6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-nois.img         e901496a7b5b5b5b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-noispanic.img    ddd3e2a0a3b579b2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-noread.img       ac5e57f2be034058 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-noroot.img       ea0ca795d1704989 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-nostop.img       43f039293fa09884 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-nostopls.img     abdbbe8d74e227b9 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-panic.img        b6cf95aae1515b7a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pollcap.img      c7c66e229bbc8d10 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pool34.img       7a78351189f0e836 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-apfs.img     47525559401f9b67 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-bsd.img      23401156cfb12b06 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-ether.img    a4cae466c897eda9 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-inittodr.img 731eede6e9d322b1 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-iofindroot.img 52fd4a144d259627 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-iokitbsd.img 7aedfd1b0af8f3e6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-ml.img       32c2606865b8ecde v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-mountroot.img cebcd4503bd09ded v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-mountroot2.img 9a94dbef5b3bee64 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-procuuid.img 13efb8bf559f9c06 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-setconf.img  c98d3b08f015fc59 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pre-vfs.img      47525559401f9b67 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pristine.img     e56a9753ead6e9ca v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-pwrsweep.img     c689c1e7f6eef7ca v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-regdump.img      47707e1a515ea533 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-reset.img        19b5728e6e17a4bb v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring.img         c0f91ee3c7f99ea2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring2.img        7de49b1528e362da v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring3.img        b938b54bc44d3d7b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring4.img        c1a2ed1191ca5ba8 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring5.img        0a4b554d0b6fb5a4 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring6.img        3090bf751d8fd02e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring7.img        33290c473ffac5e6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ring8.img        3786e0a0b01aacde v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-rst10.img        66faa15b97ced7b5 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-s4ml.img         a49f47d8bf545daa v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-s4pe.img         57009801a06a01cd v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-smmudump.img     1d1315d8deb40871 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-smmuskip.img     a533fb862dabda61 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-stage0.img       ba7dd130b6453510 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-stage1.img       718b1b5471ebcb03 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-stage2.img       8d6bd10a1068426f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-stall.img        d328cc22ae28b059 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-timer.img        0ca7603cb1019e25 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-tm-doorbell.img  fe3aa0c1441454eb v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-tm.img           d77caccd7bbd2523 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-tmdump.img       30a5aa851ad1289b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufs-sheng.img    768325ddcdbe84bf v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufs.img          f4fd9e5590f3281f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufs2.img         ff37f03b936b3a32 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufs3.img         a9a71ab917a5471f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufs4.img         de89b35dcc0e77e6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsadopt1.img    d8d93d5be7b47bc6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsadopt5.img    0359e32f329befa6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsadopt9.img    842594d9b4bcefb8 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsadopt9b.img   653a33e02e258fe7 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsaq.img        e20f46b2e02315cb v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1.img      c91c41473ba4f02e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t1.img    61957bab75722c1d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t10.img   23b73564efeb1f04 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t2.img    aa1302be82608b66 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t20.img   90406eefe81182a7 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t21.img   eadc0326e7cc7cee v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t22.img   9e8e0599fade5637 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t23.img   15febbb71b39e8b0 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t3.img    e840897361119985 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t4.img    909441b9e25c96a7 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t5.img    dd59d19a86ddccce v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t6.img    c9a9b601fba67373 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t7.img    45330ea986515678 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t8.img    e5440f36ee709308 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma1t9.img    f93327daaf619c98 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma3.img      5fa1396cecbb7713 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsdma3t1.img    83f5e5bd498b611e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsfwfmt.img     5aaa30f626648cc7 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsfwfmt2.img    fd0d65a19ea4caf8 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsfwfmt3.img    97c8122243e4fe32 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsfwfmt3b.img   94630457c2ff4c2b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufslate.img      7f3fbcc94acabb1a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufslate13.img    bf5371d48f046103 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufslink1.img     d288dc7a618da563 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufslink2.img     49800ca498f19c53 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufslow1.img      473f02b6ffe631b9 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufslow3.img      f42dde740d67ed6d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsmempoll.img   776b277b5885d575 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsnop1.img      352e637c5695fc9e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsnop3.img      c1575ed01567fd69 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsnostop.img    c85d6a15a98a6b17 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsp6.img        2ef0cbf4ea62c90f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe10.img   57f0225234a75efe v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe10b.img  d42eaa6d1dba8c6d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe10c.img  3f1bbf6c984fb85e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe11.img   ad2886fa87bd6162 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe11b.img  ffc893141f803c34 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe2-b.img  33b8f79392537641 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe2.img    9a53cca2ab0c2bd1 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe6.img    806d853c7c04fe71 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsprobe7.img    5af5681ea72f4b99 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsroot1.img     9e98ab526e334ff0 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufsroot1b.img    fd3a544dd360ac71 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufstrace0.img    84c0bb4192c3c2ee v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufstrace1.img    a57274e8cde5aa88 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufstrace2.img    be6ca9a3b9d59fa0 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufstrace3.img    3bb81a4786d60443 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufstrace4.img    1abcb10b706ecb56 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufstrace5.img    42d432f6261c7807 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufswd10.img      c8e6a3a5eecff20a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-ufswd9.img       f39eb948bb3e0d04 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-uic1.img         348896fb8bac3ab3 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-uic2.img         5ef585d58ec5b398 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-uicpeer.img      dc0cd5e9800f1a0f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-utrlrsr.img      d4dff9699bb79500 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-wait.img         dc073e340b364871 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-wait3.img        f7512210e5a71826 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-zeros.img        8c093dc1bbc2649a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad-zeros2.img       8a99ed79c1eb3a73 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-ipad.img              d9b98d7ce0632b20 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-m1-check.img          bcba8dc1f8cb8e29 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-m1b-check.img         a233b7b35c2c48a6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng-xnu.img               41c1827c41188054 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vendor_boot-chenfeng.img                   ad4309b8385076fd v4 pg4096 ram=  16777216 other dtb=950183 addr=0x1000000 end=0x2000000
+  vendor_boot-chenfeng27-firstboot.img       51a1764e63ef86c7 v4 pg4096 ram=  29060032 UNXNFAT1 dtb=950183 addr=0x2000000 end=0x3bb6bc0
+  vendor_boot.img                            0bf4a80a28ee0916 v4 pg4096 ram=  37785508 other dtb=950183 addr=0x1000000 end=0x3408fa4
+  stock-vb.img                               0bf4a80a28ee0916 v4 pg4096 ram=  37785508 other dtb=950183 addr=0x1000000 end=0x3408fa4
+  vb-adopt.img                               8b729fa833429c07 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-adopt9.img                              6a53dcd14627bcf2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-adoptaddr.img                           97444cdc7d90638e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-adoptinfo.img                           41b43de0c9c216cd v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-adoptnois.img                           5711c0d5ccb46b7b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-bias1.img                               31bb71d229251568 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-bias2.img                               7706ca572fd56add v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-biasdump.img                            77bb274416ed7c2d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-capped.img                              291c7690c6a4e3c3 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-dmadump.img                             2653ad2afaee5d93 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-doorbell.img                            3b0fe3d498985324 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-firstboot.img                           924ad979c4427103 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-fix.img                                 dc07b3394bb95f01 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-fwcmd.img                               f738fbc00ec4f806 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-fwdump.img                              95554156d07e4a88 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-hibe.img                                3e17f5f0f83e976a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-hibe2.img                               7f43641456bc2ec5 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-irqtest.img                             74bf33e275405b26 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-linkinfo.img                            690b9c15aee0c643 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-linkstart.img                           af8b59af9ff7578d v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ls2.img                                 ba9691c2aa4946db v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ls2tm.img                               e728e940018dc298 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-nois.img                                45b1622859f3758c v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-noispanic.img                           ddd3e2a0a3b579b2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-noread.img                              ac5e57f2be034058 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-nostop.img                              43f039293fa09884 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-nostopls.img                            abdbbe8d74e227b9 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-panic.img                               b6cf95aae1515b7a v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-pollcap.img                             c7c66e229bbc8d10 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-pristine.img                            e56a9753ead6e9ca v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-pwrsweep.img                            c689c1e7f6eef7ca v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-regdump.img                             47707e1a515ea533 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-reset.img                               19b5728e6e17a4bb v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring.img                                c0f91ee3c7f99ea2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring2.img                               7de49b1528e362da v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring3.img                               b938b54bc44d3d7b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring4.img                               c1a2ed1191ca5ba8 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring5.img                               0a4b554d0b6fb5a4 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring6.img                               3090bf751d8fd02e v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring7.img                               33290c473ffac5e6 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-ring8.img                               3786e0a0b01aacde v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-smmudump.img                            61c9f703a5f5ea22 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-smmuskip.img                            a533fb862dabda61 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-stage0.img                              ba7dd130b6453510 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-stage1.img                              718b1b5471ebcb03 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-stage2.img                              8d6bd10a1068426f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-timer.img                               0ca7603cb1019e25 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-tm-doorbell.img                         fe3aa0c1441454eb v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-tm.img                                  d77caccd7bbd2523 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-tmdump.img                              30a5aa851ad1289b v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-uic2.img                                5ef585d58ec5b398 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-uicpeer.img                             dc0cd5e9800f1a0f v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-utrlrsr.img                             d4dff9699bb79500 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb-wait3.img                               f7512210e5a71826 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+  vb.img                                     9a144881bce109d2 v4 pg4096 ram=  67108864 FAT dtb=950183 addr=0x2000000 end=0x6000000
+LOGS_DONE

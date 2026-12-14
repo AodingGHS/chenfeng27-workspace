@@ -1,0 +1,221 @@
+{
+  "schema": "p0-1/manifest/v1",
+  "generated_at": "2026-12-14T07:38:00+08:00",
+  "timezone": "CST (UTC+08:00)",
+  "root_windows": "E:\\新建文件夹 (2)",
+  "root_wsl": "/mnt/e/新建文件夹 (2)",
+  "purpose": "Frozen expectations for the chenfeng first-screen image set. verify.py compares live files against these fixed values; the expected values were captured from the packaging/build records and the 2026-12-14 audit sample, never re-derived from the live files.",
+  "notes": [
+    "out/Mu-chenfeng-firstboot.img was built once (build finished 2026-12-14 07:11:22) and never rewritten; all three rounds necessarily used this file.",
+    "out/vendor_boot-chenfeng27-firstboot.img was overwritten three times (A/B/C) at the same path; only the digest for the last write (C) survives on disk.",
+    "C:\\cf\\uefi.img and C:\\cf\\vb-firstboot.img are 2026-12-11 copies of out/Mu-chenfeng-crumb2.img and out/vendor_boot-chenfeng-ipad-firstboot.img; they are NOT part of the A/B/C test rounds.",
+    "The A/B planned digests below come from the packaging records; their files no longer exist, so they cannot be re-verified, only recorded."
+  ],
+  "files": [
+    {
+      "id": "uefi-clean",
+      "display_path": "out\\Mu-chenfeng-firstboot.img",
+      "path": "out/Mu-chenfeng-firstboot.img",
+      "bytes": 1155072,
+      "sha256": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250",
+      "kind": "android boot.img (BootShim + gzip Mu FV + DTB)",
+      "role": "the Mu UEFI boot image used by all three rounds",
+      "required": true
+    },
+    {
+      "id": "vendor-boot-current",
+      "display_path": "out\\vendor_boot-chenfeng27-firstboot.img",
+      "path": "out/vendor_boot-chenfeng27-firstboot.img",
+      "bytes": 100663296,
+      "sha256": "51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d",
+      "kind": "vendor_boot v4, ramdisk UNXNFAT1 packed",
+      "ramdisk_physical_bytes": 29060032,
+      "ramdisk_logical_bytes": 94286848,
+      "ramdisk_chunk_bytes": 1048576,
+      "ramdisk_chunks": 90,
+      "role": "round C output; the only round whose file still exists",
+      "required": true
+    },
+    {
+      "id": "cf-uefi-old",
+      "display_path": "C:\\cf\\uefi.img",
+      "path": "C:/cf/uefi.img",
+      "bytes": 1155072,
+      "sha256": "26b8576f2a2138dc2b8d733c50e46bb02c94558372980fbf6500a26d4655a352",
+      "kind": "android boot.img (bootshim + gzip Mu FV)",
+      "role": "2026-12-11 separate copy; identical to out/Mu-chenfeng-crumb2.img; not used in the A/B/C rounds",
+      "required": true
+    },
+    {
+      "id": "cf-vb-old",
+      "display_path": "C:\\cf\\vb-firstboot.img",
+      "path": "C:/cf/vb-firstboot.img",
+      "bytes": 100663296,
+      "sha256": "924ad979c44271037e80ac166f663d4f92a0bb72fa9e2358744cdb80612a7c39",
+      "kind": "vendor_boot v4, ramdisk raw FAT 67108864",
+      "role": "2026-12-11 separate copy; identical to out/vendor_boot-chenfeng-ipad-firstboot.img; config points at Payloads/kernel.macho (iPad-era first-boot), NOT the CHENFENG-TEST baseline",
+      "required": true
+    },
+    {
+      "id": "rollback-stock",
+      "display_path": "C:\\cf\\restore\\vendor_boot-stock.img",
+      "path": "C:/cf/restore/vendor_boot-stock.img",
+      "bytes": 100663296,
+      "sha256": "0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab",
+      "kind": "vendor_boot v4 stock",
+      "role": "stock rollback image (restore-android.ps1 uses this)",
+      "required": true
+    },
+    {
+      "id": "kernel-macho",
+      "display_path": "out\\firstboot\\kernel.macho",
+      "path": "out/firstboot/kernel.macho",
+      "bytes": 93683712,
+      "sha256": "170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5",
+      "kind": "Mach-O fileset kernel (MH_FILESET)",
+      "role": "the iOS 27.0.1 24A446 arm64e kernel retrieved from the private CI run 49175241607",
+      "required": true
+    },
+    {
+      "id": "ramdisk-b-raw",
+      "display_path": "out\\firstboot\\ramdisk2.img",
+      "path": "out/firstboot/ramdisk2.img",
+      "bytes": 94286848,
+      "sha256": "33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940",
+      "kind": "raw FAT32 (B round input)",
+      "role": "round B raw FAT (config under /EFI/UniXNU)",
+      "required": true
+    },
+    {
+      "id": "unixnu-toml-B",
+      "display_path": "out\\firstboot\\espsrc\\EFI\\UniXNU\\unixnu.toml",
+      "path": "out/firstboot/espsrc/EFI/UniXNU/unixnu.toml",
+      "bytes": 469,
+      "sha256": "e7bb96c7e8644535f267f7900645f4599ecf47de086445ca20931bf3b18d1858",
+      "kind": "TOML config (entry type xnu, path kernel.macho)",
+      "role": "round B config source",
+      "required": true
+    },
+    {
+      "id": "adt",
+      "display_path": "build-logs\\firstboot\\kernel.macho.adt",
+      "path": "build-logs/firstboot/kernel.macho.adt",
+      "bytes": 10552,
+      "sha256": "b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e",
+      "kind": "Apple Device Tree (ADT)",
+      "role": "dram-base 0x8c0000000 / dram-size 0x200000000 / cpu0 / intc / timer",
+      "required": true
+    },
+    {
+      "id": "trustcache",
+      "display_path": "ios27\\inputs\\24A446\\d93ap\\StaticTrustCache",
+      "path": "ios27/inputs/24A446/d93ap/StaticTrustCache",
+      "bytes": 91753,
+      "sha256": "80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4",
+      "kind": "static trust cache (iPhone 24A446 d93ap)",
+      "role": "trust cache placed next to the kernel in the FAT",
+      "required": true
+    },
+    {
+      "id": "ramdisk-a-raw",
+      "display_path": "out\\firstboot\\ramdisk.img",
+      "path": "out/firstboot/ramdisk.img",
+      "bytes": 94187008,
+      "sha256": "917f24d5040adeb01b20f0789b25030e27288f2dbf9e0a4d2b458ad0426c1d9e",
+      "kind": "raw FAT32 (A round input)",
+      "role": "round A raw FAT (config at FAT root, entry type kernel)",
+      "required": false
+    },
+    {
+      "id": "ramdisk-c-packed",
+      "display_path": "out\\firstboot\\ramdisk2-paked.ramdisk",
+      "path": "out/firstboot/ramdisk2-paked.ramdisk",
+      "bytes": 29060032,
+      "sha256": "08fde453257e11e82952ea060cedefb8fd2d445be4cfdd0400b63ae4cea00983",
+      "kind": "UNXNFAT1 packed ramdisk (C round)",
+      "role": "C round packed input (TianoCompress)",
+      "required": false
+    }
+  ],
+  "rounds": {
+    "A": {
+      "planned_vendor_boot": {
+        "path": "out/vendor_boot-chenfeng27-firstboot.img",
+        "bytes": 100663296,
+        "sha256": "bf819d6388e2cb1e386d5ef4fe8df2a3442737196d9288cceb3ccf16771f84ae",
+        "evidence": "build-logs/firstboot-package.log:19 (wrote) + build-logs/firstboot-final.log:7 (sha256)"
+      },
+      "planned_fat": {
+        "id": "ramdisk-a-raw",
+        "sha256": "917f24d5040adeb01b20f0789b25030e27288f2dbf9e0a4d2b458ad0426c1d9e",
+        "layout": "FAT root, unixnu.toml 510 bytes with type = kernel (parser rejects)",
+        "evidence": "build-logs/firstboot-package.log:15,19,41,42; build-logs/p0-1/fat-inspect.log"
+      },
+      "planned_uefi": {
+        "path": "out/Mu-chenfeng-firstboot.img",
+        "sha256": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250",
+        "evidence": "build-logs/chenfeng-firstboot/build.log:1834,1837,1839"
+      },
+      "sent": "unknown (no persisted fastboot output for this round)",
+      "loaded": "unknown (no device-side evidence)"
+    },
+    "B": {
+      "planned_vendor_boot": {
+        "path": "out/vendor_boot-chenfeng27-firstboot.img",
+        "bytes": 100663296,
+        "sha256": "04039b68e12c893d313e7bc511258c3b4a9fbb2be7fc3c16013b5279a969f050",
+        "evidence": "build-logs/firstboot-package2.log:18"
+      },
+      "planned_fat": {
+        "id": "ramdisk-b-raw",
+        "sha256": "33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940",
+        "layout": "FAT /EFI/UniXNU, unixnu.toml 469 bytes type = xnu path = kernel.macho",
+        "evidence": "build-logs/firstboot-package2.log:1,9,16,18; build-logs/p0-1/fat-inspect.log"
+      },
+      "planned_uefi": {
+        "path": "out/Mu-chenfeng-firstboot.img",
+        "sha256": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250",
+        "evidence": "build-logs/chenfeng-firstboot/build.log:1839"
+      },
+      "sent": "unknown (no persisted fastboot output for this round)",
+      "loaded": "unknown (no device-side evidence)"
+    },
+    "C": {
+      "planned_vendor_boot": {
+        "path": "out/vendor_boot-chenfeng27-firstboot.img",
+        "bytes": 100663296,
+        "sha256": "51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d",
+        "evidence": "build-logs/firstboot-package3.log:9,10,19"
+      },
+      "planned_ramdisk": {
+        "kind": "UNXNFAT1 packed",
+        "physical_bytes": 29060032,
+        "logical_bytes": 94286848,
+        "chunks": 90,
+        "evidence": "build-logs/firstboot-package3.log:5,14"
+      },
+      "planned_uefi": {
+        "path": "out/Mu-chenfeng-firstboot.img",
+        "sha256": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250",
+        "evidence": "build-logs/chenfeng-firstboot/build.log:1839"
+      },
+      "sent": "unknown (no persisted fastboot output for this round)",
+      "loaded": "unknown (no device-side evidence)"
+    }
+  },
+  "next_test_candidate_pair": [
+    {
+      "id": "uefi-clean",
+      "path": "out/Mu-chenfeng-firstboot.img",
+      "bytes": 1155072,
+      "sha256": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250"
+    },
+    {
+      "id": "vendor-boot-current",
+      "path": "out/vendor_boot-chenfeng27-firstboot.img",
+      "bytes": 100663296,
+      "sha256": "51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d"
+    }
+  ],
+  "measured": "see build-logs/p0-1/sample.log (2026-12-14T07:32:27+08:00); every required entry above was OK at that time"
+}

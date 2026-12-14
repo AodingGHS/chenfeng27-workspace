@@ -1,0 +1,5 @@
+2026-12-14T08:55:34.5451998+08:00 chenfeng slot=a BUILD=60602 fastboot boot E:\新建文件夹 (2)\out\Mu-chenfeng-p06a1-visibility.img SHA256=18DE7F7F53F3F13E5D9EEB4AC3198191EDBFDBB69408AD6290CB0CA7BA6DA379
+Sending 'boot.img' (1132 KB)                       OKAY [  0.027s]
+Booting                                            OKAY [  0.180s]
+Finished. Total time: 0.210s
+exit=0 2026-12-14T08:55:34.8209411+08:00

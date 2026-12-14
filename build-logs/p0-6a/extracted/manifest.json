@@ -1,0 +1,107 @@
+[
+ {
+  "image": "Mu-chenfeng-p04-diag.img",
+  "sha256": "81a9a2445fe00bb9d7e8d73db1ba4a928d555a42ad44c1f6685f2b092bf5a14b",
+  "bytes": 1159168,
+  "kernel_gz": 1145310,
+  "plain_sha256": "8fad6886fd78ff60fb0ee48a3420f05deec522a7a2cf191d5d10a087d208dc62",
+  "fd_sha256": "a7727659fcffb87d42d587918d7096247bd967ed35ee03dd20cff304e8e8bc74",
+  "shim_bytes": 112,
+  "inner_fv_sha256": "5b7ee8e9349ed1a86a59c7b9a682181d9c4a07c904e1fd7b3c0f3dd767b62e4c",
+  "inner_fv_bytes": 6647816,
+  "modules": {
+   "UniXNU.efi": {
+    "bytes": 104448,
+    "sha256": "9f031f0bf370a62d649857d4254d84efb4a2eadff72e82d43fb21419841b690c"
+   },
+   "UniXNURamDiskDxe.efi": {
+    "bytes": 9216,
+    "sha256": "f604c3815fe12a5737c0a1128fa7c98449d18ad7d6c204cceec3af2e5e59a7e1"
+   }
+  }
+ },
+ {
+  "image": "Mu-chenfeng-p04-diag2.img",
+  "sha256": "a0204738a54cf74cc0d1c65406080da48a1799ba992985b7d8ec476df1f97aa7",
+  "bytes": 1159168,
+  "kernel_gz": 1145469,
+  "plain_sha256": "2414e2bcbb4de163770ea2b4feee5e7764b22aaee84171c69047b3eb10df957d",
+  "fd_sha256": "4f1c7f97d2c7d3d1687270ae005863aa6d47bc214bce315455e9ae44a00b1c55",
+  "shim_bytes": 112,
+  "inner_fv_sha256": "4906d8d4f18a99b3567151e56600d531198d08662215afa638a56c4c9182b56e",
+  "inner_fv_bytes": 6647816,
+  "modules": {
+   "UniXNU.efi": {
+    "bytes": 104960,
+    "sha256": "1e4f82a0f7cf99715a99b3cfe65a68098d7010535565d65824511edc88202794"
+   },
+   "UniXNURamDiskDxe.efi": {
+    "bytes": 9216,
+    "sha256": "f604c3815fe12a5737c0a1128fa7c98449d18ad7d6c204cceec3af2e5e59a7e1"
+   }
+  }
+ },
+ {
+  "image": "Mu-chenfeng-p04-diag3.img",
+  "sha256": "f55c888089cef2aa71e0ea342bda1d6a5ad1d3a69ff165e95259b075dd58a18d",
+  "bytes": 1159168,
+  "kernel_gz": 1145813,
+  "plain_sha256": "8d37ad0984fd4051bdae121197e24f746ffc296257fbc1dc4c0b397a2b3454dd",
+  "fd_sha256": "eab583d6e1400a4a79faca65e4925a54db861d438b350d1675951b1fce3dc480",
+  "shim_bytes": 112,
+  "inner_fv_sha256": "ab2377898fbe78a71b32189a21300040766a5b411e103afcd8347f09334b3de1",
+  "inner_fv_bytes": 6647816,
+  "modules": {
+   "UniXNU.efi": {
+    "bytes": 105472,
+    "sha256": "c60a8ef1c4534c62af03d7294c5a7f50e45c6bb0e7343c3db12d8c3e5fa80ae7"
+   },
+   "UniXNURamDiskDxe.efi": {
+    "bytes": 9216,
+    "sha256": "5dadae4e95281b9b9a91a5f245737fcae18c26d9c919e11a637670401f6aff3d"
+   }
+  }
+ },
+ {
+  "image": "Mu-chenfeng-p04-diag4.img",
+  "sha256": "26c62fb2581c2bc390e888e274f34dcd601e090cbf7f5c6070dd8ea86aafcff9",
+  "bytes": 1159168,
+  "kernel_gz": 1145680,
+  "plain_sha256": "83e1a02c149183fc95ab7e2728bfae87ca57c9a20d6a5d292546e8087b243943",
+  "fd_sha256": "9fdd443aeff50c7d6be445304f56938636d2c543d4c950dfc462145c88392473",
+  "shim_bytes": 112,
+  "inner_fv_sha256": "ac19432f0896122dff82364835b68d21d85a6544936f545753247ed17ee1ed0f",
+  "inner_fv_bytes": 6647816,
+  "modules": {
+   "UniXNU.efi": {
+    "bytes": 105472,
+    "sha256": "3778be74b74e8a3326b4112c68d176dc099bb2aaa6ed52c7d0fafdd54c408374"
+   },
+   "UniXNURamDiskDxe.efi": {
+    "bytes": 9216,
+    "sha256": "5dadae4e95281b9b9a91a5f245737fcae18c26d9c919e11a637670401f6aff3d"
+   }
+  }
+ },
+ {
+  "image": "Mu-chenfeng-p04-diag5.img",
+  "sha256": "cfaff88ddcccfa4e95d5e4a7d8946d668aa948fe0ca5d037898d9792a6dfb5bc",
+  "bytes": 1159168,
+  "kernel_gz": 1145463,
+  "plain_sha256": "ee621df8a05d8dbc4970202eae879ae2222239f781bb5f266235634875e67948",
+  "fd_sha256": "e6e33f8e5bcc8c35fc227d29ce8e9395d65d5f200aa39186df1263053f5ca34d",
+  "shim_bytes": 112,
+  "inner_fv_sha256": "0744eeb662558e762b6f1420e93972bf8a9db630ba8736318762f96a8099e375",
+  "inner_fv_bytes": 6647816,
+  "modules": {
+   "UniXNU.efi": {
+    "bytes": 104960,
+    "sha256": "bb07f8b78ae22b255ee6c7dc764b95158088313e7d73843cc5c13bfb99c2d95a"
+   },
+   "UniXNURamDiskDxe.efi": {
+    "bytes": 9216,
+    "sha256": "5dadae4e95281b9b9a91a5f245737fcae18c26d9c919e11a637670401f6aff3d"
+   }
+  }
+ }
+]

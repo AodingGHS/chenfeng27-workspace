@@ -1,0 +1,12 @@
+=== device repo: DTS framebuffer node ===
+   51d3cda..a4bb057  main -> main
+device main: a4bb05758255ab1acaf69b00a8047ca7213e7842
+
+=== workspace ===
+   e517ce0..ca3d1ee  main -> main
+workspace main: ca3d1ee723e52e9c2c2c8b3332abca126da20e02
+
+=== dispatch CI ===
+https://github.com/AodingGHS/UniXNU/actions/runs/49169521078
+49169521078  in_progress  macOS build
+COMMIT_DISPLAY_DONE

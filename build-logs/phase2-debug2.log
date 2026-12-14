@@ -1,0 +1,35 @@
+=== unittest failures ===
+FAIL: test_require_both_signals (test_ci_identity.IdentityTests.test_require_both_signals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/新建文件夹 (2)/ios27/test_ci_identity.py", line 27, in test_require_both_signals
+    self.assertFalse(audit(log)["log_matches_target"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_saved_run (test_ci_identity.IdentityTests.test_saved_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/新建文件夹 (2)/ios27/test_ci_identity.py", line 17, in test_saved_run
+    self.assertFalse(r["checks"]["ipsw"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+
+=== check_selection.py error ===
+Traceback (most recent call last):
+  File "/mnt/e/新建文件夹 (2)/ios27/check_selection.py", line 249, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/e/新建文件夹 (2)/ios27/check_selection.py", line 174, in main
+    require(local_soc.stdout.strip() == soc_commit,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"local SoC checkout {local_soc.stdout.strip()[:12]} != feeds pin {soc_commit[:12]}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/新建文件夹 (2)/ios27/check_selection.py", line 43, in require
+    raise SelectionError(message)
+SelectionError: local SoC checkout d7b53b929791 != feeds pin 1de4265cf876
+exit=1
+PHASE2_DEBUG2_DONE

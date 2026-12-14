@@ -1,0 +1,77 @@
+=== measure_mr3() authoritative ===
+{
+  "descriptor_start": "0x8c0000000",
+  "descriptor_end_exclusive": "0xb00000000",
+  "descriptor_bytes": 9663676416,
+  "type": 7,
+  "runtime": false,
+  "window_bytes": 8589934592,
+  "leading_bytes": 507904,
+  "trailing_bytes": 1073233920,
+  "android_reserved_union_in_descriptor": 286048256,
+  "first_android_reservation": "0xaeef00000",
+  "offset_count": 512,
+  "aligned": {
+    "start": "0x8c0000000",
+    "end_exclusive": "0xac0000000",
+    "length": 8589934592,
+    "offset": "0x0"
+  },
+  "historical_offset": {
+    "start": "0x8c007c000",
+    "end_exclusive": "0xac007c000",
+    "length": 8589934592,
+    "offset": "0x7c000"
+  },
+  "last": {
+    "start": "0x8c01ff000",
+    "end_exclusive": "0xac01ff000",
+    "length": 8589934592,
+    "offset": "0x1ff000"
+  },
+  "allocation_verified": false,
+  "phase": "pre-menu"
+}
+
+=== MR2 result.json: full rows + summary ===
+keys: ['phase', 'source', 'rows', 'other_fixed_count', 'other_fixed_type7_bytes', 'gap_type7_bytes_by_mode', 'gap_undescribed_bytes', 'fixed_type7_bytes']
+summary: {
+  "phase": "Mu pre-menu, before ExitBootServices",
+  "source": "MR2 CHENFENG  EFI rows=127 stride=48",
+  "rows": [
+    {
+      "id": "01",
+      "label": "HYP",
+      "start": "0x825a0000",
+      "end_exclusive": "0x82600000",
+      "bytes": 393216,
+      "covered_bytes": 0,
+      "type7_bytes": 0,
+      "mask": "0x0",
+      "runtime": false,
+      "android_node": "hyp_mem_database_region@825a0000",
+      "mode": "no-map"
+    },
+    {
+      "id": "02",
+      "label": "SYNC",
+      "start": "0x82600000",
+      "end_exclusive": "0x82700000",
+      "bytes": 1048576,
+      "covered_bytes": 1048576,
+      "type7_bytes": 1048576,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "global_sync_region@82600000",
+      "mode": "no-map"
+    },
+    {
+      "id": "03",
+      "label": "QDSS",
+      "start": "0x82800000",
+      "end_exclusive": "0x84800000",
+      "bytes": 33554432,
+      "covered_bytes": 33554432,
+      "type7_bytes": 33554432,
+      "mask": "0x80",
+MEMORY_AUTHORITATIVE_DONE

@@ -1,0 +1,14 @@
+=== firstboot config files ===
+total 281696
+-rwxrwxrwx 1 sx sx      2856 Dec 14 06:20 README-firstboot.md
+drwxrwxrwx 1 sx sx      4096 Dec 14 06:19 fat
+-rwxrwxrwx 1 sx sx      2956 Dec 14 06:18 hardware.dtb
+-rwxrwxrwx 1 sx sx  93634560 Dec 14 06:19 kernel.macho
+-rwxrwxrwx 1 sx sx     10552 Dec 14 06:18 kernel.macho.adt
+-rwxrwxrwx 1 sx sx  94137344 Dec 14 06:19 ramdisk.img
+-rwxrwxrwx 1 sx sx       510 Dec 14 06:20 unixnu.toml
+-rwxrwxrwx 1 sx sx 100663296 Dec 14 06:19 vendor_boot-dryrun.img
+  File "<stdin>", line 5
+    t = t.rstrip('\n') + '''
+                         ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 24)

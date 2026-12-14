@@ -1,0 +1,192 @@
+read time: 2026-12-14T07:44:55+08:00
+
+############ payload-build16.log ############
+== 16 MiB payload, FAT16 ==
+cluster size: 1 sectors
+small size: 32768 sectors
+sectors per fat: 127
+disk type="FAT16   "
+# UniXNU 启动配置（最小冒烟测试版）
+# 作用：验证 ramdisk(FAT) -> UniXNURamDiskDxe -> DiskIoDxe -> FAT -> 读本文件 -> 菜单
+# 出现标题 CHENFENG-TEST 和条目 "PAYLOAD OK" 就说明整条链路通了。
+== repack ==
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+-rw-r--r-- 1 sx sx 17924096 Dec 10 09:28 Mu-chenfeng.img
+file 17924096 kernel 1136708 ramdisk 16777216
+-rwxrwxrwx 1 sx sx 17924096 Dec 10 09:28 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx 16777216 Dec 10 09:28 /mnt/e/新建文件夹 (2)/out/chenfeng-payload.img
+PAYLOAD16_DONE
+
+############ payload-verify.log ############
+== FAT type ==
+fats: 2
+small size: 16384 sectors
+sectors per fat: 12
+disk type="FAT12   "
+== config inside the payload ==
+# UniXNU 启动配置（最小冒烟测试版）
+# 作用：验证 ramdisk(FAT) -> UniXNURamDiskDxe -> DiskIoDxe -> FAT -> 读本文件 -> 菜单
+# 出现标题 CHENFENG-TEST 和条目 "PAYLOAD OK" 就说明整条链路通了。
+version = 1
+
+[boot]
+timeout = 20
+default = "payload-ok"
+
+[ui]
+title = "CHENFENG-TEST"
+logo = true
+== copy artifacts to out/ ==
+total 23312
+-rwxrwxrwx 1 sx sx  509994 Dec 10 09:23 BUILD_REPORT.TXT
+-rwxrwxrwx 1 sx sx     112 Dec 10 08:55 BootShim.bin
+-rwxrwxrwx 1 sx sx      85 Dec 10 08:55 FVMAIN.Fv.map
+-rwxrwxrwx 1 sx sx 9535488 Dec 10 09:27 Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx 1150976 Dec 10 09:23 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 3145728 Dec 10 09:27 SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx 1136708 Dec 10 09:23 chenfeng-kernel
+-rwxrwxrwx 1 sx sx 8388608 Dec 10 09:27 chenfeng-payload.img
+PAYLOAD_VERIFY_DONE
+
+############ uefi-diag-build.log ############
+failure reason now stays on screen
+=== rebuild the loader ===
+build rc=0
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+-rwxrwxrwx 1 sx sx 1155072 Dec 11 02:19 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+UEFI_DIAG_BUILD_DONE
+
+############ diag-build3/4/5 (tail) ############
+--- diag-build3
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+rc=0
+-rwxrwxrwx 1 sx sx 17928192 Dec 10 09:40 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+DIAG_BUILD3_DONE
+--- diag-build4
+SECTION - Summary
+PROGRESS - Success
+rc=0
+-rw-r--r-- 1 sx sx 17928192 Dec 10 09:43 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 17928192 Dec 10 09:43 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+DIAG_BUILD4_DONE
+--- diag-build5
+SECTION - Summary
+PROGRESS - Success
+rc=0
+-rw-r--r-- 1 sx sx 17928192 Dec 10 09:51 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 17928192 Dec 10 09:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+DIAG_BUILD5_DONE
+
+############ STATUS §11/§12 (decoded) ############
+## 11. 根因：Mu-Silicium 的上游 SEC 少了一半交接（已修）+ ABL 只认 vendor_boot 的 ramdisk
+
+### 11.1 SEC 缺口（已修）
+
+`UniXNURamDiskDxe` 从 `0xDAEE82E6-8090-4E72-BFB9-78C13CD4E359` 这个 GUID HOB 里取设备树地址，而**上游 Mu-Silicium 的 SEC 从来不发布它**（`grep -rni EntryArg` over `Silicon/Silicium`、`Common/Mu` 全空）。这段只在 UniXNU 的 `uefi-sheng` 分支里。
+
+已移植（[scripts/add-sec-entryarg.py](scripts/add-sec-entryarg.py)）：
+
+| 文件 | 改动 |
+|---|---|
+| `Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S` | `msr SPSel,#1`；清/无效化上一阶段留下的 cache；`str x0,[x1]` 把 ABL 传的设备树指针存进 `gSecEntryArg0` |
+| `…/Sec/AArch64/Helper.S` | 新增 `SecCleanInvalidateDataCacheAll`（按 set/way 清 cache）|
+| `…/Sec/Sec.c` | `PlatformPeim()` 后用 `BuildGuidDataHob` 发布 GUID HOB |
+| `…/Sec/Sec.inf`、`SiliciumPkg.dec` | 声明 `gSiliciumEntryArgHobGuid` |
+
+验证：FD 里能搜到该 GUID（`0xab78`），之前是 0 次。`0055 Images Verified`。
+
+### 11.2 诊断结果（屏幕 dump，见 logs-shots/）
+
+```
+x0 = 0xB57C1000 (hob 8 bytes)
+  -> FDT ok, totalsize 0x4404
+  /chosen offset = 664
+  linux,initrd-start: len=8 value=0xB59C2000
+  linux,initrd-end:   len=8 value=0xB7FF49C0
+  initrd size = 0x263D49C          ← 40,096,924 B ≈ 38.2 MiB
+  initrd first 16: 02 21 4C 18 72 7A 29 00 E0 30 37 30 37 30 31 30
+```
+
+两个结论：
+
+1. **SEC 交接已经通了**：x0 有效（FDT ok），`/chosen` 里 initrd 的起止都在。
+2. 但这个 initrd **不是我们的 FAT 卷**（FAT 引导扇区应以 `EB 3C 90` + "MSDOS" 开头），大小 38.2 MiB 也和我们的 16 MiB 不符——它正是 **vendor_boot 里那份原厂 vendor_ramdisk**（手机上量过 ≈36 MiB）。也就是说：**ABL 只把 vendor_boot 的 vendor_ramdisk 当 initrd，boot.img 里的 ramdisk 被无视了**。
+
+这正好印证官方文档那句话：GKI 设备的 payload 属于 `vendor_boot` 的 `vendor_ramdisk` 字段，`unixnu bootimg` 要用 `--ramdisk none`。
+
+### 11.3 下一步（需要刷 vendor_boot）
+
+`unixnu vendor_boot --stock <原厂 vendor_boot.img> --ramdisk out/chenfeng-payload.img -o vendor_boot-chenfeng.img`
+
+代价：装了我们 payload 的 vendor_boot 会让**安卓正常启动失效**（缺 vendor ramdisk），要恢复只需刷回原厂 vendor_boot.img。所以刷之前必须先拿到原厂镜像、确认能回退。
+
+### 11.4 原厂 vendor_boot 实测（用户提供 96 MiB 分区镜像）
+
+```
+magic VNDRBOOT, header v4, page 4096
+ramdisk_addr 0x1000000, vendor_ramdisk_size 0x2408FA4 (37,785,508 = 36 MiB)
+dtb @ 0x240A000, size 950,183, magic d00dfeed
+末尾 64 字节 AVBf footer
+ramdisk 首 16 字节: 02 21 4c 18 72 7a 29 00 e0 30 37 30 37 30 31 30
+```
+
+这 16 字节和屏幕上诊断打印的**一模一样**，彻底确认 initrd 就是这份 vendor_ramdisk。
+
+### 11.5 重建后的 vendor_boot
+
+```
+./unixnu vendor_boot -D ~/UniXNU-peridot \
+    --stock out/vendor_boot.img --ramdisk out/chenfeng-payload.img \
+    -o out/vendor_boot-chenfeng.img
+```
+
+| 项 | 值 |
+|---|---|
+| 大小 | 100,663,296 B（与原分区一致）|
+| vendor_ramdisk_size | 0x1000000（16 MiB，我们的 FAT16 卷）|
+| ramdisk 首 16 字节 | `eb 3c 90 4d 54 4f 4f …`（FAT 引导扇区）|
+| dtb | 原样保留，移到 0x1001000，magic `d00dfeed` |
+| AVB footer | 保留
+-----
+## 12. 真机结果：payload 链路全通（2026-12-10 10:1x）
+
+两张屏幕照片确认：
+
+1. 诊断块：`initrd first 16: eb 3c 90 4d 54 4f 4f 34 30 34 39 …` → 我们的 FAT 引导扇区到了内存。
+2. 菜单：标题 **CHENFENG-TEST**，`config: \EFI\UniXNU\unixnu.toml`，菜单项 **PAYLOAD OK - chenfeng ramdisk works**。
+
+这条链现在每一环都被真机验证过：
+
+```
+vendor_boot 的 vendor_ramdisk（我们的 FAT16）
+  → ABL 写进 FDT /chosen/linux,initrd-start/end
+  → SEC 把 x0 发布成 GUID HOB（本次补的）
+  → UniXNURamDiskDxe 发布只读块设备
+  → DiskIoDxe + Fat 挂载
+  → UniXNU 读 \EFI\UniXNU\unixnu.toml
+  → 菜单显示我们写的标题与条目
+```
+
+里程碑清单：
+
+| 阶段 | 状态 |
+|---|---|
+| A. 固件能在 chenfeng 上跑起来（FD 基址/内存表/显示/BootShim） | ✅ 真机 |
+| A2. 固件内集成 UniXNU（菜单/ DarwinBoot / RamDisk 驱动） | ✅ 真机菜单 |
+| B. payload FAT 卷被识别、配置被读取 | ✅ 真机 |
+| C. 内核：`kernel.macho` + `kernel.macho.adt` + trustcache + Data | ⬜ 未开始 |
+
+注意：此时安卓正常启动是坏的（vendor_boot 被换），要回安卓就刷回 `out/vendor_boot.img`。
+
+---
+
+
+-----
+HISTORY_DONE

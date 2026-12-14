@@ -1,0 +1,30 @@
+2026-12-14T09:16:42.2356241+08:00 P0-7 <device-serial>
+E:\新建文件夹 (2)\out\vendor_boot-chenfeng-p07-fat96.img SHA256=2CB62EC6708DBCDAFEB48E287EFF9CD077EE3ED8E7DB27D4427F82EEE983DB11
+E:\新建文件夹 (2)\out\Mu-chenfeng-p06c-volumes.img SHA256=A87766E458A1C28F4E5D34161A9AE05947600128988EAFF78C3AB6766B5E5D5A
+C:\cf\restore\vendor_boot-stock.img SHA256=0BF4A80A28EE09168BCC5B99D56C07D0372DD6E2A1167B55F88A4950ACECFDAB
+product: chenfeng
+Finished. Total time: 0.004s
+
+current-slot: a
+Finished. Total time: 0.004s
+
+partition-size:vendor_boot_a:  0x6000000
+Finished. Total time: 0.005s
+
+is-userspace: no
+Finished. Total time: 0.004s
+
+2026-12-14T09:16:42.8199981+08:00 fastboot -s <device-serial> flash vendor_boot_a E:\新建文件夹 (2)\out\vendor_boot-chenfeng-p07-fat96.img
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.344s]
+Writing 'vendor_boot_a'                            OKAY [  0.029s]
+Finished. Total time: 2.403s
+ exit=0
+2026-12-14T09:17:15.9302742+08:00 current-slot: a
+Finished. Total time: 0.004s
+ fastboot -s <device-serial> boot E:\新建文件夹 (2)\out\Mu-chenfeng-p06c-volumes.img SHA256=A87766E458A1C28F4E5D34161A9AE05947600128988EAFF78C3AB6766B5E5D5A
+Sending 'boot.img' (1132 KB)                       OKAY [  0.028s]
+Booting                                            OKAY [  0.180s]
+Finished. Total time: 0.209s
+ exit=0 2026-12-14T09:17:16.1917119+08:00

@@ -1,0 +1,8 @@
+fa1cea749bc8cd3ac772b47aac70d32587bd8be54f24ec9330c2a4706ba953a0  ../../out/Mu-chenfeng-p08-keys.img
+a87766e458a1c28f4e5d34161a9ae05947600128988eaff78c3ab6766b5e5d5a  ../../out/Mu-chenfeng-p06c-volumes.img
+2cb62ec6708dbcdafeb48e287eff9cd077ee3ed8e7db27d4427f82eee983db11  ../../out/vendor_boot-chenfeng-p07-fat96.img
+98ae2c055828f18baa6728b8952f6dd0f4598d20bdcd0a39adab831d438c2c0a  extracted/ButtonsDxe.efi
+c84376a19ab074e3aebac70a3437ef53e0502e2a8d862b12014b0ea33d92c25f  extracted/DarwinBoot.efi
+0494fd3b8c38994f58af36dcbc6d864d99bc1918a2d65dd4cf81d23b5982ba45  extracted/UniXNU.efi
+f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29  extracted/UniXNURamDiskDxe.efi
+72d30698e64c0799eff579719842f8095250de6f4df50055f563b352d604c069  source.diff

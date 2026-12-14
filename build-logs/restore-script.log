@@ -1,0 +1,83 @@
+=== scripts/restore-android.ps1 (existing restore flow) ===
+#requires -Version 5
+<#
+  Restore the Xiaomi Civi 4 Pro (chenfeng) to a bootable Android state.
+
+  What this undoes (everything this project changed on the device):
+    * vendor_boot_a / vendor_boot_b  <- stock image
+    * misc                          <- reconstructed bootloader_control (A/B slot metadata)
+    * userdata / metadata           <- wiped (the 8.7 GiB XNU root image lives there)
+
+  boot, init_boot, dtbo, vbmeta and super were never written by this project.
+
+  Usage:
+    powershell -NoProfile -ExecutionPolicy Bypass -File restore-android.ps1
+    powershell -NoProfile -ExecutionPolicy Bypass -File restore-android.ps1 -PowerOff
+    powershell -NoProfile -ExecutionPolicy Bypass -File restore-android.ps1 -KeepUserdata
+#>
+param(
+  [switch]$PowerOff,
+  [switch]$KeepUserdata
+)
+
+$ErrorActionPreference = 'Continue'
+$kit = 'C:\cf\restore'
+$fb  = 'C:\cf\platform-tools\fastboot.exe'
+$adb = 'C:\Users\25092\AppData\Local\Android\platform-tools\adb.exe'
+if (-not (Test-Path $fb))  { $fb  = 'C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.exe' }
+if (-not (Test-Path $kit)) { New-Item -ItemType Directory -Force -Path $kit | Out-Null }
+
+function Log($m) { Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $m) }
+function Devices($tool) { (& $tool devices 2>&1) -join ' ' }
+
+Log 'restore: waiting for the device (adb or fastboot)'
+$mode = 'none'
+for ($i = 0; $i -lt 60; $i++) {
+  if ((Devices $fb) -match 'fastboot') { $mode = 'fastboot'; break }
+  if ((Devices $adb) -match "`tdevice") { $mode = 'android'; break }
+  Start-Sleep -Seconds 2
+}
+if ($mode -eq 'android') {
+  Log 'restore: device is in Android, rebooting to bootloader'
+  & $adb reboot bootloader | Out-Null
+  for ($i = 0; $i -lt 30; $i++) { Start-Sleep -Seconds 2; if ((Devices $fb) -match 'fastboot') { $mode = 'fastboot'; break } }
+}
+if ($mode -ne 'fastboot') {
+  Log 'restore: device not reachable - hold Power+VolumeDown for 10 s and run this again'
+  exit 2
+}
+
+$stockVb = Join-Path $kit 'vendor_boot-stock.img'
+$misc    = Join-Path $kit 'misc-fixed.img'
+if (-not (Test-Path $stockVb)) { Log "restore: missing $stockVb"; exit 3 }
+if (-not (Test-Path $misc))    { Log "restore: missing $misc"; exit 3 }
+
+Log 'restore: stock vendor_boot -> vendor_boot_a'
+& $fb flash vendor_boot_a $stockVb 2>&1 | Select-Object -Last 1
+Log 'restore: stock vendor_boot -> vendor_boot_b'
+& $fb flash vendor_boot_b $stockVb 2>&1 | Select-Object -Last 1
+Log 'restore: misc (A/B slot metadata)'
+& $fb flash misc $misc 2>&1 | Select-Object -Last 1
+
+
+=== OTA zip contents (vendor_boot?) ===
+7319780837  2009-01-01 00:00   payload.bin
+      156  2009-01-01 00:00   payload_properties.txt
+
+=== context-from-phone dir ===
+total 1296
+drwxrwxrwx 1 sx sx   4096 Dec 10 08:55 .
+drwxrwxrwx 1 sx sx   4096 Dec 14 03:48 ..
+-rwxrwxrwx 1 sx sx 850265 Dec 10 08:36 conversation.json
+-rwxrwxrwx 1 sx sx   1230 Dec 10 08:36 decode_dshgo.py
+-rwxrwxrwx 1 sx sx  37610 Dec 10 08:36 dialog.md
+-rwxrwxrwx 1 sx sx    722 Dec 10 08:36 dump_conversation.py
+-rwxrwxrwx 1 sx sx    732 Dec 10 08:36 extract_ops.py
+-rwxrwxrwx 1 sx sx    357 Dec 10 08:36 list_tools.py
+-rwxrwxrwx 1 sx sx    468 Dec 10 08:36 make_dialog.py
+-rwxrwxrwx 1 sx sx   1188 Dec 10 08:36 make_transcript.py
+-rwxrwxrwx 1 sx sx    254 Dec 10 08:37 probe.sh
+-rwxrwxrwx 1 sx sx 253186 Dec 10 08:36 raw_ops.md
+-rwxrwxrwx 1 sx sx   1174 Dec 10 08:36 reconstruct.py
+-rwxrwxrwx 1 sx sx   7942 Dec 10 08:36 tools.txt
+RESTORE_SCRIPT_DONE

@@ -1,0 +1,298 @@
+app flow at 2026-12-14T08:05:00+08:00
+
+=== Main.c (full) ===
+/** @file
+  UniXNURun() and logging.
+
+  Copyright (c) 2026, UniXNU contributors. All rights reserved.
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+**/
+
+#include "Internal.h"
+
+#include <Protocol/SerialIo.h>
+
+STATIC EFI_SERIAL_IO_PROTOCOL  *mSerial;
+
+VOID
+UniXNULogInit (
+  VOID
+  )
+{
+  if (EFI_ERROR (gBS->LocateProtocol (&gEfiSerialIoProtocolGuid, NULL, (VOID **)&mSerial))) {
+    mSerial = NULL;
+  }
+}
+
+VOID
+EFIAPI
+UniXNULog (
+  IN CONST CHAR8  *Format,
+  ...
+  )
+{
+  VA_LIST  Args;
+  CHAR8    Line[256];
+  UINTN    Prefix;
+  UINTN    Size;
+
+  Prefix = AsciiSPrint (Line, sizeof (Line), "UNIXNU: ");
+  VA_START (Args, Format);
+  AsciiVSPrint (Line + Prefix, sizeof (Line) - Prefix - 2, Format, Args);
+  VA_END (Args);
+  AsciiStrCatS (Line, sizeof (Line), "\r\n");
+
+  DEBUG ((PcdGet32 (PcdUniXNUDebugLevel), "%a", Line));
+  if (mSerial != NULL) {
+    Size = AsciiStrLen (Line);
+    mSerial->Write (mSerial, &Size, Line);
+  }
+}
+
+EFI_STATUS
+EFIAPI
+UniXNURun (
+  IN EFI_HANDLE      ImageHandle,
+  IN UNIXNU_HOST  Host
+  )
+{
+  EFI_STATUS       Status;
+  UNIXNU_CONFIG        Config;
+  UNIXNU_UI            Ui;
+  UNIXNU_INJECT_STATS  Stats;
+  UINTN            Index;
+  BOOLEAN          Countdown;
+  UNIXNU_ENTRY         *Entry;
+  UNIXNU_ENTRY         BootCopy;
+
+  //
+  // A boot manager waits for people; the 5 minute BDS watchdog does not.
+  //
+  gBS->SetWatchdogTimer (0, 0, 0, NULL);
+  UniXNULogInit ();
+  UniXNULog (
+    "UniXNU %a starting as %a, firmware %s rev 0x%x",
+    UNIXNU_VERSION_STRING,
+    (Host == UniXNUHostFirmware) ? "firmware boot option" : "application",
+    (gST->FirmwareVendor != NULL) ? gST->FirmwareVendor : L"?",
+    gST->FirmwareRevision
+    );
+
+  //
+  // Storage may not be connected yet, whichever way UniXNU was entered. Started
+  // from BDS it is because nothing has connected the controllers; started as a
+  // DXE driver it is because the ramdisk BlockIo is dispatched before
+  // UniXNURamDiskDxe installs it, so without this the initrd volume never gets a
+  // SimpleFileSystem and payload discovery reports that no payload exists.
+  //
+  UniXNUConnectAll ();
+
+  UniXNUConfigLoad (ImageHandle, &Config);
+  UniXNULog (
+    "config: %u entries, %u drivers, %u dt patches, %u acpi tables, %u slices, %u kits loaded, %u skipped",
+    (UINT32)Config.EntryCount,
+    (UINT32)Config.DriverCount,
+    (UINT32)Config.PatchCount,
+    (UINT32)Config.AcpiCount,
+    (UINT32)Config.SliceCount,
+    (UINT32)Config.KitsLoaded,
+    (UINT32)Config.KitsSkipped
+    );
+
+  UniXNUPublishSlices (&Config);
+
+  //
+  // Drivers before the UI: an injected driver may provide the display or
+  // the input device the menu needs.
+  //
+  ZeroMem (&Stats, sizeof (Stats));
+  UniXNUInjectDrivers (ImageHandle, &Config, &Stats);
+  UniXNUInjectAcpi (&Config, &Stats);
+
+  UniXNUUiInit (&Config, &Ui);
+
+  UnicodeSPrint (
+    Ui.Info,
+    sizeof (Ui.Info),
+    L"drivers %u loaded / %u failed    kits %u    acpi %u",
+    (UINT32)Stats.DriversLoaded,
+    (UINT32)Stats.DriversFailed,
+    (UINT32)Config.KitsLoaded,
+    (UINT32)Stats.AcpiInstalled
+    );
+
+  Countdown = TRUE;
+  for ( ; ;) {
+    Index  = UniXNUMenuRun (&Ui, &Config, Countdown);
+    Entry  = &Config.Entries[Index];
+    BootCopy = *Entry;
+    if (Entry->Confirm != NULL) {
+      UINTN  Choice;
+
+      if (!UniXNUMenuConfirm (&Ui, Entry, &Choice)) {
+        UniXNULog ("menu: entry %u not confirmed", (UINT32)Index);
+        UnicodeSPrint (Ui.Notice, sizeof (Ui.Notice), L"'%s' cancelled", Entry->Title);
+        Countdown = FALSE;
+        continue;
+      }
+
+      if (Entry->ConfirmCount > 0) {
+        //
+        // The chosen option's arguments follow the entry's own, on a copy: the entry itself stays as configured.
+        //
+        UINTN  Length = (Entry->Args != NULL ? StrLen (Entry->Args) : 0) + 1 + StrLen (Entry->ConfirmArgs[Choice]) + 1;
+
+        BootCopy.Args = AllocateZeroPool (Length * sizeof (CHAR16));
+        if (BootCopy.Args != NULL) {
+          UnicodeSPrint (BootCopy.Args, Length * sizeof (CHAR16), L"%s %s", Entry->Args != NULL ? Entry->Args : L"", Entry->ConfirmArgs[Choice]);
+        } else {
+          BootCopy.Args = Entry->Args;
+        }
+      }
+    }
+
+    if ((Entry->Type == UniXNUEntryAction) && (Entry->Action == UniXNUActionTools)) {
+      UniXNUMenuRunTools (&Ui, &Config);
+      Countdown = FALSE;
+      continue;
+    }
+
+    Status = UniXNUBootEntry (ImageHandle, &Config, &BootCopy);
+    if ((Entry->Type == UniXNUEntryAction) && (Entry->Action == UniXNUActionExit)) {
+      return EFI_SUCCESS;
+    }
+
+    //
+    // The payload returned or failed: back to the menu, without the
+    // countdown so a broken default cannot loop on a machine with input.
+    //
+    UnicodeSPrint (Ui.Notice, sizeof (Ui.Notice), L"'%s' returned: %r", Entry->Title, Status);
+    UniXNULog ("menu: entry %u returned %r", (UINT32)Index, Status);
+    gBS->SetWatchdogTimer (0, 0, 0, NULL);
+    Countdown = FALSE;
+  }
+}
+
+=== UniXNU.c (app entry) ===
+/** @file
+  UniXNU UEFI application entry point.
+
+  Copyright (c) 2026, UniXNU contributors. All rights reserved.
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+**/
+
+#include <Uefi.h>
+#include <Library/BaseMemoryLib.h>
+#include <Library/UniXNULib.h>
+#include <Library/UefiBootServicesTableLib.h>
+#include <Protocol/LoadedImage.h>
+
+//
+// Optional data of the boot option UniXNUDxe registers. Keep in sync with
+// UniXNUDxe.c.
+//
+STATIC CONST CHAR16  mFirmwareMarker[] = L"unixnu:firmware";
+
+EFI_STATUS
+EFIAPI
+UniXNUApplicationEntry (
+  IN EFI_HANDLE        ImageHandle,
+  IN EFI_SYSTEM_TABLE  *SystemTable
+  )
+{
+  EFI_LOADED_IMAGE_PROTOCOL  *Loaded;
+  UNIXNU_HOST             Host;
+  EFI_STATUS                 Status;
+
+  Host = UniXNUHostApplication;
+  if (!EFI_ERROR (gBS->HandleProtocol (ImageHandle, &gEfiLoadedImageProtocolGuid, (VOID **)&Loaded)) &&
+      (Loaded->LoadOptions != NULL) && (Loaded->LoadOptionsSize >= sizeof (mFirmwareMarker)) &&
+      (CompareMem (Loaded->LoadOptions, mFirmwareMarker, sizeof (mFirmwareMarker)) == 0))
+  {
+    Host = UniXNUHostFirmware;
+  }
+
+  Status = UniXNURun (ImageHandle, Host);
+
+  //
+  // "Return to firmware" from a firmware boot option: report failure so BDS
+  // moves on to its next option instead of restarting UniXNU.
+  //
+  if ((Host == UniXNUHostFirmware) && !EFI_ERROR (Status)) {
+    return EFI_ABORTED;
+  }
+
+  return Status;
+}
+
+=== Ui.c: the run/menu entry + drawing API ===
+17:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mText        = PIXEL (0xF2, 0xF3, 0xF5);
+28:// Rows of the status area (UniXNUUiDrawStatus Line numbers).
+49:  Ui->Gop->Blt (Ui->Gop, &Color, EfiBltVideoFill, 0, 0, X, Y, W, H, 0);
+53:// Draw Text with its top-left at (X, Y) on a Background box. Returns the
+58:DrawText (
+62:  IN CONST CHAR16                   *Text,
+83:  Len = StrLen (Text);
+110:    C     = Text[Index];
+128:  Ui->Gop->Blt (Ui->Gop, Buffer, EfiBltBufferToVideo, 0, 0, X, Y, W, Ch, 0);
+135:DrawCentered (
+138:  IN CONST CHAR16                   *Text,
+145:  W = MIN (StrLen (Text) * UNIXNU_GLYPH_WIDTH * Scale, Ui->Width);
+146:  DrawText (Ui, (Ui->Width - W) / 2, Y, Text, Scale, Foreground, mBackground, Ui->Width);
+150:// Text console
+155:TextPrintAt (
+159:  IN CONST CHAR16  *Text
+168:  if ((Out == NULL) || (Row >= Ui->TextRows)) {
+175:  Width = MIN (Ui->TextColumns - 1, ARRAY_SIZE (Line) - 1);
+176:  Len   = MIN (StrLen (Text), Width);
+177:  CopyMem (Line, Text, Len * sizeof (CHAR16));
+221:#define PORTRAIT_STATUS_ROWS 2     // Text rows per status line.
+224:// Copy Text into Out (PORTRAIT_TEXT_MAX + 1 characters) cut to MaxChars with
+229:FitText (
+230:  IN  CONST CHAR16  *Text,
+238:  Len      = MIN (StrLen (Text), (UINTN)PORTRAIT_TEXT_MAX);
+241:      CopyMem (Out, Text, (MaxChars - 3) * sizeof (CHAR16));
+247:      CopyMem (Out, Text, MaxChars * sizeof (CHAR16));
+251:    CopyMem (Out, Text, Len * sizeof (CHAR16));
+258:// Split Text over two rows of MaxChars at the last space that fits; the second
+263:WrapText (
+
+=== Menu.c: the menu loop + countdown ===
+62:DrawCountdown (
+83:  UniXNUUiDrawStatus (Ui, 0, Line);
+87:UniXNUMenuRun (
+90:  IN BOOLEAN    Countdown
+94:  EFI_EVENT      Timer;
+114:  if (!Countdown) {
+127:  UniXNUUiDrawFrame (Ui, Config);
+129:    UniXNUUiDrawEntry (Ui, Config, Index, Index == Selected);
+132:  UniXNUUiDrawStatus (
+139:    UniXNUUiDrawStatus (Ui, 2, Ui->Notice);
+157:  Status = gBS->CreateEvent (EVT_TIMER, TPL_CALLBACK, NULL, NULL, &Timer);
+162:  gBS->SetTimer (Timer, TimerPeriodic, EFI_TIMER_PERIOD_MILLISECONDS (TICK_MS));
+165:  Events[EventCount++] = Timer;
+177:      DrawCountdown (Ui, Config, RemainingMs, HasInput);
+240:      UniXNUUiDrawEntry (Ui, Config, Previous, FALSE);
+241:      UniXNUUiDrawEntry (Ui, Config, Selected, TRUE);
+245:  gBS->SetTimer (Timer, TimerCancel, 0);
+246:  gBS->CloseEvent (Timer);
+269:    UniXNUUiDrawStatus (mToolsUi, Line, Text);
+274:UniXNUMenuRunTools (
+
+=== Internal.h: the Ui API ===
+518:  UniXNUUiGraphics,
+519:  UniXNUUiText,
+520:  UniXNUUiHeadless
+559:UniXNUUiChoosePortrait (
+567:UniXNUUiInit (
+573:UniXNUUiDrawFrame (
+579:UniXNUUiDrawEntry (
+587:UniXNUUiDrawStatus (
+594:UniXNUUiOcLikeInit (
+600:UniXNUUiOcLikeDrawFrame (
+606:UniXNUUiOcLikeDrawEntry (
+614:UniXNUUiOcLikeDrawStatus (
+621:UniXNULogoRender (
+637:UniXNUMenuRun (
+649:UniXNUMenuRunTools (
+APP_FLOW_DONE

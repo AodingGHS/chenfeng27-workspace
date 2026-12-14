@@ -1,0 +1,17 @@
+=== check_sm8635.py ===
+exit 0
+
+=== check_adt_memory.py ===
+exit 0
+
+=== check_selection.py ===
+exit 0
+
+=== check_display.py ===
+exit 0
+
+=== unittest ===
+Ran 34 tests in 2.966s
+
+OK
+DISPLAY_REGRESS_DONE

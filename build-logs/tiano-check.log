@@ -1,0 +1,10 @@
+=== find the built TianoCompress binary ===
+
+=== test the wrapper ===
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/BinWrappers/PosixLike/TianoCompress: line 3: GenericShellWrapper: No such file or directory
+rc=0
+
+=== test compress a small file ===
+/home/sx/mu-silicium/Mu_Basecore/BaseTools/BinWrappers/PosixLike/TianoCompress: line 3: GenericShellWrapper: No such file or directory
+-rw-r--r-- 1 sx sx 2097152 Dec 14 07:23 /tmp/tiano-test.bin
+TIANO_CHECK_DONE

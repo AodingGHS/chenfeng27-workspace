@@ -1,0 +1,37 @@
+citations at 2026-12-14T07:48:14+08:00
+
+=== payload-build16.log (16 MiB FAT16 payload) ===
+1:== 16 MiB payload, FAT16 ==
+5:disk type="FAT16   "
+9:== repack ==
+14:file 17924096 kernel 1136708 ramdisk 16777216
+15:-rwxrwxrwx 1 sx sx 17924096 Dec 10 09:28 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+16:-rwxrwxrwx 1 sx sx 16777216 Dec 10 09:28 /mnt/e/新建文件夹 (2)/out/chenfeng-payload.img
+
+=== payload-verify.log (NOTE: 8 MiB/FAT12 era) ===
+5:disk type="FAT12   "
+6:== config inside the payload ==
+28:-rwxrwxrwx 1 sx sx 8388608 Dec 10 09:27 chenfeng-payload.img
+
+=== uefi-diag-build.log (historical Mu) ===
+7:-rwxrwxrwx 1 sx sx 1155072 Dec 11 02:19 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+8:fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+
+=== run/uefi-diag.log (historical modules + packages) ===
+433:INFO - Building ... /home/sx/UniXNU/package/UniXNUPkg/Application/UniXNU/UniXNU.inf [AARCH64]
+436:INFO - Building ... /home/sx/UniXNU/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf [AARCH64]
+
+=== chenfeng-firstboot/build.log (clean Mu) ===
+1177:INFO - Building ... /home/sx/chenfeng-local/firstboot.G9qMloTC/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf [AARCH64]
+1311:INFO - Building ... /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf [AARCH64]
+1837:PROGRESS - Success
+1839:8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-firstboot.img
+
+=== the DarwinBoot.c diff hunks (line refs) ===
+diff time: 2026-12-14T07:46:04+08:00
+
+=== file sizes ===
+-rw-r--r-- 1 sx sx 71564 Dec 11 12:09 /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+-rw-r--r-- 1 sx sx  1006 Dec 11 00:09 /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf
+-rwxrwxrwx 1 sx sx 67685 Dec 13 02:44 /mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c
+CITATIONS_DONE

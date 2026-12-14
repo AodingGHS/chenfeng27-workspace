@@ -1,0 +1,167 @@
+inventory at 2026-12-14T08:04:34+08:00
+
+=== snapshot structure + size ===
+2.6G	/home/sx/chenfeng-local/firstboot.G9qMloTC
+total 20
+drwx------  5 sx sx 4096 Dec 14 07:10 .
+drwxr-xr-x 17 sx sx 4096 Dec 14 07:10 ..
+drwxr-xr-x  3 sx sx 4096 Dec 14 07:10 drivers
+drwxr-xr-x 13 sx sx 4096 Dec 14 07:11 mu
+drwxr-xr-x  4 sx sx 4096 Dec 14 07:10 package
+-rw-r--r--  1 sx sx    0 Dec 14 07:10 start
+
+=== the package layout ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Application
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Application/UniXNU
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNUDxe
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/AdvancedLogDxe
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Include
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Include/Protocol
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Include/Library
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Include/Guid
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Test
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Test/SampleDriver
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Test/XnuTest
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Test/Include
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Test/Qemu
+/home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Test/HelloPayload
+
+=== the driver source length + key functions ===
+347 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
+20:STATIC CONST EFI_GUID mEntryArgHobGuid = {
+24:STATIC
+25:UINT64
+26:ReadCells (
+47:STATIC RAM_BLOCK_DEVICE_PATH  mDevicePath = {
+55:STATIC UINT8                    *mRamBase;
+56:STATIC EFI_BLOCK_IO_MEDIA       mMedia;
+57:STATIC EFI_DECOMPRESS_PROTOCOL  *mDecompress;
+58:STATIC UINTN                    mSourceBytes;
+59:STATIC UINT64                   mLogicalBytes;
+60:STATIC UINT32                   mChunkCount;
+61:STATIC UINT8                    *mChunkCache;
+62:STATIC VOID                     *mScratch;
+63:STATIC UINT32                   mScratchBytes;
+64:STATIC UINT32                   mCachedChunk = MAX_UINT32;
+69:STATIC
+70:EFI_STATUS
+71:ReadPackedChunk (
+118:STATIC
+119:EFI_STATUS
+121:RamBlockReset (
+129:STATIC
+130:EFI_STATUS
+132:RamBlockRead (
+178:STATIC
+179:EFI_STATUS
+181:RamBlockWrite (
+192:STATIC
+193:EFI_STATUS
+195:RamBlockFlush (
+202:STATIC EFI_BLOCK_IO_PROTOCOL  mBlockIo = {
+211:STATIC
+212:VOID
+213:PublishInitrd (
+317:EFI_STATUS
+319:UniXNURamDiskDxeEntry (
+
+=== Config.c: key functions ===
+65:ConfigError (
+487:    ConfigError (Config, "%a: unknown dt_patch op '%a' (line %u)", Origin, OpName, (UINT32)Table->Line);
+499:        ConfigError (Config, "%a: overlay needs 'file' (line %u)", Origin, (UINT32)Table->Line);
+506:        ConfigError (Config, "%a: cannot read overlay %s: %r", Origin, FilePath, Status);
+518:        ConfigError (Config, "%a: dt_patch set needs node, prop and a valid value (line %u)", Origin, (UINT32)Table->Line);
+526:        ConfigError (Config, "%a: delete-prop needs node and prop (line %u)", Origin, (UINT32)Table->Line);
+534:        ConfigError (Config, "%a: dt_patch needs node (line %u)", Origin, (UINT32)Table->Line);
+567:    ConfigError (Config, "%a: driver needs '%a' (line %u)", Origin, PathKey, (UINT32)Table->Line);
+670:    ConfigError (Config, "%a: kext enabled must be boolean", Origin);
+682:      ConfigError (Config, "%a: kext %a must be a string", Origin, StringKeys[Index]);
+700:    ConfigError (Config, "%a: kext needs a .kext bundle, relative file paths and valid entry scope", Origin);
+922:    ConfigError (Config, "kit %s: no Kit.toml (%r)", KitDir, Status);
+932:    ConfigError (Config, "kit %s: %a", KitDir, Error);
+940:    ConfigError (Config, "kit %s: needs [kit] name and schema = %d", KitDir, UNIXNU_SCHEMA_VERSION);
+967:      ConfigError (Config, "%a: [[overlay]] needs 'file'", Origin);
+981:      ConfigError (Config, "%a: cannot read %s: %r", Origin, Path, Status);
+1002:    ConfigError (Config, "%a: kext must be an array of tables", Origin);
+1003:    Config->KextConfigError = TRUE;
+1007:               &Config->Kexts, &Config->KextCount, &Config->KextConfigError);
+1154:      ConfigError (Config, "%a: unknown action '%a'", Origin, Action);
+1157:    ConfigError (Config, "%a: unknown type '%a'", Origin, Type);
+1162:    ConfigError (Config, "%a: needs 'path'", Origin);
+1193:      ConfigError (Config, "entry '%a': confirm_titles and confirm_args must be arrays of strings of equal length, with confirm", (Entry->Id != NULL) ? Entry->Id : "?");
+1200:      ConfigError (Config, "%a: [[entry.kext]] requires type xnu and an array of tables", Origin);
+1201:      Entry->KextConfigError = TRUE;
+
+=== the app / UI files ===
+total 312
+drwxr-xr-x 2 sx sx  4096 Dec 14 07:10 .
+drwxr-xr-x 3 sx sx  4096 Dec 14 07:10 ..
+-rw-r--r-- 1 sx sx  6088 Dec 14 07:10 Boot.c
+-rw-r--r-- 1 sx sx   377 Dec 14 07:10 ClangdAutoGen.h
+-rw-r--r-- 1 sx sx 45877 Dec 14 07:10 Config.c
+-rw-r--r-- 1 sx sx 12616 Dec 14 07:10 Font.c
+-rw-r--r-- 1 sx sx 26872 Dec 14 07:10 FontOcLike.c
+-rw-r--r-- 1 sx sx 15499 Dec 14 07:10 Inject.c
+-rw-r--r-- 1 sx sx 17817 Dec 14 07:10 Internal.h
+-rw-r--r-- 1 sx sx  5414 Dec 14 07:10 Kext.c
+-rw-r--r-- 1 sx sx  4613 Dec 14 07:10 Logo.c
+-rw-r--r-- 1 sx sx  8266 Dec 14 07:10 LogoShape.h
+-rw-r--r-- 1 sx sx  4898 Dec 14 07:10 Main.c
+-rw-r--r-- 1 sx sx 13049 Dec 14 07:10 Menu.c
+-rw-r--r-- 1 sx sx  8676 Dec 14 07:10 Slice.c
+-rw-r--r-- 1 sx sx 15838 Dec 14 07:10 Toml.c
+-rw-r--r-- 1 sx sx 27560 Dec 14 07:10 Ui.c
+-rw-r--r-- 1 sx sx 38013 Dec 14 07:10 UiOcLike.c
+-rw-r--r-- 1 sx sx  1965 Dec 14 07:10 UniXNULib.inf
+-rw-r--r-- 1 sx sx  8739 Dec 14 07:10 Volume.c
+total 16
+drwxr-xr-x 2 sx sx 4096 Dec 14 07:10 .
+drwxr-xr-x 3 sx sx 4096 Dec 14 07:10 ..
+-rw-r--r-- 1 sx sx 1383 Dec 14 07:10 UniXNU.c
+-rw-r--r-- 1 sx sx  708 Dec 14 07:10 UniXNU.inf
+
+=== the menu/countdown implementation ===
+2:  Menu loop: input, countdown and idle rotation.
+5:  - No input device: the timeout always runs (fallback_timeout replaces a
+6:    negative timeout) and the highlight rotates through the entries.
+7:  - Any key press stops both the countdown and the rotation.
+8:  - The countdown always boots the default entry; rotation is display only.
+105:  UINTN          RotateMs;
+106:  UINTN          RotateAccum;
+115:    RemainingMs = HasInput ? -1 : (INTN)Config->FallbackTimeout * 1000;
+116:  } else if (Config->Timeout < 0) {
+117:    RemainingMs = HasInput ? -1 : (INTN)Config->FallbackTimeout * 1000;
+119:    RemainingMs = Config->Timeout * 1000;
+122:  RotateMs = Config->RotateSeconds * 1000;
+123:  if (!HasInput && (RotateMs == 0)) {
+124:    RotateMs = DEFAULT_ROTATE_SEC * 1000;
+143:    "menu: shown %u entries, default %u '%a', timeout %d ms, input %a, rotate %u ms",
+
+=== the MR3 page reference ===
+-rwxrwxrwx 1 sx sx 2634 Dec 14 02:00 /mnt/e/新建文件夹 (2)/ios27/MemoryEdges.inc
+// Called after MrInspect validates the descriptor geometry. No reads of mapped RAM.
+#define EDGE_MAX 17
+typedef struct {
+  UINT64 Start;
+  UINT64 End;
+  UINT32 Type;
+  UINT32 Rt;
+} MR_EDGE;
+
+STATIC UINTN
+MrEdges (CONST UINT8 *Map, UINTN Size, UINTN Stride, MR_EDGE *Rows)
+{
+  EFI_MEMORY_DESCRIPTOR D;
+  MR_EDGE E, Last = {0,0,0,0};
+  UINTN I, J, Total = 0;
+  for (I = 0; I < Size; I += Stride) {
+    CopyMem (&D, Map + I, sizeof (D));
+    E.Start = D.PhysicalStart;
+    E.End = E.Start + D.NumberOfPages * 4096;
+    if (E.End <= mMrRows[13][0] || E.Start >= mMrRows[13][1]) { continue; }
+INVENTORY_DONE

@@ -1,0 +1,62 @@
+inspect time: 2026-12-14T07:45:05+08:00
+
+=== vendor_boot-chenfeng.img ===
+bytes: 100663296 magic: b'VNDRBOOT'
+version=4 page=4096 ramdisk_size=16777216 ramdisk_addr=0x1000000
+dtb_size=950183 table=108/1 bootconfig=205
+footer=b'AVBf' vbmeta_offset=17739776 vbmeta_size=640 original=17739776
+bounds: partition=100663296 content_end=17740416 within=True
+ramdisk sha256: 61b951f06e39304c1030db510052b52323e2880c9bb8fe82437bac95bd00441c
+payload  sha256: 61b951f06e39304c1030db510052b52323e2880c9bb8fe82437bac95bd00441c
+embedded FAT == standalone payload: True
+ramdisk first 16 bytes: eb3c904d544f4f343034390002010100
+BPB: bytes/sector=512 sectors/cluster=1 reserved=1 fats=2 root_entries=512
+BPB: totsec16=32768 media=0xf0 spf16=127 totsec32=0 spf32=1395195904
+BPB fs type string: b'FAT16   '
+computed: total_sectors=32768 sectors_per_fat=127 clusters=32481 -> FAT16
+volume size = 16777216 bytes (16.00 MiB)
+
+=== FAT content (read-only mtools) ===
+copied payload to temp for mtools: /tmp/p0-2.WNuAll/payload.img
+--- root listing
+ Volume in drive : is UNIXNURD   
+ Volume Serial Number is 148B-0B53
+Directory for ::/
+
+EFI          <DIR>     2026-12-10   9:27 
+        1 file                    0 bytes
+                         16 628 736 bytes free
+
+--- EFI/UniXNU listing
+ Volume in drive : is UNIXNURD   
+ Volume Serial Number is 148B-0B53
+Directory for ::/EFI/UniXNU
+
+.            <DIR>     2026-12-10   9:27 
+..           <DIR>     2026-12-10   9:27 
+UNIXNU~1 TOM       451 2026-12-10   9:27  unixnu.toml
+        3 files                 451 bytes
+                         16 628 736 bytes free
+
+--- /EFI/UniXNU/unixnu.toml
+# UniXNU 启动配置（最小冒烟测试版）
+# 作用：验证 ramdisk(FAT) -> UniXNURamDiskDxe -> DiskIoDxe -> FAT -> 读本文件 -> 菜单
+# 出现标题 CHENFENG-TEST 和条目 "PAYLOAD OK" 就说明整条链路通了。
+version = 1
+
+[boot]
+timeout = 20
+default = "payload-ok"
+
+[ui]
+title = "CHENFENG-TEST"
+logo = true
+layout = "auto"
+
+[[entry]]
+id = "payload-ok"
+title = "PAYLOAD OK - chenfeng ramdisk works"
+type = "action"
+action = "reset"
+--- root unixnu.toml (if any)
+INSPECT_DONE

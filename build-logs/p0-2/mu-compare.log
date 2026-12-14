@@ -1,0 +1,79 @@
+compare time: 2026-12-14T07:45:44+08:00
+
+=== 1) historical diag build script (uefi-diag-build.sh) ===
+#!/usr/bin/env bash
+export LANG=C.UTF-8
+W="/mnt/e/新建文件夹 (2)"
+LOG="$W/build-logs/uefi-diag-build.log"
+mkdir -p "$(dirname "$LOG")" "$W/build-logs/run"
+exec >"$LOG" 2>&1
+F="$HOME/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c"
+cp -f "$F" "$W/build-logs/DarwinBoot.c.before-diag"
+
+python3 - "$F" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+t = p.read_text()
+old = '''  Print (L"DARWINBOOT: boot refused: %r; firmware retained\\n", Status);
+  return Status;'''
+new = '''  Print (L"DARWINBOOT: boot refused: %r; firmware retained\\n", Status);
+  //
+  // chenfeng bring-up: keep the refusal reason on screen instead of flashing
+  // past it on the way back to the bootloader menu.
+  //
+  CpuDeadLoop ();
+  return Status;'''
+assert old in t, 'Fail print not found'
+p.write_text(t.replace(old, new, 1))
+print('failure reason now stays on screen')
+PY
+
+echo "=== rebuild the loader ==="
+cd "$HOME/mu-silicium" || exit 1
+. .venv/bin/activate 2>/dev/null
+python3 build_uefi.py -d chenfeng > "$W/build-logs/run/uefi-diag.log" 2>&1
+echo "build rc=$?"
+tail -3 "$W/build-logs/run/uefi-diag.log"
+if [ -f Mu-chenfeng.img ]; then
+  cp -f Mu-chenfeng.img "$W/out/Mu-chenfeng-diag.img"
+  ls -l "$W/out/Mu-chenfeng-diag.img"
+  sha256sum "$W/out/Mu-chenfeng-diag.img"
+fi
+echo "UEFI_DIAG_BUILD_DONE"
+
+=== 2) historical DarwinBoot source location vs the workspace copy ===
+historical: /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg
+/home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg
+workspace : /mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg
+--- diff (driver dir)
+Only in '/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver': ChenfengMap.h
+Files /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c and '/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c' differ
+Files /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf and '/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.inf' differ
+--- DarwinBoot.c sha
+d038e9b48e837412b7865b03ab49d7aa1ebda6812369c3287be2a522b8db5f3a  /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+368b86055e4c9fd447cbaa8194eaf6363597fd345ed7bfe55ba9e4547d7dda11  /mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c
+
+=== 3) the SEC EntryArg fix present in the Mu checkout? ===
+/home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dec
+/home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S
+/home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/Sec/AArch64/Helper.S
+/home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/Sec/Sec.inf
+/home/sx/mu-silicium/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+
+=== 4) modules in the Mu FV (build logs) ===
+--- historical diag build: module list
+0
+--- clean firstboot build: module list
+DarwinBoot.inf
+DiskIoDxe.inf
+Fat.inf
+PartitionDxe.inf
+UniXNU.inf
+UniXNUDxe.inf
+UniXNULib.inf
+UniXNURamDiskDxe.inf
+
+=== 5) diagnostic code in the historical Mu ===
+1:failure reason now stays on screen
+MU_COMPARE_DONE

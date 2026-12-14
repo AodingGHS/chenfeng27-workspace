@@ -1,0 +1,110 @@
+sample time: 2026-12-14T07:32:27+08:00  tz=CST
+host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+
+OK       1155072  8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250  2026-12-14 07:11:23.183083500 +0800  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-firstboot.img
+OK     100663296  51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d  2026-12-14 07:23:53.133356300 +0800  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img
+OK      93683712  170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5  2026-12-14 07:02:19.261360000 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/kernel.macho
+OK      94286848  33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940  2026-12-14 07:20:15.689892200 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/ramdisk2.img
+OK           469  e7bb96c7e8644535f267f7900645f4599ecf47de086445ca20931bf3b18d1858  2026-12-14 07:20:12.709021600 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/espsrc/EFI/UniXNU/unixnu.toml
+OK         10552  b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e  2026-12-14 06:20:25.736378600 +0800  /mnt/e/新建文件夹 (2)/build-logs/firstboot/kernel.macho.adt
+OK         91753  80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4  2026-12-13 08:59:01.391501100 +0800  /mnt/e/新建文件夹 (2)/ios27/inputs/24A446/d93ap/StaticTrustCache
+OK       1155072  26b8576f2a2138dc2b8d733c50e46bb02c94558372980fbf6500a26d4655a352  2026-12-11 00:48:44.994706100 +0800  /mnt/c/cf/uefi.img
+OK     100663296  924ad979c44271037e80ac166f663d4f92a0bb72fa9e2358744cdb80612a7c39  2026-12-11 16:13:42.520350600 +0800  /mnt/c/cf/vb-firstboot.img
+OK     100663296  0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab  2026-12-10 10:02:35.620391500 +0800  /mnt/c/cf/restore/vendor_boot-stock.img
+OK      94187008  917f24d5040adeb01b20f0789b25030e27288f2dbf9e0a4d2b458ad0426c1d9e  2026-12-14 07:02:42.420572800 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/ramdisk.img
+OK      93683712  170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5  2026-12-14 07:20:14.121639500 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/espsrc/EFI/UniXNU/kernel.macho
+OK         10552  b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e  2026-12-14 07:20:14.131666700 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/espsrc/EFI/UniXNU/kernel.macho.adt
+OK         91753  80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4  2026-12-14 07:20:14.143473100 +0800  /mnt/e/新建文件夹 (2)/out/firstboot/espsrc/EFI/UniXNU/kernel.macho.trustcache
+
+=== C:\cf inventory ===
+total 23359544
+drwxrwxrwx 1 sx sx       4096 Dec 14 00:39 .
+drwxrwxrwx 1 sx sx       4096 Dec 11 12:06 ..
+-rwxrwxrwx 1 sx sx    4194304 Dec 12 18:30 misc-fastboot.img
+-rwxrwxrwx 1 sx sx    4194304 Dec 11 19:16 misc-fixed.img
+-rwxrwxrwx 1 sx sx    4194304 Dec 11 19:12 misc-zero.img
+-rwxrwxrwx 1 sx sx    4120333 Dec 12 19:03 p2-r1.png
+-rwxrwxrwx 1 sx sx    3827099 Dec 12 19:03 p2-r2.png
+-rwxrwxrwx 1 sx sx    2608765 Dec 12 19:03 p2-r3.png
+-rwxrwxrwx 1 sx sx    5697175 Dec 12 18:59 panic-low.png
+-rwxrwxrwx 1 sx sx    3344234 Dec 12 18:59 panic-mid.png
+-rwxrwxrwx 1 sx sx    2494657 Dec 12 18:59 panic-right.png
+-r-xr-xr-x 1 sx sx     734455 Dec 12 18:58 panic-src.jpg
+-rwxrwxrwx 1 sx sx    2224746 Dec 12 18:59 panic-top.png
+-r-xr-xr-x 1 sx sx     674137 Dec 12 19:02 panic2.jpg
+drwxrwxrwx 1 sx sx       4096 Dec 11 17:17 platform-tools
+-rwxrwxrwx 1 sx sx    8188601 Dec 11 17:10 pt.zip
+-rwxrwxrwx 1 sx sx    5909544 Dec 11 17:17 pt34.zip
+drwxrwxrwx 1 sx sx       4096 Dec 11 22:24 restore
+-rwxrwxrwx 1 sx sx    4550249 Dec 12 18:59 rot-r1.png
+-rwxrwxrwx 1 sx sx    3684054 Dec 12 19:00 rot-r2.png
+-rwxrwxrwx 1 sx sx    2938111 Dec 12 19:00 rot-r3.png
+-rwxrwxrwx 1 sx sx  100663296 Dec 10 10:02 stock-vb.img
+drwxrwxrwx 1 sx sx       4096 Dec 14 00:42 sukisu
+-rwxrwxrwx 1 sx sx    1155072 Dec 11 00:48 uefi.img
+-rwxrwxrwx 1 sx sx 9382658048 Dec 11 17:06 userdata.img
+-rwxrwxrwx 1 sx sx 8835595664 Dec 11 17:13 userdata.simg
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:55 vb-adopt.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 11 18:53 vb-adopt9.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 19:55 vb-adoptaddr.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 19:05 vb-adoptinfo.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:57 vb-adoptnois.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 09:39 vb-bias1.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 09:44 vb-bias2.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 09:42 vb-biasdump.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:43 vb-capped.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 09:33 vb-dmadump.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 09:47 vb-doorbell.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 11 16:13 vb-firstboot.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:38 vb-fix.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:52 vb-fwcmd.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:38 vb-fwdump.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:32 vb-hibe.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:32 vb-hibe2.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 11 18:59 vb-irqtest.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:44 vb-linkinfo.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:24 vb-linkstart.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:24 vb-ls2.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:27 vb-ls2tm.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:33 vb-nois.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:37 vb-noispanic.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:47 vb-noread.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:57 vb-nostop.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:57 vb-nostopls.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:37 vb-panic.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:41 vb-pollcap.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:33 vb-pristine.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:08 vb-pwrsweep.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:08 vb-regdump.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:08 vb-reset.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:40 vb-ring.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:40 vb-ring2.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:40 vb-ring3.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:29 vb-ring4.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:29 vb-ring5.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:52 vb-ring6.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:35 vb-ring7.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:35 vb-ring8.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 11 18:45 vb-smmudump.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 11 18:28 vb-smmuskip.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:52 vb-stage0.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:50 vb-stage1.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:50 vb-stage2.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:41 vb-timer.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:13 vb-tm-doorbell.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:10 vb-tm.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:10 vb-tmdump.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 08:36 vb-uic2.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 18:47 vb-uicpeer.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 10:08 vb-utrlrsr.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 12 08:37 vb-wait3.img
+-rwxrwxrwx 1 sx sx  100663296 Dec 11 12:00 vb.img
+-rwxrwxrwx 1 sx sx       1369 Dec 12 18:24 watch-fastboot.log
+-rwxrwxrwx 1 sx sx       7314 Dec 12 19:06 watch2.log
+
+=== packaging logs present? ===
+OK  firstboot-package.log
+OK  firstboot-package2.log
+OK  firstboot-package3.log
+OK  firstboot-final.log
+SAMPLE_DONE

@@ -1,0 +1,280 @@
+config load at 2026-12-14T08:07:01+08:00
+
+=== TryVolume + UniXNUConfigLoad ===
+1509:TryVolume (
+1540:UniXNUConfigLoad (
+1562:    Loaded = TryVolume (Config, Self->DeviceHandle);
+1569:        Loaded = TryVolume (Config, Handles[Index]);
+
+=== the config load region (around TryVolume) ===
+      ConfigError (Config, "default entry '%a' not found", Default->String);
+    }
+  } else if ((Default != NULL) && (Default->Type == TomlInteger) && ((UINTN)Default->Integer < Config->EntryCount)) {
+    Config->DefaultIndex = (UINTN)Default->Integer;
+  }
+}
+
+STATIC
+BOOLEAN
+TryVolume (
+  IN UNIXNU_CONFIG   *Config,
+  IN EFI_HANDLE  Volume
+  )
+{
+  EFI_STATUS  Status;
+  CHAR8       *Text;
+  UINTN       Size;
+  TOML_NODE   *Root;
+  CHAR8       Error[96];
+
+  Status = UniXNUReadFile (Volume, (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath), (VOID **)&Text, &Size);
+  if (EFI_ERROR (Status)) {
+    return FALSE;
+  }
+
+  Config->Volume = Volume;
+  Status         = TomlParse (Text, Size, &Root, Error, sizeof (Error));
+  FreePool (Text);
+  if (EFI_ERROR (Status)) {
+    ConfigError (Config, "unixnu.toml %a", Error);
+    return FALSE;
+  }
+
+  UniXNULog ("config: loaded %s", (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath));
+  ApplyRoot (Config, Root);
+  TomlFree (Root);
+  return TRUE;
+}
+
+VOID
+UniXNUConfigLoad (
+  IN  EFI_HANDLE  ImageHandle,
+  OUT UNIXNU_CONFIG   *Config
+  )
+{
+  EFI_STATUS                 Status;
+  EFI_LOADED_IMAGE_PROTOCOL  *Self;
+  EFI_HANDLE                 *Handles;
+  UINTN                      Count;
+  UINTN                      Index;
+  BOOLEAN                    Loaded;
+  TOML_NODE                  *Root;
+  CHAR8                      Error[96];
+  CHAR16                     Label[64];
+
+  ZeroMem (Config, sizeof (*Config));
+  Loaded = FALSE;
+
+  //
+  // The volume UniXNU was started from wins; then every other volume.
+  //
+  if (!EFI_ERROR (gBS->HandleProtocol (ImageHandle, &gEfiLoadedImageProtocolGuid, (VOID **)&Self))) {
+    Loaded = TryVolume (Config, Self->DeviceHandle);
+  }
+
+  if (!Loaded && (Config->Error[0] == '\0')) {
+    Status = gBS->LocateHandleBuffer (ByProtocol, &gEfiSimpleFileSystemProtocolGuid, NULL, &Count, &Handles);
+    if (!EFI_ERROR (Status)) {
+      for (Index = 0; Index < Count && !Loaded && Config->Error[0] == '\0'; Index++) {
+        Loaded = TryVolume (Config, Handles[Index]);
+      }
+
+      FreePool (Handles);
+    }
+  }
+
+  if (Loaded) {
+    UnicodeSPrint (Label, sizeof (Label), L"config: %s", (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath));
+  } else {
+    //
+    // Built-in fallback. A parse error of a real file is kept in Error so the
+    // menu can show it.
+    //
+    CHAR8  Saved[sizeof (Config->Error)];
+
+    CopyMem (Saved, Config->Error, sizeof (Saved));
+    ZeroMem (Config, sizeof (*Config));
+    CopyMem (Config->Error, Saved, sizeof (Saved));
+
+    Status = TomlParse (mBuiltinConfig, sizeof (mBuiltinConfig) - 1, &Root, Error, sizeof (Error));
+    ASSERT_EFI_ERROR (Status);
+    if (!EFI_ERROR (Status)) {
+      ApplyRoot (Config, Root);
+      TomlFree (Root);
+    }
+
+    if (AddFallbackLoaders (Config, ImageHandle) == 0) {
+      //
+      // Only the actions are left. Say so instead of showing a menu that
+      // looks complete.
+      //
+      AsciiStrCpyS (Config->Notice, sizeof (Config->Notice), "no boot entry found");
+      UniXNULog ("config: no boot entry found");
+    }
+
+    Config->DefaultIndex = 0;
+    UnicodeSPrint (Label, sizeof (Label), L"built-in configuration");
+    UniXNULog ("config: none found, using built-in configuration");
+  }
+
+  Config->SourceLabel = AllocateCopyPool (StrSize (Label), Label);
+
+  //
+  // A configuration without entries would leave nothing to show.
+  //
+  if (Config->EntryCount == 0) {
+    UNIXNU_ENTRY  *Entry;
+
+    ConfigError (Config, "no entries defined");
+    Entry = GrowArray ((VOID **)&Config->Entries, &Config->EntryCount, sizeof (UNIXNU_ENTRY));
+    if (Entry != NULL) {
+      Entry->Id     = AsciiDup ("exit");
+      Entry->Title  = AllocateCopyPool (sizeof (L"Return to firmware"), L"Return to firmware");
+      Entry->Type   = UniXNUEntryAction;
+      Entry->Action = UniXNUActionExit;
+    }
+  }
+
+  if (Config->DefaultIndex >= Config->EntryCount) {
+    Config->DefaultIndex = 0;
+  }
+
+  //
+  // The countdown must never boot an entry that asks for confirmation: fall back to the first entry that does not.
+  //
+  if ((Config->EntryCount > 0) && (Config->Entries[Config->DefaultIndex].Confirm != NULL)) {
+    UINTN  Safe;
+
+    for (Safe = 0; Safe < Config->EntryCount; Safe++) {
+      if (Config->Entries[Safe].Confirm == NULL) {
+        ConfigError (Config, "default entry needs confirmation, using '%a'", (Config->Entries[Safe].Id != NULL) ? Config->Entries[Safe].Id : "?");
+        Config->DefaultIndex = Safe;
+        break;
+      }
+    }
+  }
+}
+
+=== the font constants + DrawText in Internal.h/Ui.c ===
+500:#define UNIXNU_GLYPH_WIDTH   8
+501:#define UNIXNU_GLYPH_HEIGHT  19
+503:extern CONST UINT8  gCaFontGlyphs[95][UNIXNU_GLYPH_HEIGHT];
+505:#define UNIXNU_OC_GLYPH_WIDTH        6
+506:#define UNIXNU_OC_GLYPH_HEIGHT       7
+507:#define UNIXNU_OC_MENU_GLYPH_HEIGHT  10
+508:#define UNIXNU_OC_BODY_GLYPH_WIDTH   8
+509:#define UNIXNU_OC_BODY_GLYPH_HEIGHT  16
+511:extern CONST UINT8  gOcFontGlyphs[95][UNIXNU_OC_GLYPH_HEIGHT];
+513:extern CONST UINT8  gOcMenuFontGlyphs[95][UNIXNU_OC_MENU_GLYPH_HEIGHT];
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Color
+  )
+{
+  if ((X >= Ui->Width) || (Y >= Ui->Height)) {
+    return;
+  }
+
+  W = MIN (W, Ui->Width - X);
+  H = MIN (H, Ui->Height - Y);
+  Ui->Gop->Blt (Ui->Gop, &Color, EfiBltVideoFill, 0, 0, X, Y, W, H, 0);
+}
+
+//
+// Draw Text with its top-left at (X, Y) on a Background box. Returns the
+// width in pixels. Characters outside printable ASCII render as '?'.
+//
+STATIC
+UINTN
+DrawText (
+  IN UNIXNU_UI                          *Ui,
+  IN UINTN                          X,
+  IN UINTN                          Y,
+  IN CONST CHAR16                   *Text,
+  IN UINTN                          Scale,
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Foreground,
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Background,
+  IN UINTN                          MaxWidth
+  )
+{
+  UINTN                          Len;
+  UINTN                          Cw;
+  UINTN                          Ch;
+  UINTN                          W;
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  *Buffer;
+  UINTN                          Index;
+  UINTN                          Row;
+  UINTN                          Col;
+  UINTN                          Sy;
+  UINTN                          Sx;
+  CHAR16                         C;
+  CONST UINT8                    *Glyph;
+  UINTN                          Base;
+
+  Len = StrLen (Text);
+  Cw  = UNIXNU_GLYPH_WIDTH * Scale;
+  Ch  = UNIXNU_GLYPH_HEIGHT * Scale;
+  if ((MaxWidth > 0) && (Len * Cw > MaxWidth)) {
+    Len = MaxWidth / Cw;
+  }
+
+  if ((Len == 0) || (X >= Ui->Width) || (Y + Ch > Ui->Height)) {
+    return 0;
+  }
+
+  Len = MIN (Len, (Ui->Width - X) / Cw);
+  W   = Len * Cw;
+  if (W == 0) {
+    return 0;
+  }
+
+  Buffer = AllocatePool (W * Ch * sizeof (EFI_GRAPHICS_OUTPUT_BLT_PIXEL));
+  if (Buffer == NULL) {
+    return 0;
+  }
+
+  for (Index = 0; Index < W * Ch; Index++) {
+    Buffer[Index] = Background;
+  }
+
+  for (Index = 0; Index < Len; Index++) {
+    C     = Text[Index];
+    Glyph = gCaFontGlyphs[((C >= 0x20) && (C <= 0x7E)) ? (C - 0x20) : ('?' - 0x20)];
+    for (Row = 0; Row < UNIXNU_GLYPH_HEIGHT; Row++) {
+      for (Col = 0; Col < UNIXNU_GLYPH_WIDTH; Col++) {
+        if ((Glyph[Row] & (0x80 >> Col)) == 0) {
+          continue;
+        }
+
+        Base = (Row * Scale) * W + Index * Cw + Col * Scale;
+        for (Sy = 0; Sy < Scale; Sy++) {
+          for (Sx = 0; Sx < Scale; Sx++) {
+            Buffer[Base + Sy * W + Sx] = Foreground;
+          }
+        }
+      }
+    }
+  }
+
+  Ui->Gop->Blt (Ui->Gop, Buffer, EfiBltBufferToVideo, 0, 0, X, Y, W, Ch, 0);
+  FreePool (Buffer);
+  return W;
+}
+
+STATIC
+VOID
+DrawCentered (
+  IN UNIXNU_UI                          *Ui,
+  IN UINTN                          Y,
+  IN CONST CHAR16                   *Text,
+  IN UINTN                          Scale,
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Foreground
+  )
+{
+  UINTN  W;
+
+  W = MIN (StrLen (Text) * UNIXNU_GLYPH_WIDTH * Scale, Ui->Width);
+  DrawText (Ui, (Ui->Width - W) / 2, Y, Text, Scale, Foreground, mBackground, Ui->Width);
+}
+
+// ---------------------------------------------------------------------------
+// Text console
+CONFIG_LOAD_DONE

@@ -1,0 +1,189 @@
+diff time: 2026-12-14T07:46:04+08:00
+
+=== file sizes ===
+-rw-r--r-- 1 sx sx 71564 Dec 11 12:09 /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+-rw-r--r-- 1 sx sx  1006 Dec 11 00:09 /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf
+-rwxrwxrwx 1 sx sx 67685 Dec 13 02:44 /mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c
+-rwxrwxrwx 1 sx sx  1022 Dec 13 02:43 /mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.inf
+
+=== diff DarwinBoot.c (unified, first 120 lines) ===
+--- /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c	2026-12-11 12:09:01.467998964 +0800
++++ "/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c"	2026-12-13 02:44:01.516910500 +0800
+@@ -21,6 +21,7 @@
+ #include "WindowSize.h"
+ #include "MemoryWindow.h"
+ #include "LoaderInputs.h"
++#include "ChenfengMap.h"
+ 
+ #define WINDOW_SIZE  SIZE_256MB
+ #define BLOCK_SIZE   SIZE_2MB
+@@ -288,7 +289,7 @@
+ 
+ STATIC
+ BOOLEAN
+-AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset)
++AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset, UINTN *CfOffset)
+ {
+   UINT32 Properties;
+   UINT32 Children;
+@@ -302,6 +303,7 @@
+   UINTN  MemoryCandidate;
+   UINTN  ExcludedCandidate;
+   UINTN  ExcludedLength;
++  UINTN  CfCandidate = MAX_UINTN;
+   UINTN  InputsCandidate;
+   CONST UINT8 *Name;
+   UINTN  NameLength;
+@@ -364,6 +366,10 @@
+       ExcludedCandidate = *Offset;
+       ExcludedLength = Length;
+     }
++    if (AsciiStrCmp ((CONST CHAR8 *)(Data + *Offset - 36), "chenfeng-ufs-map") == 0) {
++      if (CfCandidate != MAX_UINTN || Length != CF_MAP_BYTES || !IsZeroBuffer (Data + *Offset, Length)) { return FALSE; }
++      CfCandidate = *Offset;
++    }
+     // The records the loader fills with the memory of its inputs (LoaderInputs.h): empty.
+     if (AsciiStrCmp ((CONST CHAR8 *)(Data + *Offset - 36), "darwinboot-loader-inputs") == 0) {
+       if ((InputsCandidate != MAX_UINTN) || (Length != DARWIN_INPUT_COUNT * DARWIN_INPUT_RECORD_SIZE) ||
+@@ -404,13 +410,17 @@
+     *ExcludedOffset = ExcludedCandidate;
+     *ExcludedCapacity = ExcludedLength / 16;
+   }
++  if (CfCandidate != MAX_UINTN) {
++    if (Path != 1 || *CfOffset != MAX_UINTN) { return FALSE; }
++    *CfOffset = CfCandidate;
++  }
+   if (InputsCandidate != MAX_UINTN) {
+     if ((Path != 1) || (*InputsOffset != MAX_UINTN)) { return FALSE; }
+     *InputsOffset = InputsCandidate;
+   }
+   if (Children > (Size - *Offset) / 8) { return FALSE; }
+   for (Index = 0; Index < Children; Index++) {
+-    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset)) { return FALSE; }
++    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset, CfOffset)) { return FALSE; }
+   }
+   return TRUE;
+ }
+@@ -929,144 +939,6 @@
+ }
+ 
+ 
+-// ---- reboot to fastboot ------------------------------------------------------------------
+-// Write the AOSP bootloader control block ("boot-fastboot") into the misc partition and reset, so
+-// the next ABL pass lands in fastboot instead of Android. Triggered by the payload file
+-// \EFI\UniXNU\Payloads\fastboot (any content).
+-
+-#pragma pack(1)
+-typedef struct {
+-  EFI_GUID Type;
+-  EFI_GUID Unique;
+-  UINT64   First;
+-  UINT64   Last;
+-  UINT64   Attributes;
+-  CHAR16   Name[36];
+-} DARWIN_MISC_ENTRY;
+-
+-typedef struct {
+-  UINT64   Signature;
+-  UINT32   Revision;
+-  UINT32   HeaderSize;
+-  UINT32   HeaderCrc;
+-  UINT32   Reserved;
+-  UINT64   MyLba;
+-  UINT64   AlternateLba;
+-  UINT64   FirstUsable;
+-  UINT64   LastUsable;
+-  EFI_GUID DiskGuid;
+-  UINT64   PartitionEntryLba;
+-  UINT32   NumberOfEntries;
+-  UINT32   EntrySize;
+-  UINT32   EntriesCrc;
+-} DARWIN_MISC_HEADER;
+-#pragma pack()
+-
+-static BOOLEAN
+-MiscEntryName (
+-  CONST DARWIN_MISC_ENTRY  *Entry
+-  )
+-{
+-  CONST CHAR16 *Want = L"misc";
+-  UINTN         index;
+-
+-  for (index = 0; Want[index] != 0; index++) {
+-    if (Entry->Name[index] != Want[index]) {
+-      return FALSE;
+-    }
+-  }
+-  return TRUE;
+-}
+-
+-static EFI_STATUS WriteFastbootBcb (VOID);
+-
+-static EFI_STATUS
+-RebootToFastboot (
+-  VOID
+-  )
+-{
+-  EFI_HANDLE             *handles;
+-  UINTN                   count;
+-  UINTN                   index;
+
+=== diff DarwinBoot.inf ===
+--- /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf	2026-12-11 00:09:24.678537835 +0800
++++ "/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.inf"	2026-12-13 02:43:32.487820700 +0800
+@@ -12,6 +12,7 @@
+   PackedRamdisk.h
+   MemoryWindow.h
+   LoaderInputs.h
++  ChenfengMap.h
+   BootArgs.h
+   BootVideo.h
+   DiagFont.h
+
+=== ChenfengMap.h (only in the workspace copy) ===
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+// Snapshot only. No MMIO, allocation, page reservation or boot-service calls.
+#define CF_MAP_BYTES (16 + 512 * 24)
+STATIC VOID
+ChenfengSnapshot (UINT8 *Out, CONST VOID *Map, UINTN Size, UINTN Stride)
+{
+  UINTN I;
+  UINT32 Count = 0;
+  ZeroMem (Out, CF_MAP_BYTES);
+  if (!Map || Stride < sizeof (EFI_MEMORY_DESCRIPTOR) || Size % Stride != 0) { return; }
+  for (I = 0; I < Size; I += Stride) {
+    EFI_MEMORY_DESCRIPTOR D;
+    UINT8 *Row;
+    CopyMem (&D, (CONST UINT8 *)Map + I, sizeof (D));
+    if (D.PhysicalStart >= 0x100000000ULL || !D.NumberOfPages) { continue; }
+    if (Count >= 512 || (D.PhysicalStart & 4095) ||
+        D.NumberOfPages > (MAX_UINT64 - D.PhysicalStart) / 4096) { return; }
+    Row = Out + 16 + Count * 24;
+    WriteUnaligned64 ((UINT64 *)Row, D.PhysicalStart);
+    WriteUnaligned64 ((UINT64 *)(Row + 8), D.NumberOfPages * 4096);
+    WriteUnaligned32 ((UINT32 *)(Row + 16), D.Type);
+    ++Count;
+  }
+  if (!Count) { return; }
+  WriteUnaligned32 ((UINT32 *)(Out + 4), 1);
+  WriteUnaligned32 ((UINT32 *)(Out + 8), Count);
+  WriteUnaligned32 ((UINT32 *)(Out + 12), 24);
+  CopyMem (Out, "CFUM", 4);
+}
+
+=== does the workspace copy reference ChenfengMap.h? ===
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c:24:#include "ChenfengMap.h"
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.inf:15:  ChenfengMap.h
+
+=== the historical diag CpuDeadLoop patch still present in the workspace copy? ===
+1395:      CpuDeadLoop ();
+1432:      CpuDeadLoop ();
+1451:    if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+1453:  CpuDeadLoop ();
+1465:  Print (L"DARWINBOOT: boot refused: %r; firmware retained\n", Status);
+1067:  CpuDeadLoop ();
+1547:      CpuDeadLoop ();
+1581:      CpuDeadLoop ();
+1600:    if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+1602:  CpuDeadLoop ();
+DARWINBOOT_DIFF_DONE

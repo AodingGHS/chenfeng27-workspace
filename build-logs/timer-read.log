@@ -1,0 +1,57 @@
+=== timer node in sm8635.dtsi ===
+75-
+76-    timer {
+77:        compatible = "arm,armv8-timer";
+78-        unixnu,adt-name = "timer";
+79-        clock-frequency = <19200000>;
+80-        interrupts = <1 13 0xff08>, <1 14 0xff08>, <1 11 0xff08>, <1 12 0xff08>;
+81-    };
+82-
+83-    soc {
+84-        compatible = "simple-bus";
+85-        #address-cells = <2>;
+86-        #size-cells = <2>;
+87-        ranges;
+88-
+89:        gic: interrupt-controller@17100000 {
+90-            compatible = "arm,gic-v3";
+91-            unixnu,adt-name = "intc";
+92:            interrupt-controller;
+93-            #address-cells = <0>;
+94-            #interrupt-cells = <3>;
+95-            reg = <0 0x17100000 0 0x10000>, <0 0x17180000 0 0x200000>;
+96-            redistributor-stride = <0 0x40000>;
+97-            interrupts = <1 9 4>;
+98-        };
+99-
+100-        ufs: ufshc@1d84000 {
+101-            compatible = "qcom,ufshc";
+102-            unixnu,adt-name = "ufshc";
+
+=== sm8635 README.md (full) ===
+# UniXNU SM8635 平台描述
+
+适用于小米 Civi 4 Pro 的离线硬件描述。只验证了原厂 FDT、UniXNU 配置与硬件属性转换。未验证任何真机驱动。
+
+## 数据来源
+
+原厂 vendor_boot 的 SHA-256 为 `0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab`。从字节偏移 37789696 开始的两棵 Cliffs FDT 分别报告 0x266 和 0x278。按设备诊断 Chiptype 614 选择前者，soc.toml 记录单棵 FDT 的 SHA-256。未纳入运行时 DTBO。
+
+## 硬件范围
+
+- 原厂 CPU 分组为 3、4、1，MPIDR 亲和值从 0 到 0x700，步长 0x100。保留 qcom,kryo 标识。UniXNU 会将 /cpus 下每个启用的子节点视作一个 CPU，分组仅保存在核验报告中。
+- PSCI 使用 smc。计时器频率 19.2 MHz。GICv3 采用原厂三单元中断格式，GICR 步长 0x40000。原厂 SoC 总线的地址和大小各为一单元，输出按两单元编码，逐段比对物理范围。
+- UFS 五段寄存器及 IRQ 仅用于描述，默认禁用。没有添加供电、时钟、IOMMU 或读写驱动。平台电源和 SMP 补丁列表为空。
+
+## 复现
+
+将本目录与 UniXNU-chenfeng27 放在同一父目录，按设备仓库 local.toml.example 设置 local.toml。项目根目录执行 `wsl.exe -e python3 -B ios27/check_sm8635.py`。需要 dtc、原厂 out/chenfeng-firmware.dtb 和 ~/UniXNU-fork（可用 UNIXNU_ROOT 指定）。输出在 build-logs/sm8635。脚本仅构建硬件 DTB，禁止将其写入手机或当作完整 ADT 使用。
+
+=== what check_sm8635 compares for timer ===
+74:    for name, keys in [("psci", ("compatible","method")), ("timer", ("compatible","interrupts","clock-frequency")),
+78:        b = child(board if name in ("psci","timer") else target, name)
+86:    require(freq == child(bus,"timer").scalar("clock-frequency"), "CPU timebase")
+91:    require(set(exports) == {"intc","timer"}, "unexpected hardware export")
+94:    require(converted["timer"]["interrupt-parent"] == converted["intc"]["phandle"], "timer interrupt parent")
+126:        for node,key in [(child(tree,"timer"),"clock-frequency"), (child(child(tree,"soc"),"ufshc@1d84000"),"status")]:
+TIMER_READ_DONE

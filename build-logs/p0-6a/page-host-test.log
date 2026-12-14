@@ -1,0 +1,51 @@
+page host test at 2026-12-14T08:41:07+08:00
+
+=== extract the page function verbatim from Ui.c ===
+extracted 4303 bytes from Ui.c
+/* extracted verbatim from the firmware Ui.c */
+#define UNIXNU_DIAG_FORCED_MS  10000
+
+
+=== compile (real function + mocks) ===
+In file included from /home/sx/chenfeng-local/p06a.work/mu/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h:18,
+                 from /home/sx/chenfeng-local/p06a.work/mu/Mu_Basecore/MdePkg/Include/Uefi.h:16,
+                 from /mnt/e/新建文件夹 (2)/build-logs/p0-6a/page_host_test.c:11:
+/home/sx/chenfeng-local/p06a.work/mu/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/stdlib.h:32,
+                 from /mnt/e/新建文件夹 (2)/build-logs/p0-6a/page_host_test.c:10:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+compile rc=0
+
+=== run ===
+P0-6A page host harness (real function, mock firmware)
+      [debug] returned at 15000 ms, output=102 draw=0
+  [OK  ] text branch entered
+  [OK  ] text branch ignored key before 10 s
+      [debug] returned at 10000 ms, output=0 draw=61
+  [OK  ] graphics branch drew all 20 lines + footer
+  [OK  ] graphics branch filled background
+  [OK  ] graphics returned after 10 s timeout
+      [debug] returned at 30000 ms, output=0 draw=141
+  [OK  ] key at 1 s ignored, page held to 30 s
+      [debug] returned at 12000 ms, output=0 draw=69
+  [OK  ] key at 12 s dismisses right after 12 s
+      [debug] returned at 0 ms, output=0 draw=0
+  [OK  ] headless returns with no output
+      [debug] returned at 10000 ms, output=0 draw=61
+  [OK  ] geometry 20 lines: scale=3 last_y=1254 < height
+      [debug] returned at 10000 ms, output=0 draw=62
+  [OK  ] geometry 21 lines: scale=3 last_y=1311 < height
+      [debug] returned at 10000 ms, output=0 draw=63
+  [OK  ] geometry 22 lines: scale=3 last_y=1368 < height
+      [debug] returned at 10000 ms, output=82 draw=0
+  [OK  ] page returns control (menu takeover possible)
+      [debug] returned at 15000 ms, output=0 draw=81
+  [OK  ] no key: page held for the whole countdown
+
+RESULT: PASS (0 failures)
+test rc=0
+PAGE_HOST_DONE

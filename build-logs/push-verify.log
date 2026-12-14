@@ -1,0 +1,14 @@
+=== remote heads ===
+UniXNU                     main  981921afb200  profiles: give the iPhone 27.0.1 profile roots verified in its own kernelcache and the fileset pairing arguments
+UniXNU-sm8635-common       main  1de4265cf876  sm8635: describe the UFS PHY, Apps SMMU and the ufshc iommus/phys references (all disabled)
+UniXNU-chenfeng27          main  f6715756fbaa  chenfeng27: iPhone prelink roots verified against the 24A446 cache plus fileset pairing arguments
+UniXNU-chenfeng27-probe    main  f8f3ade46f4f  chore: keep Python bytecode out of the repository
+chenfeng27-workspace       main  498e8bed6627  chenfeng27 workspace: iOS 27.0.1 adaptation scripts, configuration and docs
+
+=== workspace repo: any binary accidentally staged? ===
+workspace file count: 3353
+workspace repo size on disk: 17M
+
+=== CI run 49151511685 (target build) result ===
+completed  failure
+PUSH_VERIFY_DONE

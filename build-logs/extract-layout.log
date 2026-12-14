@@ -1,0 +1,12 @@
+=== run conclusion ===
+completed  success
+
+=== download artifact ===
+prelink.log: /mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/prelink.log
+
+=== extract the macho layout JSON ===
+layout saved (3 lines)
+===== macho layout: kernel.macho =====
+{"sha256": "7e2527d71f085a20daa54602a60217ecf217b545c3ce943efd591514fbe2fd9b", "bytes": 93634560, "banner": "Darwin Kernel Version 27.0.0: Thu Aug 13 21:39:16 PDT 2026; root:xnu-13432.2.10~2/RELEASE_ARM64_T8140", "header": {"magic": 4277009103, "cpu": 16777228, "subtype": 3221225474, "filetype": 12, "ncmds": 46, "sizeofcmds": 3400}, "entry": 18446744005172012168, "base": 18446744005107531776, "end": 18446744005201166336, "span": 93634560, "segments": [{"name": "__TEXT", "address": 18446744005107531776, "size": 32768, "fileoffset": 0, "filesize": 32768, "protection": 1}, {"name": "__PRELINK_TEXT", "address": 18446744005107564544, "size": 14434304, "fileoffset": 32768, "filesize": 14434304, "protection": 1}, {"name": "__DATA_CONST", "address": 18446744005121998848, "size": 6389760, "fileoffset": 14467072, "filesize": 6389760, "protection": 1}, {"name": "__DATA_SPTM", "address": 18446744005128388608, "size": 311296, "fileoffset": 20856832, "filesize": 311296, "protection": 1}, {"name": "__TEXT_EXEC", "address": 18446744005128699904, "size": 50954240, "fileoffset": 21168128, "filesize": 50954240, "protection": 5}, {"name": "__PRELINK_INFO", "address": 18446744005197660160, "size": 2605056, "fileoffset": 90128384, "filesize": 2605056, "protection": 3}, {"name": "__DATA", "address": 18446744005181636608, "size": 3080192, "fileoffset": 74104832, "filesize": 3080192, "protection": 3}, {"name": "__LINKEDIT", "address": 18446744005184716800, "size": 12943360, "fileoffset": 77185024, "filesize": 12943360, "protection": 1}, {"name": "__KLDDATA", "address": 18446744005200265216, "size": 32768, "fileoffset": 92733440, "filesize": 32768, "protection": 3}, {"name": "__BOOTDATA", "address": 18446744005200297984, "size": 868352, "fileoffset": 92766208, "filesize": 868352, "protection": 3}], "checks": {"magic": true, "cpu": true, "subtype": true, "filetype": false, "has_entry": true, "has_segments": true, "entry_executable": true, "entry_aligned": true, "base_page_aligned": true, "no_segment_overlap": true, "segment_bounds": true, "span_within_window": true}, "accepted": false}
+===== end of macho layout =====
+EXTRACT_LAYOUT_DONE

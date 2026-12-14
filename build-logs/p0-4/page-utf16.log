@@ -1,0 +1,18 @@
+at 2026-12-14T08:16:25+08:00
+app: /home/sx/chenfeng-local/p04diag/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNUPkg/Application/UniXNU/UniXNU/OUTPUT/UniXNU.efi
+=== UTF-16LE strings (EDK II L"...") ===
+  found: CONTINUE TO MENU IN
+  found: PRESS ANY KEY
+  MISSING: ui: graphics
+  MISSING: ui: text console
+  MISSING: ui: headless
+
+=== ASCII strings (CHAR8 literals) ===
+  found: CHENFENG P0-4 DIAG
+  found: NO TRACE
+  found: FIRST ERROR
+  found: P0-4 END
+
+=== the page function symbol in the app map ===
+0
+PAGE_UTF16_DONE

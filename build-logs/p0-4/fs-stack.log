@@ -1,0 +1,58 @@
+at 2026-12-14T08:19:24+08:00
+
+=== FDF: DiskIo / Fat / Partition in the firmware volume ===
+
+=== DSC [Components] tail (after the earlier truncation) ===
+
+  #
+  # ACPI Tables
+  #
+  # TODO: 这里是 Silicium-ACPI 子模块里的平台包。chenfeng 还没有自己的，
+  # 先用 peridot 的（同为 SM8635 平台，ACPI 描述基本通用）；稳定后再从
+  # Silicium-ACPI/Platforms/Xiaomi/peridot 复制一份改名。
+  peridot/AcpiTables.inf
+
+  #
+  # UniXNU boot manager (unixnu.com/zh/porting/uefi-firmware#required-integration)
+  #
+  UniXNUPkg/Application/UniXNU/UniXNU.inf
+  UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+  UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+  DarwinBootPkg/Driver/DarwinBoot.inf
+  FatPkg/EnhancedFatDxe/Fat.inf
+  chenfengPkg/Diag/ChenfengDiagDxe.inf
+
+=== build log: DiskIo/Fat/Partition modules built ===
+DiskIoDxe.inf
+Fat.inf
+PartitionDxe.inf
+
+=== FFS in the FV: DiskIo/Fat GUIDs (from the FDF/build) ===
+
+=== the app's ConnectAll ===
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c:28:UniXNUConnectAll (
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-29-  VOID
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-30-  )
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-31-{
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-32-  EFI_STATUS  Status;
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-33-  EFI_HANDLE  *Handles;
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-34-  UINTN       Count;
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-35-  UINTN       Index;
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-36-
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-37-  Status = gBS->LocateHandleBuffer (AllHandles, NULL, NULL, &Count, &Handles);
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-38-  if (EFI_ERROR (Status)) {
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-39-    return;
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-40-  }
+--
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c:133:    UniXNUConnectAll ();
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-134-  }
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-135-}
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-136-
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-137-// ---------------------------------------------------------------------------
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-138-// ACPI
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-139-// ---------------------------------------------------------------------------
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-140-
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-141-VOID
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-142-UniXNUInjectAcpi (
+/home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Inject.c-143-  IN  UNIXNU_CONFIG        *Config,
+FS_STACK_DONE

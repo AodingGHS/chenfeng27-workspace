@@ -1,0 +1,50 @@
+=== chenfeng-ios27-cpu build: how was the image made? ===
+total 2028
+drwxrwxrwx 1 sx sx    4096 Dec 13 08:53 .
+drwxrwxrwx 1 sx sx    4096 Dec 14 07:09 ..
+-rwxrwxrwx 1 sx sx   42496 Dec 13 08:51 DarwinBoot.efi
+-rwxrwxrwx 1 sx sx     305 Dec 13 08:53 fastboot-20261213-085322.log
+-rwxrwxrwx 1 sx sx 2028184 Dec 13 08:51 uefi.log
+1:/home/sx/chenfeng-local/handoff.1vuL9mOd
+7:INFO - Computing path for Mu-Basetools located at /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+8:INFO - /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+9:INFO - Computing path for Mu-Basetools located at /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+10:INFO - /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+11:INFO - Computing path for Mu-Basetools located at /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+12:INFO - /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+73:INFO - Checking Debug Macros in directory: /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Platforms/Xiaomi/chenfengPkg
+116:INFO - WORKSPACE        = /home/sx/chenfeng-local/handoff.1vuL9mOd/mu
+117:INFO - PACKAGES_PATH    = /home/sx/chenfeng-local/handoff.1vuL9mOd/mu:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Platforms/Xiaomi:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Common/Mu:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Common/Mu_OEM_Sample:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Silicon/Qualcomm:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Silicon/Silicium:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Silicium-ACPI:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Silicium-ACPI/Platforms/Xiaomi:/home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Silicium-ACPI/Silicon/Qualcomm:/home/sx/chenfeng-local/handoff.1vuL9mOd/package:/home/sx/chenfeng-local/handoff.1vuL9mOd/drivers/DarwinBoot
+118:INFO - EDK_TOOLS_PATH   = /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools
+119:INFO - EDK_TOOLS_BIN    = /home/sx/chenfeng-local/handoff.1vuL9mOd/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86
+
+=== chenfeng-handoff build provenance ===
+total 2176
+drwxrwxrwx 1 sx sx    4096 Dec 13 08:43 .
+drwxrwxrwx 1 sx sx    4096 Dec 14 07:09 ..
+-rwxrwxrwx 1 sx sx   41984 Dec 13 02:47 DarwinBoot.efi
+-rwxrwxrwx 1 sx sx     989 Dec 13 02:47 build.log
+-rwxrwxrwx 1 sx sx     540 Dec 13 08:38 fastboot-20261213-083826.log
+-rwxrwxrwx 1 sx sx     305 Dec 13 08:43 fastboot-retest-20261213-084321.log
+-rwxrwxrwx 1 sx sx    2533 Dec 13 02:47 kernel-1.log
+6:INFO - Computing path for Mu-Basetools located at /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+7:INFO - /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+8:INFO - Computing path for Mu-Basetools located at /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+9:INFO - /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+10:INFO - Computing path for Mu-Basetools located at /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep on Host(os='Linux', arch='x86', bit='64')
+11:INFO - /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86 was found!
+72:INFO - Checking Debug Macros in directory: /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Platforms/Xiaomi/chenfengPkg
+115:INFO - WORKSPACE        = /home/sx/chenfeng-local/handoff.j4XKJC8O/mu
+116:INFO - PACKAGES_PATH    = /home/sx/chenfeng-local/handoff.j4XKJC8O/mu:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Platforms/Xiaomi:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Common/Mu:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Common/Mu_OEM_Sample:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Silicon/Qualcomm:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Silicon/Silicium:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Silicium-ACPI:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Silicium-ACPI/Platforms/Xiaomi:/home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Silicium-ACPI/Silicon/Qualcomm:/home/sx/chenfeng-local/handoff.j4XKJC8O/package:/home/sx/chenfeng-local/handoff.j4XKJC8O/drivers/DarwinBoot
+117:INFO - EDK_TOOLS_PATH   = /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools
+118:INFO - EDK_TOOLS_BIN    = /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86
+119:INFO - CONF_PATH        = /home/sx/chenfeng-local/handoff.j4XKJC8O/mu/Conf
+
+=== diagnostic / stop strings inside the boot images' firmware (decompressed) ===
+Mu-chenfeng-ios27-cpu.img: []
+Mu-chenfeng-handoff.img: []
+Mu-chenfeng-diag.img: []
+Mu-chenfeng-memory-review3.img: []
+Mu-chenfeng-memory-review2.img: []
+Mu-chenfeng.img: []
+IMAGE_CHOICE_DONE

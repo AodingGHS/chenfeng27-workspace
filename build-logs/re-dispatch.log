@@ -1,0 +1,16 @@
+=== any active runs? ===
+[]
+
+=== concurrency config in macos.yml ===
+65:concurrency:
+66-  group: macos-build-${{ github.ref }}-${{ inputs.device_repository }}-${{ inputs.device_ref }}-${{ inputs.defconfig }}
+67-  cancel-in-progress: false
+68-
+69-env:
+
+=== dispatch the target build (post-fix) ===
+https://github.com/AodingGHS/UniXNU/actions/runs/49155233248
+49155233248  queued  macOS build
+49151511685  completed  macOS build
+49149766573  completed  macOS build
+RE_DISPATCH_DONE

@@ -1,0 +1,42 @@
+compare time: 2026-12-14T07:45:30+08:00
+
+=== true stock out/vendor_boot.img ? ===
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:02 /mnt/e/新建文件夹 (2)/out/vendor_boot.img
+vendor_boot.img                              sha=0bf4a80a28ee0916 v4 page=4096 ram= 37785508 addr=0x1000000 end=0x3408fa4 dtb=950183
+vendor_boot-chenfeng.img                     sha=ad4309b8385076fd v4 page=4096 ram= 16777216 addr=0x1000000 end=0x2000000 dtb=950183
+vendor_boot-chenfeng-handoff-check.img       sha=4f12d7bdf41eb5e7 v4 page=4096 ram= 67108864 addr=0x2000000 end=0x6000000 dtb=950183
+vendor_boot-chenfeng27-firstboot.img         sha=51a1764e63ef86c7 v4 page=4096 ram= 29060032 addr=0x2000000 end=0x3bb6bc0 dtb=950183
+vendor_boot-chenfeng-ipad-firstboot.img      sha=924ad979c4427103 v4 page=4096 ram= 67108864 addr=0x2000000 end=0x6000000 dtb=950183
+
+=== which RAMDISK ADDRESS did each test image use? ===
+historical success (11.5/12): 0x1000000, 16 MiB FAT16
+current C-round:              see above
+
+=== build source of the historical Mu vs the clean Mu ===
+--- uefi-diag-build.log (historical Mu-chenfeng-diag.img)
+failure reason now stays on screen
+=== rebuild the loader ===
+build rc=0
+SECTION - Log file is located at: /home/sx/mu-silicium/Build/BUILDLOG_chenfengPkg.txt
+SECTION - Summary
+PROGRESS - Success
+-rwxrwxrwx 1 sx sx 1155072 Dec 11 02:19 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+UEFI_DIAG_BUILD_DONE
+
+--- scripts that built the diag image
+/mnt/e/新建文件夹 (2)/scripts/collect-diag.sh
+/mnt/e/新建文件夹 (2)/scripts/collect-stage-c.sh
+/mnt/e/新建文件夹 (2)/scripts/diag-build.sh
+/mnt/e/新建文件夹 (2)/scripts/diag-build2.sh
+/mnt/e/新建文件夹 (2)/scripts/diag-build3.sh
+
+--- build-firstboot-uefi.sh (clean Mu) input paths
+15:cp -r "$w/chenfeng-handoff/DarwinBootPkg" "$UNIXNU_REPO/drivers/DarwinBoot/"
+16:tar -C "$HOME/mu-silicium" --exclude=.git --exclude=./Build --exclude=./.venv --exclude=./Conf/.cache -cf - . | tar -C "$UNIXNU_REPO/mu" -xf -
+20:. "$HOME/mu-silicium/.venv/bin/activate"
+22:python3 build_uefi.py -d chenfeng
+
+--- the historical diag build's DarwinBoot source
+/mnt/e/新建文件夹 (2)/scripts/uefi-diag-build.sh:7:F="$HOME/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c"
+STOCK_COMPARE_DONE

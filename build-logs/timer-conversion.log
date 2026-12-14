@@ -1,0 +1,39 @@
+=== hardware_properties / interrupt conversion in devicetree.py ===
+210-
+211-
+212:def hardware_properties(entry, handles, base=0):
+213-    properties = []
+214-    for key, raw in entry.properties.items():
+215-        if key in STRINGS:
+216-            entry.strings(key)
+217-            properties.append((key, raw))
+218-        elif key in U32:
+219-            properties.append((key, struct.pack('<I', entry.scalar(key))))
+220-        elif key in U64:
+221-            cells = entry.cells(key)
+222-            if len(cells) not in (1, 2):
+223-                raise Error(f'{entry.name}: {key} requires one or two cells')
+224-            properties.append((key, struct.pack('<Q', number(cells))))
+225-        elif key in FLAGS:
+226-            if raw:
+227-                raise Error(f'{entry.name}: {key} is a flag')
+228-            properties.append((key, b''))
+229-        elif key in REFERENCES:
+230-            cells, index = entry.cells(key), 0
+231-            while index < len(cells):
+232-                target = handles.get(cells[index])
+
+=== any interrupt flag masking (0xff / & 0xf / mask) ===
+205:STRINGS = {'compatible', 'device_type', 'reg-names', 'interrupt-names', 'clock-names', 'method'}
+206:U32 = {'phandle', 'linux,phandle', '#interrupt-cells', '#iommu-cells', '#clock-cells', 'clock-frequency', 'timebase-frequency', 'transport-encoding', 'transport-speed'}
+208:FLAGS = {'interrupt-controller', 'dma-coherent'}
+209:REFERENCES = {'interrupt-parent': None, 'iommus': '#iommu-cells', 'clocks': '#clock-cells'}
+240:        elif key == 'interrupts':
+242:            while provider and 'interrupt-parent' not in provider.properties:
+244:            handle = provider.scalar('interrupt-parent') if provider else None
+247:            width = controller.scalar('#interrupt-cells') if controller else 0
+249:                raise Error(f'{entry.name}: interrupt provider or specifier is invalid')
+251:            if 'interrupt-parent' not in entry.properties:
+252:                properties.append(('interrupt-parent', struct.pack('<I', handle)))
+386:        if len(values) != 1 or values[0][0] > 0xffffffff:
+TIMER_CONVERSION_DONE

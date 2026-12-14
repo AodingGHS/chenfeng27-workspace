@@ -1,0 +1,154 @@
+===== fileset-reference-logged.py =====
+#!/usr/bin/env python3
+"""Run the stock fileset-reference builder and surface its inner build log on failure.
+
+The stock script runs a RELEASE-configured XNU build in an isolated snapshot directory and only
+prints "RELEASE reference exit 2 log <path>". The CI job uploads $WORK/logs only, never that
+snapshot directory, so a failure there is invisible. This wrapper runs the same implementation
+and, when it fails, prints the tail of the snapshot log to standard output.
+"""
+import importlib.util
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+STOCK = HERE / 'build-fileset-release-reference.py'
+if not STOCK.is_file():
+    raise SystemExit(f'stock builder missing: {STOCK}')
+
+spec = importlib.util.spec_from_file_location('fileset_reference', STOCK)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+try:
+    module.main()
+except SystemExit as exit_signal:
+    code = exit_signal.code or 0
+    if code:
+        root = Path('build/xnu/fileset-reference')
+        logs = sorted(root.glob('*/snapshot-build.log'), key=lambda p: p.stat().st_mtime)
+        print(f'fileset reference failed with exit {code}; inner logs: {len(logs)}')
+        for log in logs[-1:]:
+            print(f'===== tail of {log} =====')
+            lines = log.read_text(errors='replace').splitlines()
+            for line in lines[-80:]:
+                print(line)
+            print('===== end of inner log =====')
+    raise
+
+===== build-platform-sleep-stub.py =====
+#!/usr/bin/env python3
+"""Define arm64_platform_sleep_hook inside the archive that references it.
+
+The reused SM8550 ArmCpu driver assigns into this pointer, so the symbol has to exist at link
+time. On the sheng board the definition comes from a device XNU patch that does not apply to
+this arm64e tree. The RELEASE reference build links its own archive list and does not pick up
+CONFIG_XNU_EXTRA_LD_ARCHIVES, but it does link build/armcpu/libArmCpu.a, so put the definition
+there. A real SM8635 port must supply its own platform sleep glue instead.
+"""
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'build/platform-sleep-stub'
+OUT.mkdir(parents=True, exist_ok=True)
+
+source = OUT / 'PlatformSleepStub.c'
+source.write_text(
+    '// Diagnostic stand-in for the board platform sleep hook.\n'
+    'typedef int boolean_t;\n'
+    'void (*arm64_platform_sleep_hook)(boolean_t) = 0;\n')
+object_file = OUT / 'PlatformSleepStub.o'
+subprocess.check_call(['xcrun', '--sdk', 'iphoneos', 'clang', '-arch', 'arm64e', '-mkernel',
+                       '-miphoneos-version-min=27.0', '-Os', '-c', str(source),
+                       '-o', str(object_file)], timeout=120)
+
+armcpu = ROOT / 'build/armcpu/libArmCpu.a'
+if armcpu.is_file():
+    subprocess.check_call(['xcrun', 'ar', 'rcs', str(armcpu), str(object_file)], timeout=120)
+    print(f'appended the platform sleep stub to {armcpu}')
+else:
+    fallback = OUT / 'libPlatformSleepStub.a'
+    fallback.unlink(missing_ok=True)
+    subprocess.check_call(['xcrun', 'ar', 'rcs', str(fallback), str(object_file)], timeout=120)
+    print(f'ArmCpu archive missing; built {fallback} instead')
+
+===== CI.md (chenfeng27) =====
+# 在 CI 上跑 arm64e 内核构建
+
+本仓库本身不含工作流。构建由 **UniXNU 仓库的 `macOS build` 工作流**
+(`.github/workflows/macos.yml`) 完成：它跑在 `macos-26` 上，用 Xcode 26.6 的 Apple clang，
+而 Apple clang 是唯一支持四参数 `__ptrauth` 的编译器（见本机 `ios27/TOOLCHAIN-RESEARCH.md`）。
+
+## 前提
+
+1. 把本仓库推到 GitHub（公开仓库最省事）。
+2. fork `UniXNU/UniXNU` 并在 fork 上启用 Actions。
+3. 如果本仓库是**私有**的，在 fork 里加 secret `UNIXNU_DEVICE_TOKEN`（能读本仓库的 token）；
+   公开仓库不需要。
+4. 本仓库的 workflow 权限必须是 read（工作流本身就是 `permissions: contents: read`）。
+
+## 运行参数
+
+在 fork 的 **Actions → macOS build → Run workflow** 里填：
+
+| 输入 | 值 |
+|---|---|
+| `device_repository` | `<你的账号>/UniXNU-chenfeng27` |
+| `device_ref` | `main` |
+| `defconfig` | `chenfeng27_defconfig` |
+| `steps` | `kernel` |
+| `xcode` | `26.6`（默认值，必须保持）|
+| 其它 | 留空 |
+
+## 期待的结果
+
+预计在 `unixnu fetch` 阶段停止：`feeds.toml needs a source with kind = "soc" and name = "sm8635"`。
+这是目标仓库应得的结果——SM8635 的平台源还不存在。
+
+工作流只上传**脱敏文本日志**，所以在 "Run ./unixnu build kernel" 步骤里直接读错误；
+下载 artifact 也只能拿到 `*.log`。
+
+## 本地等价命令（Linux，用于复现到同一个错误）
+
+```sh
+cd ../UniXNU
+./unixnu defconfig chenfeng27_defconfig -D ../device-repos/UniXNU-chenfeng27
+./unixnu build kernel -D ../device-repos/UniXNU-chenfeng27 -j 16
+```
+
+本机（Linux）会在四参数 `__ptrauth` 处停止；CI 的 Apple clang 会越过它，因此 CI 的日志
+才有价值——它给出**下一个**错误。
+
+===== sm8635-common README.md =====
+# UniXNU SM8635 平台描述
+
+适用于小米 Civi 4 Pro 的离线硬件描述。只验证了原厂 FDT、UniXNU 配置与硬件属性转换。未验证任何真机驱动。
+
+## 数据来源
+
+原厂 vendor_boot 的 SHA-256 为 `0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab`。从字节偏移 37789696 开始的两棵 Cliffs FDT 分别报告 0x266 和 0x278。按设备诊断 Chiptype 614 选择前者，soc.toml 记录单棵 FDT 的 SHA-256。未纳入运行时 DTBO。
+
+## 硬件范围
+
+- 原厂 CPU 分组为 3、4、1，MPIDR 亲和值从 0 到 0x700，步长 0x100。保留 qcom,kryo 标识。UniXNU 会将 /cpus 下每个启用的子节点视作一个 CPU，分组仅保存在核验报告中。
+- PSCI 使用 smc。计时器频率 19.2 MHz。GICv3 采用原厂三单元中断格式，GICR 步长 0x40000。原厂 SoC 总线的地址和大小各为一单元，输出按两单元编码，逐段比对物理范围。
+- UFS 五段寄存器及 IRQ 仅用于描述，默认禁用。没有添加供电、时钟、IOMMU 或读写驱动。平台电源和 SMP 补丁列表为空。
+
+## 复现
+
+将本目录与 UniXNU-chenfeng27 放在同一父目录，按设备仓库 local.toml.example 设置 local.toml。项目根目录执行 `wsl.exe -e python3 -B ios27/check_sm8635.py`。需要 dtc、原厂 out/chenfeng-firmware.dtb 和 ~/UniXNU-fork（可用 UNIXNU_ROOT 指定）。输出在 build-logs/sm8635。脚本仅构建硬件 DTB，禁止将其写入手机或当作完整 ADT 使用。
+
+===== timer node in sm8635.dtsi =====
+76:    timer {
+77:        compatible = "arm,armv8-timer";
+78:        unixnu,adt-name = "timer";
+79-        clock-frequency = <19200000>;
+80-        interrupts = <1 13 0xff08>, <1 14 0xff08>, <1 11 0xff08>, <1 12 0xff08>;
+81-    };
+82-
+83-    soc {
+84-        compatible = "simple-bus";
+85-        #address-cells = <2>;
+86-        #size-cells = <2>;
+MEDIUM_READ_DONE

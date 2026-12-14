@@ -1,0 +1,166 @@
+internals at 2026-12-14T07:59:46+08:00
+
+=== internals header (first 60 lines) ===
+/** @file
+  Internal data structure definitions for Base UEFI Decompress Library.
+
+  Copyright (c) 2006 - 2019, Intel Corporation. All rights reserved.<BR>
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+
+**/
+
+#pragma once
+
+#include <Base.h>
+#include <Library/BaseLib.h>
+#include <Library/DebugLib.h>
+#include <Library/BaseMemoryLib.h>
+#include <Library/UefiDecompressLib.h>
+//
+// Decompression algorithm begins here
+//
+#define BITBUFSIZ  32
+#define MAXMATCH   256
+#define THRESHOLD  3
+#define CODE_BIT   16
+#define BAD_TABLE  - 1
+
+//
+// C: Char&Len Set; P: Position Set; T: exTra Set
+//
+#define NC       (0xff + MAXMATCH + 2 - THRESHOLD)
+#define CBIT     9
+#define MAXPBIT  5
+#define TBIT     5
+#define MAXNP    ((1U << MAXPBIT) - 1)
+#define NT       (CODE_BIT + 3)
+#if NT > MAXNP
+#define NPT  NT
+#else
+#define NPT  MAXNP
+#endif
+
+typedef struct {
+  UINT8     *mSrcBase; // The starting address of compressed data
+  UINT8     *mDstBase; // The starting address of decompressed data
+  UINT32    mOutBuf;
+  UINT32    mInBuf;
+
+  UINT16    mBitCount;
+  UINT32    mBitBuf;
+  UINT32    mSubBitBuf;
+  UINT16    mBlockSize;
+  UINT32    mCompSize;
+  UINT32    mOrigSize;
+
+  UINT16    mBadTableFlag;
+
+  UINT16    mLeft[2 * NC - 1];
+  UINT16    mRight[2 * NC - 1];
+  UINT8     mCLen[NC];
+  UINT8     mPTLen[NPT];
+  UINT16    mCTable[4096];
+  UINT16    mPTTable[256];
+
+=== external calls in BaseUefiDecompressLib.c ===
+105:ASSERT (
+146:ASSERT (
+327:ASSERT (
+341:SetMem (
+416:SetMem (
+461:SetMem (
+654:ASSERT(
+655:ASSERT(
+656:ASSERT(
+687:ASSERT (
+688:ASSERT (
+689:ASSERT (
+719:ASSERT(
+720:ASSERT(
+721:ASSERT(
+722:ASSERT(
+751:ASSERT (
+752:ASSERT (
+753:ASSERT (
+754:ASSERT (
+772:SetMem (
+787:ASSERT (
+831:ASSERT(
+832:ASSERT(
+833:ASSERT(
+
+=== UefiDecompressGetInfo signature ===
+  @retval  RETURN_INVALID_PARAMETER
+                          The size of the uncompressed data or the size of
+                          the scratch buffer cannot be determined from
+                          the compressed data specified by Source
+                          and SourceSize.
+**/
+RETURN_STATUS
+EFIAPI
+UefiDecompressGetInfo (
+  IN  CONST VOID  *Source,
+  IN  UINT32      SourceSize,
+  OUT UINT32      *DestinationSize,
+  OUT UINT32      *ScratchSize
+  )
+{
+  UINT32  CompressedSize;
+
+  ASSERT (Source != NULL);
+  ASSERT (DestinationSize != NULL);
+  ASSERT (ScratchSize != NULL);
+
+  if (SourceSize < 8) {
+    return RETURN_INVALID_PARAMETER;
+  }
+
+  CompressedSize = ReadUnaligned32 ((UINT32 *)Source);
+  if ((SourceSize < (CompressedSize + 8)) || ((CompressedSize + 8) < 8)) {
+    return RETURN_INVALID_PARAMETER;
+  }
+
+  *ScratchSize     = sizeof (SCRATCH_DATA);
+  *DestinationSize = ReadUnaligned32 ((UINT32 *)Source + 1);
+
+  return RETURN_SUCCESS;
+}
+
+/**
+  Decompresses a compressed source buffer.
+
+  Extracts decompressed data to its original form.
+  This function is designed so that the decompression algorithm can be implemented
+
+=== the 4 SetMem call sites ===
+190-    Index3 = (UINT16)(1U << TableBits);
+191-    if (Index < Index3) {
+192:      SetMem16 (Table + Index, (Index3 - Index) * sizeof (*Table), 0);
+193-    }
+194-  }
+--
+337-    CharC = (UINT16)GetBits (Sd, nbit);
+338-
+339:    SetMem16 (&Sd->mPTTable[0], sizeof (Sd->mPTTable), CharC);
+340-
+341:    SetMem (Sd->mPTLen, nn, 0);
+342-
+343-    return 0;
+--
+414-    CharC = (UINT16)GetBits (Sd, CBIT);
+415-
+416:    SetMem (Sd->mCLen, NC, 0);
+417:    SetMem16 (&Sd->mCTable[0], sizeof (Sd->mCTable), CharC);
+418-
+419-    return;
+--
+459-  }
+460-
+461:  SetMem (Sd->mCLen + Index, NC - Index, 0);
+462-
+463-  MakeTable (Sd, NC, Sd->mCLen, 12, Sd->mCTable);
+--
+770-
+771-  Src = Src + 8;
+772:  SetMem (Sd, sizeof (SCRATCH_DATA), 0);
+LIB_INTERNALS_DONE

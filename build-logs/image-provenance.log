@@ -1,0 +1,52 @@
+=== MR1 / MR2 / MR3 records and the images used ===
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/mr1
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/mr2
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/mr3
+--- /mnt/e/新建文件夹 (2)/build-logs/sm8635/mr1/
+DarwinBoot.efi
+MemoryReviewRows.inc
+README.md
+build.log
+fastboot-once.log
+test-mr1
+tests.log
+--- /mnt/e/新建文件夹 (2)/build-logs/sm8635/mr2/
+MemoryReviewRows.inc
+Mr2.inc
+README.md
+UniXNU.efi
+build.log
+fastboot-once.log
+photo.txt
+result.json
+--- /mnt/e/新建文件夹 (2)/build-logs/sm8635/mr3/
+MemoryReviewRows.inc
+Mr3.inc
+README.md
+UniXNU.efi
+build.log
+fastboot-once.log
+fastboot-once.log.output
+photo.txt
+
+=== fastboot logs mentioning each image ===
+/mnt/e/新建文件夹 (2)/build-logs/images.log:16:-rwxrwxrwx 1 sx sx   1155072 Dec 10 10:05 Mu-chenfeng-diag.img
+/mnt/e/新建文件夹 (2)/build-logs/images.log:18:-rwxrwxrwx 1 sx sx   1150976 Dec 10 09:23 Mu-chenfeng.img
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log:1:=== AI-HANDOFF.md MR3 / memory-review mentions ===
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log:35:[主机测试](tests.log) · [编译记录](build.log) · [诊断代码](../../../ios27/MemoryEdges.inc) · [临时镜像](../../../out/Mu-chenfeng-memory-review3.img)
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log:37:构建命令为 `wsl.exe -e bash scripts/build-memory-review.sh --mr3`，应用与压缩固件卷均已核对 MR3 标记。镜像 SHA-256 为 `4fe658245119b89cb19c7d56594103e36d0cf31419f61fca9a2532064aecf4cb`。测试包含倒序、相邻边界、空洞、运行时属性与超屏截断。
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log:63:Mu-chenfeng-memory-review3.img: total=1159168 kernel_gz=1143844 dtb=11228
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log:64:Mu-chenfeng-handoff.img: total=1155072 kernel_gz=1142067 dtb=8909
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log:65:Mu-chenfeng-diag.img: total=1155072 kernel_gz=1141691 dtb=9285
+
+=== build-memory-review.sh (what it changes) ===
+4:l="$w/build-logs/sm8635/mr1"
+8:  l="$w/build-logs/sm8635/mr$v"
+11:exec >"$l/build.log" 2>&1
+38:  efi=Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNU.efi
+40:  cp "$efi" "$l/UniXNU.efi"
+
+=== each image's UniXNU.efi/menu source (build logs) ===
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-handoff/uefi.log:1838:c4db225e29a00c1caaedc3e8a5cee22b50db1d067463409d808c0e0f5202a6b1  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-handoff.img
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-ios27-cpu/uefi.log:1839:c34f59b8388f3e217cdde339379e1cc2f1977df90739bf1b29f1cee5c3b120ac  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-ios27-cpu.img
+IMAGE_PROVENANCE_DONE

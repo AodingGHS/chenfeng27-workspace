@@ -1,0 +1,87 @@
+=== size ===
+9.6M	/mnt/e/新建文件夹 (2)/dist/audit-bundle.txt
+lines: 97817
+
+=== section headers ===
+14:########################## A. 设备仓库文本源码 ##########################
+2041:########################## B. probe ↔ chenfeng27 diff（SM8550 对照组） ##########################
+2438:########################## C. UniXNU fork 相对上游的 git diff ##########################
+2655:########################## D. 工作区（tree + 文档 + 脚本 + 日志） ##########################
+19090:  sep "########################## A. 设备仓库文本源码 ##########################"
+19100:  sep "########################## B. probe ↔ chenfeng27 diff（SM8550 对照组） ##########################"
+19105:  sep "########################## C. UniXNU fork 相对上游的 git diff ##########################"
+19118:  sep "########################## D. 工作区（tree + 文档 + 脚本 + 日志） ##########################"
+19191:    echo "######################################################################"
+19193:    echo "######################################################################"
+78695:INFO - .########################################
+78696:INFO - ########################################
+78697:INFO - ########################################
+78698:INFO - ##################################.. done!
+80001:INFO - .########################################
+80002:INFO - ########################################
+80003:INFO - ########################################
+80004:INFO - ##################################.. done!
+81311:INFO - .########################################
+81312:INFO - ########################################
+81313:INFO - ########################################
+81314:INFO - ##################################.. done!
+
+=== file separators (sections A + D) ===
+1233
+
+=== size contribution by section (approx, via line offsets) ===
+14 : ########################## A. 设备仓库文本源码 ##########################
+2041 : ########################## B. probe ↔ chenfeng27 diff（SM8550 对照组） ##########################
+2438 : ########################## C. UniXNU fork 相对上游的 git diff ##########################
+2655 : ########################## D. 工作区（tree + 文档 + 脚本 + 日志） ##########################
+19090 :   sep "########################## A. 设备仓库文本源码 ##########################"
+19100 :   sep "########################## B. probe ↔ chenfeng27 diff（SM8550 对照组） ##########################"
+19105 :   sep "########################## C. UniXNU fork 相对上游的 git diff ##########################"
+19118 :   sep "########################## D. 工作区（tree + 文档 + 脚本 + 日志） ##########################"
+19191 :     echo "######################################################################"
+19193 :     echo "######################################################################"
+78695 : INFO - .########################################
+78696 : INFO - ########################################
+78697 : INFO - ########################################
+78698 : INFO - ##################################.. done!
+80001 : INFO - .########################################
+80002 : INFO - ########################################
+80003 : INFO - ########################################
+80004 : INFO - ##################################.. done!
+81311 : INFO - .########################################
+81312 : INFO - ########################################
+81313 : INFO - ########################################
+81314 : INFO - ##################################.. done!
+
+=== last 30 lines ===
+[ 44% 7883/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/lcnalloc.c [arm]
+[ 44% 7884/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/inode.c [arm]
+[ 44% 7885/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/logfile.c [arm]
+[ 44% 7886/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/misc.c [arm]
+[ 44% 7887/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/mst.c [arm]
+[ 44% 7888/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/index.c [arm]
+[ 44% 7889/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/realpath.c [arm]
+[ 44% 7890/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/object_id.c [arm]
+[ 44% 7891/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/attrib.c [arm]
+[ 44% 7892/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/mft.c [arm]
+[ 44% 7893/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/reparse.c [arm]
+[ 44% 7894/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/unix_io.c [arm]
+[ 44% 7895/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/unistr.c [arm]
+[ 44% 7896/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/xattrs.c [arm]
+[ 44% 7897/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/runlist.c [arm]
+[ 44% 7898/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/security.c [arm]
+[ 44% 7899/17579] //external/ntfs-3g:libntfs-3g clang libntfs-3g/volume.c [arm]
+[ 44% 7900/17579] //bootable/recovery/otautil:libotautil clang++ dirutil.cpp
+[ 44% 7901/17579] //bootable/recovery/otautil:libotautil clang++ paths.cpp
+[ 44% 7902/17579] //bootable/recovery/otautil:libotautil clang++ paths.cpp [arm]
+[ 44% 7903/17579] //bootable/recovery/otautil:libotautil clang++ dirutil.cpp [arm]
+[ 44% 7904/17579] //bootable/recovery/otautil:libotautil clang++ dirutil.cpp
+[ 44% 7905/17579] //bootable/recovery/otautil:libotautil clang++ paths.cpp
+[ 44% 7906/17579] //bootable/recovery/otautil:libo
+===== 文件: build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log =====
+RELEASE reference exit 2 log /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/snapshot-37a5c3b0933b8099/snapshot-build.log
+removed 67 unavailable forced exports; linking again
+RELEASE reference exit 0 log /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/snapshot-37a5c3b0933b8099/snapshot-build.log
+reference /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ipados-27.0.1-24A446/chenfeng27/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf
+
+AUDIT_BUNDLE_INSPECT_DONE

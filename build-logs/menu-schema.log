@@ -1,0 +1,70 @@
+=== UniXNU.c entry/type handling ===
+2:  UniXNU UEFI application entry point.
+22:UniXNUApplicationEntry (
+
+=== Config.c: type strings it accepts ===
+242:    return (Type != NULL && AsciiStrCmp (Type, "empty") == 0);
+268:  if (AsciiStrCmp (Type, "empty") == 0) {
+272:  if ((AsciiStrCmp (Type, "string") == 0) && (Value->Type == TomlString)) {
+278:  if (AsciiStrCmp (Type, "stringlist") == 0) {
+308:  if ((AsciiStrCmp (Type, "u32") == 0) || (AsciiStrCmp (Type, "u64") == 0)) {
+338:  if (AsciiStrCmp (Type, "bytes") == 0) {
+393:  if ((AsciiStrCmp (Type, "ascii") == 0) && (Value->Type == TomlString)) {
+399:  if ((AsciiStrCmp (Type, "ucs2") == 0) && (Value->Type == TomlString)) {
+411:      ((AsciiStrCmp (Type, "u8") == 0) || (AsciiStrCmp (Type, "u16") == 0) ||
+412:       (AsciiStrCmp (Type, "u32") == 0) || (AsciiStrCmp (Type, "u64") == 0)))
+424:  if (AsciiStrCmp (Type, "bytes") == 0) {
+1136:  if (AsciiStrCmp (Type, "efi") == 0) {
+1137:    Entry->Type = UniXNUEntryEfi;
+1138:  } else if (AsciiStrCmp (Type, "linux") == 0) {
+1139:    Entry->Type = UniXNUEntryLinux;
+1140:  } else if (AsciiStrCmp (Type, "xnu") == 0) {
+1141:    Entry->Type = UniXNUEntryXnu;
+1142:  } else if (AsciiStrCmp (Type, "action") == 0) {
+1143:    Entry->Type = UniXNUEntryAction;
+1144:    Action      = TomlGetString (Table, "action", "");
+
+=== the Qemu test unixnu.toml (reference schema) ===
+# UniXNU smoke-test configuration (QEMU virt + AAVMF).
+# Exercises: kits (match + skip), driver injection, global and per-entry DT
+# patches, a DT overlay, /chosen, initrd media, entry variables, timeout.
+version = 1
+
+[boot]
+timeout = 3
+default = "hello"
+rotate = 1
+
+[ui]
+title = "UniXNU"
+
+[kits]
+autoload = true
+
+# Applied to every entry that has a dtb, before the entry's own patches.
+[[dt_patch]]
+op = "set"
+node = "/unixnu-test"
+prop = "marker"
+value = "patched"
+
+[[entry]]
+id = "hello"
+title = "Hello payload (full injection)"
+type = "efi"
+path = "Payloads/HelloPayload.efi"
+args = "expect dtb overlay driver initrd var shutdown"
+dtb = "DeviceTree/test.dtb"
+initrd = "initrd.txt"
+
+[entry.chosen]
+bootargs = "console=ttyAMA0 unixnu.test=1"
+
+[[entry.variable]]
+guid = "F50548AC-B469-47C6-89EA-C1738B812165"
+name = "UniXNUTest"
+value = "hello-variable"
+
+
+=== UniXNU.c: how the loader/kernel is started ===
+MENU_SCHEMA_DONE

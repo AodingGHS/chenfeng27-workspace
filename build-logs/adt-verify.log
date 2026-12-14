@@ -1,0 +1,17 @@
+ADT bytes: 10552
+parsed end: 10552 total: 10552 ok: True
+
+=== node tree ===
+  /device-tree/chosen: device_type= adt-name=
+  /device-tree/cpus/cpu0: device_type=cpu adt-name= reg=[]
+  /device-tree/arm-io: device_type=arm-io adt-name=
+
+=== chosen ===
+  dram-base: 0x8c0000000
+  dram-size: 0x200000000
+  random-seed: 256 bytes
+  nvram-proxy-data: 8192 bytes
+  darwinboot fields: []
+
+cpus: 0 -> []
+ADT_VERIFY_DONE

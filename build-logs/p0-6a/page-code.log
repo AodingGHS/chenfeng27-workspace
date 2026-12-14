@@ -1,0 +1,248 @@
+at 2026-12-14T08:37:36+08:00
+
+=== UniXNUUiShowDiagPage (current) ===
+UniXNUUiShowDiagPage (
+  IN UNIXNU_UI                           *Ui,
+  IN CONST CHAR16                        Lines[][UNIXNU_DIAG_LINE_MAX],
+  IN UINTN                               Count,
+  IN UINT32                              Seconds
+  )
+{
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Black   = PIXEL (0x00, 0x00, 0x00);
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  White   = PIXEL (0xFF, 0xFF, 0xFF);
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Green   = PIXEL (0x50, 0xE0, 0x70);
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Amber   = PIXEL (0xF0, 0xC0, 0x40);
+  UINTN                          Scale;
+  UINTN                          LineH;
+  UINTN                          Top;
+  UINTN                          Left;
+  UINTN                          Index;
+  UINT32                         ElapsedMs = 0;
+  CHAR16                         Footer[64];
+  UINTN                          FooterY;
+
+  if ((gST->ConOut != NULL) && ((Ui->Mode != UniXNUUiGraphics) || (Ui->Gop == NULL))) {
+    //
+    // Text console fallback: the boot manager may run without a GOP handle
+    // (text mode).  Render the same page with the simple text output.
+    //
+    gST->ConOut->EnableCursor (gST->ConOut, FALSE);
+    gST->ConOut->ClearScreen (gST->ConOut);
+    for (Index = 0; Index < Count; Index++) {
+      gST->ConOut->OutputString (gST->ConOut, (CHAR16 *)Lines[Index]);
+      gST->ConOut->OutputString (gST->ConOut, L"\r\n");
+    }
+    for (;;) {
+      EFI_INPUT_KEY  Key;
+      UINT32         Remaining;
+
+      Remaining = (Seconds * 1000 > ElapsedMs) ? (UINT32)((Seconds * 1000 - ElapsedMs) / 1000) : 0;
+      UnicodeSPrint (Footer, sizeof (Footer), L"\rCONTINUE IN %u s (any key)   ", Remaining);
+      gST->ConOut->OutputString (gST->ConOut, Footer);
+      if (Remaining == 0) {
+        break;
+      }
+      if ((gST->ConIn != NULL) && !EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
+        break;
+      }
+      gBS->Stall (250000);
+      ElapsedMs += 250;
+    }
+    gST->ConOut->OutputString (gST->ConOut, L"\r\n");
+    return;
+  }
+
+  if ((Ui == NULL) || (Ui->Gop == NULL) || (Lines == NULL)) {
+    return;
+  }
+
+  //
+  // Fit every line plus a footer on screen; never go below scale 1.
+  //
+  Scale = 1;
+  while ((Count + 2) * UNIXNU_GLYPH_HEIGHT * (Scale + 1) <= Ui->Height / 2) {
+    Scale++;
+  }
+  LineH = UNIXNU_GLYPH_HEIGHT * Scale;
+  Top   = LineH;
+  Left  = (Ui->Width > UNIXNU_DIAG_LINE_MAX * UNIXNU_GLYPH_WIDTH * Scale)
+            ? (Ui->Width - UNIXNU_DIAG_LINE_MAX * UNIXNU_GLYPH_WIDTH * Scale) / 2 : 0;
+
+  FillRect (Ui, 0, 0, Ui->Width, Ui->Height, Black);
+  for (Index = 0; Index < Count; Index++) {
+    EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Color = White;
+
+    if (StrStr (Lines[Index], L"FAIL") != NULL) {
+      Color = Amber;
+    } else if (StrStr (Lines[Index], L"OK") != NULL) {
+      Color = Green;
+    }
+    DrawText (Ui, Left, Top + Index * LineH, Lines[Index], Scale, Color, Black, Ui->Width);
+  }
+
+  FooterY = Top + Count * LineH + LineH;
+  for (;;) {
+    EFI_INPUT_KEY  Key;
+    UINT32         Remaining;
+
+    Remaining = (Seconds * 1000 > ElapsedMs) ? (UINT32)((Seconds * 1000 - ElapsedMs) / 1000) : 0;
+    UnicodeSPrint (Footer, sizeof (Footer), L"CONTINUE TO MENU IN %u s - PRESS ANY KEY", Remaining);
+    DrawText (Ui, Left, FooterY, Footer, Scale, White, Black, Ui->Width);
+    if (Remaining == 0) {
+      break;
+    }
+    if ((gST->ConIn != NULL) && !EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
+      break;
+    }
+    gBS->Stall (250000);
+    ElapsedMs += 250;
+  }
+}
+
+=== DiagRender.c (current) ===
+/** @file
+  P0-4 diagnostic page: copy the driver trace, merge the config half, render one
+  screen before the menu countdown, then wait at least 120 seconds.
+
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+**/
+
+#include "Internal.h"
+#include <Protocol/UniXNUDiag.h>
+
+#define UNIXNU_DIAG_SECONDS  120
+
+VOID
+UniXNUDiagRender (
+  IN UNIXNU_UI  *Ui
+  )
+{
+  UNIXNU_DIAG_PROTOCOL  *Protocol = NULL;
+  UNIXNU_DIAG_TRACE      Trace;
+  UNIXNU_DIAG_TRACE     *ConfigTrace;
+  CHAR16                 Lines[UNIXNU_DIAG_LINES][UNIXNU_DIAG_LINE_MAX];
+  UINTN                  Count;
+
+  ZeroMem (&Trace, sizeof (Trace));
+  if (!EFI_ERROR (gBS->LocateProtocol (&gUniXNUDiagProtocolGuid, NULL, (VOID **)&Protocol)) &&
+      (Protocol != NULL) && (Protocol->Trace != NULL))
+  {
+    CopyMem (&Trace, Protocol->Trace, sizeof (Trace));
+    Trace.TracePresent = 1;
+  } else {
+    //
+    // No driver trace: say NO TRACE, do not infer that the driver failed.
+    //
+    Trace.TracePresent = 0;
+    Trace.BuildId      = 20261214;
+  }
+
+  ConfigTrace = UniXNUConfigDiagTrace ();
+  if (ConfigTrace != NULL) {
+    Trace.VolumesSeen     = ConfigTrace->VolumesSeen;
+    Trace.BootVolumeSeen  = ConfigTrace->BootVolumeSeen;
+    Trace.VolumeState     = ConfigTrace->VolumeState;
+    Trace.VolumeStatus    = ConfigTrace->VolumeStatus;
+    Trace.ReadState       = ConfigTrace->ReadState;
+    Trace.ReadStatus      = ConfigTrace->ReadStatus;
+    Trace.ReadBytes       = ConfigTrace->ReadBytes;
+    Trace.TomlState       = ConfigTrace->TomlState;
+    Trace.TomlStatus      = ConfigTrace->TomlStatus;
+    Trace.TomlLine        = ConfigTrace->TomlLine;
+    Trace.ApplyState      = ConfigTrace->ApplyState;
+    Trace.ApplyStatus     = ConfigTrace->ApplyStatus;
+    Trace.EntryCount      = ConfigTrace->EntryCount;
+    Trace.SourceKind      = ConfigTrace->SourceKind;
+    Trace.RamHandleFound  = ConfigTrace->RamHandleFound;
+    Trace.RamSfs          = ConfigTrace->RamSfs;
+    Trace.SfsTotal        = ConfigTrace->SfsTotal;
+    Trace.SfsFromFv       = ConfigTrace->SfsFromFv;
+    Trace.SfsFromBlock    = ConfigTrace->SfsFromBlock;
+    Trace.SfsUnknown      = ConfigTrace->SfsUnknown;
+    if ((Trace.FirstFailStage == 0) && (ConfigTrace->FirstFailStage != 0)) {
+      Trace.FirstFailStage = ConfigTrace->FirstFailStage;
+      Trace.FirstFailId    = ConfigTrace->FirstFailId;
+      Trace.FirstFailCode  = ConfigTrace->FirstFailCode;
+    }
+  }
+
+  Count = UniXNUDiagFormat (&Trace, Lines);
+  UniXNUUiShowDiagPage (Ui, Lines, Count, UNIXNU_DIAG_SECONDS);
+}
+
+=== DrawText implementation ===
+DrawText (
+  IN UNIXNU_UI                          *Ui,
+  IN UINTN                          X,
+  IN UINTN                          Y,
+  IN CONST CHAR16                   *Text,
+  IN UINTN                          Scale,
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Foreground,
+  IN EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Background,
+  IN UINTN                          MaxWidth
+  )
+{
+  UINTN                          Len;
+  UINTN                          Cw;
+  UINTN                          Ch;
+  UINTN                          W;
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  *Buffer;
+  UINTN                          Index;
+  UINTN                          Row;
+  UINTN                          Col;
+  UINTN                          Sy;
+  UINTN                          Sx;
+  CHAR16                         C;
+  CONST UINT8                    *Glyph;
+  UINTN                          Base;
+
+  Len = StrLen (Text);
+  Cw  = UNIXNU_GLYPH_WIDTH * Scale;
+  Ch  = UNIXNU_GLYPH_HEIGHT * Scale;
+  if ((MaxWidth > 0) && (Len * Cw > MaxWidth)) {
+    Len = MaxWidth / Cw;
+  }
+
+  if ((Len == 0) || (X >= Ui->Width) || (Y + Ch > Ui->Height)) {
+    return 0;
+  }
+
+  Len = MIN (Len, (Ui->Width - X) / Cw);
+  W   = Len * Cw;
+  if (W == 0) {
+    return 0;
+  }
+
+  Buffer = AllocatePool (W * Ch * sizeof (EFI_GRAPHICS_OUTPUT_BLT_PIXEL));
+  if (Buffer == NULL) {
+    return 0;
+  }
+
+  for (Index = 0; Index < W * Ch; Index++) {
+    Buffer[Index] = Background;
+  }
+
+  for (Index = 0; Index < Len; Index++) {
+    C     = Text[Index];
+    Glyph = gCaFontGlyphs[((C >= 0x20) && (C <= 0x7E)) ? (C - 0x20) : ('?' - 0x20)];
+    for (Row = 0; Row < UNIXNU_GLYPH_HEIGHT; Row++) {
+      for (Col = 0; Col < UNIXNU_GLYPH_WIDTH; Col++) {
+        if ((Glyph[Row] & (0x80 >> Col)) == 0) {
+          continue;
+        }
+
+        Base = (Row * Scale) * W + Index * Cw + Col * Scale;
+        for (Sy = 0; Sy < Scale; Sy++) {
+          for (Sx = 0; Sx < Scale; Sx++) {
+            Buffer[Base + Sy * W + Sx] = Foreground;
+          }
+        }
+      }
+    }
+  }
+
+  Ui->Gop->Blt (Ui->Gop, Buffer, EfiBltBufferToVideo, 0, 0, X, Y, W, Ch, 0);
+  FreePool (Buffer);
+  return W;
+}
+PAGE_CODE_DONE

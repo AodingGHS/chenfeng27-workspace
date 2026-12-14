@@ -1,0 +1,144 @@
+===== DarwinBoot.c ParseKernelHeader =====
+136: ParseKernelHeader (CONST UINT8 *Data, UINTN Size, UINTN Header, KERNEL *Kernel)
+137: {
+138:   UINTN    Offset;
+139:   UINTN    End;
+140:   UINTN    Index;
+141:   UINTN    Other;
+142:   UINT32   Count;
+143:   UINT32   Command;
+144:   UINT32   Length;
+145:   SEGMENT  *Segment;
+146:   BOOLEAN  HasEntry;
+147:   BOOLEAN  Executable;
+148: 
+149:   if ((Header > Size) || (Size - Header < 32) ||
+150:       (U32 (Data + Header) != 0xfeedfacf) || (U32 (Data + Header + 4) != 0x100000c) ||
+151:       (((U32 (Data + Header + 8) & 0x00ffffff) != 0) &&
+152:        ((U32 (Data + Header + 8) & 0x00ffffff) != 2)) ||
+153:       ((U32 (Data + Header + 12) != 2) &&
+154:        ((Header != 0) || (U32 (Data + Header + 12) != 12)))) {
+155:     return EFI_UNSUPPORTED;
+156:   }
+157:   if (U32 (Data + Header + 20) > Size - Header - 32) { return EFI_LOAD_ERROR; }
+158:   ZeroMem (Kernel, sizeof (*Kernel));
+159:   Count = U32 (Data + Header + 16);
+160:   End = Header + 32 + U32 (Data + Header + 20);
+161:   Offset = Header + 32;
+162:   HasEntry = FALSE;
+163:   for (Index = 0; Index < Count; Index++) {
+164:     if (End - Offset < 8) { return EFI_LOAD_ERROR; }
+165:     Command = U32 (Data + Offset);
+166:     Length = U32 (Data + Offset + 4);
+167:     if ((Length < 8) || (Length & 7) || (Length > End - Offset)) { return EFI_LOAD_ERROR; }
+168:     if (Command == 0x19) {
+169:       if ((Length < 72) || (U32 (Data + Offset + 64) > (Length - 72) / 80) ||
+170:           (Kernel->Count == MAX_SEGMENTS)) { return EFI_LOAD_ERROR; }
+171:       if (U64 (Data + Offset + 32) != 0) {
+172:         Segment = &Kernel->Segments[Kernel->Count++];
+173:         Segment->Address = U64 (Data + Offset + 24);
+174:         Segment->Size = U64 (Data + Offset + 32);
+175:         Segment->FileOffset = U64 (Data + Offset + 40);
+176:         Segment->FileSize = U64 (Data + Offset + 48);
+177:         Segment->Protection = U32 (Data + Offset + 60);
+178:         if ((Segment->Size > WINDOW_SIZE) || (Segment->Address > MAX_UINT64 - Segment->Size) ||
+179:             (Segment->FileSize > Segment->Size) || (Segment->FileOffset > Size) ||
+180:             (Segment->FileSize > Size - Segment->FileOffset)) { return EFI_LOAD_ERROR; }
+181:       }
+182:     } else if (Command == 5) {
+183:       if (HasEntry || (Length != 288) || (U32 (Data + Offset + 8) != 6) ||
+184:           (U32 (Data + Offset + 12) != 68)) { return EFI_LOAD_ERROR; }
+185:       Kernel->Entry = U64 (Data + Offset + 272);
+186:       HasEntry = TRUE;
+187:     }
+188:     Offset += Length;
+189:   }
+190:   if ((Offset != End) || !HasEntry || (Kernel->Count == 0)) { return EFI_LOAD_ERROR; }
+191:   Kernel->Base = MAX_UINT64;
+192:   Executable = FALSE;
+193:   for (Index = 0; Index < Kernel->Count; Index++) {
+194:     Segment = &Kernel->Segments[Index];
+195:     Kernel->Base = MIN (Kernel->Base, Segment->Address);
+196:     Kernel->End = MAX (Kernel->End, Segment->Address + Segment->Size);
+197:     if ((Kernel->Entry >= Segment->Address) && (Kernel->Entry - Segment->Address < Segment->FileSize) &&
+198:         ((Segment->Protection & 4) != 0)) { Executable = TRUE; }
+199:     for (Other = 0; Other < Index; Other++) {
+200:       if ((Segment->Address < Kernel->Segments[Other].Address + Kernel->Segments[Other].Size) &&
+201:           (Kernel->Segments[Other].Address < Segment->Address + Segment->Size)) { return EFI_LOAD_ERROR; }
+202:     }
+203:   }
+204:   if (!Executable || (Kernel->Entry & 3) || (Kernel->Base & EFI_PAGE_MASK) ||
+205:       (Kernel->Base > MAX_UINT64 - WINDOW_SIZE) ||
+206:       (Kernel->End - Kernel->Base > WINDOW_SIZE - SIZE_2MB)) { return EFI_LOAD_ERROR; }
+207:   return EFI_SUCCESS;
+208: }
+
+----- fallback: grep function bodies -----
+136:ParseKernelHeader (CONST UINT8 *Data, UINTN Size, UINTN Header, KERNEL *Kernel)
+214:ParseKernel (CONST UINT8 *Data, UINTN Size, KERNEL *Kernel)
+230:  Status = ParseKernelHeader (Data, Size, 0, Kernel);
+263:        Status = ParseKernelHeader (Data, Size, Header, &Member);
+656:PlaceImage (
+1064:  Status = ParseKernel (Image, ImageSize, &Kernel);
+1193:    PlaceImage (BLOCK_SIZE + (Kernel.Base & (BLOCK_SIZE - 1)), &Kernel, TreeSize, RamdiskBytes, TrustCacheSize, AddonSize, PolicySize, &Layout);
+1206:  PlaceImage (Address, &Kernel, TreeSize, RamdiskBytes, TrustCacheSize, AddonSize, PolicySize, &Layout);
+
+===== loader_header_host.cpp (full) =====
+// Host shim for the original DarwinBoot parser. The input is only read as data.
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using UINT64=uint64_t; using UINT32=uint32_t; using UINT8=uint8_t; using UINTN=size_t;
+using BOOLEAN=bool; using EFI_STATUS=int;
+#define STATIC static
+#define VOID void
+#define CONST const
+#define TRUE true
+#define FALSE false
+#define MAX_UINT64 UINT64_MAX
+#define SIZE_2MB (2ULL<<20)
+#define SIZE_256MB (256ULL<<20)
+#define SIZE_16KB 16384ULL
+#define EFI_PAGE_SIZE 4096ULL
+#define EFI_PAGE_MASK 4095ULL
+#define EFI_SUCCESS 0
+#define EFI_LOAD_ERROR __LINE__
+#define EFI_UNSUPPORTED __LINE__
+#define EFI_ERROR(s) ((s)!=0)
+#define MIN(a,b) ((a)<(b)?(a):(b))
+#define MAX(a,b) ((a)>(b)?(a):(b))
+#define ALIGN_VALUE(a,b) (((a)+(b)-1)&~((b)-1))
+#define ZeroMem(p,n) memset(p,0,n)
+#define CompareMem memcmp
+static UINT32 ReadUnaligned32(const UINT32 *p){UINT32 n; memcpy(&n,p,4);return n;}
+static UINT64 ReadUnaligned64(const UINT64 *p){UINT64 n; memcpy(&n,p,8);return n;}
+#include "Extracted.inc"
+
+int main(int argc,char **argv) {
+  if(argc!=4 && argc!=5) return 2;
+  std::ifstream f(argv[1],std::ios::binary|std::ios::ate);
+  if(!f || f.tellg()<32 || f.tellg()>static_cast<std::streamoff>(KERNEL_LIMIT)) return 3;
+  std::vector<UINT8> data(f.tellg());
+  f.seekg(0);
+  if(!f.read(reinterpret_cast<char*>(data.data()),data.size())) return 4;
+  KERNEL k{};
+  if(argc==5) {
+    std::cout<<ParseKernelHeader(data.data(),data.size(),std::stoull(argv[4]),&k)<<"\n";
+    return 0;
+  }
+  if(!EFI_ERROR(ParseKernel(data.data(),31,&k))) return 5;
+  auto root=ParseKernelHeader(data.data(),data.size(),0,&k);
+  if(EFI_ERROR(root)){std::cout<<"rejected "<<root<<" root\n";return 0;}
+  KERNEL header=k;
+  auto status=ParseKernel(data.data(),data.size(),&k);
+  if(EFI_ERROR(status)){std::cout<<"rejected "<<status<<" fileset "
+    <<header.Base<<" "<<header.End<<" "<<header.Entry<<"\n";return 0;}
+  UINT64 base=ALIGN_VALUE(std::stoull(argv[2]),BLOCK_SIZE)+(k.Base&(BLOCK_SIZE-1));
+  LAYOUT l{};
+  PlaceImage(base,&k,std::stoull(argv[3]),0,0,0,0,&l);
+  std::cout<<k.Base<<" "<<k.End<<" "<<k.Entry<<" "<<k.Count<<" "<<base<<" "
+           <<l.Args<<" "<<l.Tree<<" "<<l.Used<<"\n";
+}
+PHASE2_PARSER_DONE

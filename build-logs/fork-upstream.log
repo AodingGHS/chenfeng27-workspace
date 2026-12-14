@@ -1,0 +1,37 @@
+-- fork parent repo (from GitHub API) --
+UniXNU/UniXNU
+-- fork full name --
+AodingGHS/UniXNU
+-- fork git log (oldest first, first 6) --
+46e7331 Merge pull request #366 from zus12873/perf/macos-kernel-vm-locationd-fixes
+f6328b8 boot-template: tolerate liblzma builds that reject the alone format or memlimit
+daab1c6 tests: skip the boot-template cases that the runner's liblzma rejects
+60d33e5 tests: record the runner's liblzma firmware-volume errors as skips
+441e2dd tests: skip subtest cases that the runner's liblzma rejects
+2c84881 ci: read the Xcode version without a pipe that xcodebuild cannot survive
+-- fork HEAD --
+981921afb200dd1a803c83043f9adc93458450b4
+-- try to fetch upstream UniXNU/UniXNU --
+warning: 5e033b1909871e9a938eef791c654926f0d1c3d4:.gitmodules, multiple configurations found for 'submodule.kits/XnuPrelink.url'. Skipping second one!
+warning: 5e033b1909871e9a938eef791c654926f0d1c3d4:.gitmodules, multiple configurations found for 'submodule.kits/VerifiedRoot.path'. Skipping second one!
+warning: 5e033b1909871e9a938eef791c654926f0d1c3d4:.gitmodules, multiple configurations found for 'submodule.kits/VerifiedRoot.url'. Skipping second one!
+upstream HEAD: 46e733132a52b16fb92f12802cfbe244814e6f2b
+merge-base: 46e733132a52b16fb92f12802cfbe244814e6f2b
+-- commits on fork not in upstream --
+981921a profiles: give the iPhone 27.0.1 profile roots verified in its own kernelcache and the fileset pairing arguments
+29a7d42 profiles: add the iPhone 27.0.1 (24A446) OS profile from the chenfeng27 device repository
+fdac5e3 ci: re-indent the Xcode version read so the workflow stays valid YAML
+2c84881 ci: read the Xcode version without a pipe that xcodebuild cannot survive
+441e2dd tests: skip subtest cases that the runner's liblzma rejects
+60d33e5 tests: record the runner's liblzma firmware-volume errors as skips
+daab1c6 tests: skip the boot-template cases that the runner's liblzma rejects
+f6328b8 boot-template: tolerate liblzma builds that reject the alone format or memlimit
+-- files changed vs upstream (diffstat) --
+ .github/workflows/macos.yml                      |   5 +-
+ profiles/os/ios-27.0.1-24A446/configs/ios.config |   2 +
+ profiles/os/ios-27.0.1-24A446/patches/xnu/series |   5 ++
+ profiles/os/ios-27.0.1-24A446/profile.toml       | 109 +++++++++++++++++++++++
+ scripts/unixnu/boot_template.py                  |  11 ++-
+ scripts/unixnu/test_boot_template.py             |  30 +++++++
+ 6 files changed, 159 insertions(+), 3 deletions(-)
+FORK_UPSTREAM_DONE

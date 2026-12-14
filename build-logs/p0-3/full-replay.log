@@ -1,0 +1,163 @@
+replay at 2026-12-14T08:00:26+08:00
+
+=== 1) extract the vendor ramdisk from both FINAL images ===
+C: file=vendor_boot-chenfeng27-firstboot.img header_v=4 page=4096 ramdisk_addr=0x2000000 ramdisk=29060032 sha256=08fde453257e11e82952ea060cedefb8fd2d445be4cfdd0400b63ae4cea00983
+stockbase: file=vendor_boot-chenfeng27-firstboot-stockbase.img header_v=4 page=4096 ramdisk_addr=0x1000000 ramdisk=29060032 sha256=08fde453257e11e82952ea060cedefb8fd2d445be4cfdd0400b63ae4cea00983
+C == stockbase ramdisk: True
+UNXNFAT1: magic=b'UNXNFAT1' logical=94286848 chunk=1048576 count=90
+table bytes=744, packed bytes=29060032
+chunk table validation: 90/90 ok, 0 bad
+last chunk ends at 29060031 of 29060032 packed bytes
+
+=== 2) decode all 90 chunks with the firmware's UefiDecompressLib ===
+packed=29060032 magic=UNXNFAT1 logical=94286848 chunk=1048576 count=90
+chunk 00 offset=744      length=318748  expect=1048576 OK (matched reference)
+chunk 01 offset=319496   length=332925  expect=1048576 OK (matched reference)
+chunk 02 offset=652424   length=316609  expect=1048576 OK (matched reference)
+chunk 03 offset=969040   length=198302  expect=1048576 OK (matched reference)
+chunk 04 offset=1167344  length=263892  expect=1048576 OK (matched reference)
+chunk 05 offset=1431240  length=463150  expect=1048576 OK (matched reference)
+chunk 06 offset=1894392  length=301471  expect=1048576 OK (matched reference)
+chunk 07 offset=2195864  length=281459  expect=1048576 OK (matched reference)
+chunk 08 offset=2477328  length=272367  expect=1048576 OK (matched reference)
+chunk 09 offset=2749696  length=429400  expect=1048576 OK (matched reference)
+chunk 10 offset=3179096  length=184325  expect=1048576 OK (matched reference)
+chunk 11 offset=3363424  length=316475  expect=1048576 OK (matched reference)
+chunk 12 offset=3679904  length=294747  expect=1048576 OK (matched reference)
+chunk 13 offset=3974656  length=410524  expect=1048576 OK (matched reference)
+chunk 14 offset=4385184  length=125880  expect=1048576 OK (matched reference)
+chunk 15 offset=4511064  length=168893  expect=1048576 OK (matched reference)
+chunk 16 offset=4679960  length=200707  expect=1048576 OK (matched reference)
+chunk 17 offset=4880672  length=174781  expect=1048576 OK (matched reference)
+chunk 18 offset=5055456  length=216837  expect=1048576 OK (matched reference)
+chunk 19 offset=5272296  length=193253  expect=1048576 OK (matched reference)
+chunk 20 offset=5465552  length=284497  expect=1048576 OK (matched reference)
+chunk 21 offset=5750056  length=477501  expect=1048576 OK (matched reference)
+chunk 22 offset=6227560  length=420041  expect=1048576 OK (matched reference)
+chunk 23 offset=6647608  length=380461  expect=1048576 OK (matched reference)
+chunk 24 offset=7028072  length=387319  expect=1048576 OK (matched reference)
+chunk 25 offset=7415392  length=352977  expect=1048576 OK (matched reference)
+chunk 26 offset=7768376  length=329648  expect=1048576 OK (matched reference)
+chunk 27 offset=8098024  length=369693  expect=1048576 OK (matched reference)
+chunk 28 offset=8467720  length=430287  expect=1048576 OK (matched reference)
+chunk 29 offset=8898008  length=405226  expect=1048576 OK (matched reference)
+chunk 30 offset=9303240  length=334004  expect=1048576 OK (matched reference)
+chunk 31 offset=9637248  length=349648  expect=1048576 OK (matched reference)
+chunk 32 offset=9986896  length=423243  expect=1048576 OK (matched reference)
+chunk 33 offset=10410144 length=436707  expect=1048576 OK (matched reference)
+chunk 34 offset=10846856 length=419426  expect=1048576 OK (matched reference)
+chunk 35 offset=11266288 length=399460  expect=1048576 OK (matched reference)
+chunk 36 offset=11665752 length=305548  expect=1048576 OK (matched reference)
+chunk 37 offset=11971304 length=372066  expect=1048576 OK (matched reference)
+chunk 38 offset=12343376 length=400888  expect=1048576 OK (matched reference)
+chunk 39 offset=12744264 length=400292  expect=1048576 OK (matched reference)
+chunk 40 offset=13144560 length=366662  expect=1048576 OK (matched reference)
+chunk 41 offset=13511224 length=324289  expect=1048576 OK (matched reference)
+chunk 42 offset=13835520 length=246784  expect=1048576 OK (matched reference)
+chunk 43 offset=14082304 length=376758  expect=1048576 OK (matched reference)
+chunk 44 offset=14459064 length=690566  expect=1048576 OK (matched reference)
+chunk 45 offset=15149632 length=739687  expect=1048576 OK (matched reference)
+chunk 46 offset=15889320 length=467882  expect=1048576 OK (matched reference)
+chunk 47 offset=16357208 length=385687  expect=1048576 OK (matched reference)
+chunk 48 offset=16742896 length=386507  expect=1048576 OK (matched reference)
+chunk 49 offset=17129408 length=384802  expect=1048576 OK (matched reference)
+chunk 50 offset=17514216 length=388102  expect=1048576 OK (matched reference)
+chunk 51 offset=17902320 length=343020  expect=1048576 OK (matched reference)
+chunk 52 offset=18245344 length=306673  expect=1048576 OK (matched reference)
+chunk 53 offset=18552024 length=314239  expect=1048576 OK (matched reference)
+chunk 54 offset=18866264 length=261948  expect=1048576 OK (matched reference)
+chunk 55 offset=19128216 length=243806  expect=1048576 OK (matched reference)
+chunk 56 offset=19372024 length=385661  expect=1048576 OK (matched reference)
+chunk 57 offset=19757688 length=525948  expect=1048576 OK (matched reference)
+chunk 58 offset=20283640 length=534354  expect=1048576 OK (matched reference)
+chunk 59 offset=20818000 length=519744  expect=1048576 OK (matched reference)
+chunk 60 offset=21337744 length=515269  expect=1048576 OK (matched reference)
+chunk 61 offset=21853016 length=493615  expect=1048576 OK (matched reference)
+chunk 62 offset=22346632 length=561956  expect=1048576 OK (matched reference)
+chunk 63 offset=22908592 length=567011  expect=1048576 OK (matched reference)
+chunk 64 offset=23475608 length=568715  expect=1048576 OK (matched reference)
+chunk 65 offset=24044328 length=540922  expect=1048576 OK (matched reference)
+chunk 66 offset=24585256 length=484181  expect=1048576 OK (matched reference)
+chunk 67 offset=25069440 length=416397  expect=1048576 OK (matched reference)
+chunk 68 offset=25485840 length=398346  expect=1048576 OK (matched reference)
+chunk 69 offset=25884192 length=531     expect=1048576 OK (matched reference)
+chunk 70 offset=25884728 length=18336   expect=1048576 OK (matched reference)
+chunk 71 offset=25903064 length=5091    expect=1048576 OK (matched reference)
+chunk 72 offset=25908160 length=57580   expect=1048576 OK (matched reference)
+chunk 73 offset=25965744 length=100084  expect=1048576 OK (matched reference)
+chunk 74 offset=26065832 length=376042  expect=1048576 OK (matched reference)
+chunk 75 offset=26441880 length=527223  expect=1048576 OK (matched reference)
+chunk 76 offset=26969104 length=344411  expect=1048576 OK (matched reference)
+chunk 77 offset=27313520 length=220132  expect=1048576 OK (matched reference)
+chunk 78 offset=27533656 length=213399  expect=1048576 OK (matched reference)
+chunk 79 offset=27747056 length=216721  expect=1048576 OK (matched reference)
+chunk 80 offset=27963784 length=222800  expect=1048576 OK (matched reference)
+chunk 81 offset=28186584 length=262964  expect=1048576 OK (matched reference)
+chunk 82 offset=28449552 length=191483  expect=1048576 OK (matched reference)
+chunk 83 offset=28641040 length=162567  expect=1048576 OK (matched reference)
+chunk 84 offset=28803608 length=49966   expect=1048576 OK (matched reference)
+chunk 85 offset=28853576 length=531     expect=1048576 OK (matched reference)
+chunk 86 offset=28854112 length=16290   expect=1048576 OK (matched reference)
+chunk 87 offset=28870408 length=531     expect=1048576 OK (matched reference)
+chunk 88 offset=28870944 length=83386   expect=1048576 OK (matched reference)
+chunk 89 offset=28954336 length=105695  expect=963584 OK (matched reference)
+chunks=90 failures=0 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/C.decoded.fat bytes=94286848
+replay_exit=0
+
+=== 3) byte-for-byte comparison decoded vs the original FAT ===
+BYTE-IDENTICAL: yes
+33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940  /mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/C.decoded.fat
+33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940  out/firstboot/ramdisk2.img
+
+=== 4) FAT volume readback of the restored image ===
+ Volume in drive : is UNIXNU     
+ Volume Serial Number is 82E3-98D8
+Directory for ::/EFI/UniXNU
+
+.            <DIR>     2026-12-14   7:20 
+..           <DIR>     2026-12-14   7:20 
+UNIXNU~1 TOM       469 2026-12-14   7:20  unixnu.toml
+KERNEL~1 MAC  93683712 2026-12-14   7:20  kernel.macho
+KERNEL~1 ADT     10552 2026-12-14   7:20  kernel.macho.adt
+KERNEL~1 TRU     91753 2026-12-14   7:20  kernel.macho.trustcache
+        6 files          93 786 486 bytes
+                            262 144 bytes free
+
+--- four files: digest + readback
+  [OK] kernel.macho: 93683712 B, sha256 170b7605cc7b9688 (match)
+  [OK] kernel.macho.adt: 10552 B, sha256 b1108217304cd0f6 (match)
+  [OK] kernel.macho.trustcache: 91753 B, sha256 80b0364868ad7389 (match)
+  [OK] unixnu.toml: 469 B, sha256 e7bb96c7e8644535 (match)
+FAT readback: PASS
+
+=== 5) negative tests (copies only) ===
+wrote 4 negative copies
+--- neg-truncated
+chunk 87 offset=28870408 length=531     expect=1048576 OK (matched reference)
+chunk 88 offset=28870944 length=83386   expect=1048576 OK (matched reference)
+chunk 89 offset=28954336 length=105695  expect=963584 GEOMETRY-FAIL
+chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/neg-truncated.out bytes=94286848
+exit=0 (expect non-zero)
+--- neg-offset
+chunk 87 offset=28870408 length=531     expect=1048576 OK (matched reference)
+chunk 88 offset=28870944 length=83386   expect=1048576 OK (matched reference)
+chunk 89 offset=28954336 length=105695  expect=963584 OK (matched reference)
+chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/neg-offset.out bytes=94286848
+exit=0 (expect non-zero)
+--- neg-corrupt
+chunk 87 offset=28870408 length=531     expect=1048576 OK (matched reference)
+chunk 88 offset=28870944 length=83386   expect=1048576 OK (matched reference)
+chunk 89 offset=28954336 length=105695  expect=963584 OK (matched reference)
+chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/neg-corrupt.out bytes=94286848
+exit=0 (expect non-zero)
+--- neg-logical
+reference length 94286848 != logical 94285824
+packed=29060032 magic=UNXNFAT1 logical=94285824 chunk=1048576 count=90
+exit=0 (expect non-zero)
+
+=== 6) cross-check with TianoCompress -d on the same chunks ===
+TianoCompress -d: 90/90 chunks decoded, total 94286848 bytes
+TianoCompress round-trip == original FAT: True
+
+=== cleanup ===
+FULL_REPLAY_DONE

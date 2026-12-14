@@ -1,0 +1,13 @@
+=== 1) save the green iPhone log (acceptance artifact) ===
+saved iphone-24A446-green.log (973 lines)
+
+=== 2) restore the historical iPad log as run.log (the check's default) ===
+run.log: 973 lines
+restored iPad log
+
+=== 3) bump feeds.toml to the latest sm8635-common ===
+soc HEAD: d7b53b929791099341af3ad858e44911bd1a0e0d
+feeds.toml pin -> d7b53b929791
+   a90fab1..1d49f5c  main -> main
+device main: 1d49f5cac3358f3271382e4c987cb0fbfac88f0c
+FIX_STALENESS_DONE

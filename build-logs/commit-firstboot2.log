@@ -1,0 +1,9 @@
+total 98320
+-rwxrwxrwx 1 sx sx      2856 Dec 14 06:20 README-firstboot.md
+-rwxrwxrwx 1 sx sx     10552 Dec 14 06:20 kernel.macho.adt
+-rwxrwxrwx 1 sx sx       510 Dec 14 06:20 unixnu.toml
+-rwxrwxrwx 1 sx sx 100663296 Dec 14 06:20 vendor_boot-dryrun.img
+STATUS paths updated
+   c952d0b..14d736d  main -> main
+workspace main: 14d736dd81e1a176422c34f2829170c78b987530
+COMMIT_FIRSTBOOT2_DONE

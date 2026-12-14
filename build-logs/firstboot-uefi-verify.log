@@ -1,0 +1,38 @@
+=== build log: required modules built ===
+  UniXNURamDiskDxe: 17 references
+  DarwinBoot: 22 references
+  UniXNU: 70 references
+  Gop: 0
+0 references
+  GraphicsOutput: 0
+0 references
+
+=== the DSC module list referenced by the build ===
+INFO - Building ... /home/sx/chenfeng-local/firstboot.G9qMloTC/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf [AARCH64]
+INFO - Building ... /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf [AARCH64]
+INFO - Building ... /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Application/UniXNU/UniXNU.inf [AARCH64]
+
+=== the image structure ===
+=== Mu-chenfeng-firstboot.img (1155072 bytes) ===
+  magic: b'ANDROID!'
+  decompressed shim+firmware: 3145840
+  shim ARM64 magic: b'ARMd'
+  shim header (base, size): (2802843648, 3145728)
+=== Mu-chenfeng-memory-review3.img (1159168 bytes) ===
+  magic: b'ANDROID!'
+  decompressed shim+firmware: 3145840
+  shim ARM64 magic: b'ARMd'
+  shim header (base, size): (2802843648, 3145728)
+=== Mu-chenfeng-handoff.img (1155072 bytes) ===
+  magic: b'ANDROID!'
+  decompressed shim+firmware: 3145840
+  shim ARM64 magic: b'ARMd'
+  shim header (base, size): (2802843648, 3145728)
+
+=== the new image's DarwinBoot.efi strings (MZ + names) ===
+DarwinBoot.efi bytes: 41984 MZ: True
+  found: DARWINBOOT
+  MISSING: DarwinBoot
+  MISSING: kernel.macho
+  MISSING: PlaceImage
+FIRSTBOOT_UEFI_VERIFY_DONE

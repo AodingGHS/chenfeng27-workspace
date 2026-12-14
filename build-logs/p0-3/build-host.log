@@ -1,0 +1,29 @@
+build at 2026-12-14T08:00:15+08:00
+Mu tree: /home/sx/chenfeng-local/firstboot.G9qMloTC
+
+=== the library source digest (what we compile) ===
+1eb6bcddb9ab4bafb1a0ed97ab84b5b1038350062ce883ac22876ebccf2c0bce  /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.c
+78e680ad56be7fd9bf6dac077d543c7989212a74d4ade6ce92b6d46961b040c2  /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLibInternals.h
+a577e5e4bff7d71aeb5f7a2fdde6dd4de33d9ba2ff7a38ad7d653c36830ab597  /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Include/Library/UefiDecompressLib.h
+
+=== compile ===
+In file included from /mnt/e/新建文件夹 (2)/build-logs/p0-3/host_replay.c:14:
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/string.h:37,
+                 from /mnt/e/新建文件夹 (2)/build-logs/p0-3/host_replay.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+rc=0
+-rwxrwxrwx 1 sx sx 47400 Dec 14 08:00 /mnt/e/新建文件夹 (2)/build-logs/p0-3/host_replay
+
+=== smoke test against TianoCompress' own -e output ===
+smoke packed: 124 bytes, logical: 82
+packed=124 magic=UNXNFAT1 logical=82 chunk=1048576 count=1
+chunk 00 offset=32       length=92      expect=82 OK (matched reference)
+chunks=1 failures=0 output=/tmp/p0-3-smoke.YWTM6u/smoke.out bytes=82
+SMOKE OK
+smoke byte-identical: yes
+BUILD_HOST_DONE

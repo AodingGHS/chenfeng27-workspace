@@ -25,3 +25,15 @@
 *.tgz
 *.tar
 *.tar.gz
+
+# Host-side test binaries (rebuilt by the scripts; never committed).
+host_replay
+test_format
+test_format2
+page_host_test
+abi_probe_v1
+abi_probe_v2
+vol-test
+menu-test
+# Generated distribution bundles / audit dumps.
+/dist/

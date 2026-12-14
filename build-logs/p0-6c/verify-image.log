@@ -1,0 +1,19 @@
+verify at 2026-12-14T09:04:45+08:00
+-rwxrwxrwx 1 sx sx 1159168 Dec 14 09:04 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p06c-volumes.img
+a87766e458a1c28f4e5d34161a9ae05947600128988eaff78c3ab6766b5e5d5a  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p06c-volumes.img
+
+=== extract modules from the image ===
+UniXNU.efi 107520 96924bdf4cdfd8cb33bb4f2815d4979481baa46d31945e1f621dad11bffea014
+UniXNURamDiskDxe.efi 9216 f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29
+
+=== compare extracted vs build output ===
+96924bdf4cdfd8cb33bb4f2815d4979481baa46d31945e1f621dad11bffea014  /mnt/e/新建文件夹 (2)/build-logs/p0-6c/extracted/UniXNU.efi
+96924bdf4cdfd8cb33bb4f2815d4979481baa46d31945e1f621dad11bffea014  /home/sx/chenfeng-local/p06c.work/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNUPkg/Application/UniXNU/UniXNU/OUTPUT/UniXNU.efi
+f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29  /mnt/e/新建文件夹 (2)/build-logs/p0-6c/extracted/UniXNURamDiskDxe.efi
+f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29  /home/sx/chenfeng-local/p06c.work/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe/OUTPUT/UniXNURamDiskDxe.efi
+
+=== UTF-16LE strings in the extracted real EFI (the P0-6A MISSING was an ASCII check) ===
+  found: 'CONTINUE TO MENU IN' at [101920]
+  found: 'PRESS ANY KEY' at [101974]
+  found: 'CONTINUE IN' at [100586]
+  found: '(any key)' at [100620]

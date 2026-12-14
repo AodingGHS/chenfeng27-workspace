@@ -1,0 +1,24 @@
+verify at 2026-12-14T08:42:20+08:00
+=== image ===
+-rwxrwxrwx 1 sx sx 1159168 Dec 14 08:42 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p06a-visibility.img
+33705f6709b2702528d27c103ccd7c2500f550ced68d8618a5c38867ded552bc  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p06a-visibility.img
+
+=== extract modules from the image (same parser as the historical images) ===
+UniXNU.efi 104960 45b3e474459af06da34b45323daea797e16ee369272d8efee2241e04860497b5
+UniXNURamDiskDxe.efi 9216 fd5a784578df5932da2a8d7e60b260aca69ea10ebf87db7e94bc91282ee9361c
+
+=== compare with the build output ===
+45b3e474459af06da34b45323daea797e16ee369272d8efee2241e04860497b5  /mnt/e/新建文件夹 (2)/build-logs/p0-6a/extracted/p06a/UniXNU.efi
+45b3e474459af06da34b45323daea797e16ee369272d8efee2241e04860497b5  /home/sx/chenfeng-local/p06a.work/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNUPkg/Application/UniXNU/UniXNU/OUTPUT/UniXNU.efi
+fd5a784578df5932da2a8d7e60b260aca69ea10ebf87db7e94bc91282ee9361c  /mnt/e/新建文件夹 (2)/build-logs/p0-6a/extracted/p06a/UniXNURamDiskDxe.efi
+fd5a784578df5932da2a8d7e60b260aca69ea10ebf87db7e94bc91282ee9361c  /home/sx/chenfeng-local/p06a.work/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe/OUTPUT/UniXNURamDiskDxe.efi
+
+=== build id 60601 (0x0000ECB9 LE) present in the driver ===
+UniXNURamDiskDxe.efi 60601 LE bytes found: 0 | 20261214 LE found: 0
+UniXNU.efi 60601 LE bytes found: 0 | 20261214 LE found: 0
+
+=== the page strings: forced-hold build ===
+found   CHENFENG P0-4 DIAG
+MISSING CONTINUE TO MENU IN
+MISSING FS DETAIL
+VERIFY_DONE

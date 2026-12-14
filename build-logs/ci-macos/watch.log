@@ -1,16 +1,29 @@
-watching AodingGHS/UniXNU run 49151511685  Mon Dec 14 03:11:02 CST 2026
-[03:11:03] queued 
-[03:12:05] queued 
-[03:13:07] queued 
-[03:14:08] queued 
-[03:15:10] queued 
-[03:16:12] queued 
-[03:17:13] queued 
-[03:18:15] queued 
-[03:19:17] queued 
-[03:20:19] queued 
-[03:21:20] queued 
-[03:22:21] queued 
-[03:23:22] queued 
-[03:24:23] queued 
-[03:25:24] queued 
+watching AodingGHS/UniXNU run 49169521078  Mon Dec 14 06:00:09 CST 2026
+[06:00:10] in_progress 
+[06:01:11] in_progress 
+[06:02:13] in_progress 
+[06:03:14] in_progress 
+[06:04:15] in_progress 
+[06:05:16] in_progress 
+[06:06:18] in_progress 
+[06:07:19] in_progress 
+[06:08:20] in_progress 
+[06:09:21] in_progress 
+[06:10:22] in_progress 
+[06:11:24] in_progress 
+[06:12:25] in_progress 
+[06:13:26] in_progress 
+[06:14:27] completed success
+run finished: success
+=== download log ===
+log bytes: 120385
+
+=== failed steps ===
+
+=== first error lines ===
+283:build	Check the inputs	2026-12-13T22:00:07.2468450Z ^[[36;1mfail() { echo "::error::$1"; exit 1; }^[[0m
+304:build	Check the inputs	2026-12-13T22:00:07.2477460Z ^[[36;1m    sys.exit('::error::board.toml needs [board] name')^[[0m
+307:build	Check the inputs	2026-12-13T22:00:07.2479180Z ^[[36;1m    sys.exit('::error::this board needs the platform seed for its payload: set the UNIXNU_UNIQUE_CHIP_ID secret')^[[0m
+656:build	Build kernel	2026-12-13T22:07:18.9318670Z clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+685:build	Verify the loader layout	2026-12-13T22:13:38.4159710Z ^[[36;1mif [ ! -f "$KERNEL" ]; then echo "::error::kernel.macho not found at $KERNEL"; exit 1; fi^[[0m
+WATCH_DONE Mon Dec 14 06:14:33 CST 2026

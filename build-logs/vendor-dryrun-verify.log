@@ -1,0 +1,24 @@
+=== capacity (uncompressed FAT, conservative upper bound) ===
+  partition        :  100,663,296  (96.00 MiB)
+  FAT ramdisk      :   94,137,344  (89.78 MiB)
+  stock DTB        :      950,183
+  table/bootconfig :          108 / 205
+  vbmeta           :          640
+  content end      :   95,101,568  (90.70 MiB)
+  MARGIN           :    5,561,728  (5.30 MiB)
+  fits             : True
+
+=== structural integrity ===
+  header magic     : b'VNDRBOOT'
+  DTB magic        : d00dfeed (d00dfeed ok: True )
+  stock DTB intact : True
+  AVB footer magic : b'AVBf'
+  AVB vbmeta       : offset=95100928 size=640 (retargeted to 95100928: True)
+  AVB footer at end: True
+  image == partition bytes: True
+
+=== identical-to-stock check for the untouched parts ===
+  header except ramdisk fields: False
+  bootconfig: True
+  table entries updated: (94137344, 0)
+VENDOR_DRYRUN_VERIFY_DONE

@@ -1,0 +1,8 @@
+=== CI run 49160421300 status ===
+in_progress  
+
+=== commit workspace + device repos ===
+The following paths are ignored by one of your .gitignore files:
+build-logs/sm8635/ios-27.0.1-24A446/hardware.dtb
+hint: Use -f if you really want to add them.
+hint: Disable this message with "git config set advice.addIgnoredFile false"

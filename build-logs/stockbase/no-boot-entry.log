@@ -1,0 +1,44 @@
+search at 2026-12-14T07:54:16+08:00
+
+=== UniXNU package: 'no boot entry' ===
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1601:      AsciiStrCpyS (Config->Notice, sizeof (Config->Notice), "no boot entry found");
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1602:      UniXNULog ("config: no boot entry found");
+
+=== Mu checkout: 'no boot entry' ===
+/home/sx/mu-silicium/Mu_Basecore/ArmPkg/Library/PlatformBootManagerLib/PlatformBm.c
+/home/sx/mu-silicium/Mu_Basecore/ShellPkg/Library/UefiShellDebug1CommandsLib/SmbiosView/SmbiosViewStrings.uni
+/home/sx/mu-silicium/Mu_Basecore/MdeModulePkg/Include/Library/PlatformBootManagerLib.h
+/home/sx/mu-silicium/Binaries/caprip/MbmPkg/Core/Drivers/MotUtagsDictDxe/MotUtagsDictDxe.efi
+/home/sx/mu-silicium/Binaries/caprip/MbmPkg/Core/Drivers/MotStorageDxe/MotStorageDxe.efi
+/home/sx/mu-silicium/Binaries/cebu/MbmPkg/Core/Drivers/MotUtagsDictDxe/MotUtagsDictDxe.efi
+/home/sx/mu-silicium/Binaries/cebu/MbmPkg/Core/Drivers/MotStorageDxe/MotStorageDxe.efi
+/home/sx/mu-silicium/Common/Mu_OEM_Sample/OemPkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.c
+/home/sx/mu-silicium/Common/Mu/MsCorePkg/Library/DeviceBootManagerLibNull/DeviceBootManagerLibNull.c
+/home/sx/mu-silicium/Common/Mu/MsCorePkg/Library/PlatformBootManagerLib/MsPlatform.c
+
+=== Mu: the exact string (case-insensitive) ===
+
+=== UniXNU app: what prints when the menu has no entries ===
+80:    UnicodeSPrint (Line, sizeof (Line), L"Select an entry");
+136:             : L"No input device: the default entry boots when the timer ends"
+429:  UnicodeSPrint (Line, sizeof (Line), L"%s", Entry->Confirm);
+442:      UnicodeSPrint (Line, sizeof (Line), L"<  %s  >", (Shown + 1 == Items) ? L"Cancel" : Entry->ConfirmTitles[Shown]);
+
+=== UniXNU app: RunXnu failure path messages ===
+21:      UniXNULog ("action: reset");
+25:      UniXNULog ("action: shutdown");
+29:      UniXNULog ("action: exit");
+60:    UniXNULog ("xnu: no loader protocol installed; UniXNU does not provide one");
+67:    UniXNULog ("xnu: unsupported loader revision or missing Boot callback");
+77:    UniXNULog ("xnu: loader revision 1 cannot accept kexts");
+92:  UniXNULog ("xnu: handing off %u staged kext(s) to loader", (UINT32)KextCount);
+118:  UniXNULog ("boot: entry '%a' (%s)", (Entry->Id != NULL) ? Entry->Id : "?", Entry->Title);
+121:    UniXNULog ("kext: invalid entry configuration; boot refused");
+149:      UniXNULog ("boot: cannot read initrd %s: %r", Entry->Initrd, Status);
+156:        UniXNULog ("boot: cannot publish initrd: %r", Status);
+160:      UniXNULog ("boot: initrd %s, %u bytes on LoadFile2 initrd media", Entry->Initrd, (UINT32)InitrdSize);
+
+=== the built-in menu path: when is mBuiltinConfig used? ===
+35:STATIC CONST CHAR8  mBuiltinConfig[] =
+1589:    Status = TomlParse (mBuiltinConfig, sizeof (mBuiltinConfig) - 1, &Root, Error, sizeof (Error));
+NO_BOOT_ENTRY_SEARCH_DONE

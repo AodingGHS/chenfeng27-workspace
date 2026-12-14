@@ -1,0 +1,56 @@
+sample time: 2026-12-14T07:44:31+08:00  tz=CST
+
+OK       1155072  fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  2026-12-11 02:19:17.660781800 +0800  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+OK     100663296  ad4309b8385076fd43df4f5d38edb0c5810915e24ffbb0af9e688ba38246d9f9  2026-12-10 10:04:24.931805600 +0800  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng.img
+OK      16777216  61b951f06e39304c1030db510052b52323e2880c9bb8fe82437bac95bd00441c  2026-12-10 09:28:06.009835000 +0800  /mnt/e/新建文件夹 (2)/out/chenfeng-payload.img
+
+=== historical build logs referencing these digests / files ===
+/mnt/e/新建文件夹 (2)/build-logs/collect-debug.log
+/mnt/e/新建文件夹 (2)/build-logs/collect-diag.log
+/mnt/e/新建文件夹 (2)/build-logs/collect-stage-c.log
+/mnt/e/新建文件夹 (2)/build-logs/diag-build3.log
+/mnt/e/新建文件夹 (2)/build-logs/diag-build4.log
+/mnt/e/新建文件夹 (2)/build-logs/diag-build5.log
+/mnt/e/新建文件夹 (2)/build-logs/final-artifacts.log
+/mnt/e/新建文件夹 (2)/build-logs/image-choice.log
+/mnt/e/新建文件夹 (2)/build-logs/image-markers.log
+/mnt/e/新建文件夹 (2)/build-logs/image-provenance.log
+/mnt/e/新建文件夹 (2)/build-logs/images.log
+/mnt/e/新建文件夹 (2)/build-logs/inspect-vb.log
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-1/logs.log
+/mnt/e/新建文件夹 (2)/build-logs/payload-build16.log
+/mnt/e/新建文件夹 (2)/build-logs/payload-verify.log
+/mnt/e/新建文件夹 (2)/build-logs/preflight-check.log
+/mnt/e/新建文件夹 (2)/build-logs/root-inspect.log
+/mnt/e/新建文件夹 (2)/build-logs/sec-patch-build.log
+/mnt/e/新建文件夹 (2)/build-logs/status-91.md
+
+=== who produced fd4ee9f6 / ad4309b8 / 61b951f0 ? ===
+/mnt/e/新建文件夹 (2)/build-logs/p0-1/logs.log:278:  vendor_boot-chenfeng.img                   ad4309b8385076fd v4 pg4096 ram=  16777216 other dtb=950183 addr=0x1000000 end=0x2000000
+/mnt/e/新建文件夹 (2)/build-logs/status-91.md:5:装上「失败原因停留」的诊断 loader（`Mu-chenfeng-diag.img`，`fd4ee9f6a74f4767…`）后，`mdroot4-iosroot` 版实机停在：
+/mnt/e/新建文件夹 (2)/build-logs/uefi-diag-build.log:8:fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+/mnt/e/新建文件夹 (2)/build-logs/uefi-inventory.log:26:fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+
+=== STATUS 11.5 / 12 section headers ===
+261:## 11. 根因：Mu-Silicium 的上游 SEC 少了一半交接（已修）+ ABL 只认 vendor_boot 的 ramdisk
+344:## 12. 真机结果：payload 链路全通（2026-12-10 10:1x）
+5119:## 110. UFS 链路已确认 UP；卡点在「首条 UTP 命令不完成」（2026-12-11 09:47）
+5165:## 111. UTP 通道定性结论（2026-12-11 10:45）
+5194:## 112. 问题分析汇总与「明早两次刷机」方案（2026-12-11 11:17）
+5234:## 113. 明早的三张镜像（按信息量排序，内核 `52973137…`）
+5263:## 114. UEFI 直接重启到 fastboot（2026-12-11 12:00）
+5306:## 115. 按项目文档重定路线：回到「userdata 根镜像」主流程（2026-12-11 12:20）
+5351:## 116. 首次根启动镜像（不做签名验证）已就绪（2026-12-11 16:13）
+5388:## 117. SMMU 无罪：bypass 确认生效，卡点锁定 UTP 提交（2026-12-11 18:50）
+
+=== photo index candidates (payload / menu photos) ===
+/mnt/e/新建文件夹 (2)/build-logs/bootmenu-schema.log
+/mnt/e/新建文件夹 (2)/build-logs/DEBUG-SUMMARY.md
+/mnt/e/新建文件夹 (2)/build-logs/firstboot-inventory.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-1/manifest.json
+/mnt/e/新建文件夹 (2)/build-logs/p0-1/REPORT.md
+/mnt/e/新建文件夹 (2)/build-logs/payload-build16.log
+/mnt/e/新建文件夹 (2)/build-logs/payload-verify.log
+/mnt/e/新建文件夹 (2)/STATUS.md
+SAMPLE_DONE

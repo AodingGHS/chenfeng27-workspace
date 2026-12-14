@@ -1,0 +1,6 @@
+verified P07 image, packed payload and FAT 2cb62ec6708dbcdafeb48e287eff9cd077ee3ed8e7db27d4427f82eee983db11
+/chosen/memory-map ['name']
+TC bytes 91753 header 30830166641604494d34501604747273741601310483016650 count as bundle 1711375152
+source matches StaticTrustCache: True
+TrustCacheOffset == MAX_UINTN; separate ValidTrustCaches(raw file) == FALSE
+If file read succeeds: DarwinBoot.c:1108 short-circuit -> EFI_COMPROMISED_DATA

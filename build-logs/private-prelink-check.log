@@ -1,0 +1,23 @@
+=== prelink.log wrote / kernel lines ===
+wrote /Users/runner/work/UniXNU-private-build/UniXNU-private-build/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/kernel/.prelink-zln0asdl/kernel.macho (93683712 bytes)
+
+=== site count ===
+sites: 1537
+
+=== loader-header-verify.log ===
+===== loader verify: kernel.macho =====
+size:  93683712 bytes
+sha256: 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+compiling with: xcrun clang++
+running PlaceImage full-path check...
+18446744005107531776 18446744005201215488 18446744005172012168 10 37580980224 37674663936 37674668032 93700096
+===== loader verify result: PASS =====
+
+=== display build (49169521078) comparison ===
+===== loader verify: kernel.macho =====
+size:  93634560 bytes
+sha256: 81e98ccef0ccc6d921635e6b867ae30b85d117bb4f30f5b94ab38b93170740ca
+compiling with: xcrun clang++
+running PlaceImage full-path check...
+18446744005107531776 18446744005201166336 18446744005172012168 10 37580980224 37674614784 37674618880 93650944
+PRIVATE_PRELINK_CHECK_DONE

@@ -1,0 +1,321 @@
+===== check_loader_header.py =====
+"""Reference and historical controls only. No payload packaging or device operations."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import tempfile
+import tomllib
+from check_mr3 import measure_mr3
+from check_fileset import entries
+from check_adt_memory import chosen
+
+ROOT = Path(__file__).resolve().parents[1]
+IOS = ROOT/"ios27"
+DEST = ROOT/"build-logs/sm8635/ios-27.0.1-24A446"
+DRIVER = ROOT/"chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c"
+
+
+def member_info(data):
+    def commands(header):
+        count,length = struct.unpack_from("<II",data,header+16)
+        at = header+32
+        stop = at+length
+        if stop>len(data):
+            raise ValueError("invalid command area")
+        for _ in range(count):
+            if at+8>stop:
+                raise ValueError("truncated command")
+            cmd,n = struct.unpack_from("<II",data,at)
+            if n<8 or at+n>stop:
+                raise ValueError("invalid command size")
+            yield cmd,data[at:at+n]
+            at+=n
+        if at!=stop:
+            raise ValueError("command count mismatch")
+    header, = [struct.unpack_from("<Q",buf,16)[0] for cmd,buf in commands(0)
+               if cmd==0x80000035 and buf[struct.unpack_from("<I",buf,24)[0]:].split(b"\0")[0]==b"com.apple.kernel"]
+    member = list(commands(header))
+    entry, = [struct.unpack_from("<Q",buf,272)[0] for cmd,buf in member if cmd==5]
+    exec_ranges = []
+    for cmd,buf in member:
+        if cmd==25 and struct.unpack_from("<I",buf,60)[0]&4:
+            va,_,_,n=struct.unpack_from("<QQQQ",buf,24)
+            if n:
+                exec_ranges.append((va,va+n))
+    return header,entry,exec_ranges
+
+
+def compile_host(folder):
+    src = DRIVER.read_text()
+    def cut(first, last):
+        begin = src.index(first)
+        return '#line %d "DarwinBoot.c"\n' % (src.count("\n",0,begin)+1) + src[begin:src.index(last,begin)]
+    code = (cut("#define WINDOW_SIZE","STATIC EFI_HANDLE")+
+            cut("STATIC UINT32 U32","STATIC\nEFI_STATUS\nReadBootVideo")+
+            cut("STATIC\nEFI_STATUS\nParseKernelHeader","STATIC\nBOOLEAN\nAdtNode")+
+            cut("STATIC\nVOID\nPlaceImage","// The table for free memory outside"))
+    (folder/"Extracted.inc").write_text(code)
+    exe = folder/"read-header"
+    subprocess.run(["g++","-std=c++17","-Wall","-Wextra","-Werror","-fsanitize=undefined",
+                    "-fno-sanitize-recover=all","-I",folder,IOS/"loader_header_host.cpp","-o",exe],check=True)
+    return exe
+
+
+def inspect(exe,path,mr,tree_size=0,pin=None):
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if pin is not None:
+        if digest != pin:
+            raise ValueError("unrecognized stock input")
+        entries(data)
+    marker = re.search(rb"Darwin Kernel Version ([0-9.]+):[^\0]{0,240}",data)
+    if not marker:
+        raise ValueError("no version marker")
+    result = dict(path=str(path.relative_to(ROOT)),sha256=digest,bytes=len(data),
+                  banner=marker.group().decode(),darwin=marker[1].decode(),
+                  mach_type=struct.unpack_from("<I",data,12)[0],tree_bytes=tree_size)
+    start = int(mr["descriptor_start"],16)
+    fields = subprocess.check_output([exe,path,str(start),str(tree_size)],text=True).split()
+    if fields[0]=="rejected":
+        line = int(fields[1])
+        result.update(parser_accepted=False,stage=fields[2],rejection_line=line,
+                      condition=DRIVER.read_text().splitlines()[line-1].strip())
+        if fields[2]=="fileset":
+            va,end,entry = map(int,fields[3:])
+            header,pc,segments = member_info(data)
+            reason = int(subprocess.check_output([exe,path,"0","0",str(header)]))
+            result.update(root_virtual_base=hex(va),root_virtual_entry=hex(entry),
+                          root_span=end-va,root_offset=hex(va%(2<<20)),
+                          member_header=hex(header),member_virtual_entry=hex(pc),
+                          entries_match=entry==pc,member_rejection_line=reason or None,
+                          member_entry_executable=any(a<=pc<b for a,b in segments))
+        return result
+    va,end,entry,count,pa,args,tree,used = map(int,fields)
+    offset = va % (2<<20)
+    window = mr["window_bytes"]
+    if not (start+offset==pa and pa+window<=int(mr["descriptor_end_exclusive"],16)
+            and va<=entry<end and pa+end-va<=args and tree==args+4096
+            and tree+tree_size<=pa+used<=pa+window-(2<<20)):
+        raise ValueError("address or layout mismatch")
+    return dict(result,parser_accepted=True,segments=count,virtual_base=hex(va),
+                virtual_entry=hex(entry),offset=hex(offset),span=end-va,start=hex(pa),
+                entry_pa=hex(pa+entry-va),length=window,end_exclusive=hex(pa+window),
+                args_pa=hex(args),tree_pa=hex(tree),used_without_optional_inputs=used)
+
+
+def run():
+    mr = measure_mr3()
+    target = tomllib.loads((IOS/"iphone-inputs.toml").read_text())
+    pin = target["kernel"]["prelink"]["kernelcache_sha256"]
+    profile = tomllib.loads((ROOT/"device-repos/UniXNU-chenfeng27/profiles/os"/DEST.name/"profile.toml").read_text())["os"]
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = compile_host(Path(tmp))
+        stock = inspect(exe,IOS/"inputs/24A446/d93ap/kernelcache.decompressed",mr,pin=pin)
+        old = []
+        for p in ("build-logs/run/kernel.macho","out/kernel.macho"):
+            tree = (ROOT/(p+".adt")).read_bytes()
+            props = chosen(tree)
+            record = inspect(exe,ROOT/p,mr,len(tree))
+            record["adt"] = {key:hex(struct.unpack("<Q",props[key])[0]) for key in
+                             ("dram-base","dram-size","darwinboot-memory-size")}
+            record["adt_sha256"] = hashlib.sha256(tree).hexdigest()
+            record["dram_base_matches_candidate"] = record["adt"]["dram-base"]==record.get("start")
+            old.append(record)
+    version = re.search(r"xnu-([0-9.]+)",stock["banner"])[1]
+    return dict(stock_reference=stock,legacy_controls=old,stock_xnu=version,
+                profile_xnu=profile["xnu_version"],profile_darwin=profile["darwin"],
+                version_matches=version==profile["xnu_version"] and stock["darwin"]==profile["darwin"],
+                driver_sha256=hashlib.sha256(DRIVER.read_bytes()).hexdigest(),
+                target_port_verified=False,allocation_verified=False)
+
+
+if __name__=="__main__":
+    result = run()
+    (DEST/"loader-header.json").write_text(json.dumps(result,indent=2)+"\n")
+    print(result["stock_reference"])
+
+===== loader-header.md =====
+# 24A446 加载器输入复核
+
+2026-12-14。未找到 SM8635 的 iOS 27.0.1 最终预链接内核。原厂文件与旧移植产物只作对照。没有据此写入板级物理地址。
+
+| 输入 | 版本 | 2 MiB 内偏移 | 原加载器检查 | MR3 候选起点 |
+|---|---|---|---|---|
+| d93ap 原厂 MH_FILESET | Darwin 27.0.0 / XNU 13432.2.10 | 外层 0x4000 | 成员检查失败 | 不生成 |
+| build-logs/run/kernel.macho | Darwin 23.6.0 | 0x7c000 | 通过 | 0x8c007c000 |
+| out/kernel.macho | Darwin 23.6.0 | 0x1c8000 | 通过 | 0x8c01c8000 |
+
+[目标配置](../../../device-repos/UniXNU-chenfeng27/profiles/os/ios-27.0.1-24A446/profile.toml) 明确用临时版本 Darwin 25.5.0 / XNU 12377.121.6。原厂版本字符串与之不同。不能凭版本号断定移植不可能，也不能把原厂文件直接当作目标产物。旧 CI 使用替身配置。
+
+## 检查结果
+
+原厂文件 SHA-256 与 iphone-inputs.toml 一致。外层头解析通过，com.apple.kernel 的入口与外层入口不同，且不在成员的文件支持的可执行区间内。[DarwinBoot.c](../../../chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c) 在成员头第 206 行返回错误，外层第 264 行拒绝。未修改任何校验，未运行内核。
+
+两份旧 ADT 的 dram-base 均为 0x80000000，dram-size 和 darwinboot-memory-size 均为 8 GiB。按 [MR3](../mr3/README.md) 描述符起点推算，两份历史内核的候选地址不同。dram-base 与候选物理基址是不同来源的字段，差异本身不证明启动错误。回放使用对应 ADT 文件长度，其他可选载荷长度均设零，不能推断完整镜像占用。
+
+## 复现
+
+运行 `wsl.exe -e python3 -B ios27/check_loader_header.py`。[脚本](../../../ios27/check_loader_header.py) 从本地加载器抽取 ParseKernelHeader、ParseKernel 和 PlaceImage，用 [主机适配代码](../../../ios27/loader_header_host.cpp) 在临时目录编译，错误码替换为源码行号，仅用于定位。计算起点使用加载器的对齐公式，未调用 EFI 分配。详见 [逐文件数据](loader-header.json)。
+
+WSL 23 项测试通过，包含预期拒绝原厂文件及两份旧对照的检查。下一次应对实际 SM8635 预链接产物及配套 ADT 重做解析，记录真实加载器申请结果和最终内存图。
+
+===== DarwinBoot LoaderInputs.h =====
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+#ifndef DARWINBOOT_LOADER_INPUTS_H
+#define DARWINBOOT_LOADER_INPUTS_H
+
+// The memory of the loader's inputs.
+//
+// Two inputs reach the loader in memory that the firmware describes as neither free nor loader memory:
+//
+//  - the payload RAM disk. The first-stage boot loader places it in DRAM and names its range in the device tree
+//    it hands to the firmware (/chosen linux,initrd-start and linux,initrd-end); the firmware's SEC phase keeps
+//    that tree's address, the entry argument, in a GUID HOB, and a firmware block device serves the range.
+//  - the boot entry's initrd: a pool buffer the boot manager filled from the payload and owns for the whole
+//    Boot() call, which does not return once the kernel starts.
+//
+// Both are read for the last time before ExitBootServices: the RAM disk by the firmware's block device and file
+// system, which end with the boot services, and the initrd by the copy into the window. XNU is told neither
+// address, so nothing reads them afterwards.
+//
+// When the device tree carries /chosen/darwinboot-loader-inputs, two empty 32-byte records, the loader writes
+// into it where each input lies, which memory type describes it and what became of it. With the excluded-range
+// table (MemoryWindow.h) the whole pages of a verified input that lie inside the window then count as usable
+// memory, the way an operating system returns the pages of its initrd to its page allocator. An input that is
+// not verified, or that a memory type with a meaning of its own describes, stays excluded.
+
+#include "MemoryWindow.h"
+
+#define DARWIN_INPUT_PAYLOAD_DISK  0
+#define DARWIN_INPUT_INITRD        1
+#define DARWIN_INPUT_COUNT         2
+#define DARWIN_INPUT_RECORD_SIZE   32
+
+// State bits of a record.
+#define DARWIN_INPUT_LOCATED   1  // the range is known
+#define DARWIN_INPUT_VERIFIED  2  // the range is the input: the boot volume's block device reads from it, or the caller owns it
+#define DARWIN_INPUT_INSIDE          4   // the whole range lies inside the window
+#define DARWIN_INPUT_USABLE          8   // its whole pages inside the window are usable memory of XNU
+#define DARWIN_INPUT_OUTSIDE_USABLE  16  // its whole pages outside the window are offered via darwinboot-memory-outside
+
+// The type of a range that no descriptor, or more than one memory type, describes.
+#define DARWIN_INPUT_TYPE_NONE  0xFFFFFFFFU
+
+// A flattened device tree larger than this is not read.
+#define DARWIN_FDT_LIMIT  0x4000000U
+
+// In the device tree property: base, size, type, state and usable bytes, little-endian, in this order.
+typedef struct {
+  UINT64  Base;
+  UINT64  Size;
+  UINT32  Type;
+  UINT32  State;
+  UINT64  Usable;
+} DARWIN_LOADER_INPUT;
+
+// The first eight data bytes of the GUID extension HOB named Guid (16 bytes, as stored) in the HOB list of
+// Limit bytes at Hob. FALSE when the list ends, or leaves Limit, before such a HOB.
+STATIC
+BOOLEAN
+DarwinHobValue (CONST UINT8 *Hob, UINTN Limit, CONST UINT8 *Guid, UINT64 *Value)
+{
+  UINTN   Offset;
+  UINT16  Type;
+  UINT16  Length;
+
+  for (Offset = 0; (Offset <= Limit) && (Limit - Offset >= 8); Offset += Length) {
+    Type = ReadUnaligned16 ((CONST UINT16 *)(Hob + Offset));
+    Length = ReadUnaligned16 ((CONST UINT16 *)(Hob + Offset + 2));
+    if ((Type == 0xFFFF) || (Length < 8) || (Length > Limit - Offset)) { return FALSE; }
+    if ((Type == 4) && (Length >= 32) && (CompareMem (Hob + Offset + 8, Guid, 16) == 0)) {
+      *Value = ReadUnaligned64 ((CONST UINT64 *)(Hob + Offset + 24));
+      return TRUE;
+    }
+  }
+  return FALSE;
+}
+
+// The bytes of a HOB list, from the end address its first HOB (the hand-off information table) records. Zero
+// when the list does not begin with that table or the address does not follow it within Limit bytes.
+STATIC
+UINTN
+DarwinHobListSize (CONST UINT8 *Hob, UINT64 Address, UINT64 Limit)
+{
+  UINT64  End;
+
+  if ((ReadUnaligned16 ((CONST UINT16 *)Hob) != 1) || (ReadUnaligned16 ((CONST UINT16 *)(Hob + 2)) < 56)) { return 0; }
+  End = ReadUnaligned64 ((CONST UINT64 *)(Hob + 48));
+  if ((End < Address) || (End - Address < 56) || (End - Address > Limit - 8)) { return 0; }
+  return (UINTN)(End - Address + 8);
+}
+
+// The bytes of a HOB list that may have been relocated by DXE Core (which copies the list into pool memory
+// without updating PHIT->EfiEndOfHobList). Validates the PHIT header (type 1, length >= 56, 8-byte aligned,
+// version 9) and walks 8-byte-aligned HOB headers up to Limit bytes until EFI_HOB_TYPE_END_OF_HOB_LIST
+// (0xFFFF), never reading past the terminator. Returns 0 when malformed or unterminated within Limit.
+STATIC
+UINTN
+DarwinHobScanSize (CONST UINT8 *Hob, UINTN Limit)
+{
+  UINTN   Offset;
+  UINT16  Type;
+  UINT16  Length;
+  UINT32  Version;
+
+  if ((Hob == NULL) || (Limit < 56)) { return 0; }
+  Type = ReadUnaligned16 ((CONST UINT16 *)Hob);
+  Length = ReadUnaligned16 ((CONST UINT16 *)(Hob + 2));
+  Version = (UINT32)Hob[8] | ((UINT32)Hob[9] << 8) | ((UINT32)Hob[10] << 16) | ((UINT32)Hob[11] << 24);
+  if ((Type != 1) || (Length < 56) || ((Length & 7) != 0) || (Length > Limit) || (Version != 9U)) {
+    return 0;
+  }
+  for (Offset = Length; Limit - Offset >= 8; Offset += Length) {
+    Type = ReadUnaligned16 ((CONST UINT16 *)(Hob + Offset));
+    Length = ReadUnaligned16 ((CONST UINT16 *)(Hob + Offset + 2));
+    if (Type == 0xFFFF) {
+      if ((Length < 8) || ((Length & 7) != 0) || (Length > Limit - Offset)) { return 0; }
+      return Offset + Length;
+    }
+    if ((Length < 8) || ((Length & 7) != 0) || (Length > Limit - Offset)) { return 0; }
+  }
+  return 0;
+}
+
+===== DarwinBoot BootArgs.h =====
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+#ifndef DARWIN_BOOT_ARGS_H_
+#define DARWIN_BOOT_ARGS_H_
+
+#include <Base.h>
+
+// Darwin 23 pexpert/pexpert/arm64/boot.h ABI; all fields are little-endian.
+typedef struct {
+  UINT16  Revision;
+  UINT16  Version;
+  UINT32  Padding;
+  UINT64  VirtualBase;
+  UINT64  PhysicalBase;
+  UINT64  MemorySize;
+  UINT64  TopOfKernelData;
+  UINT64  Video[6];
+  UINT32  MachineType;
+  UINT32  TreePadding;
+  UINT64  DeviceTree;
+  UINT32  DeviceTreeLength;
+  CHAR8   CommandLine[1024];
+  UINT32  FlagsPadding;
+  UINT64  BootFlags;
+  UINT64  MemorySizeActual;
+} DARWIN_BOOT_ARGS;
+
+STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, DeviceTree) == 0x60, "DT ABI");
+STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, Video) == 0x28, "video ABI");
+STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, CommandLine) == 0x6c, "command line ABI");
+STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, MemorySizeActual) == 0x478, "memory ABI");
+STATIC_ASSERT (sizeof (DARWIN_BOOT_ARGS) == 0x480, "boot_args ABI");
+
+#endif
+PHASE2_READ_DONE

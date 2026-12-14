@@ -1,0 +1,91 @@
+=== arm64e arch profile patch series ===
+../../../../../patches/xnu-12377/bcm2837-machine-config.patch
+../../../../../patches/xnu-12377/local-availability.patch
+../../../../../patches/xnu-12377/cxx-flag-dependencies.patch
+../../../../../patches/xnu-12377/external-archive-dependencies.patch
+../../../../../patches/xnu-12377/public-entitlements-header.patch
+../../../../../patches/xnu-12377/apple-only-cpu-tunables.patch
+../../../../../patches/xnu-12377/non-apple-cache-monitor.patch
+../../../../../patches/xnu-12377/native-4k-bootstrap-capacity.patch
+../../../../../patches/xnu-12377/native-dt-panic-region.patch
+../../../../../patches/xnu-12377/armvirt-platform-personality.patch
+../../../../../patches/xnu-12377/native-aes-personality.patch
+../../../../../patches/xnu-12377/null-root-media.patch
+../../../../../patches/xnu-12377/zzx-pmap-sync-64bit-pa.patch
+../../../../../patches/xnu-12377/native-quiet-managed-page-report.patch
+../../../../../patches/xnu-12377/native-priv-work-interval.patch
+../../../../../patches/xnu-12377/native-work-interval-instance.patch
+../../../../../patches/xnu-12377/native-work-interval-soft-fail.patch
+../../../../../patches/xnu-12377/kernel-sdk-root.patch
+../../../../../patches/xnu-12377/source-machine-layer.patch
+../../../../../patches/xnu-12377/native-pac-keys.patch
+../../../../../patches/xnu-12377/native-pac-arm64-user-jop.patch
+../../../../../patches/xnu-12377/native-at-par-sync.patch
+../../../../../patches/xnu-12377/public-entitlements-v2-header.patch
+../../../../../patches/xnu-12377/no-apple-cpu-counters.patch
+../../../../../patches/xnu-12377/apple-only-core-type.patch
+../../../../../patches/xnu-12377/public-pmap-sart.patch
+../../../../../patches/xnu-12377/public-pmap-without-monitor.patch
+../../../../../patches/xnu-12377/optional-kernel-support-archive.patch
+../../../../../patches/xnu-12377/public-missing-definitions.patch
+../../../../../patches/xnu-12377/source-corecrypto14-bootstrap.patch
+../../../../../patches/xnu-12377/source-pthread-bootstrap.patch
+../../../../../patches/xnu-12377/native-arm-pan.patch
+../../../../../patches/xnu-12377/mockfs-intermediate-lookup.patch
+../../../../../patches/xnu-12377/mockfs-memory-device-width.patch
+../../../../../patches/xnu-12377/mockfs-statfs.patch
+../../../../../patches/xnu-12377/mockfs-test-file.patch
+../../../../../patches/xnu-12377/mockfs-typed-allocation.patch
+../../../../../patches/xnu-12377/native-lookup-trace.patch
+../../../../../patches/xnu-12377/native-union-getattrlistbulk.patch
+../../../../../patches/xnu-12377/native-union-lower-directory.patch
+
+=== video_console.c: how it gets the framebuffer (grep key symbols) ===
+1254: * Video Console (Back-End)
+1318:static boolean_t vc_progress_white =
+1815: * Video Console (Back-End): Icon Control
+1819:static vc_progress_element *    vc_progress;
+1821:static const unsigned char *    vc_progress_data[kMaxProgressData];
+1822:static const unsigned char *    vc_progress_alpha;
+1823:static boolean_t                vc_progress_enable;
+1827:static uint32_t                 vc_progress_interval;
+1828:static uint32_t                 vc_progress_count;
+1829:static uint32_t                 vc_progress_angle;
+1830:static uint64_t                 vc_progress_deadline;
+1831:static thread_call_data_t       vc_progress_call;
+1836:vc_progress_user_options        vc_progress_options;
+1837:vc_progress_user_options        vc_user_options;
+1839:decl_simple_lock_data(, vc_progress_lock);
+1842:static int                      vc_progress_withmeter = 3;
+1843:int                             vc_progressmeter_enable;
+1844:static int                      vc_progressmeter_drawn;
+1845:int                             vc_progressmeter_value;
+1846:static uint32_t                 vc_progressmeter_count;
+1847:static uint32_t                 vc_progress_meter_start;
+1848:static uint32_t                 vc_progress_meter_end;
+1849:static uint64_t                 vc_progressmeter_interval;
+1850:static uint64_t                 vc_progressmeter_deadline;
+1851:static thread_call_data_t       vc_progressmeter_call;
+
+=== serial_console.c / video_console.c compile guards ===
+1297:#define CONFIG_VC_PROGRESS_METER_SUPPORT        1
+1319:#ifdef CONFIG_VC_PROGRESS_WHITE
+1321:#else /* !CONFIG_VC_PROGRESS_WHITE */
+1323:#endif /* !CONFIG_VC_PROGRESS_WHITE */
+2485:#if defined(CONFIG_VC_PROGRESS_METER_SUPPORT)
+2521:#endif /* defined(CONFIG_VC_PROGRESS_METER_SUPPORT) */
+2847:#ifndef __LP64__
+3060:#if defined(CONFIG_VC_PROGRESS_METER_SUPPORT)
+3079:#endif /* defined(CONFIG_VC_PROGRESS_METER_SUPPORT) */
+
+=== console Makefile / osfmk Makefile listing console objects ===
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/Makefile.template:184:video_console.o_CWARNFLAGS_ADD += -Wno-cast-align
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/Makefile.template:205:video_console.o_CWARNFLAGS_ADD += -Wno-implicit-int-conversion
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/Makefile.template:380:serial_console.o_CWARNFLAGS_ADD += -Wno-sign-conversion
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/Makefile.template:409:video_console.o_CWARNFLAGS_ADD += -Wno-sign-conversion
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/files:367:osfmk/console/serial_console.c	optional	serial_console
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/files:368:osfmk/console/video_scroll.c	optional	video_console
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/conf/files:369:osfmk/console/video_console.c	optional	video_console
+
+=== what XNU config options exist for console ===
+CONSOLE_WIRING_DONE

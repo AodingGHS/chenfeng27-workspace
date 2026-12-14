@@ -1,0 +1,296 @@
+at 2026-12-14T08:04:49+08:00
+
+=== RamDiskDxe.c lines 200-347 ===
+}
+
+STATIC EFI_BLOCK_IO_PROTOCOL  mBlockIo = {
+  EFI_BLOCK_IO_PROTOCOL_REVISION,
+  &mMedia,
+  RamBlockReset,
+  RamBlockRead,
+  RamBlockWrite,
+  RamBlockFlush
+};
+
+STATIC
+VOID
+PublishInitrd (
+  IN CONST VOID  *Fdt
+  )
+{
+  EFI_STATUS  Status;
+  INT32       Chosen;
+  CONST VOID  *StartProp;
+  CONST VOID  *EndProp;
+  INT32       StartLength;
+  INT32       EndLength;
+  UINT64      Start;
+  UINT64      End;
+  EFI_HANDLE  Handle;
+
+  Chosen = FdtPathOffset (Fdt, "/chosen");
+  if (Chosen < 0) {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
+    return;
+  }
+
+  StartProp = FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength);
+  EndProp   = FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength);
+  if ((StartProp == NULL) || (EndProp == NULL) ||
+      ((StartLength != 4) && (StartLength != 8)) || ((EndLength != 4) && (EndLength != 8)))
+  {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
+    return;
+  }
+
+  Start = ReadCells (StartProp, StartLength / 4);
+  End   = ReadCells (EndProp, EndLength / 4);
+  if (End <= Start) {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty initrd 0x%lx-0x%lx\n", Start, End));
+    return;
+  }
+
+  mRamBase = (UINT8 *)(UINTN)Start;
+  mSourceBytes = (UINTN)(End - Start);
+  mLogicalBytes = End - Start;
+  if ((mSourceBytes >= PACKED_HEADER_SIZE) && (CompareMem (mRamBase, "UNXNFAT1", 8) == 0)) {
+    UINT32 ChunkSize = ReadUnaligned32 ((CONST UINT32 *)(mRamBase + 16));
+    mLogicalBytes = ReadUnaligned64 ((CONST UINT64 *)(mRamBase + 8));
+    mChunkCount = ReadUnaligned32 ((CONST UINT32 *)(mRamBase + 20));
+    if ((ChunkSize != PACKED_CHUNK_SIZE) || (mLogicalBytes == 0) ||
+        (mLogicalBytes > 1024ULL * 1024 * 1024) || ((mLogicalBytes % RAM_BLOCK_SIZE) != 0) ||
+        (mChunkCount != (mLogicalBytes + PACKED_CHUNK_SIZE - 1) / PACKED_CHUNK_SIZE) ||
+        ((UINT64)PACKED_HEADER_SIZE + (UINT64)mChunkCount * 8 > mSourceBytes)) {
+      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: invalid packed geometry\n"));
+      return;
+    }
+    Status = gBS->LocateProtocol (&gEfiDecompressProtocolGuid, NULL, (VOID **)&mDecompress);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: decompressor %r\n", Status));
+      return;
+    }
+    mChunkCache = AllocatePool (PACKED_CHUNK_SIZE);
+    if (mChunkCache == NULL) {
+      return;
+    }
+    Status = ReadPackedChunk (0);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: first packed chunk %r\n", Status));
+      return;
+    }
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: packed %lu decoded %lu chunks %u\n",
+            (UINT64)mSourceBytes, mLogicalBytes, mChunkCount));
+  }
+
+  //
+  // The bootloader does not always end the initrd on a sector boundary: the
+  // nubia NX769J hands over an end address whose low bits are 0x430. Round the
+  // published length up instead of refusing the ramdisk; the bytes between the
+  // real end and the rounded end are inside the RAM the bootloader reserved for
+  // the initrd, and the volume is read-only.
+  //
+  if ((mLogicalBytes % RAM_BLOCK_SIZE) != 0) {
+    UINT64  Rounded = (mLogicalBytes + RAM_BLOCK_SIZE - 1) / RAM_BLOCK_SIZE * RAM_BLOCK_SIZE;
+    DEBUG ((DEBUG_WARN, "UNIXNURAMDISK: initrd 0x%lx-0x%lx rounded to 0x%lx bytes\n", Start, End, Rounded));
+    mLogicalBytes = Rounded;
+  }
+
+  mRamBase                = (UINT8 *)(UINTN)Start;
+  mMedia.MediaId          = 1;
+  mMedia.RemovableMedia   = FALSE;
+  mMedia.MediaPresent     = TRUE;
+  mMedia.LogicalPartition = FALSE;
+  mMedia.ReadOnly         = TRUE;
+  mMedia.WriteCaching     = FALSE;
+  mMedia.BlockSize        = RAM_BLOCK_SIZE;
+  mMedia.IoAlign          = 1;
+  mMedia.LastBlock        = mLogicalBytes / RAM_BLOCK_SIZE - 1;
+
+  Handle = NULL;
+  Status = gBS->InstallMultipleProtocolInterfaces (
+                  &Handle,
+                  &gEfiDevicePathProtocolGuid,
+                  &mDevicePath,
+                  &gEfiBlockIoProtocolGuid,
+                  &mBlockIo,
+                  NULL
+                  );
+  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: initrd block device 0x%lx size 0x%lx %r\n", Start, End - Start, Status));
+}
+
+EFI_STATUS
+EFIAPI
+UniXNURamDiskDxeEntry (
+  IN EFI_HANDLE        ImageHandle,
+  IN EFI_SYSTEM_TABLE  *SystemTable
+  )
+{
+  EFI_HOB_GUID_TYPE  *Hob;
+  UINT64             Dtb;
+
+  Hob = GetFirstGuidHob (&mEntryArgHobGuid);
+  if (Hob == NULL) {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no entry argument HOB\n"));
+    return EFI_SUCCESS;
+  }
+
+  if (GET_GUID_HOB_DATA_SIZE (Hob) < sizeof (UINT64)) {
+    return EFI_COMPROMISED_DATA;
+  }
+
+  Dtb = ReadUnaligned64 ((CONST UINT64 *)GET_GUID_HOB_DATA (Hob));
+  if ((Dtb == 0) || ((Dtb & 3) != 0) || (FdtCheckHeader ((VOID *)(UINTN)Dtb) != 0)) {
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: x0 0x%lx is not a device tree\n", Dtb));
+    return EFI_SUCCESS;
+  }
+
+  DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
+
+  PublishInitrd ((VOID *)(UINTN)Dtb);
+  return EFI_SUCCESS;
+}
+
+=== mu size without Build/.git/.venv ===
+2.5G	/home/sx/chenfeng-local/firstboot.G9qMloTC/mu
+
+=== UniXNULib files ===
+-rw-r--r-- 1 sx sx  6088 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Boot.c
+-rw-r--r-- 1 sx sx   377 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/ClangdAutoGen.h
+-rw-r--r-- 1 sx sx 45877 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Config.c
+-rw-r--r-- 1 sx sx 12616 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Font.c
+-rw-r--r-- 1 sx sx 26872 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/FontOcLike.c
+-rw-r--r-- 1 sx sx 15499 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Inject.c
+-rw-r--r-- 1 sx sx 17817 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Internal.h
+-rw-r--r-- 1 sx sx  5414 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Kext.c
+-rw-r--r-- 1 sx sx  4613 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Logo.c
+-rw-r--r-- 1 sx sx  8266 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/LogoShape.h
+-rw-r--r-- 1 sx sx  4898 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Main.c
+-rw-r--r-- 1 sx sx 13049 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Menu.c
+-rw-r--r-- 1 sx sx  8676 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Slice.c
+-rw-r--r-- 1 sx sx 15838 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Toml.c
+-rw-r--r-- 1 sx sx 27560 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Ui.c
+-rw-r--r-- 1 sx sx 38013 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/UiOcLike.c
+-rw-r--r-- 1 sx sx  8739 Dec 14 07:10 /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Library/UniXNULib/Volume.c
+
+=== the app main flow (Main.c) ===
+/** @file
+  UniXNURun() and logging.
+
+  Copyright (c) 2026, UniXNU contributors. All rights reserved.
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+**/
+
+#include "Internal.h"
+
+#include <Protocol/SerialIo.h>
+
+STATIC EFI_SERIAL_IO_PROTOCOL  *mSerial;
+
+VOID
+UniXNULogInit (
+  VOID
+  )
+{
+  if (EFI_ERROR (gBS->LocateProtocol (&gEfiSerialIoProtocolGuid, NULL, (VOID **)&mSerial))) {
+    mSerial = NULL;
+  }
+}
+
+VOID
+EFIAPI
+UniXNULog (
+  IN CONST CHAR8  *Format,
+  ...
+  )
+{
+  VA_LIST  Args;
+  CHAR8    Line[256];
+  UINTN    Prefix;
+  UINTN    Size;
+
+  Prefix = AsciiSPrint (Line, sizeof (Line), "UNIXNU: ");
+  VA_START (Args, Format);
+  AsciiVSPrint (Line + Prefix, sizeof (Line) - Prefix - 2, Format, Args);
+  VA_END (Args);
+  AsciiStrCatS (Line, sizeof (Line), "\r\n");
+
+  DEBUG ((PcdGet32 (PcdUniXNUDebugLevel), "%a", Line));
+  if (mSerial != NULL) {
+    Size = AsciiStrLen (Line);
+    mSerial->Write (mSerial, &Size, Line);
+  }
+}
+
+EFI_STATUS
+EFIAPI
+UniXNURun (
+  IN EFI_HANDLE      ImageHandle,
+  IN UNIXNU_HOST  Host
+  )
+{
+  EFI_STATUS       Status;
+  UNIXNU_CONFIG        Config;
+  UNIXNU_UI            Ui;
+  UNIXNU_INJECT_STATS  Stats;
+  UINTN            Index;
+  BOOLEAN          Countdown;
+  UNIXNU_ENTRY         *Entry;
+  UNIXNU_ENTRY         BootCopy;
+
+  //
+  // A boot manager waits for people; the 5 minute BDS watchdog does not.
+  //
+  gBS->SetWatchdogTimer (0, 0, 0, NULL);
+  UniXNULogInit ();
+  UniXNULog (
+    "UniXNU %a starting as %a, firmware %s rev 0x%x",
+    UNIXNU_VERSION_STRING,
+    (Host == UniXNUHostFirmware) ? "firmware boot option" : "application",
+    (gST->FirmwareVendor != NULL) ? gST->FirmwareVendor : L"?",
+    gST->FirmwareRevision
+    );
+
+  //
+  // Storage may not be connected yet, whichever way UniXNU was entered. Started
+  // from BDS it is because nothing has connected the controllers; started as a
+  // DXE driver it is because the ramdisk BlockIo is dispatched before
+  // UniXNURamDiskDxe installs it, so without this the initrd volume never gets a
+  // SimpleFileSystem and payload discovery reports that no payload exists.
+  //
+  UniXNUConnectAll ();
+
+  UniXNUConfigLoad (ImageHandle, &Config);
+  UniXNULog (
+    "config: %u entries, %u drivers, %u dt patches, %u acpi tables, %u slices, %u kits loaded, %u skipped",
+    (UINT32)Config.EntryCount,
+    (UINT32)Config.DriverCount,
+    (UINT32)Config.PatchCount,
+    (UINT32)Config.AcpiCount,
+    (UINT32)Config.SliceCount,
+    (UINT32)Config.KitsLoaded,
+    (UINT32)Config.KitsSkipped
+    );
+
+  UniXNUPublishSlices (&Config);
+
+  //
+  // Drivers before the UI: an injected driver may provide the display or
+  // the input device the menu needs.
+  //
+  ZeroMem (&Stats, sizeof (Stats));
+  UniXNUInjectDrivers (ImageHandle, &Config, &Stats);
+  UniXNUInjectAcpi (&Config, &Stats);
+
+  UniXNUUiInit (&Config, &Ui);
+
+  UnicodeSPrint (
+    Ui.Info,
+    sizeof (Ui.Info),
+    L"drivers %u loaded / %u failed    kits %u    acpi %u",
+    (UINT32)Stats.DriversLoaded,
+    (UINT32)Stats.DriversFailed,
+    (UINT32)Config.KitsLoaded,
+    (UINT32)Stats.AcpiInstalled
+    );
+
+DRIVER_REST_DONE

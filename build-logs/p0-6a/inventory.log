@@ -1,0 +1,303 @@
+inventory at 2026-12-14T08:34:59+08:00
+
+=== disk space ===
+Filesystem Size Used Avail Use% Mounted on
+/dev/sdd 1007G 162G 794G 17% /
+E:\ 239G 124G 115G 52% /mnt/e
+
+=== local staging trees ===
+--- /home/sx/chenfeng-local/drivers/
+1.4M	/home/sx/chenfeng-local/drivers/
+--- /home/sx/chenfeng-local/firstboot.G9qMloTC/
+2.6G	/home/sx/chenfeng-local/firstboot.G9qMloTC/
+--- /home/sx/chenfeng-local/handoff.1vuL9mOd/
+2.6G	/home/sx/chenfeng-local/handoff.1vuL9mOd/
+--- /home/sx/chenfeng-local/handoff.41tKCTK1/
+192K	/home/sx/chenfeng-local/handoff.41tKCTK1/
+--- /home/sx/chenfeng-local/handoff.j4XKJC8O/
+2.6G	/home/sx/chenfeng-local/handoff.j4XKJC8O/
+--- /home/sx/chenfeng-local/ios27/
+151M	/home/sx/chenfeng-local/ios27/
+--- /home/sx/chenfeng-local/m1-check.2ENYkFr5/
+97M	/home/sx/chenfeng-local/m1-check.2ENYkFr5/
+--- /home/sx/chenfeng-local/m1-check.CGAAP3we/
+97M	/home/sx/chenfeng-local/m1-check.CGAAP3we/
+--- /home/sx/chenfeng-local/m1-check.uBQf20mn/
+97M	/home/sx/chenfeng-local/m1-check.uBQf20mn/
+--- /home/sx/chenfeng-local/memreview.2FYwjRXN/
+2.6G	/home/sx/chenfeng-local/memreview.2FYwjRXN/
+--- /home/sx/chenfeng-local/memreview.Ay470Q35/
+2.6G	/home/sx/chenfeng-local/memreview.Ay470Q35/
+--- /home/sx/chenfeng-local/memreview.FavLXkl8/
+2.6G	/home/sx/chenfeng-local/memreview.FavLXkl8/
+--- /home/sx/chenfeng-local/p04diag/
+2.6G	/home/sx/chenfeng-local/p04diag/
+--- /home/sx/chenfeng-local/review-ufs/
+1008K	/home/sx/chenfeng-local/review-ufs/
+--- /home/sx/chenfeng-local/scripts/
+3.6M	/home/sx/chenfeng-local/scripts/
+--- /home/sx/chenfeng-local/toolchains/
+3.6G	/home/sx/chenfeng-local/toolchains/
+
+=== p04diag staging top ===
+total 20
+drwxr-xr-x  5 sx sx 4096 Dec 14 08:05 .
+drwxr-xr-x 18 sx sx 4096 Dec 14 08:05 ..
+drwxr-xr-x  3 sx sx 4096 Dec 14 08:05 drivers
+drwxr-xr-x 13 sx sx 4096 Dec 14 08:29 mu
+drwxr-xr-x  4 sx sx 4096 Dec 14 07:10 package
+
+=== images in out/ ===
+-rwxrwxrwx 1 sx sx         0 Dec 13 08:34 /mnt/e/新建文件夹 (2)/out/<device-serial>-before-cfum-vendor_boot_a.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 11 00:15 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-armdry.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 10 22:47 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 11 00:48 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb2.img
+-rwxrwxrwx 1 sx sx  18042880 Dec 10 09:33 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-debug.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 11 02:19 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 11 00:41 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fastboot.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 11 12:00 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fbreboot.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 14 07:11 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-firstboot.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 13 02:47 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-handoff.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 13 08:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-ios27-cpu.img
+-rwxrwxrwx 1 sx sx   1142784 Dec 14 00:21 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 01:29 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review2.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 02:03 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review3.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 11 00:21 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-miscprobe.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 10 22:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-nojump.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 08:12 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 08:17 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag2.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 08:24 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag3.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 08:27 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag4.img
+-rwxrwxrwx 1 sx sx   1159168 Dec 14 08:29 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag5.img
+-rwxrwxrwx 1 sx sx  17928192 Dec 10 09:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx   1150976 Dec 10 09:23 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 19:17 /mnt/e/新建文件夹 (2)/out/boot_stock.img
+-rwxrwxrwx 1 sx sx  67108864 Dec 10 11:30 /mnt/e/新建文件夹 (2)/out/chenfeng-payload-xnu.img
+-rwxrwxrwx 1 sx sx  16777216 Dec 10 09:28 /mnt/e/新建文件夹 (2)/out/chenfeng-payload.img
+-rwxrwxrwx 1 sx sx  20971520 Dec 11 19:17 /mnt/e/新建文件夹 (2)/out/dtbo_stock.img
+-rwxrwxrwx 1 sx sx   8388608 Dec 11 19:17 /mnt/e/新建文件夹 (2)/out/init_boot_stock.img
+-rwxrwxrwx 1 sx sx 104857600 Dec 11 19:14 /mnt/e/新建文件夹 (2)/out/recovery_stock.img
+-rwxrwxrwx 1 sx sx 104857600 Dec 12 08:26 /mnt/e/新建文件夹 (2)/out/twrp-chenfeng-12.1.img
+-rwxrwxrwx 1 sx sx      8192 Dec 11 19:15 /mnt/e/新建文件夹 (2)/out/vbmeta_stock.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 02:48 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-handoff-check.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:55 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adopt.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 18:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adopt9.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 00:06 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptaddr-v2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 19:55 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptaddr.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 19:05 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptinfo.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:57 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adoptnois.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:38 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-adtmin.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:12 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-amfi-rw.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 12:10 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-autofw2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 12:11 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-autofw3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 09:39 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-bias1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 09:44 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-bias2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 09:42 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-biasdump.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:43 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-capped.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:45 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpufull.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:24 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-cpus1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 22:47 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-crumb.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-dcwr.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 09:33 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-dmadump.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 09:47 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-doorbell.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 12:00 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-fbreboot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 16:13 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-firstboot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:38 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-fix.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:52 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-fwcmd.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:38 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-fwdump.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:32 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-hibe.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:32 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-hibe2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 20:25 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-irqtest.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:06 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-kcrumb.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:05 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-kdata.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ladder.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:44 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-linkinfo.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:24 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-linkstart.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:24 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ls2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:27 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ls2tm.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:10 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:11 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:13 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot4-iosroot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot4-loadinit.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:13 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mdroot4.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:01 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-mountpanic.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:50 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nodr.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:30 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-noipi.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:35 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nois.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:37 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-noispanic.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:47 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-noread.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:08 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-noroot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:57 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nostop.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:57 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-nostopls.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:37 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-panic.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:41 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pollcap.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:28 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pool34.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:38 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-apfs.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:35 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-bsd.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:45 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-ether.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:47 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-inittodr.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:54 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-iofindroot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:40 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-iokitbsd.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 00:48 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-ml.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:43 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-mountroot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:04 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-mountroot2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:39 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-procuuid.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-setconf.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:37 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pre-vfs.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:33 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pristine.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:08 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-pwrsweep.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:08 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-regdump.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:08 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-reset.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:40 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:40 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:40 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:29 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring4.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:29 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring5.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:52 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring6.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:35 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring7.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:35 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ring8.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:50 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-rst10.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:58 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-s4ml.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 23:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-s4pe.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 18:51 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-smmudump.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 18:28 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-smmuskip.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:52 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stage0.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:50 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stage1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:50 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stage2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 00:04 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-stall.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:41 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-timer.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:13 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-tm-doorbell.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:10 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-tm.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:10 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-tmdump.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:35 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs-sheng.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:38 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:42 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 02:46 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:24 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufs4.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 10:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsadopt1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 10:25 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsadopt5.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:10 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsadopt9.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 10:25 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsadopt9b.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 10:45 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsaq.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:52 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:05 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t10.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:48 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:42 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t20.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t21.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t22.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:54 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t23.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:49 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:49 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t4.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:28 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t5.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:28 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t6.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:59 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t7.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 08:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t8.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:04 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma1t9.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsdma3t1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 11:14 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsfwfmt.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 11:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsfwfmt2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 11:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsfwfmt3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 11:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsfwfmt3b.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:13 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufslate.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:13 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufslate13.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:44 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufslink1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:44 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufslink2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufslow1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufslow3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 11:19 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsmempoll.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:22 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsnop1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:22 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsnop3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 10:29 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsnostop.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 10:54 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsp6.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe10.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 06:49 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe10b.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 06:58 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe10c.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe11.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 06:49 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe11b.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 06:43 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe2-b.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe6.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsprobe7.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 03:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsroot1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 06:49 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufsroot1b.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:06 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace0.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:06 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:02 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:02 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:02 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace4.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 07:02 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufstrace5.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufswd10.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 09:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-ufswd9.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 08:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-uic1.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 08:36 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-uic2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 18:47 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-uicpeer.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 10:08 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-utrlrsr.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 01:54 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-wait.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 12 08:37 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-wait3.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 00:51 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-zeros.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 11 00:53 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad-zeros2.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 22:40 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-ipad.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 00:26 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-m1-check.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 13 00:33 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-m1b-check.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 22:17 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-xnu.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:04 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 14 07:51 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot-stockbase.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 14 07:23 /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img
+-rwxrwxrwx 1 sx sx 100663296 Dec 10 10:02 /mnt/e/新建文件夹 (2)/out/vendor_boot.img
+
+=== image hashes ===
+81a9a2445fe00bb9d7e8d73db1ba4a928d555a42ad44c1f6685f2b092bf5a14b  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag.img
+a0204738a54cf74cc0d1c65406080da48a1799ba992985b7d8ec476df1f97aa7  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag2.img
+f55c888089cef2aa71e0ea342bda1d6a5ad1d3a69ff165e95259b075dd58a18d  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag3.img
+26c62fb2581c2bc390e888e274f34dcd601e090cbf7f5c6070dd8ea86aafcff9  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag4.img
+cfaff88ddcccfa4e95d5e4a7d8946d668aa948fe0ca5d037898d9792a6dfb5bc  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-p04-diag5.img
+
+=== workspace git state ===
+ M build-logs/ci-macos/run.log
+ M build-logs/ci-macos/watch.log
+ M build-logs/push-all2.log
+ M build-logs/sm8635/report.json
+?? TASK-P0-1.md
+?? TASK-P0-2.md
+?? TASK-P0-3.md
+?? TASK-P0-4.md
+?? TASK-P0-6.md
+?? TASK-P0-6A.md
+?? build-logs/DEBUG-SUMMARY.md
+?? build-logs/HANDOFF-P0-6.md
+?? build-logs/adt-generate.log
+?? build-logs/adt-new-baseline.log
+?? build-logs/adt-verify.log
+?? build-logs/adt-verify2.log
+?? build-logs/audit-bundle-full.log
+?? build-logs/audit-bundle-inspect.log
+?? build-logs/audit-bundle-keys.log
+?? build-logs/audit-bundle.log
+3f6883d phase3: pre-flight confirmation (slot rule, verified rollback image path)
+fb8e632 phase3: clean first-screen UEFI image and corrected on-device checklist
+80c721d phase3: golden first-screen image from the private mirror (kernel + vendor_boot, verified)
+
+=== build-logs dirs ===
+/mnt/e/新建文件夹 (2)/build-logs/boot-audit-20261213/
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-firstboot/
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-handoff/
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-ios27-cpu/
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-m1/
+/mnt/e/新建文件夹 (2)/build-logs/chenfeng-m1b/
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/
+/mnt/e/新建文件夹 (2)/build-logs/firstboot/
+/mnt/e/新建文件夹 (2)/build-logs/ios27-20261213/
+/mnt/e/新建文件夹 (2)/build-logs/p0-1/
+/mnt/e/新建文件夹 (2)/build-logs/p0-2/
+/mnt/e/新建文件夹 (2)/build-logs/p0-3/
+/mnt/e/新建文件夹 (2)/build-logs/p0-4/
+/mnt/e/新建文件夹 (2)/build-logs/p0-6/
+/mnt/e/新建文件夹 (2)/build-logs/p0-6a/
+/mnt/e/新建文件夹 (2)/build-logs/run/
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/
+/mnt/e/新建文件夹 (2)/build-logs/stockbase/
+INVENTORY_DONE

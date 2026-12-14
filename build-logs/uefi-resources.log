@@ -1,0 +1,30 @@
+=== /home/sx/mu-silicium ===
+9707f.toml
+a10.toml
+a30.toml
+a52q.toml
+a52sxq.toml
+  mkbootimg: yes
+  chenfengPkg: yes
+=== /home/sx/chenfeng-local/main/mu ===
+  mkbootimg: no
+  chenfengPkg: no
+=== /home/sx/chenfeng-local/memreview.2FYwjRXN/mu ===
+9707f.toml
+a10.toml
+a30.toml
+a52q.toml
+a52sxq.toml
+  mkbootimg: yes
+  chenfengPkg: yes
+
+=== chenfeng-local checkouts ===
+/home/sx/chenfeng-local/drivers/
+/home/sx/chenfeng-local/handoff.1vuL9mOd/
+/home/sx/chenfeng-local/handoff.41tKCTK1/
+/home/sx/chenfeng-local/handoff.j4XKJC8O/
+/home/sx/chenfeng-local/ios27/
+/home/sx/chenfeng-local/m1-check.2ENYkFr5/
+/home/sx/chenfeng-local/m1-check.CGAAP3we/
+/home/sx/chenfeng-local/m1-check.uBQf20mn/
+UEFI_RESOURCES_DONE

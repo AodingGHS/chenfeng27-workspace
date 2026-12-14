@@ -1,0 +1,16 @@
+inserted the verify-loader step before Build userdata
+=== verify the inserted step ===
+220:      - name: Verify the loader layout
+221-        id: verify-loader
+222-        if: always() && steps.kernel.outcome == 'success'
+223-        env:
+224-          WORK: ${{ steps.check.outputs.work }}
+225-        run: |
+226-          KERNEL="$WORK/kernel/kernel.macho"
+227-          if [ ! -f "$KERNEL" ]; then echo "::error::kernel.macho not found at $KERNEL"; exit 1; fi
+228-          mkdir -p "$WORK/logs"
+229-          bash device/scripts/verify-loader/run.sh "$KERNEL" "$WORK/logs/loader-header-verify.log"
+230-
+231-      - name: Build userdata
+232-        id: userdata
+WORKFLOW_EDIT_DONE

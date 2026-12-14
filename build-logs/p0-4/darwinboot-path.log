@@ -1,0 +1,31 @@
+at 2026-12-14T08:10:50+08:00
+
+=== who mentions DarwinBoot outside Build (excluding our own package) ===
+/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf
+/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/Driver/BootVideo.h
+/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/Driver/LoaderInputs.h
+/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/DarwinBoot.dsc
+/home/sx/chenfeng-local/p04diag/mu/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc
+/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi/chenfengPkg/chenfeng.fdf
+/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi/chenfengPkg/__pycache__/DeviceBuild.cpython-314.pyc
+/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi/chenfengPkg/DeviceBuild.py
+
+=== build_uefi.py: the package path render ===
+172:def update_local_repo () -> bool:
+493:        if not update_local_repo ():
+
+=== the venv / stuart config for PACKAGES_PATH ===
+Activate.ps1
+__pycache__
+activate
+activate.csh
+activate.fish
+
+=== the environment at build (from the build log's env dump?) ===
+113:INFO - WORKSPACE        = /home/sx/chenfeng-local/p04diag/mu
+114:INFO - PACKAGES_PATH    = /home/sx/chenfeng-local/p04diag/mu:/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi:/home/sx/chenfeng-local/p04diag/mu/Common/Mu:/home/sx/chenfeng-local/p04diag/mu/Common/Mu_OEM_Sample:/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore:/home/sx/chenfeng-local/p04diag/mu/Silicon/Qualcomm:/home/sx/chenfeng-local/p04diag/mu/Silicon/Silicium:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI/Platforms/Xiaomi:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI/Silicon/Qualcomm:/home/sx/UniXNU/package:/home/sx/UniXNU/drivers/DarwinBoot
+115:INFO - EDK_TOOLS_PATH   = /home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/BaseTools
+116:INFO - EDK_TOOLS_BIN    = /home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/BaseTools/Bin/Mu-Basetools_extdep/Linux-x86
+DARWINBOOT_PATH_DONE

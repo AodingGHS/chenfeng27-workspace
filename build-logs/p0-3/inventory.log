@@ -1,0 +1,57 @@
+inventory at 2026-12-14T07:59:33+08:00
+
+=== build log first lines (the temp repo path) ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC
+clang --target=aarch64-linux-gnu -c BootShim.S -o BootShim.elf -DREQUIRES_KERNEL_HEADER=1 -DFD_BASE=0xa7100000 -DFD_SIZE=0x300000
+llvm-objcopy -O binary BootShim.elf BootShim.bin
+
+=== the temp repo still on disk? ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC
+FOUND  38152 B  /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c
+FOUND  205219 B  /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain/OUTPUT/DxeCore.map
+FOUND  10302 B  /home/sx/chenfeng-local/firstboot.G9qMloTC/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
+
+=== DxeMain.c install call (lines 505-525) ===
+  // generic, and only PEI and the Arch Protocols need to be ported from Platform to Platform,
+  // and from CPU to CPU.
+  //
+
+  //
+  // Publish the EFI, Tiano, and Custom Decompress protocols for use by other DXE components
+  //
+  Status = CoreInstallMultipleProtocolInterfaces (
+             &mDecompressHandle,
+             &gEfiDecompressProtocolGuid,
+             &gEfiDecompress,
+             NULL
+             );
+  ASSERT_EFI_ERROR (Status);
+
+  //
+  // Register for the GUIDs of the Architectural Protocols, so the rest of the
+  // EFI Boot Services and EFI Runtime Services tables can be filled in.
+  // Also register for the GUIDs of optional protocols.
+  //
+  CoreNotifyOnProtocolInstallation ();
+
+=== DxeCore.map: decompress symbols ===
+48:0000161c 00000000     0                 DxeMainUefiDecompressGetInfo
+50:00001648 00000000     0                 DxeMainUefiDecompress
+483:000100b4 00000000     0                 UefiDecompressGetInfo
+485:0001012c 00000000     0                 UefiDecompress
+1009:000175e0 00000000     0                 gEfiDecompressProtocolGuid
+
+=== the UefiDecompress library sources in the Mu ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.inf
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiTianoCustomDecompressLib.c
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.c
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLibInternals.h
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.uni
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Library/BaseUefiDecompressLib/BaseUefiTianoCustomDecompressLib.inf
+
+=== the actual DxeCore.efi built? ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain/OUTPUT/DxeCore.efi
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain/DEBUG/DxeCore.efi
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DxeCore.efi
+INVENTORY_DONE

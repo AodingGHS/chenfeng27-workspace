@@ -1,0 +1,55 @@
+check at 2026-12-14T07:46:21+08:00
+
+=== clean build: target driver modules in the build log ===
+DarwinBoot.inf
+DiskIoDxe.inf
+Fat.inf
+PartitionDxe.inf
+Sec.inf
+SecureBootHandlerLib.inf
+SecureBootKeyStoreLibNull.inf
+SecureBootVariableLib.inf
+SecurityLockAuditDebugMessageLib.inf
+SecurityStubDxe.inf
+UniXNU.inf
+UniXNUDxe.inf
+UniXNULib.inf
+UniXNURamDiskDxe.inf
+
+=== diag code (CpuDeadLoop) in the two DarwinBoot.c ===
+--- /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+1067:  CpuDeadLoop ();
+1547:      CpuDeadLoop ();
+1581:      CpuDeadLoop ();
+1600:    if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+1602:  CpuDeadLoop ();
+--- /mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c
+1395:      CpuDeadLoop ();
+1432:      CpuDeadLoop ();
+1451:    if (Status != EFI_INVALID_PARAMETER) { CpuDeadLoop (); }
+1453:  CpuDeadLoop ();
+1465:  Print (L"DARWINBOOT: boot refused: %r; firmware retained\n", Status);
+
+=== diag build full log ===
+total 261456
+drwxrwxrwx 1 sx sx     4096 Dec 13 00:06 .
+drwxrwxrwx 1 sx sx     4096 Dec 14 07:44 ..
+-rwxrwxrwx 1 sx sx    47925 Dec 11 02:00 IOKitBSDInit.cpp.before
+-rwxrwxrwx 1 sx sx    47924 Dec 11 02:06 IOKitBSDInit.cpp.before-noroot
+-rwxrwxrwx 1 sx sx   152409 Dec 11 03:32 NativeUfs.cpp.before-device
+-rwxrwxrwx 1 sx sx     2541 Dec 11 18:52 a9_1.log
+-rwxrwxrwx 1 sx sx     2541 Dec 11 18:53 a9_2.log
+-rwxrwxrwx 1 sx sx     2019 Dec 11 18:53 a9_payload.log
+-rwxrwxrwx 1 sx sx     2541 Dec 11 10:19 ab_1.log
+
+=== historical diag build module list (from the run log if found) ===
+--- /mnt/e/新建文件夹 (2)/build-logs/run/uefi-diag.log
+DarwinBoot.inf
+DiskIoDxe.inf
+Fat.inf
+PartitionDxe.inf
+UniXNU.inf
+UniXNUDxe.inf
+UniXNULib.inf
+UniXNURamDiskDxe.inf
+MODULES_DIAG_DONE

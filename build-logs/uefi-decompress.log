@@ -1,0 +1,65 @@
+=== Mu-chenfeng-memory-review3.img (1159168 bytes) ===
+  magic: b'ANDROID!'
+  kernel(gz) size: 1143844
+  decompressed: 3145840 bootshim+firmware
+  MISSING: UniXNURamDiskDxe
+  MISSING: UniXNULoader
+  MISSING: UniXNUBootManager
+  MISSING: GraphicsOutput
+  MISSING: GopFrameBuffer
+  MISSING: EntryArg
+  MISSING: DarwinBoot
+  MISSING: gBS->HandleProtocol
+
+=== Mu-chenfeng-memory-review2.img (1159168 bytes) ===
+  magic: b'ANDROID!'
+  kernel(gz) size: 1143801
+  decompressed: 3145840 bootshim+firmware
+  MISSING: UniXNURamDiskDxe
+  MISSING: UniXNULoader
+  MISSING: UniXNUBootManager
+  MISSING: GraphicsOutput
+  MISSING: GopFrameBuffer
+  MISSING: EntryArg
+  MISSING: DarwinBoot
+  MISSING: gBS->HandleProtocol
+
+=== Mu-chenfeng-ios27-cpu.img (1155072 bytes) ===
+  magic: b'ANDROID!'
+  kernel(gz) size: 1142322
+  decompressed: 3145840 bootshim+firmware
+  MISSING: UniXNURamDiskDxe
+  MISSING: UniXNULoader
+  MISSING: UniXNUBootManager
+  MISSING: GraphicsOutput
+  MISSING: GopFrameBuffer
+  MISSING: EntryArg
+  MISSING: DarwinBoot
+  MISSING: gBS->HandleProtocol
+
+=== Mu-chenfeng-handoff.img (1155072 bytes) ===
+  magic: b'ANDROID!'
+  kernel(gz) size: 1142067
+  decompressed: 3145840 bootshim+firmware
+  MISSING: UniXNURamDiskDxe
+  MISSING: UniXNULoader
+  MISSING: UniXNUBootManager
+  MISSING: GraphicsOutput
+  MISSING: GopFrameBuffer
+  MISSING: EntryArg
+  MISSING: DarwinBoot
+  MISSING: gBS->HandleProtocol
+
+=== SILICIUM_UEFI.fd ===
+  bytes: 3145728
+  MISSING: UniXNURamDiskDxe
+  MISSING: UniXNULoader
+  MISSING: UniXNUBootManager
+  MISSING: GraphicsOutput
+  MISSING: GopFrameBuffer
+  MISSING: EntryArg
+  MISSING: DarwinBoot
+  UTF-16 MISSING: UniXNURamDiskDxe
+  UTF-16 MISSING: GraphicsOutput
+  UTF-16 MISSING: DarwinBoot
+UEFI_DECOMPRESS_DONE

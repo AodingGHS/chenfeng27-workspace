@@ -1,0 +1,6 @@
+occurrences: ['0x242a1', '0x2432c']
+after corrupt, bytes at 0x242a1 : b'XXXXXXNG-TEST '
+=== re-parse the corrupted payload ===
+title: CHENFENG-TEST
+raw[150:200]: b'\xba\xe7\x8e\xb0\xe6\xa0\x87\xe9\xa2\x98 XXXXXXNG-TEST \xe5\x92\x8c\xe6\x9d\xa1\xe7\x9b\xae "PAYLOAD OK" \xe5\xb0'
+CONFIG_CORRUPT_DEBUG2_DONE

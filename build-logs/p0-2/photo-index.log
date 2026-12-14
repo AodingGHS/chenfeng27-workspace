@@ -1,0 +1,124 @@
+photo index at 2026-12-14T07:47:58+08:00
+
+=== logs-shots dir ===
+total 89012
+drwxrwxrwx 1 sx sx    4096 Dec 13 08:44 .
+drwxrwxrwx 1 sx sx    4096 Dec 14 07:43 ..
+-rwxrwxrwx 1 sx sx 4328722 Dec 13 08:40 CFUM-01-1797122407595.jpg
+-rwxrwxrwx 1 sx sx 4149972 Dec 13 08:44 CFUM-02-1797122649875.jpg
+-rwxrwxrwx 1 sx sx    6227 Dec 10 20:50 cf-panic.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 20:50 cf-panic.ppm
+-rwxrwxrwx 1 sx sx    3590 Dec 10 21:18 cf-panic10.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 21:18 cf-panic10.ppm
+-rwxrwxrwx 1 sx sx    3854 Dec 10 21:22 cf-panic11.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 21:22 cf-panic11.ppm
+-rwxrwxrwx 1 sx sx    3859 Dec 10 21:24 cf-panic12.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 21:24 cf-panic12.ppm
+-rwxrwxrwx 1 sx sx    3852 Dec 10 21:25 cf-panic13.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 21:25 cf-panic13.ppm
+-rwxrwxrwx 1 sx sx    5964 Dec 10 21:28 cf-panic14.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 21:27 cf-panic14.ppm
+-rwxrwxrwx 1 sx sx    3987 Dec 10 21:29 cf-panic15.png
+-rwxrwxrwx 1 sx sx 1440015 Dec 10 21:29 cf-panic15.ppm
+-rwxrwxrwx 1 sx sx    6373 Dec 10 21:31 cf-panic16.png
+
+=== any image files mentioning payload/menu/CHENFENG ===
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic10.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic11.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic12.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic13.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic14.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic15.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic16.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic17.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic18.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic19.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic2.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic20.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic21.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic22.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic3.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic4.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic5.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic6.png
+/mnt/e/新建文件夹 (2)/logs-shots/cf-panic7.png
+
+=== status-91/92/93 (payload-success-era notes) headers ===
+--- status-88.md (first 3 lines)
+## 88. 内存盘做根：payload.img 是 FAT32，缺的只是 ADT 里一条 `memory-map`（2026-12-11 02:12）
+
+### 88.1 发现
+--- status-89.md (first 3 lines)
+## 89. 给内核一个根设备：`RAMDisk` = 启动 ramdisk（FAT32 的 payload.img）（2026-12-11 02:14）
+
+### 89.1 机制
+--- status-90.md (first 3 lines)
+## 90. mdroot4 的两个探针（2026-12-11 02:18）
+
+`mdroot4`（`RAMDisk` + `rd=md0`）实机表现是「闪一下退回 ABL 菜单」——很像内核 panic 后自动重启（iOS 的 panic→reboot），也就是**真的走过了 `while (!service)`**、死在更后面。为定位，做一个探针：
+--- status-91.md (first 3 lines)
+## 91. `boot refused: Unsupported` = boot 镜像没有 ramdisk（2026-12-11 02:22）
+
+### 91.1 诊断结果
+--- status-92.md (first 3 lines)
+## 92. 路线 C（UFS）：硬件盘点完成（2026-12-11 02:26）
+
+### 92.1 参考实现
+--- status-93.md (first 3 lines)
+## 93. 路线 C：UFS 驱动已能编译，但还没被链接进内核（2026-12-11 02:35）
+
+### 93.1 已完成
+
+=== the photo/inspection index: any file listing image SHAs ===
+/mnt/e/新建文件夹 (2)/build-logs/audit-relationships.log
+/mnt/e/新建文件夹 (2)/build-logs/display-fb.log
+/mnt/e/新建文件夹 (2)/build-logs/fbserial.log
+/mnt/e/新建文件夹 (2)/build-logs/image-provenance.log
+/mnt/e/新建文件夹 (2)/build-logs/memory-data.log
+/mnt/e/新建文件夹 (2)/build-logs/mr3-image-check.log
+/mnt/e/新建文件夹 (2)/build-logs/push-audit.log
+/mnt/e/新建文件夹 (2)/build-logs/test-plan-update.log
+
+=== final-artifacts.log (the artifact manifest of that era) ===
+payload kernel sha256:
+6bb5214ce4637dfe43986651ab29a48521b495dcfba0440764795ba142a74fc8  /tmp/fk.macho
+
+payload.json:
+{
+  "kernel_sha256": "c9cf56369d3b29cc0bb168fc05a70aa4a116ef68ff4d2212751b9b14c0a67bbe",
+  "payload_kernel_sha256": "6bb5214ce4637dfe43986651ab29a48521b495dcfba0440764795ba142a74fc8",
+  "adt_sha256": "94dbb7fa1114d651a909daa61d53eda2d71a4e15eb8946eec9a4be3879eb9fbb",
+  "kernel_args": "-v serial=3 debug=0x14e kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-phase=4 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 offline-apfs-load=1 boot-progress=2 -apfs_shared_datavolume offline-key-events=1",
+  "trust_cache_sha256": "eb1475f643f45a974ebd40596f6e2b1cdf40205d2ca3c6094d774886099399c3",
+  "gpu_addon_sha256": null,
+  "data_ramdisk_sha256": null,
+  "skip_setup": false,
+  "panic_screen": true,
+  "payload_sha256": "7899529395e05b979792196d6a05798c48322148a2c1a9dcc09fde23d98e1159",
+  "payload_bytes": 67108864,
+  "hardware_tested": false
+}
+
+vendor_boot sha256:
+ee9aec35898721714fccab7ec832e535cc491a4164641cc6d21cedde790229d8  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng-xnu.img
+
+all out/ artifacts:
+total 487224
+-rwxrwxrwx 1 sx sx    509994 Dec 10 09:23 BUILD_REPORT.TXT
+-rwxrwxrwx 1 sx sx       112 Dec 10 08:55 BootShim.bin
+-rwxrwxrwx 1 sx sx        85 Dec 10 08:55 FVMAIN.Fv.map
+-rwxrwxrwx 1 sx sx  18042880 Dec 10 09:33 Mu-chenfeng-debug.img
+-rwxrwxrwx 1 sx sx   1155072 Dec 10 10:05 Mu-chenfeng-diag.img
+-rwxrwxrwx 1 sx sx  17928192 Dec 10 09:51 Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx   1150976 Dec 10 09:23 Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:48 SILICIUM_UEFI.fd
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:33 SILICIUM_UEFI_debug.fd
+-rwxrwxrwx 1 sx sx   3145728 Dec 10 09:43 SILICIUM_UEFI_diag.fd
+-rwxrwxrwx 1 sx sx    950183 Dec 10 10:18 chenfeng-firmware.dtb
+-rwxrwxrwx 1 sx sx   1136708 Dec 10 09:23 chenfeng-kernel
+-rwxrwxrwx 1 sx sx  67108864 Dec 10 11:30 chenfeng-payload-xnu.img
+-rwxrwxrwx 1 sx sx       996 Dec 10 11:30 chenfeng-payload-xnu.json
+-rwxrwxrwx 1 sx sx  16777216 Dec 10 09:28 chenfeng-payload.img
+-rwxrwxrwx 1 sx sx     67764 Dec 10 21:04 chenfeng-trust.bundle
+PHOTO_INDEX_DONE

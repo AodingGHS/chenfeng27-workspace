@@ -1,0 +1,1010 @@
+build	Set up job	﻿2026-12-13T21:59:58.0185570Z Current runner version: '2.338.2'
+build	Set up job	2026-12-13T21:59:58.0204100Z ##[group]Runner Image Provisioner
+build	Set up job	2026-12-13T21:59:58.0204740Z Hosted Compute Agent
+build	Set up job	2026-12-13T21:59:58.0205160Z Version: 20261111.635
+build	Set up job	2026-12-13T21:59:58.0205570Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build	Set up job	2026-12-13T21:59:58.0206030Z Build Date: 2026-11-11T01:49:01Z
+build	Set up job	2026-12-13T21:59:58.0206450Z Worker ID: {57069f00-a083-4089-b898-6b7572c1ef7f}
+build	Set up job	2026-12-13T21:59:58.0206890Z Region: westus
+build	Set up job	2026-12-13T21:59:58.0207220Z Cloud: MacCloud
+build	Set up job	2026-12-13T21:59:58.0207560Z ##[endgroup]
+build	Set up job	2026-12-13T21:59:58.0208430Z ##[group]Operating System
+build	Set up job	2026-12-13T21:59:58.0208810Z macOS
+build	Set up job	2026-12-13T21:59:58.0209120Z 26.7.3
+build	Set up job	2026-12-13T21:59:58.0209440Z 25G342
+build	Set up job	2026-12-13T21:59:58.0209760Z ##[endgroup]
+build	Set up job	2026-12-13T21:59:58.0210090Z ##[group]Runner Image
+build	Set up job	2026-12-13T21:59:58.0210450Z Image: macos-26-arm64
+build	Set up job	2026-12-13T21:59:58.0210800Z Version: 20261207.0551.1
+build	Set up job	2026-12-13T21:59:58.0211520Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261207.0551/images/macos/macos-26-arm64-Readme.md
+build	Set up job	2026-12-13T21:59:58.0212650Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261207.0551
+build	Set up job	2026-12-13T21:59:58.0213290Z ##[endgroup]
+build	Set up job	2026-12-13T21:59:58.0214010Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-12-13T21:59:58.0215180Z Contents: read
+build	Set up job	2026-12-13T21:59:58.0215660Z Metadata: read
+build	Set up job	2026-12-13T21:59:58.0216040Z ##[endgroup]
+build	Set up job	2026-12-13T21:59:58.0217610Z Secret source: Actions
+build	Set up job	2026-12-13T21:59:58.0218290Z Cache mode: write
+build	Set up job	2026-12-13T21:59:58.0218740Z Prepare workflow directory
+build	Set up job	2026-12-13T21:59:58.1886750Z Prepare all required actions
+build	Set up job	2026-12-13T21:59:58.2000580Z Getting action download info
+build	Set up job	2026-12-13T21:59:58.7682380Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+build	Set up job	2026-12-13T21:59:59.1808890Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+build	Set up job	2026-12-13T21:59:59.3009240Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+build	Set up job	2026-12-13T21:59:59.8433810Z Complete job name: build
+build	Check out UniXNU	﻿2026-12-13T22:00:00.1805510Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+build	Check out UniXNU	2026-12-13T22:00:00.1807050Z with:
+build	Check out UniXNU	2026-12-13T22:00:00.1807550Z   persist-credentials: false
+build	Check out UniXNU	2026-12-13T22:00:00.1808070Z   repository: AodingGHS/UniXNU
+build	Check out UniXNU	2026-12-13T22:00:00.1811240Z   token: ***
+build	Check out UniXNU	2026-12-13T22:00:00.1811650Z   ssh-strict: true
+build	Check out UniXNU	2026-12-13T22:00:00.1812110Z   ssh-user: git
+build	Check out UniXNU	2026-12-13T22:00:00.1812490Z   clean: true
+build	Check out UniXNU	2026-12-13T22:00:00.1812900Z   sparse-checkout-cone-mode: true
+build	Check out UniXNU	2026-12-13T22:00:00.1813380Z   fetch-depth: 1
+build	Check out UniXNU	2026-12-13T22:00:00.1813760Z   fetch-tags: false
+build	Check out UniXNU	2026-12-13T22:00:00.1816010Z   show-progress: true
+build	Check out UniXNU	2026-12-13T22:00:00.1817340Z   lfs: false
+build	Check out UniXNU	2026-12-13T22:00:00.1818680Z   submodules: false
+build	Check out UniXNU	2026-12-13T22:00:00.1819790Z   set-safe-directory: true
+build	Check out UniXNU	2026-12-13T22:00:00.1821100Z   allow-unsafe-pr-checkout: false
+build	Check out UniXNU	2026-12-13T22:00:00.1824160Z env:
+build	Check out UniXNU	2026-12-13T22:00:00.1825270Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Check out UniXNU	2026-12-13T22:00:00.1826440Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Check out UniXNU	2026-12-13T22:00:00.1827570Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Check out UniXNU	2026-12-13T22:00:00.1829210Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Check out UniXNU	2026-12-13T22:00:00.1830980Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Check out UniXNU	2026-12-13T22:00:00.1832430Z   UNIXNU_IPSW: 
+build	Check out UniXNU	2026-12-13T22:00:00.1833530Z   DEFCONFIG: chenfeng27_defconfig
+build	Check out UniXNU	2026-12-13T22:00:00.1834880Z   STEPS: kernel
+build	Check out UniXNU	2026-12-13T22:00:00.1835850Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:01.0986500Z Syncing repository: AodingGHS/UniXNU
+build	Check out UniXNU	2026-12-13T22:00:01.0989110Z ##[group]Getting Git version info
+build	Check out UniXNU	2026-12-13T22:00:01.0990120Z Working directory is '/Users/runner/work/UniXNU/UniXNU'
+build	Check out UniXNU	2026-12-13T22:00:01.0991470Z [command]/opt/homebrew/bin/git version
+build	Check out UniXNU	2026-12-13T22:00:01.1592640Z git version 2.56.1
+build	Check out UniXNU	2026-12-13T22:00:01.1627920Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:01.1690100Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ae5e95a3-78d0-42cc-8289-babd103b94d8/.gitconfig'
+build	Check out UniXNU	2026-12-13T22:00:01.1777920Z Temporarily overriding HOME='/Users/runner/work/_temp/ae5e95a3-78d0-42cc-8289-babd103b94d8' before making global git config changes
+build	Check out UniXNU	2026-12-13T22:00:01.1781010Z Adding repository directory to the temporary git global config as a safe directory
+build	Check out UniXNU	2026-12-13T22:00:01.1783060Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU/UniXNU
+build	Check out UniXNU	2026-12-13T22:00:01.1899570Z Deleting the contents of '/Users/runner/work/UniXNU/UniXNU'
+build	Check out UniXNU	2026-12-13T22:00:01.1910960Z ##[group]Determining repository object format
+build	Check out UniXNU	2026-12-13T22:00:01.1937380Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:01.1990910Z ##[group]Initializing the repository
+build	Check out UniXNU	2026-12-13T22:00:01.1993050Z [command]/opt/homebrew/bin/git init /Users/runner/work/UniXNU/UniXNU
+build	Check out UniXNU	2026-12-13T22:00:01.2374810Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Check out UniXNU	2026-12-13T22:00:01.2591410Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Check out UniXNU	2026-12-13T22:00:01.2599420Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Check out UniXNU	2026-12-13T22:00:01.2703320Z hint: call:
+build	Check out UniXNU	2026-12-13T22:00:01.2821020Z hint:
+build	Check out UniXNU	2026-12-13T22:00:01.2853450Z hint: 	git config --global init.defaultBranch <name>
+build	Check out UniXNU	2026-12-13T22:00:01.2920560Z hint:
+build	Check out UniXNU	2026-12-13T22:00:01.2924040Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Check out UniXNU	2026-12-13T22:00:01.2932000Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Check out UniXNU	2026-12-13T22:00:01.2941840Z hint:
+build	Check out UniXNU	2026-12-13T22:00:01.2944270Z hint: 	git branch -m <name>
+build	Check out UniXNU	2026-12-13T22:00:01.2945980Z hint:
+build	Check out UniXNU	2026-12-13T22:00:01.2947990Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Check out UniXNU	2026-12-13T22:00:01.2950630Z Initialized empty Git repository in /Users/runner/work/UniXNU/UniXNU/.git/
+build	Check out UniXNU	2026-12-13T22:00:01.2963240Z [command]/opt/homebrew/bin/git remote add origin https://github.com/AodingGHS/UniXNU
+build	Check out UniXNU	2026-12-13T22:00:01.2970410Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:01.2975060Z ##[group]Disabling automatic garbage collection
+build	Check out UniXNU	2026-12-13T22:00:01.2976380Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+build	Check out UniXNU	2026-12-13T22:00:01.2984800Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:01.2987440Z ##[group]Setting up auth
+build	Check out UniXNU	2026-12-13T22:00:01.2988430Z Removing SSH command configuration
+build	Check out UniXNU	2026-12-13T22:00:01.2990470Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Check out UniXNU	2026-12-13T22:00:01.3001170Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Check out UniXNU	2026-12-13T22:00:01.4755280Z Removing HTTP extra header
+build	Check out UniXNU	2026-12-13T22:00:01.4756740Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Check out UniXNU	2026-12-13T22:00:01.4913660Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Check out UniXNU	2026-12-13T22:00:01.6875860Z Removing includeIf entries pointing to credentials config files
+build	Check out UniXNU	2026-12-13T22:00:01.6978270Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Check out UniXNU	2026-12-13T22:00:01.7121600Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Check out UniXNU	2026-12-13T22:00:01.9012090Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Check out UniXNU	2026-12-13T22:00:01.9318610Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/UniXNU/UniXNU/.git.path /Users/runner/work/_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:01.9623810Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/UniXNU/UniXNU/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:01.9751250Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:01.9776970Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:01.9791020Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:01.9794980Z ##[group]Fetching the repository
+build	Check out UniXNU	2026-12-13T22:00:01.9798860Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc:refs/remotes/origin/main
+build	Check out UniXNU	2026-12-13T22:00:03.6182200Z From https://github.com/AodingGHS/UniXNU
+build	Check out UniXNU	2026-12-13T22:00:03.6184990Z  * [new ref]         89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc -> origin/main
+build	Check out UniXNU	2026-12-13T22:00:03.6205950Z [command]/opt/homebrew/bin/git branch --list --remote origin/main
+build	Check out UniXNU	2026-12-13T22:00:03.6360640Z   origin/main
+build	Check out UniXNU	2026-12-13T22:00:03.6376960Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/main
+build	Check out UniXNU	2026-12-13T22:00:03.6458810Z 89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+build	Check out UniXNU	2026-12-13T22:00:03.6463880Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:03.6483070Z ##[group]Determining the checkout info
+build	Check out UniXNU	2026-12-13T22:00:03.6499220Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:03.6511420Z [command]/opt/homebrew/bin/git sparse-checkout disable
+build	Check out UniXNU	2026-12-13T22:00:03.7084550Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+build	Check out UniXNU	2026-12-13T22:00:03.7203650Z ##[group]Checking out the ref
+build	Check out UniXNU	2026-12-13T22:00:03.7205920Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Check out UniXNU	2026-12-13T22:00:04.3177660Z Switched to a new branch 'main'
+build	Check out UniXNU	2026-12-13T22:00:04.3185750Z branch 'main' set up to track 'origin/main'.
+build	Check out UniXNU	2026-12-13T22:00:04.3221870Z ##[endgroup]
+build	Check out UniXNU	2026-12-13T22:00:04.3452960Z [command]/opt/homebrew/bin/git log -1 --format=%H
+build	Check out UniXNU	2026-12-13T22:00:04.3526900Z 89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+build	Check out UniXNU	2026-12-13T22:00:04.3543420Z ##[group]Removing auth
+build	Check out UniXNU	2026-12-13T22:00:04.3545970Z Removing SSH command configuration
+build	Check out UniXNU	2026-12-13T22:00:04.3550110Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Check out UniXNU	2026-12-13T22:00:04.3648820Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Check out UniXNU	2026-12-13T22:00:04.5594330Z Removing HTTP extra header
+build	Check out UniXNU	2026-12-13T22:00:04.5695490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Check out UniXNU	2026-12-13T22:00:04.6001190Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Check out UniXNU	2026-12-13T22:00:04.7540980Z Removing includeIf entries pointing to credentials config files
+build	Check out UniXNU	2026-12-13T22:00:04.7642320Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Check out UniXNU	2026-12-13T22:00:04.7743380Z includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/.git.path
+build	Check out UniXNU	2026-12-13T22:00:04.7780680Z includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/.git/worktrees/*.path
+build	Check out UniXNU	2026-12-13T22:00:04.7881440Z includeif.gitdir:/github/workspace/.git.path
+build	Check out UniXNU	2026-12-13T22:00:04.7896750Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build	Check out UniXNU	2026-12-13T22:00:04.7903050Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/.git.path
+build	Check out UniXNU	2026-12-13T22:00:04.7907120Z /Users/runner/work/_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:04.7911330Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-ca44b466\-aaf5\-483b\-b1e5\-29fc5d49bd54\.config
+build	Check out UniXNU	2026-12-13T22:00:04.7920670Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/.git/worktrees/*.path
+build	Check out UniXNU	2026-12-13T22:00:04.7922880Z /Users/runner/work/_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:04.7926230Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-ca44b466\-aaf5\-483b\-b1e5\-29fc5d49bd54\.config
+build	Check out UniXNU	2026-12-13T22:00:04.7973130Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+build	Check out UniXNU	2026-12-13T22:00:04.8072790Z /github/runner_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:04.8091310Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ca44b466\-aaf5\-483b\-b1e5\-29fc5d49bd54\.config
+build	Check out UniXNU	2026-12-13T22:00:04.8179100Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build	Check out UniXNU	2026-12-13T22:00:04.8256840Z /github/runner_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config
+build	Check out UniXNU	2026-12-13T22:00:04.8269590Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ca44b466\-aaf5\-483b\-b1e5\-29fc5d49bd54\.config
+build	Check out UniXNU	2026-12-13T22:00:04.8449420Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Check out UniXNU	2026-12-13T22:00:04.9685730Z Removing credentials config '/Users/runner/work/_temp/git-credentials-ca44b466-aaf5-483b-b1e5-29fc5d49bd54.config'
+build	Check out UniXNU	2026-12-13T22:00:04.9699510Z ##[endgroup]
+build	Check out the device repository	﻿2026-12-13T22:00:05.0817300Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+build	Check out the device repository	2026-12-13T22:00:05.0817890Z with:
+build	Check out the device repository	2026-12-13T22:00:05.0818270Z   repository: AodingGHS/UniXNU-chenfeng27
+build	Check out the device repository	2026-12-13T22:00:05.0818560Z   ref: main
+build	Check out the device repository	2026-12-13T22:00:05.0818870Z   path: device
+build	Check out the device repository	2026-12-13T22:00:05.0822120Z   token: ***
+build	Check out the device repository	2026-12-13T22:00:05.0822340Z   ssh-strict: true
+build	Check out the device repository	2026-12-13T22:00:05.0822680Z   ssh-user: git
+build	Check out the device repository	2026-12-13T22:00:05.0822920Z   persist-credentials: true
+build	Check out the device repository	2026-12-13T22:00:05.0833240Z   clean: true
+build	Check out the device repository	2026-12-13T22:00:05.0833780Z   sparse-checkout-cone-mode: true
+build	Check out the device repository	2026-12-13T22:00:05.0834630Z   fetch-depth: 1
+build	Check out the device repository	2026-12-13T22:00:05.0835060Z   fetch-tags: false
+build	Check out the device repository	2026-12-13T22:00:05.0835630Z   show-progress: true
+build	Check out the device repository	2026-12-13T22:00:05.0835860Z   lfs: false
+build	Check out the device repository	2026-12-13T22:00:05.0836010Z   submodules: false
+build	Check out the device repository	2026-12-13T22:00:05.0836160Z   set-safe-directory: true
+build	Check out the device repository	2026-12-13T22:00:05.0836360Z   allow-unsafe-pr-checkout: false
+build	Check out the device repository	2026-12-13T22:00:05.0836550Z env:
+build	Check out the device repository	2026-12-13T22:00:05.0836690Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Check out the device repository	2026-12-13T22:00:05.0836990Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Check out the device repository	2026-12-13T22:00:05.0837240Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Check out the device repository	2026-12-13T22:00:05.0837520Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Check out the device repository	2026-12-13T22:00:05.0837840Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Check out the device repository	2026-12-13T22:00:05.0838080Z   UNIXNU_IPSW: 
+build	Check out the device repository	2026-12-13T22:00:05.0838230Z   DEFCONFIG: chenfeng27_defconfig
+build	Check out the device repository	2026-12-13T22:00:05.0838410Z   STEPS: kernel
+build	Check out the device repository	2026-12-13T22:00:05.0838580Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:05.4328080Z Syncing repository: AodingGHS/UniXNU-chenfeng27
+build	Check out the device repository	2026-12-13T22:00:05.4329510Z ##[group]Getting Git version info
+build	Check out the device repository	2026-12-13T22:00:05.4330970Z Working directory is '/Users/runner/work/UniXNU/UniXNU/device'
+build	Check out the device repository	2026-12-13T22:00:05.4332850Z [command]/opt/homebrew/bin/git version
+build	Check out the device repository	2026-12-13T22:00:05.4333600Z git version 2.56.1
+build	Check out the device repository	2026-12-13T22:00:05.4334800Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:05.4337100Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e14d820c-cd5d-4ef5-a218-ef3917aca66c/.gitconfig'
+build	Check out the device repository	2026-12-13T22:00:05.4338340Z Temporarily overriding HOME='/Users/runner/work/_temp/e14d820c-cd5d-4ef5-a218-ef3917aca66c' before making global git config changes
+build	Check out the device repository	2026-12-13T22:00:05.4340270Z Adding repository directory to the temporary git global config as a safe directory
+build	Check out the device repository	2026-12-13T22:00:05.4341170Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU/UniXNU/device
+build	Check out the device repository	2026-12-13T22:00:05.4342390Z ##[group]Determining repository object format
+build	Check out the device repository	2026-12-13T22:00:05.8286540Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:05.8299100Z ##[group]Initializing the repository
+build	Check out the device repository	2026-12-13T22:00:05.8388970Z [command]/opt/homebrew/bin/git init /Users/runner/work/UniXNU/UniXNU/device
+build	Check out the device repository	2026-12-13T22:00:05.8664960Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Check out the device repository	2026-12-13T22:00:05.8768500Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Check out the device repository	2026-12-13T22:00:05.8842150Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Check out the device repository	2026-12-13T22:00:05.8886660Z hint: call:
+build	Check out the device repository	2026-12-13T22:00:05.8920730Z hint:
+build	Check out the device repository	2026-12-13T22:00:05.8946590Z hint: 	git config --global init.defaultBranch <name>
+build	Check out the device repository	2026-12-13T22:00:05.8956870Z hint:
+build	Check out the device repository	2026-12-13T22:00:05.8988830Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Check out the device repository	2026-12-13T22:00:05.9023370Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Check out the device repository	2026-12-13T22:00:05.9066690Z hint:
+build	Check out the device repository	2026-12-13T22:00:05.9072500Z hint: 	git branch -m <name>
+build	Check out the device repository	2026-12-13T22:00:05.9109990Z hint:
+build	Check out the device repository	2026-12-13T22:00:05.9147950Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Check out the device repository	2026-12-13T22:00:05.9150520Z Initialized empty Git repository in /Users/runner/work/UniXNU/UniXNU/device/.git/
+build	Check out the device repository	2026-12-13T22:00:05.9154080Z [command]/opt/homebrew/bin/git remote add origin https://github.com/AodingGHS/UniXNU-chenfeng27
+build	Check out the device repository	2026-12-13T22:00:05.9156660Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:05.9157710Z ##[group]Disabling automatic garbage collection
+build	Check out the device repository	2026-12-13T22:00:05.9160270Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+build	Check out the device repository	2026-12-13T22:00:05.9162690Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:05.9163180Z ##[group]Setting up auth
+build	Check out the device repository	2026-12-13T22:00:05.9163480Z Removing SSH command configuration
+build	Check out the device repository	2026-12-13T22:00:05.9163940Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Check out the device repository	2026-12-13T22:00:05.9165380Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Check out the device repository	2026-12-13T22:00:06.0855050Z Removing HTTP extra header
+build	Check out the device repository	2026-12-13T22:00:06.0855640Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Check out the device repository	2026-12-13T22:00:06.0967240Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Check out the device repository	2026-12-13T22:00:06.2155070Z Removing includeIf entries pointing to credentials config files
+build	Check out the device repository	2026-12-13T22:00:06.2158360Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Check out the device repository	2026-12-13T22:00:06.2239330Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Check out the device repository	2026-12-13T22:00:06.3722440Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Check out the device repository	2026-12-13T22:00:06.3859990Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git.path /Users/runner/work/_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Check out the device repository	2026-12-13T22:00:06.3953960Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Check out the device repository	2026-12-13T22:00:06.4065610Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/device/.git.path /github/runner_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Check out the device repository	2026-12-13T22:00:06.4149870Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/device/.git/worktrees/*.path /github/runner_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Check out the device repository	2026-12-13T22:00:06.4329700Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:06.4330210Z ##[group]Fetching the repository
+build	Check out the device repository	2026-12-13T22:00:06.4331080Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+build	Check out the device repository	2026-12-13T22:00:06.8636170Z From https://github.com/AodingGHS/UniXNU-chenfeng27
+build	Check out the device repository	2026-12-13T22:00:06.8654920Z  * [new branch]      main       -> origin/main
+build	Check out the device repository	2026-12-13T22:00:06.8687660Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:06.8688810Z ##[group]Determining the checkout info
+build	Check out the device repository	2026-12-13T22:00:06.8689920Z [command]/opt/homebrew/bin/git branch --list --remote origin/main
+build	Check out the device repository	2026-12-13T22:00:06.8734810Z   origin/main
+build	Check out the device repository	2026-12-13T22:00:06.8740060Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:06.8749040Z [command]/opt/homebrew/bin/git sparse-checkout disable
+build	Check out the device repository	2026-12-13T22:00:06.8856520Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+build	Check out the device repository	2026-12-13T22:00:06.8944530Z ##[group]Checking out the ref
+build	Check out the device repository	2026-12-13T22:00:06.8949230Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Check out the device repository	2026-12-13T22:00:06.9178550Z Switched to a new branch 'main'
+build	Check out the device repository	2026-12-13T22:00:06.9181170Z branch 'main' set up to track 'origin/main'.
+build	Check out the device repository	2026-12-13T22:00:06.9193860Z ##[endgroup]
+build	Check out the device repository	2026-12-13T22:00:06.9290550Z [command]/opt/homebrew/bin/git log -1 --format=%H
+build	Check out the device repository	2026-12-13T22:00:06.9366030Z a4bb05758255ab1acaf69b00a8047ca7213e7842
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	﻿2026-12-13T22:00:07.0237790Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0238230Z with:
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0238380Z   python-version: 3.13
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0238550Z   check-latest: false
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0240700Z   token: ***
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0240850Z   update-environment: true
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0241030Z   allow-prereleases: false
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0241190Z   freethreaded: false
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0241330Z env:
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0241460Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0241640Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0241820Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0242050Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0242360Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0242590Z   UNIXNU_IPSW: 
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0242730Z   DEFCONFIG: chenfeng27_defconfig
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0242910Z   STEPS: kernel
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.0243040Z ##[endgroup]
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.2088920Z ##[group]Installed versions
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.2181490Z Successfully set up CPython (3.13.17)
+build	Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	2026-12-13T22:00:07.2183100Z ##[endgroup]
+build	Check the inputs	﻿2026-12-13T22:00:07.2464560Z ##[group]Run python3 scripts/unixnu/test_boot_template.py
+build	Check the inputs	2026-12-13T22:00:07.2465060Z ^[[36;1mpython3 scripts/unixnu/test_boot_template.py^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2465510Z ^[[36;1m# The URLs can carry access tokens and the logs of a public repository are public: read them from the^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2466100Z ^[[36;1m# event payload, never from step environments, and mask them before any later step prints its env.^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2466700Z ^[[36;1mtrust_cache_url=$(jq -r '.inputs.trust_cache_url // ""' "$GITHUB_EVENT_PATH")^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2467220Z ^[[36;1mdata_seed_url=$(jq -r '.inputs.data_seed_url // ""' "$GITHUB_EVENT_PATH")^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2467660Z ^[[36;1mif [ -n "$trust_cache_url" ]; then echo "::add-mask::$trust_cache_url"; fi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2468140Z ^[[36;1mif [ -n "$data_seed_url" ]; then echo "::add-mask::$data_seed_url"; fi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2468450Z ^[[36;1mfail() { echo "::error::$1"; exit 1; }^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2468770Z ^[[36;1m[ -f device/board.toml ] || fail "the device repository has no board.toml"^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2469680Z ^[[36;1m[ -f "device/configs/$DEFCONFIG" ] || fail "device/configs/$DEFCONFIG not found: $(cd device/configs 2>/dev/null && printf '%s ' *_defconfig)"^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2470500Z ^[[36;1m[ -d "$DEVELOPER_DIR" ] || fail "Xcode not found at $DEVELOPER_DIR; installed: $(printf '%s ' /Applications/Xcode_*.app)"^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2471170Z ^[[36;1mif [ -n "$GROW_GIB" ] && ! [[ "$GROW_GIB" =~ ^[0-9]+$ ]]; then fail "grow_gib must be a whole number of GiB"; fi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2471680Z ^[[36;1mif [ -n "$GROW_GIB" ] && [ -z "$data_seed_url" ]; then fail "grow_gib needs data_seed_url"; fi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2472270Z ^[[36;1mif [ "$SKIP_SETUP" = true ] && [ -z "$data_seed_url" ]; then fail "skip_setup needs data_seed_url"; fi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2472890Z ^[[36;1mif [ "$OWNER_TRUST_CACHE" = true ] && [ -z "$trust_cache_url" ]; then fail "owner_trust_cache needs trust_cache_url"; fi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2473610Z ^[[36;1mif [[ "$STEPS" != *payload* ]] && { [ -n "$trust_cache_url" ] || [ -n "$data_seed_url" ] || [ "$SKIP_SETUP" = true ]; }; then^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2474250Z ^[[36;1m  fail "trust_cache_url, data_seed_url and skip_setup only apply to the payload step"^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2474650Z ^[[36;1mfi^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2474810Z ^[[36;1mpython3 - <<'PY'^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2475000Z ^[[36;1mimport os, sys^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2475180Z ^[[36;1msys.path.insert(0, 'scripts')^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2475420Z ^[[36;1mfrom unixnu.cli import parser, cmd_defconfig^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2475740Z ^[[36;1mfrom unixnu.config import Context^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2476130Z ^[[36;1mctx = Context(parser().parse_args(['defconfig', os.environ['DEFCONFIG']]))^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2476500Z ^[[36;1mcmd_defconfig(ctx)^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2476710Z ^[[36;1mboard = ctx.board^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2476960Z ^[[36;1mname = board.get('board', {}).get('name')^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2477190Z ^[[36;1mif not name:^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2477460Z ^[[36;1m    sys.exit('::error::board.toml needs [board] name')^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2477810Z ^[[36;1madt = board.get('payload', {}).get('adt', {})^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2478420Z ^[[36;1mif 'payload' in os.environ['STEPS'] and adt.get('unique_chip_id') == 'required' and os.environ['HAS_CHIP_ID'] != 'true':^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2479180Z ^[[36;1m    sys.exit('::error::this board needs the platform seed for its payload: set the UNIXNU_UNIQUE_CHIP_ID secret')^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2479690Z ^[[36;1mwith open(os.environ['GITHUB_OUTPUT'], 'a') as out:^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2480000Z ^[[36;1m    out.write(f'board={name}\n')^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2480260Z ^[[36;1m    out.write(f'work={ctx.work}\n')^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2480510Z ^[[36;1mPY^[[0m
+build	Check the inputs	2026-12-13T22:00:07.2555080Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Check the inputs	2026-12-13T22:00:07.2555360Z env:
+build	Check the inputs	2026-12-13T22:00:07.2555510Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Check the inputs	2026-12-13T22:00:07.2555700Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Check the inputs	2026-12-13T22:00:07.2556280Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Check the inputs	2026-12-13T22:00:07.2556520Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Check the inputs	2026-12-13T22:00:07.2556830Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Check the inputs	2026-12-13T22:00:07.2557060Z   UNIXNU_IPSW: 
+build	Check the inputs	2026-12-13T22:00:07.2557210Z   DEFCONFIG: chenfeng27_defconfig
+build	Check the inputs	2026-12-13T22:00:07.2557400Z   STEPS: kernel
+build	Check the inputs	2026-12-13T22:00:07.2557630Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Check the inputs	2026-12-13T22:00:07.2558060Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Check the inputs	2026-12-13T22:00:07.2558450Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Check the inputs	2026-12-13T22:00:07.2558800Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Check the inputs	2026-12-13T22:00:07.2559160Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Check the inputs	2026-12-13T22:00:07.2559420Z   HAS_CHIP_ID: false
+build	Check the inputs	2026-12-13T22:00:07.2559580Z   OWNER_TRUST_CACHE: false
+build	Check the inputs	2026-12-13T22:00:07.2559730Z   GROW_GIB: 
+build	Check the inputs	2026-12-13T22:00:07.2560050Z   SKIP_SETUP: false
+build	Check the inputs	2026-12-13T22:00:07.2560200Z ##[endgroup]
+build	Check the inputs	2026-12-13T22:00:08.1039810Z == ramdisk: empty; build payload or pass --ramdisk FILE to include configured boot entries
+build	Check the inputs	2026-12-13T22:00:08.1141330Z == ramdisk: empty; build payload or pass --ramdisk FILE to include configured boot entries
+build	Check the inputs	2026-12-13T22:00:08.1197320Z == ramdisk: empty; build payload or pass --ramdisk FILE to include configured boot entries
+build	Check the inputs	2026-12-13T22:00:08.1217620Z == ramdisk: empty; build payload or pass --ramdisk FILE to include configured boot entries
+build	Check the inputs	2026-12-13T22:00:08.1247010Z == bootimg
+build	Check the inputs	2026-12-13T22:00:08.1278950Z == bootimg: using qualified firmware transport with the current DarwinBoot loader
+build	Check the inputs	2026-12-13T22:00:08.1541560Z == bootimg
+build	Check the inputs	2026-12-13T22:00:08.1542790Z == bootimg
+build	Check the inputs	2026-12-13T22:00:08.1659300Z == bootimg
+build	Check the inputs	2026-12-13T22:00:08.1794630Z == bootimg
+build	Check the inputs	2026-12-13T22:00:08.2223550Z ......sE..EsEssE..
+build	Check the inputs	2026-12-13T22:00:08.2224710Z ----------------------------------------------------------------------
+build	Check the inputs	2026-12-13T22:00:08.2226200Z Ran 13 tests in 0.138s
+build	Check the inputs	2026-12-13T22:00:08.2226960Z 
+build	Check the inputs	2026-12-13T22:00:08.2227310Z OK (skipped=4)
+build	Check the inputs	2026-12-13T22:00:08.4080020Z == fetch https://github.com/AodingGHS/UniXNU-sm8635-common.git d7b53b929791
+build	Check the inputs	2026-12-13T22:00:08.4668810Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/UniXNU-sm8635-common-23219c58 fetch -q --depth 1 origin d7b53b929791099341af3ad858e44911bd1a0e0d
+build	Check the inputs	2026-12-13T22:00:08.9121720Z == configuration chenfeng27_defconfig -> /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/.config
+build	Install host tools	﻿2026-12-13T22:00:08.9346570Z ##[group]Run # cmake and ninja come with the image. Homebrew LLVM is keg-only and stays off PATH: the driver finds it for
+build	Install host tools	2026-12-13T22:00:08.9347290Z ^[[36;1m# cmake and ninja come with the image. Homebrew LLVM is keg-only and stays off PATH: the driver finds it for^[[0m
+build	Install host tools	2026-12-13T22:00:08.9347880Z ^[[36;1m# the archive builders, and everything else uses Xcode's clang. LLD is a separate formula since LLVM 23;^[[0m
+build	Install host tools	2026-12-13T22:00:08.9348510Z ^[[36;1m# the payload step links the panic screen with ld.lld.^[[0m
+build	Install host tools	2026-12-13T22:00:08.9348830Z ^[[36;1mbrew install llvm lld mtools dtc^[[0m
+build	Install host tools	2026-12-13T22:00:08.9349160Z ^[[36;1mif ! command -v unifdef >/dev/null; then^[[0m
+build	Install host tools	2026-12-13T22:00:08.9349450Z ^[[36;1m  brew install unifdef^[[0m
+build	Install host tools	2026-12-13T22:00:08.9349760Z ^[[36;1m  echo "$(brew --prefix unifdef)/bin" >> "$GITHUB_PATH"^[[0m
+build	Install host tools	2026-12-13T22:00:08.9350070Z ^[[36;1mfi^[[0m
+build	Install host tools	2026-12-13T22:00:08.9391190Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Install host tools	2026-12-13T22:00:08.9391500Z env:
+build	Install host tools	2026-12-13T22:00:08.9391670Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Install host tools	2026-12-13T22:00:08.9403830Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Install host tools	2026-12-13T22:00:08.9404150Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Install host tools	2026-12-13T22:00:08.9404390Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Install host tools	2026-12-13T22:00:08.9404700Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Install host tools	2026-12-13T22:00:08.9404950Z   UNIXNU_IPSW: 
+build	Install host tools	2026-12-13T22:00:08.9405100Z   DEFCONFIG: chenfeng27_defconfig
+build	Install host tools	2026-12-13T22:00:08.9405300Z   STEPS: kernel
+build	Install host tools	2026-12-13T22:00:08.9405530Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Install host tools	2026-12-13T22:00:08.9405930Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Install host tools	2026-12-13T22:00:08.9406320Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Install host tools	2026-12-13T22:00:08.9406690Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Install host tools	2026-12-13T22:00:08.9407040Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Install host tools	2026-12-13T22:00:08.9407310Z ##[endgroup]
+build	Install host tools	2026-12-13T22:00:13.4691900Z ^[[32m==>^[[0m ^[[1mDownloading bottle manifests^[[0m
+build	Install host tools	2026-12-13T22:00:13.4759580Z ✔︎ Bottle Manifest llvm (23.1.7_1)
+build	Install host tools	2026-12-13T22:00:13.4760790Z ✔︎ Bottle Manifest lld (23.1.7)
+build	Install host tools	2026-12-13T22:00:13.4764900Z ✔︎ Bottle Manifest mtools (4.0.50)
+build	Install host tools	2026-12-13T22:00:13.4765430Z ✔︎ Bottle Manifest dtc (1.8.1)
+build	Install host tools	2026-12-13T22:00:13.5608160Z ^[[34m==>^[[0m ^[[1mWould install 4 formulae:^[[0m
+build	Install host tools	2026-12-13T22:00:13.5652070Z llvm    23.1.7_1  (457.1MB)
+build	Install host tools	2026-12-13T22:00:13.5654740Z lld     23.1.7    (1.9MB)
+build	Install host tools	2026-12-13T22:00:13.5655630Z mtools  4.0.50    (185KB)
+build	Install host tools	2026-12-13T22:00:13.5656280Z dtc     1.8.1     (145.6KB)
+build	Install host tools	2026-12-13T22:00:13.5663420Z ^[[34m==>^[[0m ^[[1mWould install 1 dependency for llvm:^[[0m
+build	Install host tools	2026-12-13T22:00:13.5664760Z z3 5.5.0
+build	Install host tools	2026-12-13T22:00:13.6035230Z ^[[34m==>^[[0m ^[[1mWould install 2 dependencies for lld:^[[0m
+build	Install host tools	2026-12-13T22:00:13.6036500Z z3    5.5.0
+build	Install host tools	2026-12-13T22:00:13.6036960Z llvm  23.1.7_1
+build	Install host tools	2026-12-13T22:00:13.6623140Z ^[[32m==>^[[0m ^[[1mFetching downloads for: ^[[32mllvm^[[39m, ^[[32mlld^[[39m, ^[[32mmtools^[[39m and ^[[32mdtc^[[39m^[[0m
+build	Install host tools	2026-12-13T22:00:13.9743990Z ✔︎ Bottle Manifest z3 (5.5.0)
+build	Install host tools	2026-12-13T22:00:17.1316050Z ✔︎ Bottle lld (23.1.7)
+build	Install host tools	2026-12-13T22:00:17.1419480Z ✔︎ Bottle mtools (4.0.50)
+build	Install host tools	2026-12-13T22:00:17.1821590Z ✔︎ Bottle dtc (1.8.1)
+build	Install host tools	2026-12-13T22:00:17.3239170Z ✔︎ Bottle z3 (5.5.0)
+build	Install host tools	2026-12-13T22:00:34.4069010Z ✔︎ Bottle llvm (23.1.7_1)
+build	Install host tools	2026-12-13T22:00:34.4354850Z ^[[32m==>^[[0m ^[[1mInstalling llvm dependency: ^[[32mz3^[[39m (5.5.0)^[[0m
+build	Install host tools	2026-12-13T22:00:34.4458150Z ^[[34m==>^[[0m ^[[1mPouring z3--5.5.0.arm64_tahoe.bottle.tar.gz^[[0m
+build	Install host tools	2026-12-13T22:00:36.5006600Z 🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.7MB
+build	Install host tools	2026-12-13T22:00:36.5008790Z ^[[32m==>^[[0m ^[[1mInstalling ^[[32mllvm^[[39m^[[0m
+build	Install host tools	2026-12-13T22:00:36.5013280Z ^[[34m==>^[[0m ^[[1mPouring llvm--23.1.7_1.arm64_tahoe.bottle.tar.gz^[[0m
+build	Install host tools	2026-12-13T22:00:51.6579340Z 🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+build	Install host tools	2026-12-13T22:00:51.6877850Z ^[[34m==>^[[0m ^[[1mPouring lld--23.1.7.arm64_tahoe.bottle.tar.gz^[[0m
+build	Install host tools	2026-12-13T22:00:53.8027750Z 🍺  /opt/homebrew/Cellar/lld/23.1.7: 44 files, 6MB
+build	Install host tools	2026-12-13T22:00:53.8090120Z ^[[34m==>^[[0m ^[[1mPouring mtools--4.0.50.arm64_tahoe.bottle.tar.gz^[[0m
+build	Install host tools	2026-12-13T22:00:54.7873440Z 🍺  /opt/homebrew/Cellar/mtools/4.0.50: 69 files, 603.2KB
+build	Install host tools	2026-12-13T22:00:54.8257860Z ^[[34m==>^[[0m ^[[1mPouring dtc--1.8.1.arm64_tahoe.bottle.tar.gz^[[0m
+build	Install host tools	2026-12-13T22:00:56.5986230Z 🍺  /opt/homebrew/Cellar/dtc/1.8.1: 19 files, 588.2KB
+build	Install host tools	2026-12-13T22:00:56.6008030Z ^[[32m==>^[[0m ^[[1mCaveats^[[0m
+build	Install host tools	2026-12-13T22:00:56.6008670Z ^[[34m==>^[[0m ^[[1mllvm^[[0m
+build	Install host tools	2026-12-13T22:00:56.6009400Z CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+build	Install host tools	2026-12-13T22:00:56.6010030Z CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+build	Install host tools	2026-12-13T22:00:56.6010480Z 
+build	Install host tools	2026-12-13T22:00:56.6010750Z LLD and LLDB are now provided in separate formulae:
+build	Install host tools	2026-12-13T22:00:56.6011350Z   brew install lld
+build	Install host tools	2026-12-13T22:00:56.6011850Z   brew install lldb
+build	Install host tools	2026-12-13T22:00:56.6012070Z 
+build	Install host tools	2026-12-13T22:00:56.6012460Z Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+build	Install host tools	2026-12-13T22:00:56.6013300Z see https://github.com/llvm/llvm-project/pull/205370
+build	Install host tools	2026-12-13T22:00:56.6013690Z 
+build	Install host tools	2026-12-13T22:00:56.6014010Z Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+build	Install host tools	2026-12-13T22:00:56.6014870Z If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+build	Install host tools	2026-12-13T22:00:56.6015600Z SDK at ~/.config/clang.
+build	Install host tools	2026-12-13T22:00:56.6015870Z 
+build	Install host tools	2026-12-13T22:00:56.6016190Z To use the bundled libunwind please use the following LDFLAGS:
+build	Install host tools	2026-12-13T22:00:56.6017280Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+build	Install host tools	2026-12-13T22:00:56.6026230Z 
+build	Install host tools	2026-12-13T22:00:56.6026520Z To use the bundled libc++ please use the following LDFLAGS:
+build	Install host tools	2026-12-13T22:00:56.6027200Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+build	Install host tools	2026-12-13T22:00:56.6028040Z Features newer than system libc++ will require the following define to enable
+build	Install host tools	2026-12-13T22:00:56.6028730Z (support for this may be removed in a future major LLVM release):
+build	Install host tools	2026-12-13T22:00:56.6029370Z   CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+build	Install host tools	2026-12-13T22:00:56.6029700Z 
+build	Install host tools	2026-12-13T22:00:56.6030220Z NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+build	Install host tools	2026-12-13T22:00:56.6030760Z 
+build	Install host tools	2026-12-13T22:00:56.6031110Z llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+build	Install host tools	2026-12-13T22:00:56.6032930Z because macOS already provides this software and installing another version in
+build	Install host tools	2026-12-13T22:00:56.6034260Z parallel can cause all kinds of trouble.
+build	Install host tools	2026-12-13T22:00:56.6034680Z 
+build	Install host tools	2026-12-13T22:00:56.6035180Z If you need to have llvm first in your PATH, run:
+build	Install host tools	2026-12-13T22:00:56.6035810Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+build	Install host tools	2026-12-13T22:00:56.6036340Z 
+build	Install host tools	2026-12-13T22:00:56.6038990Z For compilers to find llvm you may need to set:
+build	Install host tools	2026-12-13T22:00:56.6040340Z   export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+build	Install host tools	2026-12-13T22:00:56.6040960Z   export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+build	Install host tools	2026-12-13T22:00:56.6041350Z 
+build	Install host tools	2026-12-13T22:00:56.6041630Z For cmake to find llvm you may need to set:
+build	Install host tools	2026-12-13T22:00:56.6042040Z   export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+build	Report the runner toolchain	﻿2026-12-13T22:00:56.6662820Z ##[group]Run sw_vers
+build	Report the runner toolchain	2026-12-13T22:00:56.6663170Z ^[[36;1msw_vers^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6663360Z ^[[36;1muname -m^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6663580Z ^[[36;1mxcodebuild -version^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6663850Z ^[[36;1mxcrun --sdk iphoneos --show-sdk-version^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6664160Z ^[[36;1mxcrun --sdk iphoneos --find mig^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6664420Z ^[[36;1mclang --version | head -n 1^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6664730Z ^[[36;1m"$(brew --prefix llvm)/bin/clang" --version | head -n 1^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6664990Z ^[[36;1mpython3 --version^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6665160Z ^[[36;1mmissing=0^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6665470Z ^[[36;1mfor tool in git make clang cmake ninja unifdef ld.lld mformat mcopy dtc xcodebuild; do^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6665920Z ^[[36;1m  path=$(command -v "$tool" || true)^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6666200Z ^[[36;1m  printf '%-10s %s\n' "$tool" "${path:-MISSING}"^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6666510Z ^[[36;1m  [ -n "$path" ] || missing=1^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6666710Z ^[[36;1mdone^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6666910Z ^[[36;1mdf -h "$GITHUB_WORKSPACE"^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6667140Z ^[[36;1mexit "$missing"^[[0m
+build	Report the runner toolchain	2026-12-13T22:00:56.6835030Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Report the runner toolchain	2026-12-13T22:00:56.6835310Z env:
+build	Report the runner toolchain	2026-12-13T22:00:56.6835460Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Report the runner toolchain	2026-12-13T22:00:56.6835650Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Report the runner toolchain	2026-12-13T22:00:56.6835990Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Report the runner toolchain	2026-12-13T22:00:56.6836290Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Report the runner toolchain	2026-12-13T22:00:56.6836610Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Report the runner toolchain	2026-12-13T22:00:56.6836840Z   UNIXNU_IPSW: 
+build	Report the runner toolchain	2026-12-13T22:00:56.6837000Z   DEFCONFIG: chenfeng27_defconfig
+build	Report the runner toolchain	2026-12-13T22:00:56.6837180Z   STEPS: kernel
+build	Report the runner toolchain	2026-12-13T22:00:56.6837400Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Report the runner toolchain	2026-12-13T22:00:56.6837790Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Report the runner toolchain	2026-12-13T22:00:56.6838190Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Report the runner toolchain	2026-12-13T22:00:56.6838550Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Report the runner toolchain	2026-12-13T22:00:56.6838910Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Report the runner toolchain	2026-12-13T22:00:56.6839170Z ##[endgroup]
+build	Report the runner toolchain	2026-12-13T22:00:56.8192390Z ProductName:		macOS
+build	Report the runner toolchain	2026-12-13T22:00:56.8272330Z ProductVersion:		26.7.3
+build	Report the runner toolchain	2026-12-13T22:00:56.8272990Z BuildVersion:		25G342
+build	Report the runner toolchain	2026-12-13T22:00:56.8273360Z arm64
+build	Report the runner toolchain	2026-12-13T22:00:57.5171050Z Xcode 26.6
+build	Report the runner toolchain	2026-12-13T22:00:57.5177120Z Build version 17F113
+build	Report the runner toolchain	2026-12-13T22:01:00.9778270Z 26.5
+build	Report the runner toolchain	2026-12-13T22:01:02.0760440Z /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/mig
+build	Report the runner toolchain	2026-12-13T22:01:02.4791610Z Apple clang version 21.0.0 (clang-2100.1.1.101)
+build	Report the runner toolchain	2026-12-13T22:01:02.7244690Z Homebrew clang version 23.1.7
+build	Report the runner toolchain	2026-12-13T22:01:02.7848040Z Python 3.13.17
+build	Report the runner toolchain	2026-12-13T22:01:02.7871260Z git        /opt/homebrew/bin/git
+build	Report the runner toolchain	2026-12-13T22:01:02.7884370Z make       /usr/bin/make
+build	Report the runner toolchain	2026-12-13T22:01:02.7899800Z clang      /usr/bin/clang
+build	Report the runner toolchain	2026-12-13T22:01:02.7917320Z cmake      /opt/homebrew/bin/cmake
+build	Report the runner toolchain	2026-12-13T22:01:02.7935750Z ninja      /opt/homebrew/bin/ninja
+build	Report the runner toolchain	2026-12-13T22:01:02.7957670Z unifdef    /usr/bin/unifdef
+build	Report the runner toolchain	2026-12-13T22:01:02.7973780Z ld.lld     /opt/homebrew/bin/ld.lld
+build	Report the runner toolchain	2026-12-13T22:01:02.7990770Z mformat    /opt/homebrew/bin/mformat
+build	Report the runner toolchain	2026-12-13T22:01:02.8002210Z mcopy      /opt/homebrew/bin/mcopy
+build	Report the runner toolchain	2026-12-13T22:01:02.8014530Z dtc        /opt/homebrew/bin/dtc
+build	Report the runner toolchain	2026-12-13T22:01:02.8023180Z xcodebuild /usr/bin/xcodebuild
+build	Report the runner toolchain	2026-12-13T22:01:02.8124070Z Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+build	Report the runner toolchain	2026-12-13T22:01:02.8124700Z /dev/disk2s5   320Gi   206Gi    93Gi    69%    1.9M  976M    0%   /System/Volumes/Data
+build	Build kernel	﻿2026-12-13T22:01:02.8600230Z ##[group]Run ./unixnu build kernel
+build	Build kernel	2026-12-13T22:01:02.8600670Z ^[[36;1m./unixnu build kernel^[[0m
+build	Build kernel	2026-12-13T22:01:02.8677910Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Build kernel	2026-12-13T22:01:02.8678240Z env:
+build	Build kernel	2026-12-13T22:01:02.8678440Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Build kernel	2026-12-13T22:01:02.8678650Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Build kernel	2026-12-13T22:01:02.8678850Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Build kernel	2026-12-13T22:01:02.8679110Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Build kernel	2026-12-13T22:01:02.8679440Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Build kernel	2026-12-13T22:01:02.8679700Z   UNIXNU_IPSW: 
+build	Build kernel	2026-12-13T22:01:02.8679900Z   DEFCONFIG: chenfeng27_defconfig
+build	Build kernel	2026-12-13T22:01:02.8680120Z   STEPS: kernel
+build	Build kernel	2026-12-13T22:01:02.8680430Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Build kernel	2026-12-13T22:01:02.8680920Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Build kernel	2026-12-13T22:01:02.8681360Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Build kernel	2026-12-13T22:01:02.8682950Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Build kernel	2026-12-13T22:01:02.8683970Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Build kernel	2026-12-13T22:01:02.8688350Z   GITHUB_TOKEN: ***
+build	Build kernel	2026-12-13T22:01:02.8688530Z ##[endgroup]
+build	Build kernel	2026-12-13T22:01:03.4445310Z == submodules /Users/runner/work/UniXNU/UniXNU
+build	Build kernel	2026-12-13T22:01:18.9172460Z == fetch https://github.com/apple-oss-distributions/xnu.git ac9718fb1af6
+build	Build kernel	2026-12-13T22:01:18.9564780Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/xnu-3199e8bc fetch -q --depth 1 origin ac9718fb1af618d5ce8678d0dc6e8a58f252216f
+build	Build kernel	2026-12-13T22:01:23.4962880Z == fetch https://github.com/apple-oss-distributions/libplatform.git b7ed7cf5cf7d
+build	Build kernel	2026-12-13T22:01:23.5562410Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/libplatform-e8393748 fetch -q --depth 1 origin b7ed7cf5cf7dd12b98672435db2225a860f199d8
+build	Build kernel	2026-12-13T22:01:24.1336120Z == fetch https://github.com/apple-oss-distributions/libdispatch.git 701f4d1a24ae
+build	Build kernel	2026-12-13T22:01:24.2238100Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/libdispatch-4941bbbe fetch -q --depth 1 origin 701f4d1a24ae9c6863901bbbb22624b7d1b87321
+build	Build kernel	2026-12-13T22:01:24.9350210Z == fetch https://github.com/apple-oss-distributions/AvailabilityVersions.git 149b1777f3e8
+build	Build kernel	2026-12-13T22:01:24.9783340Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/AvailabilityVersions-8280ff26 fetch -q --depth 1 origin 149b1777f3e8c2133042d8e188f72e3adf6a7110
+build	Build kernel	2026-12-13T22:01:25.4508170Z == fetch https://github.com/apple-oss-distributions/libpthread.git 1f4f5265b319
+build	Build kernel	2026-12-13T22:01:25.4873340Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/libpthread-4ff01b57 fetch -q --depth 1 origin 1f4f5265b319111142f1bf3a27d4484ef5a98314
+build	Build kernel	2026-12-13T22:01:26.3802320Z == fetch https://github.com/ONLYA/corecrypto-2023.git 11fba65b12d8
+build	Build kernel	2026-12-13T22:01:26.4140590Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/corecrypto-2023-c0651bae fetch -q --depth 1 origin 11fba65b12d8830630e248dfa8344caf8b065f26
+build	Build kernel	2026-12-13T22:01:29.6440660Z == fetch https://github.com/apple-oss-distributions/IOStorageFamily.git 7edb88fbae29
+build	Build kernel	2026-12-13T22:01:29.6910000Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/IOStorageFamily-a4f5240a fetch -q --depth 1 origin 7edb88fbae296fb7c8ce2f64e115e116e566d51c
+build	Build kernel	2026-12-13T22:01:30.2707880Z == fetch https://github.com/apple-oss-distributions/IOHIDFamily.git e31e90a24c27
+build	Build kernel	2026-12-13T22:01:30.3068790Z + git -C /Users/runner/work/UniXNU/UniXNU/out/feeds/IOHIDFamily-f53ac321 fetch -q --depth 1 origin e31e90a24c27ad6cbe981650d12a1a4124065b03
+build	Build kernel	2026-12-13T22:01:31.1162570Z == tree /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree
+build	Build kernel	2026-12-13T22:01:31.5917450Z == kernel preflight: 3 selected components - archive inputs present
+build	Build kernel	2026-12-13T22:01:31.5919030Z == kernel: XNU
+build	Build kernel	2026-12-13T22:01:31.6815220Z == kernel: prepare XNU ac9718fb1af6
+build	Build kernel	2026-12-13T22:01:31.6828480Z + git clone --quiet --shared --no-checkout /Users/runner/work/UniXNU/UniXNU/out/feeds/xnu-3199e8bc /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work
+build	Build kernel	2026-12-13T22:01:33.5453890Z == kernel: patch bcm2837-machine-config.patch
+build	Build kernel	2026-12-13T22:01:33.5605390Z == kernel: patch local-availability.patch
+build	Build kernel	2026-12-13T22:01:33.5698950Z == kernel: patch cxx-flag-dependencies.patch
+build	Build kernel	2026-12-13T22:01:33.5886280Z == kernel: patch external-archive-dependencies.patch
+build	Build kernel	2026-12-13T22:01:33.5970030Z == kernel: patch public-entitlements-header.patch
+build	Build kernel	2026-12-13T22:01:33.6118300Z == kernel: patch apple-only-cpu-tunables.patch
+build	Build kernel	2026-12-13T22:01:33.6219920Z == kernel: patch non-apple-cache-monitor.patch
+build	Build kernel	2026-12-13T22:01:33.6424470Z == kernel: patch native-4k-bootstrap-capacity.patch
+build	Build kernel	2026-12-13T22:01:33.6536540Z == kernel: patch native-dt-panic-region.patch
+build	Build kernel	2026-12-13T22:01:33.6639860Z == kernel: patch armvirt-platform-personality.patch
+build	Build kernel	2026-12-13T22:01:33.6729970Z == kernel: patch native-aes-personality.patch
+build	Build kernel	2026-12-13T22:01:33.6826640Z == kernel: patch null-root-media.patch
+build	Build kernel	2026-12-13T22:01:33.6927520Z == kernel: patch zzx-pmap-sync-64bit-pa.patch
+build	Build kernel	2026-12-13T22:01:33.7062100Z == kernel: patch native-quiet-managed-page-report.patch
+build	Build kernel	2026-12-13T22:01:33.7155620Z == kernel: patch native-priv-work-interval.patch
+build	Build kernel	2026-12-13T22:01:33.7259090Z == kernel: patch native-work-interval-instance.patch
+build	Build kernel	2026-12-13T22:01:33.7358800Z == kernel: patch native-work-interval-soft-fail.patch
+build	Build kernel	2026-12-13T22:01:33.7463950Z == kernel: patch kernel-sdk-root.patch
+build	Build kernel	2026-12-13T22:01:33.7570620Z == kernel: patch source-machine-layer.patch
+build	Build kernel	2026-12-13T22:01:33.7670970Z == kernel: patch native-pac-keys.patch
+build	Build kernel	2026-12-13T22:01:33.7787390Z == kernel: patch native-pac-arm64-user-jop.patch
+build	Build kernel	2026-12-13T22:01:33.7952650Z == kernel: patch native-at-par-sync.patch
+build	Build kernel	2026-12-13T22:01:33.8081690Z == kernel: patch public-entitlements-v2-header.patch
+build	Build kernel	2026-12-13T22:01:33.8175020Z == kernel: patch no-apple-cpu-counters.patch
+build	Build kernel	2026-12-13T22:01:33.8321620Z == kernel: patch apple-only-core-type.patch
+build	Build kernel	2026-12-13T22:01:33.8418030Z == kernel: patch public-pmap-sart.patch
+build	Build kernel	2026-12-13T22:01:33.8534800Z == kernel: patch public-pmap-without-monitor.patch
+build	Build kernel	2026-12-13T22:01:33.8641600Z == kernel: patch optional-kernel-support-archive.patch
+build	Build kernel	2026-12-13T22:01:33.8750490Z == kernel: patch public-missing-definitions.patch
+build	Build kernel	2026-12-13T22:01:33.8866040Z == kernel: patch source-corecrypto14-bootstrap.patch
+build	Build kernel	2026-12-13T22:01:33.8973460Z == kernel: patch source-pthread-bootstrap.patch
+build	Build kernel	2026-12-13T22:01:33.9097280Z == kernel: patch native-arm-pan.patch
+build	Build kernel	2026-12-13T22:01:33.9198600Z == kernel: patch mockfs-intermediate-lookup.patch
+build	Build kernel	2026-12-13T22:01:33.9309000Z == kernel: patch mockfs-memory-device-width.patch
+build	Build kernel	2026-12-13T22:01:33.9411730Z == kernel: patch mockfs-statfs.patch
+build	Build kernel	2026-12-13T22:01:33.9506940Z == kernel: patch mockfs-test-file.patch
+build	Build kernel	2026-12-13T22:01:33.9620460Z == kernel: patch mockfs-typed-allocation.patch
+build	Build kernel	2026-12-13T22:01:33.9734300Z == kernel: patch native-lookup-trace.patch
+build	Build kernel	2026-12-13T22:01:33.9846750Z == kernel: patch native-union-getattrlistbulk.patch
+build	Build kernel	2026-12-13T22:01:33.9958830Z == kernel: patch native-union-lower-directory.patch
+build	Build kernel	2026-12-13T22:01:34.0051680Z == kernel: patch native-union-statfs-fsid.patch
+build	Build kernel	2026-12-13T22:01:34.0165810Z == kernel: patch native-work-interval-trace.patch
+build	Build kernel	2026-12-13T22:01:34.0261330Z == kernel: patch offline-component-load-probes.patch
+build	Build kernel	2026-12-13T22:01:34.0376920Z == kernel: patch offline-legacy-start.patch
+build	Build kernel	2026-12-13T22:01:34.0502760Z == kernel: patch offline-native-gpu-broker.patch
+build	Build kernel	2026-12-13T22:01:34.0634630Z == kernel: patch offline-owner-boot-manifest.patch
+build	Build kernel	2026-12-13T22:01:34.0751920Z == kernel: patch offline-owner-cache-carrier.patch
+build	Build kernel	2026-12-13T22:01:34.0869350Z == kernel: patch offline-owner-root-binding-audit.patch
+build	Build kernel	2026-12-13T22:01:34.0978720Z == kernel: patch offline-owner-root-crypto-probe.patch
+build	Build kernel	2026-12-13T22:01:34.1133790Z == kernel: patch offline-owner-z-air-init.patch
+build	Build kernel	2026-12-13T22:01:34.1253460Z == kernel: patch zzw-native-adreno-sandbox-grant.patch
+build	Build kernel	2026-12-13T22:01:34.1351620Z == kernel: patch zzwb-native-sandbox-grant-set-properties.patch
+build	Build kernel	2026-12-13T22:01:34.1560380Z == kernel: patch zzyc-owner-skip-launch-constraints.patch
+build	Build kernel	2026-12-13T22:01:34.1683530Z == kernel: patch native-4k-user-abi.patch
+build	Build kernel	2026-12-13T22:01:34.1802530Z == kernel: patch native-4k-signature-hash-cache.patch
+build	Build kernel	2026-12-13T22:01:34.1945850Z == kernel: patch native-4k-shared-region-slide.patch
+build	Build kernel	2026-12-13T22:01:34.2070770Z == kernel: patch native-text-fixup.patch
+build	Build kernel	2026-12-13T22:01:34.2215820Z == kernel: patch non-apple-iommu-bootstrap.patch
+build	Build kernel	2026-12-13T22:01:34.2369020Z == kernel: patch offline-owner-systemos-mount.patch
+build	Build kernel	2026-12-13T22:01:34.2550260Z == kernel: patch zzy-native-gpu-addon-mount.patch
+build	Build kernel	2026-12-13T22:01:34.2786830Z == kernel: patch zzy-staged-system-apps.patch
+build	Build kernel	2026-12-13T22:01:34.3037440Z == kernel: patch zzyb-native-cryptex-os-view.patch
+build	Build kernel	2026-12-13T22:01:34.3164370Z == kernel: patch arm64e-threaded-starts.patch
+build	Build kernel	2026-12-13T22:01:34.3338970Z == kernel: patch native-security-init.patch
+build	Build kernel	2026-12-13T22:01:34.3660060Z == kernel: patch trustcache-runtime-layout.patch
+build	Build kernel	2026-12-13T22:01:34.3767320Z == kernel: patch fileset-unmapped-call.patch
+build	Build kernel	2026-12-13T22:01:34.3936020Z == kernel: patch native-4k-block-split.patch
+build	Build kernel	2026-12-13T22:01:34.4091310Z == kernel: patch native-modload-lock-order.patch
+build	Build kernel	2026-12-13T22:01:34.4243140Z == kernel: patch native-union-readdir-eof.patch
+build	Build kernel	2026-12-13T22:01:34.4395680Z == kernel: patch arm64-ccidx-cache-info.patch
+build	Build kernel	2026-12-13T22:01:34.4483120Z == kernel: patch arm64-pmap-remove-batch.patch
+build	Build kernel	2026-12-13T22:01:34.4585800Z == kernel: patch arm64e-workloop-active-eventsource.patch
+build	Build kernel	2026-12-13T22:01:34.4687520Z == kernel: patch arm64-hotpath-cache-idle.patch
+build	Build kernel	2026-12-13T22:01:34.4826100Z == kernel: patch arm64-memorystatus-idle-warn.patch
+build	Build kernel	2026-12-13T22:01:34.4988080Z == kernel: patch arm64-ui-critical-tg-ageout.patch
+build	Build kernel	2026-12-13T22:01:34.5122420Z == kernel: patch sm8635-boot-progress-context.patch
+build	Build kernel	2026-12-13T22:01:34.5210120Z == kernel: patch zzz-boot-progress.patch
+build	Build kernel	2026-12-13T22:01:34.5400280Z == kernel: patch darwin26-syscalls.patch
+build	Build kernel	2026-12-13T22:01:34.5573320Z == kernel: patch darwin26-kpi.patch
+build	Build kernel	2026-12-13T22:01:34.5870240Z == kernel: patch darwin26-shared-region.patch
+build	Build kernel	2026-12-13T22:01:34.5985700Z == kernel: patch chenfeng-kernel-stack-shift.patch
+build	Build kernel	2026-12-13T22:01:34.6124590Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/prepare-xnu-source.py
+build	Build kernel	2026-12-13T22:01:35.7851320Z Restored 5 omitted public headers from Apple; blob hashes verified
+build	Build kernel	2026-12-13T22:01:36.0138530Z == kernel: bootstrap pass for compile records and kernel headers
+build	Build kernel	2026-12-13T22:01:36.0140360Z + bash /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-xnu-4k-baseline.sh
+build	Build kernel	2026-12-13T22:07:18.9088630Z              AS cpu_memcmp_mask.o
+build	Build kernel	2026-12-13T22:07:18.9090070Z              CC systrace_args.o
+build	Build kernel	2026-12-13T22:07:18.9094240Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9095920Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9097340Z 5 warnings generated.
+build	Build kernel	2026-12-13T22:07:18.9099140Z      LDFILELIST bsd
+build	Build kernel	2026-12-13T22:07:18.9099520Z              CC lastkerneldataconst.o
+build	Build kernel	2026-12-13T22:07:18.9100410Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9102450Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9103490Z              CC lastkernelconstructor.o
+build	Build kernel	2026-12-13T22:07:18.9294610Z              CC nonlto.o
+build	Build kernel	2026-12-13T22:07:18.9296970Z clang: clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9301280Z warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9305960Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9311170Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9312190Z              CC version.o
+build	Build kernel	2026-12-13T22:07:18.9313220Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/usr/local/include/iBoot' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9314590Z clang: warning: no such include directory: '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk//System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/AppleFeatures' [-Wmissing-include-dirs]
+build	Build kernel	2026-12-13T22:07:18.9315630Z              LD mach.development.bcm2837.unstripped.noctf
+build	Build kernel	2026-12-13T22:07:18.9316330Z ld: warning: search path '/Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/fakeroot/usr/local/lib/kernel/platform' not found
+build	Build kernel	2026-12-13T22:07:18.9317100Z Undefined symbols for architecture arm64e.kernel:
+build	Build kernel	2026-12-13T22:07:18.9317500Z   "_corecrypto_kext_start", referenced from:
+build	Build kernel	2026-12-13T22:07:18.9317810Z       _source_corecrypto14_bootstrap in prng_random.o
+build	Build kernel	2026-12-13T22:07:18.9318250Z ld: symbol(s) not found for architecture arm64e.kernel
+build	Build kernel	2026-12-13T22:07:18.9318670Z clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+build	Build kernel	2026-12-13T22:07:18.9322710Z make[3]: *** [/Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
+build	Build kernel	2026-12-13T22:07:18.9323460Z make[2]: *** [build_all] Error 2
+build	Build kernel	2026-12-13T22:07:18.9327900Z make[1]: *** [build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+build	Build kernel	2026-12-13T22:07:18.9328320Z make: *** [build] Error 2
+build	Build kernel	2026-12-13T22:07:18.9331130Z build-xnu-4k-baseline.sh: line 844: make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG="$XNU_ARCH_STRING" LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=$IOS_VERSION $XNU_TARGET_DEFINE" DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,$IOS_VERSION" RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" BUILD_LTO=0 BOUND_CHECKS=0 ${XNU_UBSAN_MINIMAL_RUNTIME:+UBSAN_MINIMAL_RUNTIME="$XNU_UBSAN_MINIMAL_RUNTIME"} BUILD_WERROR="${XNU_BUILD_WERROR:-0}" MAKEJOBS=-j"${JOBS:-4}" CFLAGS_EXTRA="$EXTRA_CFLAGS" "${EXTRA_MAKE_ARGS[@]}" ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"} OBJROOT="$ROOT/build/xnu/ios-obj" SYMROOT="$ROOT/build/xnu/ios-sym" DSTROOT="$ROOT/build/xnu/ios-dst" failed
+build	Build kernel	2026-12-13T22:07:18.9338240Z == kernel: prepare storage headers
+build	Build kernel	2026-12-13T22:07:18.9339760Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/prepare-storage-headers.py
+build	Build kernel	2026-12-13T22:07:19.1524240Z == kernel: component-ArmDTPlatform
+build	Build kernel	2026-12-13T22:07:19.1525530Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-arm-driver.py ArmDTPlatform
+build	Build kernel	2026-12-13T22:07:21.6246260Z == kernel: component-ArmCpu
+build	Build kernel	2026-12-13T22:07:21.6252270Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-arm-driver.py ArmCpu
+build	Build kernel	2026-12-13T22:07:22.4444000Z == kernel: archive-03-build-corecrypto-14
+build	Build kernel	2026-12-13T22:07:22.4444800Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-corecrypto-14.py
+build	Build kernel	2026-12-13T22:07:43.9749680Z == kernel: archive-04-build-corecrypto-14
+build	Build kernel	2026-12-13T22:07:43.9751720Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-corecrypto-14.py --namespace
+build	Build kernel	2026-12-13T22:08:06.9232890Z == kernel: archive-05-build-libpthread-kernel
+build	Build kernel	2026-12-13T22:08:06.9280170Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-libpthread-kernel.py
+build	Build kernel	2026-12-13T22:08:10.1612430Z == kernel: archive-06-build-platform-sleep-stub
+build	Build kernel	2026-12-13T22:08:10.1615410Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-platform-sleep-stub.py
+build	Build kernel	2026-12-13T22:08:10.4146780Z == kernel: archive-07-fileset-reference-logged
+build	Build kernel	2026-12-13T22:08:10.4152370Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/fileset-reference-logged.py --tree .
+build	Build kernel	2026-12-13T22:11:27.5551840Z + bash /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/build-xnu-4k-baseline.sh
+build	Build kernel	2026-12-13T22:12:09.0316340Z == kernel: prelink
+build	Build kernel	2026-12-13T22:12:09.0325730Z == ipsw: remote https://updates.cdn-apple.com/2026FallFCS/59ffd938-75b6-41e5-af04-f4295ee8aeb3/iPhone17,1_27.0.1_24A446_Restore.ipsw
+build	Build kernel	2026-12-13T22:12:13.9177380Z + python3 /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/scripts/prelink-logged.py --kernel /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /Users/runner/work/UniXNU/UniXNU/out/ipsw/24A446/kernelcache.decompressed --slide=0 --root com.apple.AppleFSCompression.AppleFSCompressionTypeZlib --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleARMWatchdogTimer --root com.apple.driver.AppleAudioClockLibs --root com.apple.driver.AppleEffaceableStorage --root com.apple.driver.AppleIISController --root com.apple.driver.AppleM2ScalerCSCDriver --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.driver.IODARTFamily --root com.apple.filesystems.apfs --root com.apple.iokit.CoreAnalyticsFamily --root com.apple.iokit.IOAVFamily --root com.apple.iokit.IOAudio2Family --root com.apple.iokit.IOCECFamily --root com.apple.iokit.IOCryptoAcceleratorFamily --root com.apple.iokit.IOGPUFamily --root com.apple.iokit.IOHDCPFamily --root com.apple.iokit.IOMobileGraphicsFamily --root com.apple.iokit.IOReportFamily --root com.apple.iokit.IOSlowAdaptiveClockingFamily --root com.apple.iokit.IOStorageFamily --root com.apple.iokit.IOSurface --root com.apple.kec.Libm --root com.apple.kec.corecrypto --root com.apple.kext.AppleMatch --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --root com.apple.security.sandbox --root com.apple.iokit.IOHIDFamily --root com.apple.iokit.IOHIDEventDriver --fileset-reference build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf --allow-missing --output /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/kernel/.prelink-uk5w36cm/kernel.macho
+build	Build kernel	2026-12-13T22:13:38.2783020Z == kernel: /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/kernel/kernel.macho sha256 81e98ccef0ccc6d921635e6b867ae30b85d117bb4f30f5b94ab38b93170740ca
+build	Verify the loader layout	﻿2026-12-13T22:13:38.4158270Z ##[group]Run KERNEL="$WORK/kernel/kernel.macho"
+build	Verify the loader layout	2026-12-13T22:13:38.4159210Z ^[[36;1mKERNEL="$WORK/kernel/kernel.macho"^[[0m
+build	Verify the loader layout	2026-12-13T22:13:38.4159710Z ^[[36;1mif [ ! -f "$KERNEL" ]; then echo "::error::kernel.macho not found at $KERNEL"; exit 1; fi^[[0m
+build	Verify the loader layout	2026-12-13T22:13:38.4160250Z ^[[36;1mmkdir -p "$WORK/logs"^[[0m
+build	Verify the loader layout	2026-12-13T22:13:38.4160700Z ^[[36;1mbash device/scripts/verify-loader/run.sh "$KERNEL" "$WORK/logs/loader-header-verify.log"^[[0m
+build	Verify the loader layout	2026-12-13T22:13:38.7244730Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Verify the loader layout	2026-12-13T22:13:38.7245010Z env:
+build	Verify the loader layout	2026-12-13T22:13:38.7245170Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Verify the loader layout	2026-12-13T22:13:38.7245350Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Verify the loader layout	2026-12-13T22:13:38.7245540Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Verify the loader layout	2026-12-13T22:13:38.7245770Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Verify the loader layout	2026-12-13T22:13:38.7246090Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Verify the loader layout	2026-12-13T22:13:38.7246320Z   UNIXNU_IPSW: 
+build	Verify the loader layout	2026-12-13T22:13:38.7246480Z   DEFCONFIG: chenfeng27_defconfig
+build	Verify the loader layout	2026-12-13T22:13:38.7246710Z   STEPS: kernel
+build	Verify the loader layout	2026-12-13T22:13:38.7246950Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Verify the loader layout	2026-12-13T22:13:38.7247340Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Verify the loader layout	2026-12-13T22:13:38.7247740Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Verify the loader layout	2026-12-13T22:13:38.7248100Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Verify the loader layout	2026-12-13T22:13:38.7248460Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Verify the loader layout	2026-12-13T22:13:38.7248860Z   WORK: /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27
+build	Verify the loader layout	2026-12-13T22:13:38.7249180Z ##[endgroup]
+build	Verify the loader layout	2026-12-13T22:13:39.0401710Z ===== loader verify: kernel.macho =====
+build	Verify the loader layout	2026-12-13T22:13:39.0703610Z size:  93634560 bytes
+build	Verify the loader layout	2026-12-13T22:13:39.6512660Z sha256: 81e98ccef0ccc6d921635e6b867ae30b85d117bb4f30f5b94ab38b93170740ca
+build	Verify the loader layout	2026-12-13T22:13:39.7826650Z compiling with: xcrun clang++
+build	Verify the loader layout	2026-12-13T22:13:44.4829580Z running PlaceImage full-path check...
+build	Verify the loader layout	2026-12-13T22:13:44.5998410Z 18446744005107531776 18446744005201166336 18446744005172012168 10 37580980224 37674614784 37674618880 93650944
+build	Verify the loader layout	2026-12-13T22:13:44.6583940Z   [OK] pa == start + offset: (37580980224, 37580980224)
+build	Verify the loader layout	2026-12-13T22:13:44.6585310Z   [OK] pa + window <= descriptor_end: (46170914816, 47244640256)
+build	Verify the loader layout	2026-12-13T22:13:44.6586450Z   [OK] va <= entry < end: (18446744005107531776, 18446744005172012168, 18446744005201166336)
+build	Verify the loader layout	2026-12-13T22:13:44.6587890Z   [OK] pa + span <= args: (37674614784, 37674614784)
+build	Verify the loader layout	2026-12-13T22:13:44.6588690Z   [OK] tree == args + 4096: (37674618880, 37674618880)
+build	Verify the loader layout	2026-12-13T22:13:44.6589840Z   [OK] tree <= pa+used <= pa+window-2MB: (37674618880, 37674631168, 46168817664)
+build	Verify the loader layout	2026-12-13T22:13:44.6590820Z   [OK] window reservation-free: (46958379008, 46170914816)
+build	Verify the loader layout	2026-12-13T22:13:44.6591650Z VERIFY PASS
+build	Verify the loader layout	2026-12-13T22:13:44.6637760Z ===== loader verify result: PASS =====
+build	Collect the text logs	﻿2026-12-13T22:13:44.7504120Z ##[group]Run # Only *.log files are copied, with the secrets and the input URLs replaced. Kernels, payloads, disk images,
+build	Collect the text logs	2026-12-13T22:13:44.7504930Z ^[[36;1m# Only *.log files are copied, with the secrets and the input URLs replaced. Kernels, payloads, disk images,^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7505470Z ^[[36;1m# kernelcaches and IPSW members are never uploaded: they derive from Apple software.^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7505860Z ^[[36;1mpython3 - <<'PY'^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7575170Z ^[[36;1mimport os, re, shutil^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7575440Z ^[[36;1mfrom pathlib import Path^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7575680Z ^[[36;1msource = Path(os.environ['WORK']) / 'logs'^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7575980Z ^[[36;1mtarget = Path(os.environ['RUNNER_TEMP']) / 'public-logs'^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7576290Z ^[[36;1mshutil.rmtree(target, ignore_errors=True)^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7576530Z ^[[36;1mtarget.mkdir(parents=True)^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7576790Z ^[[36;1mevent = Path(os.environ['GITHUB_EVENT_PATH']).read_text()^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7577130Z ^[[36;1mimport json^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7577320Z ^[[36;1minputs = json.loads(event).get('inputs', {})^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7577780Z ^[[36;1msecrets = [os.environ.get('UNIXNU_UNIQUE_CHIP_ID', ''), inputs.get('trust_cache_url', ''), inputs.get('data_seed_url', '')]^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7578250Z ^[[36;1msecrets = [value for value in secrets if value]^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7578470Z ^[[36;1mcount = 0^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7578720Z ^[[36;1mfor path in sorted(source.glob('*.log')) if source.is_dir() else []:^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7579040Z ^[[36;1m    data = path.read_bytes()^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7579250Z ^[[36;1m    if b'\0' in data:^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7579430Z ^[[36;1m        continue^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7579630Z ^[[36;1m    text = data.decode('utf-8', 'replace')^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7579860Z ^[[36;1m    for value in secrets:^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7580070Z ^[[36;1m        text = text.replace(value, '***')^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7580490Z ^[[36;1m    text = re.sub(r'https?://[^\s"\']*[?&](?:token|sig|signature|key|X-Amz-Signature)=[^\s"\']*', '***', text, flags=re.I)^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7580920Z ^[[36;1m    (target / path.name).write_text(text)^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7581140Z ^[[36;1m    count += 1^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7581320Z ^[[36;1mprint(f'{count} text logs staged')^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.7581530Z ^[[36;1mPY^[[0m
+build	Collect the text logs	2026-12-13T22:13:44.8163860Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Collect the text logs	2026-12-13T22:13:44.8164160Z env:
+build	Collect the text logs	2026-12-13T22:13:44.8164310Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Collect the text logs	2026-12-13T22:13:44.8164490Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Collect the text logs	2026-12-13T22:13:44.8164670Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Collect the text logs	2026-12-13T22:13:44.8164910Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Collect the text logs	2026-12-13T22:13:44.8165220Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Collect the text logs	2026-12-13T22:13:44.8165440Z   UNIXNU_IPSW: 
+build	Collect the text logs	2026-12-13T22:13:44.8165600Z   DEFCONFIG: chenfeng27_defconfig
+build	Collect the text logs	2026-12-13T22:13:44.8165770Z   STEPS: kernel
+build	Collect the text logs	2026-12-13T22:13:44.8166000Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Collect the text logs	2026-12-13T22:13:44.8166390Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Collect the text logs	2026-12-13T22:13:44.8166790Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Collect the text logs	2026-12-13T22:13:44.8167140Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Collect the text logs	2026-12-13T22:13:44.8167500Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Collect the text logs	2026-12-13T22:13:44.8167780Z   UNIXNU_UNIQUE_CHIP_ID: 
+build	Collect the text logs	2026-12-13T22:13:44.8167940Z   BOARD: chenfeng27
+build	Collect the text logs	2026-12-13T22:13:44.8168210Z   WORK: /Users/runner/work/UniXNU/UniXNU/out/chenfeng27/ios-27.0.1-24A446/chenfeng27
+build	Collect the text logs	2026-12-13T22:13:44.8168520Z ##[endgroup]
+build	Collect the text logs	2026-12-13T22:13:44.9817930Z 12 text logs staged
+build	Upload the build logs	﻿2026-12-13T22:13:45.0129880Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+build	Upload the build logs	2026-12-13T22:13:45.0130240Z with:
+build	Upload the build logs	2026-12-13T22:13:45.0130390Z   name: unixnu-chenfeng27-logs-1
+build	Upload the build logs	2026-12-13T22:13:45.0130620Z   path: /Users/runner/work/_temp/public-logs/*.log
+build	Upload the build logs	2026-12-13T22:13:45.0130850Z   if-no-files-found: warn
+build	Upload the build logs	2026-12-13T22:13:45.0131010Z   retention-days: 7
+build	Upload the build logs	2026-12-13T22:13:45.0131170Z   compression-level: 6
+build	Upload the build logs	2026-12-13T22:13:45.0131320Z   overwrite: false
+build	Upload the build logs	2026-12-13T22:13:45.0131470Z   include-hidden-files: false
+build	Upload the build logs	2026-12-13T22:13:45.0131640Z   archive: true
+build	Upload the build logs	2026-12-13T22:13:45.0131770Z env:
+build	Upload the build logs	2026-12-13T22:13:45.0131890Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Upload the build logs	2026-12-13T22:13:45.0132470Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Upload the build logs	2026-12-13T22:13:45.0132650Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Upload the build logs	2026-12-13T22:13:45.0132880Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Upload the build logs	2026-12-13T22:13:45.0133190Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Upload the build logs	2026-12-13T22:13:45.0133430Z   UNIXNU_IPSW: 
+build	Upload the build logs	2026-12-13T22:13:45.0133620Z   DEFCONFIG: chenfeng27_defconfig
+build	Upload the build logs	2026-12-13T22:13:45.0133790Z   STEPS: kernel
+build	Upload the build logs	2026-12-13T22:13:45.0134020Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Upload the build logs	2026-12-13T22:13:45.0134420Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Upload the build logs	2026-12-13T22:13:45.0134810Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Upload the build logs	2026-12-13T22:13:45.0135160Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Upload the build logs	2026-12-13T22:13:45.0135520Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Upload the build logs	2026-12-13T22:13:45.0135790Z ##[endgroup]
+build	Upload the build logs	2026-12-13T22:13:45.5913290Z With the provided path, there will be 12 files uploaded
+build	Upload the build logs	2026-12-13T22:13:45.5921080Z Artifact name is valid!
+build	Upload the build logs	2026-12-13T22:13:45.5922130Z Root directory input is valid!
+build	Upload the build logs	2026-12-13T22:13:46.0167070Z Uploading artifact: unixnu-chenfeng27-logs-1.zip
+build	Upload the build logs	2026-12-13T22:13:46.0239030Z Beginning upload of artifact content to blob storage
+build	Upload the build logs	2026-12-13T22:13:46.4952890Z Uploaded bytes 67353
+build	Upload the build logs	2026-12-13T22:13:46.5658350Z Finished uploading artifact content to blob storage!
+build	Upload the build logs	2026-12-13T22:13:46.5759420Z SHA256 digest of uploaded artifact is 73acaf36772658825c1bc22958fcc64f85f416ee6c43984b27e45baabe757381
+build	Upload the build logs	2026-12-13T22:13:46.5860660Z Finalizing artifact upload
+build	Upload the build logs	2026-12-13T22:13:47.0703140Z Artifact unixnu-chenfeng27-logs-1 successfully finalized. Artifact ID 16699861962
+build	Upload the build logs	2026-12-13T22:13:47.0704170Z Artifact unixnu-chenfeng27-logs-1 has been successfully uploaded! Final size is 67353 bytes. Artifact ID is 16699861962
+build	Upload the build logs	2026-12-13T22:13:47.0712410Z Artifact download URL: https://github.com/AodingGHS/UniXNU/actions/runs/49169521078/artifacts/16699861962
+build	Summary	﻿2026-12-13T22:13:47.0908530Z ##[group]Run {
+build	Summary	2026-12-13T22:13:47.0908760Z ^[[36;1m{^[[0m
+build	Summary	2026-12-13T22:13:47.0909000Z ^[[36;1m  echo "## macOS build: ${BOARD:-unknown} (${DEFCONFIG}, ${STEPS})"^[[0m
+build	Summary	2026-12-13T22:13:47.0909290Z ^[[36;1m  echo^[[0m
+build	Summary	2026-12-13T22:13:47.0909440Z ^[[36;1m  echo "| Step | Result |"^[[0m
+build	Summary	2026-12-13T22:13:47.0909640Z ^[[36;1m  echo "| --- | --- |"^[[0m
+build	Summary	2026-12-13T22:13:47.0909860Z ^[[36;1m  echo "| kernel | ${KERNEL:-skipped} |"^[[0m
+build	Summary	2026-12-13T22:13:47.0910170Z ^[[36;1m  echo "| userdata | ${USERDATA:-skipped} |"^[[0m
+build	Summary	2026-12-13T22:13:47.0910490Z ^[[36;1m  echo "| payload | ${PAYLOAD:-skipped} |"^[[0m
+build	Summary	2026-12-13T22:13:47.0910710Z ^[[36;1m  echo^[[0m
+build	Summary	2026-12-13T22:13:47.0911050Z ^[[36;1m  echo "This workflow only checks that the build works. It publishes text logs (7 days) and no images."^[[0m
+build	Summary	2026-12-13T22:13:47.0911590Z ^[[36;1m  # `xcodebuild -version | head -n 1` aborts with NSFileHandleOperationException on^[[0m
+build	Summary	2026-12-13T22:13:47.0912060Z ^[[36;1m  # macos-26 because head closes the pipe early, and `-e -o pipefail` fails the step.^[[0m
+build	Summary	2026-12-13T22:13:47.0912480Z ^[[36;1m  version="$(xcodebuild -version)"^[[0m
+build	Summary	2026-12-13T22:13:47.0912700Z ^[[36;1m  echo "${version%%$'\n'*}"^[[0m
+build	Summary	2026-12-13T22:13:47.0912900Z ^[[36;1m} >> "$GITHUB_STEP_SUMMARY"^[[0m
+build	Summary	2026-12-13T22:13:47.0965070Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Summary	2026-12-13T22:13:47.0965370Z env:
+build	Summary	2026-12-13T22:13:47.0965530Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Summary	2026-12-13T22:13:47.0965720Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Summary	2026-12-13T22:13:47.0965950Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Summary	2026-12-13T22:13:47.0966250Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Summary	2026-12-13T22:13:47.0966570Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Summary	2026-12-13T22:13:47.0966800Z   UNIXNU_IPSW: 
+build	Summary	2026-12-13T22:13:47.0966960Z   DEFCONFIG: chenfeng27_defconfig
+build	Summary	2026-12-13T22:13:47.0967140Z   STEPS: kernel
+build	Summary	2026-12-13T22:13:47.0967380Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Summary	2026-12-13T22:13:47.0967790Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Summary	2026-12-13T22:13:47.0968490Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Summary	2026-12-13T22:13:47.0968940Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Summary	2026-12-13T22:13:47.0969300Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Summary	2026-12-13T22:13:47.0969570Z   BOARD: chenfeng27
+build	Summary	2026-12-13T22:13:47.0969720Z   KERNEL: success
+build	Summary	2026-12-13T22:13:47.0969870Z   USERDATA: skipped
+build	Summary	2026-12-13T22:13:47.0970010Z   PAYLOAD: skipped
+build	Summary	2026-12-13T22:13:47.0970150Z ##[endgroup]
+build	Remove proprietary inputs	﻿2026-12-13T22:13:47.5584780Z ##[group]Run rm -rf out/ipsw out/feeds device/.cache/firmware out/*/tree/.cache/firmware out/*/payload/data-skip-setup-* out/*/*/*/tree/.cache/firmware out/*/*/*/payload/data-skip-setup-*
+build	Remove proprietary inputs	2026-12-13T22:13:47.5585840Z ^[[36;1mrm -rf out/ipsw out/feeds device/.cache/firmware out/*/tree/.cache/firmware out/*/payload/data-skip-setup-* out/*/*/*/tree/.cache/firmware out/*/*/*/payload/data-skip-setup-*^[[0m
+build	Remove proprietary inputs	2026-12-13T22:13:47.5586790Z ^[[36;1mrm -f "$RUNNER_TEMP/trustcache" "$RUNNER_TEMP/data.dbr" "$RUNNER_TEMP/data-grow.dbr"^[[0m
+build	Remove proprietary inputs	2026-12-13T22:13:47.5648730Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+build	Remove proprietary inputs	2026-12-13T22:13:47.5649010Z env:
+build	Remove proprietary inputs	2026-12-13T22:13:47.5649200Z   HOMEBREW_NO_AUTO_UPDATE: 1
+build	Remove proprietary inputs	2026-12-13T22:13:47.5649470Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+build	Remove proprietary inputs	2026-12-13T22:13:47.5649680Z   HOMEBREW_NO_ENV_HINTS: 1
+build	Remove proprietary inputs	2026-12-13T22:13:47.5649960Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+build	Remove proprietary inputs	2026-12-13T22:13:47.5650300Z   UNIXNU_DEVICE: /Users/runner/work/UniXNU/UniXNU/device
+build	Remove proprietary inputs	2026-12-13T22:13:47.5650600Z   UNIXNU_IPSW: 
+build	Remove proprietary inputs	2026-12-13T22:13:47.5650770Z   DEFCONFIG: chenfeng27_defconfig
+build	Remove proprietary inputs	2026-12-13T22:13:47.5650950Z   STEPS: kernel
+build	Remove proprietary inputs	2026-12-13T22:13:47.5651210Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Remove proprietary inputs	2026-12-13T22:13:47.5651620Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+build	Remove proprietary inputs	2026-12-13T22:13:47.5652020Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Remove proprietary inputs	2026-12-13T22:13:47.5652390Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Remove proprietary inputs	2026-12-13T22:13:47.5652790Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+build	Remove proprietary inputs	2026-12-13T22:13:47.5653070Z ##[endgroup]
+build	Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97	﻿2026-12-13T22:13:49.2320430Z Post job cleanup.
+build	Post Check out the device repository	﻿2026-12-13T22:13:49.4787240Z Post job cleanup.
+build	Post Check out the device repository	2026-12-13T22:13:49.6555920Z [command]/opt/homebrew/bin/git version
+build	Post Check out the device repository	2026-12-13T22:13:49.6945540Z git version 2.56.1
+build	Post Check out the device repository	2026-12-13T22:13:49.7106110Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/0677daec-1e0b-4104-8446-69476333db40/.gitconfig'
+build	Post Check out the device repository	2026-12-13T22:13:49.7106980Z Temporarily overriding HOME='/Users/runner/work/_temp/0677daec-1e0b-4104-8446-69476333db40' before making global git config changes
+build	Post Check out the device repository	2026-12-13T22:13:49.7107700Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Check out the device repository	2026-12-13T22:13:49.7112090Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU/UniXNU/device
+build	Post Check out the device repository	2026-12-13T22:13:49.7287420Z Removing SSH command configuration
+build	Post Check out the device repository	2026-12-13T22:13:49.7331710Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Check out the device repository	2026-12-13T22:13:49.7354370Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Check out the device repository	2026-12-13T22:13:49.9599190Z Removing HTTP extra header
+build	Post Check out the device repository	2026-12-13T22:13:49.9606780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Check out the device repository	2026-12-13T22:13:49.9805820Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Check out the device repository	2026-12-13T22:13:50.1326000Z Removing includeIf entries pointing to credentials config files
+build	Post Check out the device repository	2026-12-13T22:13:50.1427480Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out the device repository	2026-12-13T22:13:50.1530190Z includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1652210Z includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git/worktrees/*.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1753520Z includeif.gitdir:/github/workspace/device/.git.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1855100Z includeif.gitdir:/github/workspace/device/.git/worktrees/*.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1980830Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1981620Z /Users/runner/work/_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1983020Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-74289aec\-93c8\-4192\-ba75\-03947ff60129\.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1984600Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git/worktrees/*.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1985330Z /Users/runner/work/_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1986820Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/UniXNU/UniXNU/device/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-74289aec\-93c8\-4192\-ba75\-03947ff60129\.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1988320Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/device/.git.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1988950Z /github/runner_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1990220Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/device/.git.path \/github\/runner_temp\/git\-credentials\-74289aec\-93c8\-4192\-ba75\-03947ff60129\.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1991560Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/device/.git/worktrees/*.path
+build	Post Check out the device repository	2026-12-13T22:13:50.1992220Z /github/runner_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config
+build	Post Check out the device repository	2026-12-13T22:13:50.1993840Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/device/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-74289aec\-93c8\-4192\-ba75\-03947ff60129\.config
+build	Post Check out the device repository	2026-12-13T22:13:50.2047450Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Post Check out the device repository	2026-12-13T22:13:50.3634730Z Removing credentials config '/Users/runner/work/_temp/git-credentials-74289aec-93c8-4192-ba75-03947ff60129.config'
+build	Post Check out UniXNU	﻿2026-12-13T22:13:50.4201110Z Post job cleanup.
+build	Post Check out UniXNU	2026-12-13T22:13:50.6165040Z [command]/opt/homebrew/bin/git version
+build	Post Check out UniXNU	2026-12-13T22:13:50.6165460Z git version 2.56.1
+build	Post Check out UniXNU	2026-12-13T22:13:50.6415640Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/227f8092-539f-4bc0-92e2-7f4a20ffee13/.gitconfig'
+build	Post Check out UniXNU	2026-12-13T22:13:50.6418650Z Temporarily overriding HOME='/Users/runner/work/_temp/227f8092-539f-4bc0-92e2-7f4a20ffee13' before making global git config changes
+build	Post Check out UniXNU	2026-12-13T22:13:50.6419440Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Check out UniXNU	2026-12-13T22:13:50.6420170Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU/UniXNU
+build	Post Check out UniXNU	2026-12-13T22:13:50.6421150Z Removing SSH command configuration
+build	Post Check out UniXNU	2026-12-13T22:13:50.6421610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Check out UniXNU	2026-12-13T22:13:50.6422880Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Check out UniXNU	2026-12-13T22:13:50.8129590Z Entering 'drivers/Adreno740'
+build	Post Check out UniXNU	2026-12-13T22:13:50.8534210Z Entering 'drivers/AdrenoMetal'
+build	Post Check out UniXNU	2026-12-13T22:13:50.8950430Z Entering 'drivers/AppleKeyStoreState'
+build	Post Check out UniXNU	2026-12-13T22:13:50.9459490Z Entering 'drivers/ArmCpu'
+build	Post Check out UniXNU	2026-12-13T22:13:50.9968570Z Entering 'drivers/ArmDTPlatform'
+build	Post Check out UniXNU	2026-12-13T22:13:51.0355660Z Entering 'drivers/ArmVirtPlatform'
+build	Post Check out UniXNU	2026-12-13T22:13:51.0739610Z Entering 'drivers/DarwinBoot'
+build	Post Check out UniXNU	2026-12-13T22:13:51.1169520Z Entering 'drivers/GopFramebuffer'
+build	Post Check out UniXNU	2026-12-13T22:13:51.1496210Z Entering 'drivers/QcomBaseband'
+build	Post Check out UniXNU	2026-12-13T22:13:51.1821010Z Entering 'drivers/QcomGeniSpi'
+build	Post Check out UniXNU	2026-12-13T22:13:51.2293470Z Entering 'drivers/RamBlock'
+build	Post Check out UniXNU	2026-12-13T22:13:51.2585840Z Entering 'drivers/SoftwareAES'
+build	Post Check out UniXNU	2026-12-13T22:13:51.3035830Z Entering 'drivers/VirtioMmioBlock'
+build	Post Check out UniXNU	2026-12-13T22:13:51.3316480Z Entering 'drivers/VirtioMmioConsole'
+build	Post Check out UniXNU	2026-12-13T22:13:51.3689780Z Entering 'kits/AdrenoFirmware'
+build	Post Check out UniXNU	2026-12-13T22:13:51.4255800Z Entering 'kits/AdrenoPM4'
+build	Post Check out UniXNU	2026-12-13T22:13:51.4864400Z Entering 'kits/AirNir'
+build	Post Check out UniXNU	2026-12-13T22:13:51.5413130Z Entering 'kits/ArmSmmu4K'
+build	Post Check out UniXNU	2026-12-13T22:13:51.5887560Z Entering 'kits/VerifiedRoot'
+build	Post Check out UniXNU	2026-12-13T22:13:51.6446750Z Entering 'kits/XnuPrelink'
+build	Post Check out UniXNU	2026-12-13T22:13:51.7081320Z Removing HTTP extra header
+build	Post Check out UniXNU	2026-12-13T22:13:51.7190630Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Check out UniXNU	2026-12-13T22:13:51.7413420Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Check out UniXNU	2026-12-13T22:13:51.8727820Z Entering 'drivers/Adreno740'
+build	Post Check out UniXNU	2026-12-13T22:13:51.9244610Z Entering 'drivers/AdrenoMetal'
+build	Post Check out UniXNU	2026-12-13T22:13:51.9750110Z Entering 'drivers/AppleKeyStoreState'
+build	Post Check out UniXNU	2026-12-13T22:13:52.0327880Z Entering 'drivers/ArmCpu'
+build	Post Check out UniXNU	2026-12-13T22:13:52.0884300Z Entering 'drivers/ArmDTPlatform'
+build	Post Check out UniXNU	2026-12-13T22:13:52.1336610Z Entering 'drivers/ArmVirtPlatform'
+build	Post Check out UniXNU	2026-12-13T22:13:52.1921860Z Entering 'drivers/DarwinBoot'
+build	Post Check out UniXNU	2026-12-13T22:13:52.2324920Z Entering 'drivers/GopFramebuffer'
+build	Post Check out UniXNU	2026-12-13T22:13:52.2744630Z Entering 'drivers/QcomBaseband'
+build	Post Check out UniXNU	2026-12-13T22:13:52.3297790Z Entering 'drivers/QcomGeniSpi'
+build	Post Check out UniXNU	2026-12-13T22:13:52.3750070Z Entering 'drivers/RamBlock'
+build	Post Check out UniXNU	2026-12-13T22:13:52.4246410Z Entering 'drivers/SoftwareAES'
+build	Post Check out UniXNU	2026-12-13T22:13:52.4797010Z Entering 'drivers/VirtioMmioBlock'
+build	Post Check out UniXNU	2026-12-13T22:13:52.5182680Z Entering 'drivers/VirtioMmioConsole'
+build	Post Check out UniXNU	2026-12-13T22:13:52.5523370Z Entering 'kits/AdrenoFirmware'
+build	Post Check out UniXNU	2026-12-13T22:13:52.5881290Z Entering 'kits/AdrenoPM4'
+build	Post Check out UniXNU	2026-12-13T22:13:52.6245000Z Entering 'kits/AirNir'
+build	Post Check out UniXNU	2026-12-13T22:13:52.6596000Z Entering 'kits/ArmSmmu4K'
+build	Post Check out UniXNU	2026-12-13T22:13:52.7161430Z Entering 'kits/VerifiedRoot'
+build	Post Check out UniXNU	2026-12-13T22:13:52.7543730Z Entering 'kits/XnuPrelink'
+build	Post Check out UniXNU	2026-12-13T22:13:52.7996930Z Removing includeIf entries pointing to credentials config files
+build	Post Check out UniXNU	2026-12-13T22:13:52.8004570Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:52.8066790Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:52.9732270Z Entering 'drivers/Adreno740'
+build	Post Check out UniXNU	2026-12-13T22:13:52.9905090Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/Adreno740/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.0059420Z Entering 'drivers/AdrenoMetal'
+build	Post Check out UniXNU	2026-12-13T22:13:53.0288780Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/AdrenoMetal/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.0421510Z Entering 'drivers/AppleKeyStoreState'
+build	Post Check out UniXNU	2026-12-13T22:13:53.0670230Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/AppleKeyStoreState/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.0771780Z Entering 'drivers/ArmCpu'
+build	Post Check out UniXNU	2026-12-13T22:13:53.1062580Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/ArmCpu/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.1169050Z Entering 'drivers/ArmDTPlatform'
+build	Post Check out UniXNU	2026-12-13T22:13:53.1420790Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/ArmDTPlatform/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.1588480Z Entering 'drivers/ArmVirtPlatform'
+build	Post Check out UniXNU	2026-12-13T22:13:53.1829990Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/ArmVirtPlatform/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.1932170Z Entering 'drivers/DarwinBoot'
+build	Post Check out UniXNU	2026-12-13T22:13:53.2222680Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/DarwinBoot/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.2375640Z Entering 'drivers/GopFramebuffer'
+build	Post Check out UniXNU	2026-12-13T22:13:53.2589530Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/GopFramebuffer/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.2718420Z Entering 'drivers/QcomBaseband'
+build	Post Check out UniXNU	2026-12-13T22:13:53.3024430Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/QcomBaseband/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.3124720Z Entering 'drivers/QcomGeniSpi'
+build	Post Check out UniXNU	2026-12-13T22:13:53.3373990Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/QcomGeniSpi/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.3585050Z Entering 'drivers/RamBlock'
+build	Post Check out UniXNU	2026-12-13T22:13:53.3787240Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/RamBlock/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.3889600Z Entering 'drivers/SoftwareAES'
+build	Post Check out UniXNU	2026-12-13T22:13:53.4122540Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/SoftwareAES/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.4225060Z Entering 'drivers/VirtioMmioBlock'
+build	Post Check out UniXNU	2026-12-13T22:13:53.4539780Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/VirtioMmioBlock/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.4644160Z Entering 'drivers/VirtioMmioConsole'
+build	Post Check out UniXNU	2026-12-13T22:13:53.4961480Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/VirtioMmioConsole/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.5063660Z Entering 'kits/AdrenoFirmware'
+build	Post Check out UniXNU	2026-12-13T22:13:53.5378680Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/kits/AdrenoFirmware/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.5584080Z Entering 'kits/AdrenoPM4'
+build	Post Check out UniXNU	2026-12-13T22:13:53.5795130Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/kits/AdrenoPM4/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.5898270Z Entering 'kits/AirNir'
+build	Post Check out UniXNU	2026-12-13T22:13:53.6105040Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/kits/AirNir/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.6209730Z Entering 'kits/ArmSmmu4K'
+build	Post Check out UniXNU	2026-12-13T22:13:53.6552780Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/kits/ArmSmmu4K/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.6780480Z Entering 'kits/VerifiedRoot'
+build	Post Check out UniXNU	2026-12-13T22:13:53.7004100Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/kits/VerifiedRoot/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.7157640Z Entering 'kits/XnuPrelink'
+build	Post Check out UniXNU	2026-12-13T22:13:53.7362200Z file:/Users/runner/work/UniXNU/UniXNU/.git/modules/kits/XnuPrelink/config	remote.origin.url
+build	Post Check out UniXNU	2026-12-13T22:13:53.7841530Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/Adreno740/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.8046580Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/AdrenoMetal/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.8310400Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/AppleKeyStoreState/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.8654900Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/ArmCpu/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.8974420Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/ArmDTPlatform/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.9329460Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/ArmVirtPlatform/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.9653000Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/DarwinBoot/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:53.9975080Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/GopFramebuffer/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.0248730Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/QcomBaseband/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.0555730Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/QcomGeniSpi/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.0862420Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/RamBlock/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.1169220Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/SoftwareAES/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.1480700Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/VirtioMmioBlock/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.1820020Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/drivers/VirtioMmioConsole/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.2078340Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/kits/AdrenoFirmware/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.2382300Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/kits/AdrenoPM4/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.2745880Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/kits/AirNir/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.3050630Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/kits/ArmSmmu4K/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.3356340Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/kits/VerifiedRoot/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Check out UniXNU	2026-12-13T22:13:54.3668670Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU/UniXNU/.git/modules/kits/XnuPrelink/config --name-only --get-regexp ^includeIf\.gitdir:
+build	Complete job	﻿2026-12-13T22:13:54.4231310Z Cleaning up orphan processes

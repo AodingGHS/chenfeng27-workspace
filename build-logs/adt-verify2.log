@@ -1,0 +1,14 @@
+=== ALL ADT nodes (12) ===
+  /device-tree: {'name': 'device-tree', 'compatible': 28, '#address-cells': 4, '#size-cells': 4, 'model': 18}
+  /device-tree/chosen: {'name': 'chosen', 'random-seed': 256, 'dram-base': 8, 'dram-size': 8, 'nvram-bank-size': 4, 'nvram-bank-count': 4, 'nvram-current-bank': 4, 'nvram-proxy-data': 8192}
+  /device-tree/chosen/memory-map: {'name': 'memory-map'}
+  /device-tree/chosen/manifest-properties: {'name': 'manifest-properties'}
+  /device-tree/cpus: {'name': 'cpus'}
+  /device-tree/cpus/cpu0: {'name': 'cpu0', 'reg': 4, 'state': 8, 'device_type': 4, 'compatible': 10, 'timebase-frequency': 4}
+  /device-tree/arm-io: {'name': 'arm-io', 'device_type': 7, '#address-cells': 4, '#size-cells': 4, 'ranges': 24}
+  /device-tree/arm-io/timer: {'name': 'timer', 'compatible': 16, 'clock-frequency': 4, 'interrupts': 48, 'interrupt-parent': 4}
+  /device-tree/arm-io/intc: {'name': 'intc', 'compatible': 11, 'interrupt-controller': 0, '#interrupt-cells': 4, 'reg': 32, 'redistributor-stride': 8, 'interrupts': 12, 'interrupt-parent': 4, 'phandle': 4}
+  /device-tree/defaults: {'name': 'defaults'}
+  /device-tree/options: {'name': 'options'}
+  /device-tree/product: {'name': 'product'}
+ADT_VERIFY2_DONE

@@ -1,0 +1,29 @@
+negative tests at 2026-12-14T08:01:01+08:00
+
+=== extract the real packed ramdisk ===
+packed ramdisk: 29060032 addr: 0x2000000
+
+=== prepare negative copies ===
+4 copies written
+
+=== readonly sanity: the real packed stream must still pass ===
+real: exit=0 (expect 0)
+chunks=90 failures=0 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/real.out bytes=94286848
+
+=== negative cases ===
+--- neg-truncated: exit=1 (expect non-zero: non-zero)
+chunk 89 offset=28954336 length=105695  expect=963584 GEOMETRY-FAIL
+chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/neg-truncated.out bytes=94286848
+--- neg-offset: exit=1 (expect non-zero: non-zero)
+chunk 89 offset=28954336 length=105695  expect=963584 OK (matched reference)
+chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/neg-offset.out bytes=94286848
+--- neg-corrupt: exit=1 (expect non-zero: non-zero)
+chunk 89 offset=28954336 length=105695  expect=963584 OK (matched reference)
+chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/neg-corrupt.out bytes=94286848
+--- neg-logical: exit=2 (expect non-zero: non-zero)
+reference length 94286848 != logical 94285824
+packed=29060032 magic=UNXNFAT1 logical=94285824 chunk=1048576 count=90
+
+=== summary ===
+negative cases returning non-zero: 4/4
+NEGATIVE_TESTS_DONE

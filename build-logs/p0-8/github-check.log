@@ -1,0 +1,134 @@
+Working directory /tmp/tmp.CRw7wBMjFc
+warning: drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c has type 100755, expected 100644
+warning: drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c has type 100755, expected 100644
+drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c: OK
+package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c: OK
+package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf: OK
+package/UniXNUPkg/Include/Protocol/UniXNUDiag.h: OK
+package/UniXNUPkg/Library/UniXNULib/Boot.c: OK
+package/UniXNUPkg/Library/UniXNULib/Config.c: OK
+package/UniXNUPkg/Library/UniXNULib/DiagFormat.c: OK
+package/UniXNUPkg/Library/UniXNULib/DiagRender.c: OK
+package/UniXNUPkg/Library/UniXNULib/Internal.h: OK
+package/UniXNUPkg/Library/UniXNULib/Main.c: OK
+package/UniXNUPkg/Library/UniXNULib/Menu.c: OK
+package/UniXNUPkg/Library/UniXNULib/Ui.c: OK
+package/UniXNUPkg/Library/UniXNULib/UniXNULib.inf: OK
+package/UniXNUPkg/Library/UniXNULib/VolDisplay.inc: OK
+package/UniXNUPkg/Library/UniXNULib/VolTrace.h: OK
+package/UniXNUPkg/Library/UniXNULib/VolTrace.inc: OK
+package/UniXNUPkg/Library/UniXNULib/Volume.c: OK
+package/UniXNUPkg/UniXNUPkg.dec: OK
+In file included from /mnt/e/新建文件夹 (2)/diagnostics/p08/host_replay.c:14:
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/string.h:37,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/host_replay.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+In file included from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h:18,
+                 from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi.h:16,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/page_host_test.c:13:
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/stdlib.h:32,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/page_host_test.c:12:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+In file included from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h:18,
+                 from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi.h:16,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/test_format2.c:7:
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/string.h:37,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/test_format2.c:6:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+PASS mode=0 scan=0001 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0002 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0123 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0000 char=000d pulses=129 reads=1 select=1
+PASS mode=0 scan=0102 char=0000 pulses=129 reads=1 select=1
+PASS mode=0 scan=0003 char=0000 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=0031 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=0020 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=000a pulses=129 reads=1 select=1
+PASS mode=1 scan=0000 char=0000 pulses=0 reads=0 select=0
+PASS mode=2 scan=0000 char=0000 pulses=0 reads=0 select=0
+PASS mode=3 scan=0000 char=0000 pulses=129 reads=10 select=0
+PASS mode=4 scan=0000 char=0000 pulses=130 reads=0 select=0
+CHENFENG P0-4 DIAG
+BUILD 60603
+ENUM 0000000000000000 count=6
+Self ?  FAIL SFS 8000000000000003
+V1 ?* FAIL SFS 8000000000000003
+V2 ?  FAIL ROOT 800000000000000c
+V3 ?  FAIL OPEN 800000000000000e
+V4 ?  FAIL SIZE 800000000000000f
+V5 ?  FAIL INFO 800000000000000a
+V6 R  FAIL READ 8000000000000007
+V+ -
+CHUNK 0     - dec=-
+BLOCK IO    OK last=184153
+SCAN 6  RAM=seen
+SELECT - APPLY -
+TOML -
+CONFIG SRC  builtin apply=- ent=4
+R=ram C=child ?=unknown *=repeat
+-=not run V+=last overflow
+P0-4 END
+PASS stages, duplicate, target, success, parse, semantic, overflow, child, unknown, enum error
+P0-6A1 page harness (real function, bounded drain)
+  [OK  ] no key: held full countdown
+  [OK  ] no key: build line shows G k=0
+  [OK  ] always-key: page still appears
+  [OK  ] always-key: bounded drain (<= 32 + poll ticks)
+  [OK  ] always-key: countdown fallback reached
+  [OK  ] always-key: build line shows G k=32!
+  [OK  ] always-key: exit reason logged (countdown)
+  [OK  ] over-limit queue: page appears
+  [OK  ] over-limit queue: timeout exit (no key accepted)
+  [OK  ] over-limit queue: cap flag on build line
+  [OK  ] cap exactly at limit: timeout exit
+  [OK  ] cap exactly at limit: capped flag
+  [OK  ] key at 12 s exits at 12 s
+  [OK  ] key exit reason logged (key)
+  [OK  ] device error: page appears
+  [OK  ] device error: drain made no progress
+  [OK  ] device error: timeout exit
+  [OK  ] no input device: page appears
+  [OK  ] no input device: no reads
+  [OK  ] no input device: timeout exit
+  [OK  ] text + always-key: page appears
+  [OK  ] text + always-key: build line shows T
+  [OK  ] text + always-key: timeout exit
+  [OK  ] first frame drawn at t=0
+  [OK  ] longest countdown is 120 s
+  [OK  ] 20 lines fit the panel
+
+RESULT: PASS (0 failures)
+P0-6A formatter boundary test (real DiagFormat.c)
+  [OK  ] no trace: NO TRACE shown
+  [OK  ] no trace: no stage lines
+  [OK  ] no trace: short page
+  [OK  ] photo: builds exactly 20 lines
+  [OK  ] photo: HEAD shows UNXNFAT1
+  [OK  ] photo: FILESYSTEM FAIL
+  [OK  ] photo: CONFIG OPEN fail status
+  [OK  ] photo: first error stage 14
+  [OK  ] photo: END present
+  [OK  ] max values: renders without crash
+  [OK  ] sentinel: used lines terminated
+  [OK  ] sentinel: line 0 is a C string
+  [OK  ] states: raw shows SKIP decompress
+  [OK  ] states: not-run blockio shows '-'
+  [OK  ] all output is printable ASCII
+
+RESULT: PASS (0 failures)
+PASS /tmp/tmp.CRw7wBMjFc

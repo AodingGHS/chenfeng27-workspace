@@ -1,0 +1,92 @@
+=== patches mentioning framebuffer/video/console/gop/display ===
+/home/sx/UniXNU-fork/patches/xnu-12377/offline-legacy-start.patch
+/home/sx/UniXNU-fork/patches/xnu-12377/bcm2837-machine-config.patch
+/home/sx/UniXNU-fork/patches/xnu-12377/zzz-boot-progress.patch
+/home/sx/UniXNU-fork/patches/xnu-12377/offline-component-load-probes.patch
+/home/sx/UniXNU-fork/patches/xnu/offline-legacy-start.patch
+/home/sx/UniXNU-fork/patches/xnu/source-machine-layer.patch
+/home/sx/UniXNU-fork/patches/xnu/zzz-boot-progress.patch
+/home/sx/UniXNU-fork/patches/xnu/offline-component-load-probes.patch
+/home/sx/UniXNU-fork/patches/mesa/turnip-m47-sysmem-and-dontcare-fastpath.patch
+/home/sx/UniXNU-fork/patches/mesa/turnip-gmem-mutable-swap.patch
+/home/sx/UniXNU-fork/patches/mesa/turnip-phase1-observation.patch
+
+=== the full arch patch list (tail, beyond line 40) ===
+../../../../../patches/xnu-12377/offline-owner-boot-manifest.patch
+../../../../../patches/xnu-12377/offline-owner-cache-carrier.patch
+../../../../../patches/xnu-12377/offline-owner-root-binding-audit.patch
+../../../../../patches/xnu-12377/offline-owner-root-crypto-probe.patch
+../../../../../patches/xnu-12377/offline-owner-z-air-init.patch
+../../../../../patches/xnu-12377/zzw-native-adreno-sandbox-grant.patch
+../../../../../patches/xnu-12377/zzwb-native-sandbox-grant-set-properties.patch
+../../../../../patches/xnu-12377/zzyc-owner-skip-launch-constraints.patch
+../../../../../patches/xnu-12377/native-4k-user-abi.patch
+../../../../../patches/xnu-12377/native-4k-signature-hash-cache.patch
+../../../../../patches/xnu-12377/native-4k-shared-region-slide.patch
+../../../../../patches/xnu-12377/native-text-fixup.patch
+../../../../../patches/xnu-12377/non-apple-iommu-bootstrap.patch
+../../../../../patches/xnu-12377/offline-owner-systemos-mount.patch
+../../../../../patches/xnu-12377/zzy-native-gpu-addon-mount.patch
+../../../../../patches/xnu-12377/zzy-staged-system-apps.patch
+../../../../../patches/xnu-12377/zzyb-native-cryptex-os-view.patch
+../../../../../patches/xnu-12377/arm64e-threaded-starts.patch
+../../../../../patches/xnu-12377/native-security-init.patch
+../../../../../patches/xnu-12377/trustcache-runtime-layout.patch
+../../../../../patches/xnu-12377/fileset-unmapped-call.patch
+../../../../../patches/xnu-12377/native-4k-block-split.patch
+../../../../../patches/xnu-12377/native-modload-lock-order.patch
+../../../../../patches/xnu-12377/native-union-readdir-eof.patch
+../../../../../patches/xnu-12377/arm64-ccidx-cache-info.patch
+../../../../../patches/xnu-12377/arm64-pmap-remove-batch.patch
+../../../../../patches/xnu-12377/arm64e-workloop-active-eventsource.patch
+../../../../../patches/xnu-12377/arm64-hotpath-cache-idle.patch
+../../../../../patches/xnu-12377/arm64-memorystatus-idle-warn.patch
+../../../../../patches/xnu-12377/arm64-ui-critical-tg-ageout.patch
+
+=== how many patches total in arch + os series ===
+75
+4
+
+=== debug_screen.py / debug_terminal.py purpose (head) ===
+"""Bounded GSC1 stream decoder, PNG writer, and localhost live screen viewer."""
+import binascii
+from collections import deque
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+from pathlib import Path
+import re
+import secrets
+import struct
+import threading
+import time
+import webbrowser
+import zlib
+
+MAGIC = b'\0GSC1\r\n\x1a'
+HEADER = struct.Struct('<8sIIHHIIIIII')
+MAX_WIDTH, MAX_HEIGHT = 1264, 2780
+MAX_BYTES = MAX_WIDTH * MAX_HEIGHT * 2
+---
+"""CMD USB terminal: bounded commands, raw capture, and diagnostic bundles."""
+import argparse
+import codecs
+from collections import deque
+from contextlib import contextmanager
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from debug_screen import ScreenWire, ScreenStore, ScreenViewer, ScreenControl
+
+DEVICE_COMMANDS = ('help', 'ping', 'status', 'replay', 'sample', 'features',
+                   'info', 'uptime', 'memory', 'ps', 'bootargs', 'display', 'usb', 'ufs', 'shell',
+                   'wifi.start','wifi.status','reboot.fastboot','reboot.status',
+DISPLAY_PATCHES_DONE

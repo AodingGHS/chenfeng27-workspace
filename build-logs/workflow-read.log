@@ -1,0 +1,53 @@
+=== total lines ===
+320 /home/sx/UniXNU-fork/.github/workflows/macos.yml
+
+=== step names + line numbers ===
+1:name: macOS build
+6:      device_repository:
+10:      device_ref:
+15:        description: Defconfig name (configs/ of the device repository)
+18:      steps:
+63:# One build per device configuration and ref. A dispatch for another device or defconfig runs next to it,
+66:  group: macos-build-${{ github.ref }}-${{ inputs.device_repository }}-${{ inputs.device_ref }}-${{ inputs.defconfig }}
+75:  run:
+86:      UNIXNU_DEVICE: ${{ github.workspace }}/device
+90:    steps:
+91:      - name: Check out UniXNU
+96:      - name: Check out the device repository
+99:          repository: ${{ inputs.device_repository }}
+100:          ref: ${{ inputs.device_ref }}
+101:          path: device
+108:      - name: Check the inputs
+115:        run: |
+124:          [ -f device/board.toml ] || fail "the device repository has no board.toml"
+125:          [ -f "device/configs/$DEFCONFIG" ] || fail "device/configs/$DEFCONFIG not found: $(cd device/configs 2>/dev/null && printf '%s ' *_defconfig)"
+143:          if not name:
+153:      - name: Install host tools
+154:        run: |
+164:      - name: Report the runner toolchain
+165:        run: |
+180:          df -h "$GITHUB_WORKSPACE"
+183:      - name: Prepare inputs
+187:        run: |
+204:      - name: Run pre-build steps
+208:          DEVICE_DIR: ${{ github.workspace }}/device
+210:        run: bash -euo pipefail -c "$PRE_BUILD"
+212:      - name: Build kernel
+218:        run: ./unixnu build kernel
+220:      - name: Build userdata
+223:        run: |
+225:          df -h "$GITHUB_WORKSPACE"
+227:      - name: Build payload
+234:        run: |
+247:      - name: Collect the text logs
+253:          WORK: ${{ steps.check.outputs.work }}
+254:        run: |
+260:          source = Path(os.environ['WORK']) / 'logs'
+283:      - name: Upload the build logs
+287:          name: unixnu-${{ steps.check.outputs.board }}-logs-${{ github.run_attempt }}
+292:      - name: Summary
+299:        run: |
+316:      - name: Remove proprietary inputs
+318:        run: |
+319:          rm -rf out/ipsw out/feeds device/.cache/firmware out/*/tree/.cache/firmware out/*/payload/data-skip-setup-* out/*/*/*/tree/.cache/firmware out/*/*/*/payload/data-skip-setup-*
+WORKFLOW_READ_DONE

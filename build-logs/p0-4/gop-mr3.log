@@ -1,0 +1,84 @@
+at 2026-12-14T08:15:51+08:00
+
+=== 1) the firmware's GOP provider (build log display modules) ===
+BootGraphicsLib.inf
+BootGraphicsProviderLib.inf
+BootGraphicsResourceTableDxe.inf
+ColorBarDisplayDeviceStateLib.inf
+DisplayReEnablerDxe.inf
+FrameBufferBltLib.inf
+FrameBufferMemDrawLibDxe.inf
+FrameBufferSerialPortLib.inf
+GraphicsConsoleDxe.inf
+GraphicsConsoleHelper.inf
+
+=== 2) the Ui init fallback after the graphics branch (lines 688-730) ===
+
+  if ((Ui->Mode == UniXNUUiHeadless) && (Config->Console != UniXNUConsoleNone) && (gST->ConOut != NULL)) {
+    if (!EFI_ERROR (gST->ConOut->QueryMode (gST->ConOut, gST->ConOut->Mode->Mode, &Ui->TextColumns, &Ui->TextRows))) {
+      Ui->Mode = UniXNUUiText;
+    }
+  }
+
+  if (Ui->Mode == UniXNUUiGraphics) {
+    UniXNULog (
+      "ui: graphics %ux%u, scale %u, %a layout, %a theme",
+      Ui->Width,
+      Ui->Height,
+      (UINT32)Ui->Scale,
+      Ui->Portrait ? "portrait" : "landscape",
+      (Ui->Theme == UniXNUThemeOcLike) ? "oc-like" : "default"
+      );
+  } else if (Ui->Mode == UniXNUUiText) {
+    UniXNULog ("ui: text console %ux%u", (UINT32)Ui->TextColumns, (UINT32)Ui->TextRows);
+  } else {
+    UniXNULog ("ui: headless (no GOP, no text console)");
+  }
+}
+
+VOID
+UniXNUUiDrawFrame (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config
+  )
+{
+  UINTN                          Logo;
+  UINTN                          Y;
+  UINTN                          Cw;
+  UINTN                          Ch;
+  UINTN                          Index;
+  UINTN                          Longest;
+  UINTN                          MaxRows;
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  *Buffer;
+  CHAR16                         Line[128];
+
+  if (Ui->Mode == UniXNUUiText) {
+    gST->ConOut->EnableCursor (gST->ConOut, FALSE);
+    gST->ConOut->ClearScreen (gST->ConOut);
+    UnicodeSPrint (Line, sizeof (Line), L"%s  (UniXNU %a)", Config->Title, UNIXNU_VERSION_STRING);
+    TextPrintAt (Ui, 0, EFI_WHITE | EFI_BACKGROUND_BLACK, Line);
+    TextPrintAt (Ui, 1, EFI_DARKGRAY | EFI_BACKGROUND_BLACK, Config->SourceLabel);
+    Ui->MenuTop     = 3;
+    Ui->VisibleRows = MIN (Config->EntryCount, Ui->TextRows > 8 ? Ui->TextRows - 8 : 1);
+    Ui->FooterTop   = Ui->TextRows - STATUS_LINES - 2;
+    if (Config->Error[0] != '\0') {
+      UnicodeSPrint (Line, sizeof (Line), L"config error: %a", Config->Error);
+      TextPrintAt (Ui, Ui->FooterTop + STATUS_LINES, EFI_LIGHTRED | EFI_BACKGROUND_BLACK, Line);
+    } else if (Config->Notice[0] != '\0') {
+      UnicodeSPrint (Line, sizeof (Line), L"%a", Config->Notice);
+
+=== 3) how did the MR3 page draw? (stage_memory_review.py + MemoryEdges.inc) ===
+65:    for file in ("BootVideo.h","DiagFont.h","MemoryReviewRows.inc"):
+70:    review = review.replace('    Print (L"MR2 INVALID', '    if (Map != NULL) { FreePool (Map); }\n    Print (L"MR2 INVALID')
+75:        review = "#define MR3 1\n"+review+"\n"+(root/"ios27/MemoryEdges.inc").read_text()
+76:    (lib/"Mr2.inc").write_text('#include "BootVideo.h"\n'+helpers+review)
+86:    print("MR3 before menu" if mr3 else "MR2 before menu", list(zip(labels,visible)))
+97:print("MR1",[(label,hex(a),hex(b)) for label,(a,b) in zip(labels,visible)])
+98:print("MR1 source",hashlib.sha256(source.read_bytes()).hexdigest())
+
+=== 4) the MR3 page's drawing call in the staged DarwinBoot ===
+29:  EFI_GRAPHICS_OUTPUT_PROTOCOL *Gop;
+36:  if (EFI_ERROR (gBS->LocateProtocol (&gEfiGraphicsOutputProtocolGuid, NULL, (VOID **)&Gop)) ||
+37:      EFI_ERROR (DarwinBootVideoFromGop (Gop, Video))) { return; }
+234:  UnicodeSPrint (Text, sizeof (Text), L"MR3 CHENFENG  MAP=%u STRIDE=%u HITS=%u",
+GOP_MR3_DONE

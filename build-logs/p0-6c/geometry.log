@@ -1,0 +1,13 @@
+ramdisk2.img sectors 184128 first 400 spc 8 clusters 22966 >=65525 False
+WARNING: Number of clusters for 32 bit FAT is less then suggested minimum.
+mkfs.fat 4.2 (2021-01-31)
+spc8.fat sectors 184128 first 400 spc 8 clusters 22966 >=65525 False
+mkfs.fat 4.2 (2021-01-31)
+spc2.fat sectors 184128 first 1460 spc 2 clusters 91334 >=65525 True
+mkfs.fat 4.2 (2021-01-31)
+test94286848.fat sectors 184128 first 1460 spc 2 clusters 91334 >=65525 True
+mkfs.fat 4.2 (2021-01-31)
+test100663296.fat sectors 196608 first 1556 spc 2 clusters 97526 >=65525 True
+fsck.fat 4.2 (2021-01-31)
+/tmp/tmpuveirgih/test100663296.fat: 7 files, 91593/97526 clusters
+96 MiB verified {'EFI/UniXNU/unixnu.toml': 'e7bb96c7e8644535f267f7900645f4599ecf47de086445ca20931bf3b18d1858', 'EFI/UniXNU/kernel.macho': '170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5', 'EFI/UniXNU/kernel.macho.adt': 'b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e', 'EFI/UniXNU/kernel.macho.trustcache': '80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4'}

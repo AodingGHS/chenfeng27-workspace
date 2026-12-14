@@ -1,0 +1,53 @@
+run at 2026-12-14T07:51:23+08:00  tz=CST
+
+=== 1) true stock + input digests ===
+0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab  out/vendor_boot.img
+0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab  /mnt/c/cf/restore/vendor_boot-stock.img
+170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5  out/firstboot/kernel.macho
+b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e  build-logs/firstboot/kernel.macho.adt
+80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4  ios27/inputs/24A446/d93ap/StaticTrustCache
+e7bb96c7e8644535f267f7900645f4599ecf47de086445ca20931bf3b18d1858  out/firstboot/espsrc/EFI/UniXNU/unixnu.toml
+08fde453257e11e82952ea060cedefb8fd2d445be4cfdd0400b63ae4cea00983  out/firstboot/ramdisk2-paked.ramdisk
+stock header: v4 page=4096 ramdisk=37785508 ramdisk_addr=0x1000000
+
+=== 2) pack the first-screen payload onto the true stock ===
+stock parts: ramdisk=37785508 addr=0x1000000 dtb=950183 table=108 bootconfig=205
+wrote vendor_boot-chenfeng27-firstboot-stockbase.img 100663296 bytes
+new ramdisk: 29060032 bytes @ 0x1000000
+6468f13804c0e6fb673f5f7a55024ac77bb697793f3d28a0b8678294244616c6  /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot-stockbase.img
+
+=== 3) full readback verification ===
+  [OK] header magic VNDRBOOT 
+  [OK] header version/page v4 page=4096
+  [OK] ramdisk_addr == 0x1000000 0x1000000
+  [OK] ramdisk size == packed input 29060032
+  [OK] image == partition (96 MiB) 100663296
+  [OK] content end <= 96 MiB 30019789 (margin 70643507)
+  [OK] DTB magic d00dfeed d00dfeed
+  [OK] stock DTB byte-identical 
+  [OK] AVBf footer AVBf
+  [OK] AVB vbmeta retargeted 30023680
+  [OK] packed decodes to the round-B FAT 33c552244791be6d
+  [OK] FAT file readable: kernel.macho 
+  [OK] FAT file readable: kernel.macho.adt 
+  [OK] FAT file readable: kernel.macho.trustcache 
+  [OK] FAT file readable: unixnu.toml 
+  FAT listing:
+     Volume in drive : is UNIXNU     
+     Volume Serial Number is 82E3-98D8
+    Directory for ::/EFI/UniXNU
+    .            <DIR>     2026-12-14   7:20 
+    ..           <DIR>     2026-12-14   7:20 
+    UNIXNU~1 TOM       469 2026-12-14   7:20  unixnu.toml
+    KERNEL~1 MAC  93683712 2026-12-14   7:20  kernel.macho
+    KERNEL~1 ADT     10552 2026-12-14   7:20  kernel.macho.adt
+    KERNEL~1 TRU     91753 2026-12-14   7:20  kernel.macho.trustcache
+            6 files          93 786 486 bytes
+                                262 144 bytes free
+READBACK: PASS
+
+=== 4) diff against the C round (what changed) ===
+C round     : {'ver': 4, 'page': 4096, 'addr': 33554432, 'size': 29060032}
+stockbase   : {'ver': 4, 'page': 4096, 'addr': 16777216, 'size': 29060032}
+changed vars: {'addr': (33554432, 16777216)}
+STOCKBASE_PACK_VERIFY_DONE

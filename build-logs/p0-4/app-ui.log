@@ -1,0 +1,222 @@
+app ui at 2026-12-14T08:05:08+08:00
+
+=== Main.c lines 110-200 (menu loop) ===
+
+  UnicodeSPrint (
+    Ui.Info,
+    sizeof (Ui.Info),
+    L"drivers %u loaded / %u failed    kits %u    acpi %u",
+    (UINT32)Stats.DriversLoaded,
+    (UINT32)Stats.DriversFailed,
+    (UINT32)Config.KitsLoaded,
+    (UINT32)Stats.AcpiInstalled
+    );
+
+  Countdown = TRUE;
+  for ( ; ;) {
+    Index  = UniXNUMenuRun (&Ui, &Config, Countdown);
+    Entry  = &Config.Entries[Index];
+    BootCopy = *Entry;
+    if (Entry->Confirm != NULL) {
+      UINTN  Choice;
+
+      if (!UniXNUMenuConfirm (&Ui, Entry, &Choice)) {
+        UniXNULog ("menu: entry %u not confirmed", (UINT32)Index);
+        UnicodeSPrint (Ui.Notice, sizeof (Ui.Notice), L"'%s' cancelled", Entry->Title);
+        Countdown = FALSE;
+        continue;
+      }
+
+      if (Entry->ConfirmCount > 0) {
+        //
+        // The chosen option's arguments follow the entry's own, on a copy: the entry itself stays as configured.
+        //
+        UINTN  Length = (Entry->Args != NULL ? StrLen (Entry->Args) : 0) + 1 + StrLen (Entry->ConfirmArgs[Choice]) + 1;
+
+        BootCopy.Args = AllocateZeroPool (Length * sizeof (CHAR16));
+        if (BootCopy.Args != NULL) {
+          UnicodeSPrint (BootCopy.Args, Length * sizeof (CHAR16), L"%s %s", Entry->Args != NULL ? Entry->Args : L"", Entry->ConfirmArgs[Choice]);
+        } else {
+          BootCopy.Args = Entry->Args;
+        }
+      }
+    }
+
+    if ((Entry->Type == UniXNUEntryAction) && (Entry->Action == UniXNUActionTools)) {
+      UniXNUMenuRunTools (&Ui, &Config);
+      Countdown = FALSE;
+      continue;
+    }
+
+    Status = UniXNUBootEntry (ImageHandle, &Config, &BootCopy);
+    if ((Entry->Type == UniXNUEntryAction) && (Entry->Action == UniXNUActionExit)) {
+      return EFI_SUCCESS;
+    }
+
+    //
+    // The payload returned or failed: back to the menu, without the
+    // countdown so a broken default cannot loop on a machine with input.
+    //
+    UnicodeSPrint (Ui.Notice, sizeof (Ui.Notice), L"'%s' returned: %r", Entry->Title, Status);
+    UniXNULog ("menu: entry %u returned %r", (UINT32)Index, Status);
+    gBS->SetWatchdogTimer (0, 0, 0, NULL);
+    Countdown = FALSE;
+  }
+}
+
+=== Internal.h: the Ui struct + the Ui API ===
+521:} UNIXNU_UI_MODE;
+522-
+523-typedef struct {
+524-  UNIXNU_UI_MODE                      Mode;
+525-  EFI_GRAPHICS_OUTPUT_PROTOCOL    *Gop;
+526-  UINT32                          Width;
+527-  UINT32                          Height;
+528-  UINTN                           Scale;
+529-  BOOLEAN                         Portrait;         ///< Column layout for a tall panel.
+530-  UNIXNU_THEME                    Theme;
+531-  UINTN                           Margin;           ///< Portrait side margin.
+532-  UINTN                           CardTop;          ///< Top of the TUI card surface (oc-like).
+533-  UINTN                           CardHeight;       ///< Portrait entry card height / TUI card height.
+534-  UINTN                           StatusTop;        ///< Top of status line 0 (oc-like).
+535-  UINTN                           StatusLeft;       ///< Left edge of status line 0 (oc-like).
+536-  UINTN                           StatusWidth;      ///< Width of status line 0 (oc-like).
+537-  UINTN                           StatusLines;      ///< Portrait status lines in use.
+538-  UINTN                           MenuTop;
+539-  UINTN                           RowHeight;
+540-  UINTN                           MenuLeft;
+541-  UINTN                           MenuWidth;
+542-  UINTN                           FooterTop;
+543-  UINTN                           ContentTop;       ///< Top of the plugin content region.
+544-  UINTN                           ContentBottom;    ///< Bottom of the plugin content region.
+545-  UINTN                           VisibleRows;
+546-  UINTN                           TextColumns;      ///< Text mode only.
+547-  UINTN                           TextRows;
+548-  CHAR16                          Info[96];         ///< Injection summary line.
+549-  CHAR16                          Notice[96];       ///< Result of the last boot attempt.
+550-  CHAR16                          SourceHint[96];   ///< Cached config source label for footer.
+551:} UNIXNU_UI;
+552-
+553-/**
+554-  Decide whether the menu uses the portrait layout. Landscape never does and
+555-  portrait always does. Auto does when Width * 1000 < PortraitBelow * Height,
+556-  an exact integer comparison of the aspect ratio.
+557-**/
+558-BOOLEAN
+559-UniXNUUiChoosePortrait (
+560-  IN UNIXNU_LAYOUT  Layout,
+561-  IN UINTN          PortraitBelow,
+562-  IN UINT32         Width,
+563-  IN UINT32         Height
+564-  );
+565-
+566-VOID
+567-UniXNUUiInit (
+568-  IN  UNIXNU_CONFIG  *Config,
+569-  OUT UNIXNU_UI      *Ui
+570-  );
+571-
+572-VOID
+573-UniXNUUiDrawFrame (
+574-  IN UNIXNU_UI      *Ui,
+575-  IN UNIXNU_CONFIG  *Config
+576-  );
+577-
+578-VOID
+579-UniXNUUiDrawEntry (
+580-  IN UNIXNU_UI      *Ui,
+
+=== Ui.c: exported functions ===
+16:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mBackground  = PIXEL (0x0B, 0x0C, 0x0F);
+17:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mText        = PIXEL (0xF2, 0xF3, 0xF5);
+18:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mDim         = PIXEL (0x7C, 0x83, 0x8D);
+19:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mAccent      = PIXEL (0x2A, 0x5B, 0xD7);
+20:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mRow         = PIXEL (0x17, 0x1A, 0x20);
+21:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mError       = PIXEL (0xFF, 0x8A, 0x80);
+22:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mRule        = PIXEL (0x26, 0x2A, 0x31);
+23:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mMarker      = PIXEL (0xFF, 0xFF, 0xFF);
+24:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mBadge       = PIXEL (0x26, 0x2A, 0x31);
+25:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mBadgeOn     = PIXEL (0x1B, 0x44, 0xA6);
+33:VOID
+34:FillRect (
+57:UINTN
+58:DrawText (
+134:VOID
+135:DrawCentered (
+154:VOID
+155:TextPrintAt (
+191:TypeTag (
+228:VOID
+229:FitText (
+262:VOID
+263:WrapText (
+303:VOID
+304:DrawCenteredIn (
+325:UINTN
+326:FooterScale (
+334:UINTN
+335:FooterPitch (
+350:UINTN
+351:PortraitHeader (
+420:VOID
+421:DrawPortraitStatusRow (
+448:VOID
+449:DrawFramePortrait (
+549:VOID
+550:DrawEntryPortrait (
+614:VOID
+615:DrawStatusPortrait (
+624:BOOLEAN
+
+=== UiOcLike.c: exported functions (the actual renderer?) ===
+16:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mBackground      = PIXEL (0x0A, 0x0A, 0x0A);
+17:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mSurface         = PIXEL (0x14, 0x14, 0x14);
+18:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mSurfaceSelected = PIXEL (0x1E, 0x1B, 0x29);
+19:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mAccent          = PIXEL (0xA7, 0x8B, 0xFA);
+20:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mAmber           = PIXEL (0xE0, 0xA0, 0x60);
+21:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mText            = PIXEL (0xEC, 0xEE, 0xF2);
+22:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mTextSoft        = PIXEL (0x9C, 0xA3, 0xAF);
+23:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mDim             = PIXEL (0x5C, 0x63, 0x70);
+24:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mError           = PIXEL (0xF8, 0x71, 0x71);
+25:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mLogoWhite       = PIXEL (0xFF, 0xFF, 0xFF);
+46:VOID
+47:FillRect (
+66:UINTN
+67:GlyphIndex (
+75:UINTN
+76:MeasureTextN (
+94:UINTN
+95:MeasureText (
+104:UINTN
+105:MeasureMenuTextN (
+123:UINTN
+124:MeasureMenuText (
+137:UINTN
+138:DrawText (
+236:UINTN
+237:DrawMenuText (
+337:UINTN
+338:DrawBodyText (
+417:VOID
+418:FitText (
+456:VOID
+457:FitTextWidth (
+523:VOID
+524:FitMenuTextWidth (
+590:VOID
+591:DrawCenteredIn (
+619:VOID
+620:DrawBodyCenteredIn (
+646:UINTN
+647:FooterScale (
+659:UINTN
+660:ErrorBodyScale (
+668:UINTN
+669:Line1ClearHeight (
+677:UINTN
+678:Line2Offset (
+686:UINTN
+687:Line2ClearHeight (
+702:UINTN
+703:ExtraInfoOffset (
+APP_UI_DONE

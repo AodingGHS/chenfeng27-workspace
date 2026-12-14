@@ -1,0 +1,13 @@
+test_boot_template.py: patch scoped via setUpModule/tearDownModule
+boot_template.py: FORMAT_AUTO fallback keeps memlimit
+=== sanity: run the boot_template tests ===
+== bootimg: using qualified firmware transport with the current DarwinBoot loader
+== bootimg: /tmp/tmpioogwiy3/boot/boot.img (8192 bytes)
+----------------------------------------------------------------------
+Ran 13 tests in 0.175s
+
+OK
+rc=0
+   981921a..fdad1c3  main -> main
+fork main: fdad1c3ced7bc27357c8fa66ecc28f7674eab397
+FIX_M5_M6_DONE

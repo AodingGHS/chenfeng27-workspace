@@ -1,0 +1,201 @@
+===== check_mr3.py measure_mr3 =====
+"""Replay the single-descriptor MR3 capture, without treating it as an allocation."""
+import json
+import re
+from continuous_memory import BLOCK, PAGE, verify
+from check_mr2 import BASE, MR, reconcile, span
+from check_root_memory import analyze, covered
+
+HERE = BASE/"mr3"
+
+
+def replay(text, sample):
+    lines = text.strip().splitlines()
+    if (len(lines)!=7 or lines[0]!="MR3 CHENFENG MAP=127 STRIDE=48 HITS=1"
+            or lines[5:]!=["FULL LIST - PRE MENU ONLY","MR3 END - PHOTO NOW - MENU IN 120s"]):
+        raise ValueError("expected one complete MR3 hit")
+    m = re.fullmatch(r"01 ([0-9A-F]{12}) ([0-9A-F]{12}) 00000007 0",lines[3])
+    if not m:
+        raise ValueError("descriptor type, attribute or width")
+    a,b = (int(x,16) for x in m.groups())
+    row, = [r for r in reconcile((MR/"photo.txt").read_text())["rows"] if r["label"]=="OLD-XNU"]
+    android = analyze(sample,json.loads((BASE/"memory.json").read_bytes()))
+    lo,hi = verify(row,android)
+    kib = (hi-lo)//1024
+    if (lines[1]!=f"WINDOW {lo:X} - {hi:X}" or lines[4]!=f"KiB COVER={kib} TYPE7={kib} RT=0"
+            or a%PAGE or b%PAGE or not a<=lo<hi<=b):
+        raise ValueError("MR2 and MR3 coverage disagree")
+    iomem = sample.split("\nIOMEM\n")[1].split("\nBOOTLOG\n")[0]
+    def ranges(kind):
+        return [(int(x,16),int(y,16)+1) for x,y in re.findall(
+            r"^[ \t]*([0-9a-f]+)-([0-9a-f]+) : "+kind+r"$",iomem,re.M)]
+    ram = ranges("System RAM")
+    reserved = ranges("reserved")+list(map(span,android["rows"]))
+    banks = list(map(span,android["memory_reg"]))
+    size = hi-lo
+    first = (a+BLOCK-1)//BLOCK*BLOCK
+    cases = []
+    for offset in range(0,BLOCK,PAGE):
+        start = first+offset
+        end = start+size
+        pair = start,end
+        if (end>b or covered(pair,ram)!=size or covered(pair,banks)!=size or covered(pair,reserved)):
+            raise ValueError(f"candidate intersects a gap or reservation at offset {offset:#x}")
+        cases.append(dict(start=hex(start),end_exclusive=hex(end),length=size,offset=hex(offset)))
+    historical = cases[lo%BLOCK//PAGE]
+    if span(historical)!=(lo,hi):
+        raise ValueError("historical start not reproduced")
+    return dict(descriptor_start=hex(a),descriptor_end_exclusive=hex(b),descriptor_bytes=b-a,
+                type=7,runtime=False,window_bytes=size,leading_bytes=lo-a,trailing_bytes=b-hi,
+                android_reserved_union_in_descriptor=covered((a,b),reserved),
+                first_android_reservation=hex(min(max(a,x) for x,y in reserved if x<b and y>a)),
+                offset_count=len(cases),aligned=cases[0],historical_offset=historical,last=cases[-1],
+                allocation_verified=False,phase="pre-menu")
+
+
+def measure_mr3():
+    return replay((HERE/"photo.txt").read_text(encoding="utf-8"),
+                  (BASE/"android-20261214/root-adb.txt").read_text(encoding="utf-8-sig"))
+
+
+if __name__=="__main__":
+    print(json.dumps(measure_mr3(),indent=2))
+
+===== MR2 result.json (reserved regions) =====
+{
+  "phase": "Mu pre-menu, before ExitBootServices",
+  "source": "MR2 CHENFENG  EFI rows=127 stride=48",
+  "rows": [
+    {
+      "id": "01",
+      "label": "HYP",
+      "start": "0x825a0000",
+      "end_exclusive": "0x82600000",
+      "bytes": 393216,
+      "covered_bytes": 0,
+      "type7_bytes": 0,
+      "mask": "0x0",
+      "runtime": false,
+      "android_node": "hyp_mem_database_region@825a0000",
+      "mode": "no-map"
+    },
+    {
+      "id": "02",
+      "label": "SYNC",
+      "start": "0x82600000",
+      "end_exclusive": "0x82700000",
+      "bytes": 1048576,
+      "covered_bytes": 1048576,
+      "type7_bytes": 1048576,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "global_sync_region@82600000",
+      "mode": "no-map"
+    },
+    {
+      "id": "03",
+      "label": "QDSS",
+      "start": "0x82800000",
+      "end_exclusive": "0x84800000",
+      "bytes": 33554432,
+      "covered_bytes": 33554432,
+      "type7_bytes": 33554432,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "qdss_apps_region@82800000",
+      "mode": "reusable"
+    },
+    {
+      "id": "04",
+      "label": "XBL-DT",
+      "start": "0x84a00000",
+      "end_exclusive": "0x84c00000",
+      "bytes": 2097152,
+      "covered_bytes": 2097152,
+      "type7_bytes": 2097152,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "xbl_ramdump_region@84a00000",
+      "mode": "no-map"
+    },
+    {
+      "id": "05",
+      "label": "DSM",
+      "start": "0x86b00000",
+      "end_exclusive": "0x8a200000",
+      "bytes": 57671680,
+      "covered_bytes": 57671680,
+      "type7_bytes": 57671680,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "dsm_partition_1_region@86b00000",
+      "mode": "no-map"
+    },
+    {
+      "id": "06",
+      "label": "WLAN",
+      "start": "0xa6400000",
+      "end_exclusive": "0xa7000000",
+      "bytes": 12582912,
+      "covered_bytes": 12582912,
+      "type7_bytes": 12582912,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "wlan_msa_region@a6400000",
+      "mode": "no-map"
+    },
+    {
+      "id": "07",
+      "label": "TRUSTUI",
+      "start": "0xf3800000",
+      "end_exclusive": "0xf7c00000",
+      "bytes": 71303168,
+      "covered_bytes": 71303168,
+      "type7_bytes": 71303168,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "trust_ui_vm_region@f3800000",
+      "mode": "reusable"
+    },
+    {
+      "id": "08",
+      "label": "OEM",
+      "start": "0xf7c00000",
+      "end_exclusive": "0xfc800000",
+      "bytes": 79691776,
+      "covered_bytes": 79691776,
+      "type7_bytes": 79691776,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "oem_vm_region@f7c00000",
+      "mode": "reusable"
+    },
+    {
+      "id": "09",
+      "label": "LLCC",
+      "start": "0xff800000",
+      "end_exclusive": "0xffb80000",
+      "bytes": 3670016,
+      "covered_bytes": 3670016,
+      "type7_bytes": 3670016,
+      "mask": "0x80",
+      "runtime": false,
+      "android_node": "llcc_lpi_region@ff800000",
+      "mode": "no-map"
+
+===== continuous_memory.py measure() =====
+39:def measure():
+40-    photo = reconcile((MR/"photo.txt").read_text(encoding="utf-8"))
+41-    row, = [x for x in photo["rows"] if x["label"] == "OLD-XNU"]
+42-    sample = (BASE/"android-20261214/root-adb.txt").read_text(encoding="utf-8-sig")
+43-    android = analyze(sample,json.loads((BASE/"memory.json").read_bytes()))
+44-    lo, hi = verify(row, android)
+45-    cases = [scenario(lo,hi,i) for i in range(0,BLOCK,PAGE)]
+46-    return dict(observed_start=hex(lo),observed_end_exclusive=hex(hi),
+47-                android_bank_intersections=[(hex(max(a,lo)),hex(min(b,hi)))
+48-                    for a,b in sorted(map(span,android["memory_reg"])) if a<hi and b>lo],
+49-                offset_count=len(cases), min_length=min(x["length"] for x in cases),
+50-                max_length=max(x["length"] for x in cases),
+51-                historical_offset=cases[lo%BLOCK//PAGE], aligned=cases[0], last=cases[-1],
+52-                descriptor_start_assumed=True, allocation_verified=False)
+MEMORY_DATA_DONE

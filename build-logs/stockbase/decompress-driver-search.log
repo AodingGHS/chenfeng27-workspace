@@ -1,0 +1,57 @@
+search at 2026-12-14T07:55:39+08:00
+
+=== 1) Mu: any driver that installs gEfiDecompressProtocolGuid ===
+/home/sx/mu-silicium/Mu_Basecore/ShellPkg/Library/UefiHandleParsingLib/UefiHandleParsingLib.c
+/home/sx/mu-silicium/Mu_Basecore/ShellPkg/Library/UefiHandleParsingLib/UefiHandleParsingLib.inf
+/home/sx/mu-silicium/Mu_Basecore/ShellPkg/Library/UefiShellDebug1CommandsLib/LoadPciRom.c
+/home/sx/mu-silicium/Mu_Basecore/ShellPkg/Library/UefiShellDebug1CommandsLib/EfiDecompress.c
+/home/sx/mu-silicium/Mu_Basecore/MdeModulePkg/Bus/Pci/PciBusDxe/PciBusDxe.inf
+/home/sx/mu-silicium/Mu_Basecore/MdeModulePkg/Bus/Pci/PciBusDxe/PciOptionRomSupport.c
+/home/sx/mu-silicium/Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c
+/home/sx/mu-silicium/Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain.inf
+/home/sx/mu-silicium/Mu_Basecore/MdeModulePkg/Core/Dxe/SectionExtraction/CoreSectionExtraction.c
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/MdePkg.dec
+
+=== 2) the usual EDK II driver name ===
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Library/UefiDecompressLib.h
+
+=== 3) MdeModulePkg Universal dirs (driver candidates) ===
+Acpi
+Apei
+BdsDxe
+BootManagerPolicyDxe
+CapsuleOnDiskLoadPei
+CapsulePei
+CapsuleRuntimeDxe
+Console
+DebugPortDxe
+DebugServicePei
+DebugSupportDxe
+DevicePathDxe
+Disk
+DisplayEngineDxe
+DriverHealthManagerDxe
+DriverSampleDxe
+EbcDxe
+EsrtDxe
+EsrtFmpDxe
+FaultTolerantWriteDxe
+FaultTolerantWritePei
+FileExplorerDxe
+FvSimpleFileSystemDxe
+HiiDatabaseDxe
+HiiResourcesSampleDxe
+LegacyRegion2Dxe
+LoadFileOnFv2
+LockBox
+MemoryTest
+Metronome
+
+=== 4) the protocol definition location ===
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Protocol/Decompress.h
+
+=== 5) EFI_DECOMPRESS / decompress protocol header ===
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Protocol/Decompress.h
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Library/UefiDecompressLib.h
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Ppi/Decompress.h
+DECOMPRESS_DRIVER_SEARCH_DONE

@@ -1,0 +1,6 @@
+   6996cb6..cd08d30  main -> main
+device main: cd08d3029c424a9ff006f78934c621a0a0c78576
+The following paths are ignored by one of your .gitignore files:
+out
+hint: Use -f if you really want to add them.
+hint: Disable this message with "git config set advice.addIgnoredFile false"

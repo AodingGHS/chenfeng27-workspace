@@ -1,0 +1,104 @@
+{
+  "schema": "p0-2/manifest/v1",
+  "generated_at": "2026-12-14T07:48:00+08:00",
+  "timezone": "CST (UTC+08:00)",
+  "root_windows": "E:\\新建文件夹 (2)",
+  "root_wsl": "/mnt/e/新建文件夹 (2)",
+  "purpose": "Frozen expectations for the chenfeng 16 MiB menu baseline and the T0/T1 single-variable comparison plan. verify.py compares the live set against these fixed values; they are never re-derived from the live files.",
+  "baseline": {
+    "uefi": {
+      "path": "out/Mu-chenfeng-diag.img",
+      "display": "out\\Mu-chenfeng-diag.img",
+      "bytes": 1155072,
+      "sha256": "fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207",
+      "built": "2026-12-11 02:19 (uefi-diag-build.sh: vanilla DarwinBoot + CpuDeadLoop 'failure reason stays on screen')",
+      "caveat": "this is a Dec 11 DEBUG variant; the exact Dec 10 success firmware bytes were overwritten and are not recoverable from disk"
+    },
+    "vendor_boot": {
+      "path": "out/vendor_boot-chenfeng.img",
+      "display": "out\\vendor_boot-chenfeng.img",
+      "bytes": 100663296,
+      "sha256": "ad4309b8385076fd43df4f5d38edb0c5810915e24ffbb0af9e688ba38246d9f9",
+      "built": "2026-12-10 10:04",
+      "header": {"magic": "VNDRBOOT", "version": 4, "page": 4096, "ramdisk_bytes": 16777216,
+                  "ramdisk_address": "0x1000000", "ramdisk_end": "0x2000000",
+                  "dtb_bytes": 950183, "table_bytes": 108, "table_count": 1, "bootconfig_bytes": 205,
+                  "footer": "AVBf", "content_end": 17735885}
+    },
+    "payload": {
+      "path": "out/chenfeng-payload.img",
+      "display": "out\\chenfeng-payload.img",
+      "bytes": 16777216,
+      "sha256": "61b951f06e39304c1030db510052b52323e2880c9bb8fe82437bac95bd00441c",
+      "fat": {"kind": "FAT16", "bytes_per_sector": 512, "sectors_per_cluster": 1,
+               "reserved_sectors": 1, "fats": 2, "root_entries": 512,
+               "sectors_per_fat": 127, "total_sectors": 32768, "clusters": 32481},
+      "config_path": "/EFI/UniXNU/unixnu.toml",
+      "config_sha256_note": "451 bytes inside the FAT; parsed fields below",
+      "config": {"title": "CHENFENG-TEST", "default": "payload-ok", "timeout": 20,
+                  "entry_id": "payload-ok", "entry_title": "PAYLOAD OK - chenfeng ramdisk works",
+                  "entry_type": "action", "entry_action": "reset"},
+      "embedded_in_vendor_boot": true
+    },
+    "true_stock": {
+      "path": "out/vendor_boot.img",
+      "display": "out\\vendor_boot.img",
+      "bytes": 100663296,
+      "sha256": "0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab",
+      "header": {"version": 4, "page": 4096, "ramdisk_bytes": 37785508, "ramdisk_address": "0x1000000"},
+      "note": "identical to C:\\cf\\restore\\vendor_boot-stock.img; the correct stock basis (ramdisk at 0x1000000)"
+    },
+    "current_c_round": {
+      "path": "out/vendor_boot-chenfeng27-firstboot.img",
+      "display": "out\\vendor_boot-chenfeng27-firstboot.img",
+      "bytes": 100663296,
+      "sha256": "51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d",
+      "header": {"version": 4, "page": 4096, "ramdisk_bytes": 29060032, "ramdisk_address": "0x2000000"},
+      "note": "packed from vendor_boot-chenfeng-handoff-check.img (ramdisk 64 MiB @ 0x2000000), NOT from out/vendor_boot.img"
+    }
+  },
+  "mu_comparison": {
+    "historical_diag": {
+      "path": "out/Mu-chenfeng-diag.img",
+      "sha256": "fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207",
+      "mu_checkout": "/home/sx/mu-silicium",
+      "packages_path_tail": "/home/sx/UniXNU/package:/home/sx/UniXNU/drivers/DarwinBoot",
+      "darwinboot_source": "/home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg (vanilla + the uefi-diag-build.sh CpuDeadLoop patch)",
+      "darwinboot_c_sha256_now": "d038e9b48e837412b7865b03ab49d7aa1ebda6812369c3287be2a522b8db5f3a",
+      "built": "2026-12-11 02:19",
+      "modules_in_build_log": ["DarwinBoot.inf", "DiskIoDxe.inf", "Fat.inf", "PartitionDxe.inf", "Sec.inf", "UniXNU.inf", "UniXNULib", "UniXNURamDiskDxe"]
+    },
+    "clean_firstboot": {
+      "path": "out/Mu-chenfeng-firstboot.img",
+      "sha256": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250",
+      "mu_checkout": "/home/sx/mu-silicium (tarred into a temp repo)",
+      "packages_path_tail": "firstboot.*/package:firstboot.*/drivers/DarwinBoot",
+      "darwinboot_source": "&lt;workspace&gt;/chenfeng-handoff/DarwinBootPkg (chenfeng variant: ChenfengMap.h + chenfeng-ufs-map ADT node; reboot-to-fastboot code removed)",
+      "darwinboot_c_sha256_now": "368b86055e4c9fd447cbaa8194eaf6363597fd345ed7bfe55ba9e4547d7dda11",
+      "built": "2026-12-14 07:11",
+      "modules_in_build_log": ["DarwinBoot.inf", "DiskIoDxe.inf", "Fat.inf", "PartitionDxe.inf", "Sec.inf", "UniXNU.inf", "UniXNUDxe.inf", "UniXNULib.inf", "UniXNURamDiskDxe.inf"]
+    },
+    "differences": [
+      {"item": "DarwinBoot source", "historical": "vanilla + CpuDeadLoop diagnostic", "clean": "chenfeng variant (ChenfengMap.h, no reboot-to-fastboot)"},
+      {"item": "DarwinBoot.c digest (current files)", "historical": "d038e9b4…", "clean": "368b8605…"},
+      {"item": "UniXNUPkg / RamDisk / FAT / DiskIo / Sec sources", "historical": "~/UniXNU/package (same)", "clean": "~/UniXNU/package (copied; same)"},
+      {"item": "Mu checkout", "historical": "~/mu-silicium", "clean": "~/mu-silicium (copied)"},
+      {"item": "diagnostic output", "historical": "initrd dump + 'boot refused' stays on screen", "clean": "none (silent)"}
+    ]
+  },
+  "t0_t1_plan": {
+    "T0": {"uefi": "out/Mu-chenfeng-diag.img (fd4ee9f6…)", "vendor_boot": "out/vendor_boot-chenfeng.img (ad4309b8…)", "expect": "CHENFENG-TEST menu / PAYLOAD OK entry"},
+    "T1": {"uefi": "out/Mu-chenfeng-firstboot.img (8660508a…)", "vendor_boot": "out/vendor_boot-chenfeng.img (ad4309b8…)", "expect": "same menu if the firmware is equivalent"},
+    "later": "only after T0 and T1 both show the menu: same-size/same-config raw FAT vs UNXNFAT1 comparison; never change menu type, capacity and encoding in one step"
+  },
+  "evidence_classes": {
+    "source_exists": true,
+    "compiled_into_firmware": {"historical": "build log lists the modules", "clean": "build log lists the modules"},
+    "runtime_executed": {"historical": "photos + STATUS 11.2/12 (initrd first 16 = eb3c904d544f4f…, menu CHENFENG-TEST)", "clean": "unknown (only the built-in menu observed)"}
+  },
+  "missing_evidence": [
+    "the exact Dec 10 success Mu firmware bytes (the current diag image is the Dec 11 debug rebuild)",
+    "persisted fastboot send/load logs of the historical successful run",
+    "the historical menu photos are referenced in STATUS 12 but no copy is in the workspace"
+  ]
+}

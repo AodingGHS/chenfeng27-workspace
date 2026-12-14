@@ -1,0 +1,7 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
++ /usr/bin/dtc -I dts -O dtb -o /tmp/tmpdg7w_xcw/chenfeng27/ios-27.0.1-24A446/chenfeng27/device-tree/hardware.dtb -i /mnt/e/新建文件夹 (2)/device-repos/UniXNU-sm8635-common/dts /mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27/dts/chenfeng27.dts
+{"cpu_groups": [[0, 256, 512], [768, 1024, 1280, 1536], [1792]], "enabled": ["cpu@0"], "hz": 19200000, "exports": ["intc", "timer"], "arm_io_window": ["0x17000000", "0x1000000"], "gic": [["0x17100000", "0x10000"], ["0x17180000", "0x200000"]], "stock_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f", "unixnu": "fdad1c3ced7bc27357c8fa66ecc28f7674eab397", "profile": "ios-27.0.1-24A446", "ipsw": "iPhone17,1", "planned_patch_count": 81, "sm8635_config": true, "negative_tests": 2, "payload_tested": false, "prelink_verified": false, "kernel_built": false, "strict_profile_passed": false}
+{'darwinboot-memory-size': {'source': [], 'patches': []}, 'darwinboot-memory-excluded': {'source': [], 'patches': []}, 'darwinboot-memory-outside': {'source': [], 'patches': []}, 'darwinboot-memory-outside-kept': {'source': [], 'patches': []}, 'darwinboot-loader-inputs': {'source': [], 'patches': []}}
+exit=0
+ADT_NEW_BASELINE_DONE

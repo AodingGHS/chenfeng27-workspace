@@ -1,0 +1,6 @@
+layout blocks: 1
+parsed blocks: 1
+--- block 0 sha256=f6d5ec21f277 bytes=93634560 root_filetype=12
+    root entry=0xfffffff00ad82488 span=0x594c000 root_accepted=True
+    member filetype=2 entry=0xfffffff00ad82488 entries_match=True entry_exec=True base_aligned=True accepted=True
+EXTRACT_MEMBER2_DONE

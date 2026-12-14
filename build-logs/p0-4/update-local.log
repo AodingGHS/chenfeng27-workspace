@@ -1,0 +1,89 @@
+at 2026-12-14T08:12:09+08:00
+
+=== build_uefi.py update_local_repo (lines 160-230) ===
+        "git",
+        "apply",
+        absolute_patch_path
+    ]
+
+    # Append Undo Flag
+    if remove:
+        cmd.append ("-R")
+
+    # Apply/Undo Path
+    return subprocess.run (cmd, cwd=submodule_path, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+def update_local_repo () -> bool:
+    # Pull Latest Changes
+    if not subprocess.run (["git", "pull"]).returncode == 0:
+        return False
+
+    # Update Submodules
+    if not subprocess.run (["git", "submodule", "update"]).returncode == 0:
+        return False
+
+    return True
+
+def compile_boot_shim (boot_shim_config: dict, fd_config: dict) -> bool:
+    # Get FD Details
+    fd_base = hex (fd_config.get ("base"))
+    fd_size = hex (fd_config.get ("size"))
+
+    # Get Kernel Header Flag
+    requires_kernel_header = boot_shim_config.get ("requires_kernel_header", False)
+
+    # Set Compile Command
+    cmd = [
+        "make",
+        f"REQUIRES_KERNEL_HEADER={int (requires_kernel_header)}",
+        f"FD_BASE={fd_base}",
+        f"FD_SIZE={fd_size}"
+    ]
+
+    # Compile Boot Shim
+    return subprocess.run (cmd, cwd=BOOT_SHIM_PATH).returncode == 0
+
+def prepare_uefi_environment (script_path: Path, build_mode: str, update: bool) -> bool:
+    # Skip UEFI Env Setup
+    if not update and os.path.isdir (BUILD_PATH):
+        return True
+
+    # Go thru each Environment Action
+    for action in ["--setup", "--update"]:
+        # Exeucute Environment Action
+        result = subprocess.run ([sys.executable, str (script_path), action, "-t", build_mode])
+        if result.returncode != 0:
+            return False
+
+    return True
+
+def compile_uefi (ctx: BuildContext, fd_config: dict, script_path: Path) -> bool:
+    # Get FD Details
+    fd_base   = hex (fd_config.get ("base"))
+    fd_size   = hex (fd_config.get ("size"))
+    fd_blocks = hex (fd_config.get ("blocks"))
+
+    # Set Compile Command
+    cmd = [
+        sys.executable,
+        str (script_path),
+        f"TARGET={ctx.build_mode}",
+        f"ENABLE_SECUREBOOT={int (ctx.enable_secureboot)}",
+        f"FD_BASE={fd_base}",
+        f"FD_SIZE={fd_size}",
+        f"FD_BLOCKS={fd_blocks}",
+        f"DEVICE_MODEL={ctx.device_model}"
+    ]
+
+    # Compile UEFI
+    return subprocess.run (cmd).returncode == 0
+
+=== how the env reaches the build (grep env/UNIXNU_REPO) ===
+
+=== is the build using the staging or ~/UniXNU? check the build log tail ===
+114:INFO - PACKAGES_PATH    = /home/sx/chenfeng-local/p04diag/mu:/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi:/home/sx/chenfeng-local/p04diag/mu/Common/Mu:/home/sx/chenfeng-local/p04diag/mu/Common/Mu_OEM_Sample:/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore:/home/sx/chenfeng-local/p04diag/mu/Silicon/Qualcomm:/home/sx/chenfeng-local/p04diag/mu/Silicon/Silicium:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI/Platforms/Xiaomi:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI/Silicon/Qualcomm:/home/sx/chenfeng-local/p04diag/package:/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot
+484:INFO - Building ... /home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf [AARCH64]
+485:INFO - "/usr/lib/llvm-21/bin/clang" -MMD -MF /home/sx/chenfeng-local/p04diag/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/DarwinBoot.obj.deps -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -fstack-protector -ffunction-sections -fdata-sections -DSTRING_ARRAY_NAME=DarwinBootStrings -Wno-parentheses-equality -Wno-tautological-compare -Wno-tautological-constant-out-of-range-compare -Wno-empty-body -Wno-varargs -Wno-unknown-warning-option -Wno-unaligned-access -Wno-microsoft-enum-forward-reference -fno-stack-protector -funsigned-char -ftrap-function=undefined_behavior_has_been_optimized_away_by_clang -Wno-address -Wno-shift-negative-value -Wno-unknown-pragmas -Wno-incompatible-library-redeclaration -Wno-null-dereference -mno-implicit-float -mms-bitfields -mno-stack-arg-probe -fno-omit-frame-pointer -D __GNUC__=4 -D __GNUC_MINOR__=2 -D __GNUC_PATCHLEVEL__=1 -D __MINGW32__=1 -m64 -mcmodel=small -Oz -flto -target aarch64-unknown-windows-msvc -fno-unwind-tables -Wno-deprecated-non-prototype -Wno-constant-conversion -Werror -D MDEPKG_NDEBUG -Wno-unused-const-variable -Wno-sometimes-uninitialized -Wno-unaligned-access -Wno-deprecated-non-prototype -D CLANG -D ENABLE_SECUREBOOT=0 -D __DEPRECATED_AARCH64_4K_RUNTIME_GRANULARITY -D HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA=1 -D HAS_AMCNTENSET0_EL0_UNIMPLEMENTED_ERRATA=1 -D HAS_GIC_V3_WITHOUT_IRM_FLAG_SUPPORT_ERRATA=1 -D HAS_PSCI_MEMPROTECT_FAILING_ERRATA=0 -march=armv9.2-a+crypto+rcpc -c -o /home/sx/chenfeng-local/p04diag/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/OUTPUT/./DarwinBoot.obj -I/home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver -I/home/sx/chenfeng-local/p04diag/mu/Build/chenfengPkg/RELEASE_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/DEBUG -I/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/MdePkg -I/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/MdePkg/Include -I/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/MdePkg/Test/UnitTest/Include -I/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/MdePkg/Test/Mock/Include -I/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/library/include -I/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/MdePkg/Include/AArch64 -I/home/sx/UniXNU/package/UniXNUPkg -I/home/sx/UniXNU/package/UniXNUPkg/Include /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+520:INFO - /home/sx/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c:1059:1: error: unused function 'ResetToFastboot' [-Werror,-Wunused-function]
+537:INFO - 	/home/sx/chenfeng-local/p04diag/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf [AARCH64, CLANGPDB, RELEASE]
+UPDATE_LOCAL_DONE

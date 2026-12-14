@@ -16,7 +16,7 @@ Traceback (most recent call last):
 
 === existing extracted images ===
 total 16853896
--rwxrwxrwx 1 sx sx         0 Dec 13 08:34 5a3e2d70-before-cfum-vendor_boot_a.img
+-rwxrwxrwx 1 sx sx         0 Dec 13 08:34 <device-serial>-before-cfum-vendor_boot_a.img
 -rwxrwxrwx 1 sx sx    509994 Dec 10 09:23 BUILD_REPORT.TXT
 -rwxrwxrwx 1 sx sx       112 Dec 10 08:55 BootShim.bin
 -rwxrwxrwx 1 sx sx        85 Dec 10 08:55 FVMAIN.Fv.map

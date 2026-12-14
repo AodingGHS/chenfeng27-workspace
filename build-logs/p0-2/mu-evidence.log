@@ -1,0 +1,56 @@
+summary time: 2026-12-14T07:46:14+08:00
+
+=== DarwinBoot.c hunk headers (what regions differ) ===
+@@ -21,6 +21,7 @@
+@@ -288,7 +289,7 @@
+@@ -302,6 +303,7 @@
+@@ -364,6 +366,10 @@
+@@ -404,13 +410,17 @@
+@@ -929,144 +939,6 @@
+@@ -1128,6 +1000,7 @@
+@@ -1186,31 +1059,6 @@
+@@ -1235,7 +1083,7 @@
+@@ -1546,6 +1394,9 @@
+
+=== stat ===
+changed lines: 185
+
+=== historical diag build: full build log modules (run/uefi-diag.log) ===
+
+=== clean firstboot build: modules (corrected extraction) ===
+AcpiPlatformDxe.inf
+AcpiTableDxe.inf
+AcpiTableUpdateLibNull.inf
+ArmArchTimerLib.inf
+ArmBaseLib.inf
+ArmCacheMaintenanceLib.inf
+ArmGenericTimerVirtCounterLib.inf
+ArmGicDxe.inf
+ArmMmuBaseLib.inf
+ArmMonitorLib.inf
+ArmPsciResetSystemLib.inf
+ArmSmmuDetachLib.inf
+AslUpdateLib.inf
+AuthVariableLibNull.inf
+BaseBmpSupportLib.inf
+BaseCpuLib.inf
+BaseCryptLibNull.inf
+BaseDebugLibNull.inf
+BaseFdtLib.inf
+BaseIoLibIntrinsic.inf
+BaseLib.inf
+BaseMemoryLib.inf
+BaseOrderedCollectionRedBlackTreeLib.inf
+BasePcdLibNull.inf
+BasePeCoffExtraActionLibNull.inf
+BasePeCoffGetEntryPointLib.inf
+BasePeCoffLib.inf
+BasePerformanceLibNull.inf
+BasePrintLib.inf
+BaseSafeIntLib.inf
+
+=== the two UEFI images: shim header + DarwinBoot.efi sizes in the build outputs ===
+-rwxrwxrwx 1 sx sx 41984 Dec 14 07:11 /mnt/e/新建文件夹 (2)/build-logs/chenfeng-firstboot/DarwinBoot.efi
+Mu-chenfeng-diag.img: 1155072 B, shim+fv=3145840, shim base/size=(2802843648, 3145728)
+Mu-chenfeng-firstboot.img: 1155072 B, shim+fv=3145840, shim base/size=(2802843648, 3145728)
+MU_EVIDENCE_DONE

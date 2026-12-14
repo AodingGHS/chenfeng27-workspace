@@ -1,0 +1,44 @@
+api at 2026-12-14T07:59:55+08:00
+
+=== UefiDecompressLib.h API ===
+55-RETURN_STATUS
+56-EFIAPI
+57:UefiDecompressGetInfo (
+58-  IN  CONST VOID  *Source,
+59-  IN  UINT32      SourceSize,
+60-  OUT UINT32      *DestinationSize,
+61-  OUT UINT32      *ScratchSize
+62-  );
+63-
+64-/**
+65-  Decompresses a compressed source buffer.
+66-
+67-  Extracts decompressed data to its original form.
+--
+93-RETURN_STATUS
+94-EFIAPI
+95:UefiDecompress (
+96-  IN CONST VOID  *Source,
+97-  IN OUT VOID    *Destination,
+98-  IN OUT VOID    *Scratch  OPTIONAL
+99-  );
+
+=== DebugLib.h ASSERT handling ===
+7:  Note that a reserved macro named MDEPKG_NDEBUG is introduced for the intention
+8:  of size reduction when compiler optimization is disabled. If MDEPKG_NDEBUG is
+11:  The implementations of the macros used when MDEPKG_NDEBUG is defined rely on the fact that
+16:  MDEPKG_NDEBUG is defined if the macros had completely empty definitions.
+28:#define DEBUG_PROPERTY_DEBUG_ASSERT_ENABLED       0x01
+32:#define DEBUG_PROPERTY_ASSERT_BREAKPOINT_ENABLED  0x10
+33:#define DEBUG_PROPERTY_ASSERT_DEADLOOP_ENABLED    0x20
+34:#define DEBUG_PROPERTY_ASSERT_TELEMETRY_ENABLED   0x80 // MU_CHANGE LOGTELEMETRY
+127:  If Format is NULL, then ASSERT().
+151:  If Format is NULL, then ASSERT().
+
+=== Base.h chain: what ProcessorBind resolves to ===
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Include/X64/ProcessorBind.h
+/home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Include/Base.h
+
+=== UefiDecompressLib.h path ===
+-rw-r--r-- 1 sx sx 4715 Dec 10 08:43 /home/sx/chenfeng-local/firstboot.G9qMloTC/mu/Mu_Basecore/MdePkg/Include/Library/UefiDecompressLib.h
+API_INSPECT_DONE

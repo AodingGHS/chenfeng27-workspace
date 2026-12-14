@@ -1,0 +1,12 @@
+upload step inserted
+=== commit (private only) ===
+private commit: 9e4097e4e5b88fae1b818a27cfa5014da3ae4699
+   89ce9fe..9e4097e  HEAD -> main
+branch 'main' set up to track 'private-build/main'.
+private main: 9e4097e4e5b88fae1b818a27cfa5014da3ae4699
+public main (must be unchanged): 89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc
+
+=== dispatch on the private repository ===
+https://github.com/AodingGHS/UniXNU-private-build/actions/runs/49175241607
+49175241607  in_progress  macOS build
+PRIVATE_WORKFLOW_DONE

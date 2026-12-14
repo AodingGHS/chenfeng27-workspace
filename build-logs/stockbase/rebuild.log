@@ -1,0 +1,21 @@
+run at 2026-12-14T07:51:12+08:00  tz=CST
+
+=== 1) true stock verification ===
+out/vendor_boot.img        : 100663296 0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab
+C:/cf/restore/vendor_boot-stock.img: 100663296 0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab
+IDENTICAL: True
+header: v4 page=4096 ramdisk=37785508 ramdisk_addr=0x1000000 dtb=950183
+stock ramdisk_addr == 0x1000000: OK
+
+=== 2) inputs for the new image ===
+-rwxrwxrwx 1 sx sx    10552 Dec 14 06:20 build-logs/firstboot/kernel.macho.adt
+-rwxrwxrwx 1 sx sx    91753 Dec 13 08:59 ios27/inputs/24A446/d93ap/StaticTrustCache
+-rwxrwxrwx 1 sx sx      469 Dec 14 07:20 out/firstboot/espsrc/EFI/UniXNU/unixnu.toml
+-rwxrwxrwx 1 sx sx 93683712 Dec 14 07:02 out/firstboot/kernel.macho
+-rwxrwxrwx 1 sx sx 29060032 Dec 14 07:23 out/firstboot/ramdisk2-paked.ramdisk
+
+=== 3) compare the two stocks' bootconfig / DTB / table ===
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "<stdin>", line 5, in parts
+IndexError: tuple index out of range

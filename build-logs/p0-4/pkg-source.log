@@ -1,0 +1,102 @@
+pkg source at 2026-12-14T08:10:24+08:00
+
+=== who mentions /home/sx/UniXNU (excluding Build) ===
+
+=== build_uefi.py: the environment assembly ===
+
+    # Check Payload Type
+    match payload_type:
+        case "raw":
+            if append_boot_shim:
+                # Set Boot Shim Payload Path
+                boot_shim_payload = BOOT_SHIM_PATH / "BootShim.bin"
+
+                # Append Boot Shim
+                output_file.write_bytes (boot_shim_payload.read_bytes () + uefi_fd.read_bytes ())
+            else:
+                # Write Output File
+                output_file.write_bytes (uefi_fd.read_bytes ())
+
+        case _:
+            logger.error (f"Unknown Payload Type = \"{payload_type}\"!")
+            return False
+
+    return True
+
+def create_output_image (ctx: BuildContext, config_data: dict, append_boot_shim: bool) -> bool:
+    # Set Suffix Flag
+    add_output_suffix = add_output_suffix = "status" in config_data and "model_count" in config_data["status"]
+
+    # Check Output Type
+    match config_data:
+        case {"boot_image": image_config}:
+            # Get Image Kernel Configs
+            image_kernel_config = config_data.get ("boot_image_kernel")
+            if image_kernel_config is None:
+                logger.error ("The Boot Image Kernel Config is Missing! Please Check your Config File.")
+                return False
+
+            # Create Android Boot Image
+            return create_android_boot_img (ctx, image_kernel_config, image_config, append_boot_shim, add_output_suffix)
+
+        case {"payload": payload_config}:
+            # Create Payload File
+            return create_payload_file (ctx, payload_config, append_boot_shim, add_output_suffix)
+
+        case _:
+            logger.warning ("No Output Format was Specified, Skipping Output Creation.")
+
+    return True
+
+def main ():
+    # Setup Logger
+    setup_logger ()
+
+    # Parse Script Arguments
+    ctx = parse_arguments ()
+
+    # Get Device Package Path
+    device_package_path = get_device_package_path (ctx.device)
+    if device_package_path is None:
+        logger.error (f"There are no Build Files for \"{ctx.device}\"!")
+        sys.exit (1)
+
+    # Parse Device Config File
+    config_data = parse_device_config (ctx.device)
+    if config_data is None:
+        logger.error (f"There is no Config File in \"{RESOURCE_CONFIGS_PATH}\" for \"{ctx.device}\"!")
+        sys.exit (1)
+
+    # Get Device Status Config
+    device_status = config_data.get ("status")
+
+    # Check Device Model Argument
+    if device_status is not None:
+        # Get Number of Models
+        device_model_count = device_status.get ("model_count")
+        if device_model_count is None:
+            logger.error ("The Model Count is Missing! Please Check your Config File.")
+            sys.exit (1)
+
+        # Verify Device Model Argument
+        if ctx.device_model >= device_model_count:
+            logger.error (f"\"{ctx.device}\" doesn't have a Model for the Specified Model Number \"{ctx.device_model}\"!")
+            sys.exit (1)
+
+    # Get FD Config
+    fd_config = config_data.get ("uefi_fd")
+    if fd_config is None:
+        logger.error ("The FD Config is Missing! Please Check your Config File.")
+        sys.exit (1)
+
+    # Get FD Details
+    fd_base = fd_config.get ("base")
+    fd_size = fd_config.get ("size")
+
+    # Verify FD Details
+
+=== the env at build time (PACKAGES_PATH?) ===
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files/WSL/:/mnt/c/Users/25092/AppData/Local/Programs/Python/Python312/Scripts/:/mnt/c/Users/25092/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/25092/AppData/Local/Programs/Python/Launcher/:/mnt/c/Users/25092/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/25092/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:/mnt/c/Users/25092/AppData/Local/Android/platform-tools
+
+=== is there a BuildEnv.sh or setup that fixes the paths? ===
+PKG_SOURCE_DONE

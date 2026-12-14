@@ -1,0 +1,77 @@
+final check at 2026-12-14T07:39:09+08:00
+
+=== deliverables ===
+total 136
+drwxrwxrwx 1 sx sx  4096 Dec 14 07:39 .
+drwxrwxrwx 1 sx sx  4096 Dec 14 07:32 ..
+-rwxrwxrwx 1 sx sx 11674 Dec 14 07:39 REPORT.md
+-rwxrwxrwx 1 sx sx  2103 Dec 14 07:37 cf-identify.log
+-rwxrwxrwx 1 sx sx  3262 Dec 14 07:35 cf-identify.sh
+-rwxrwxrwx 1 sx sx  3188 Dec 14 07:37 citations.log
+-rwxrwxrwx 1 sx sx  1870 Dec 14 07:37 citations.sh
+-rwxrwxrwx 1 sx sx  3990 Dec 14 07:35 device-evidence.log
+-rwxrwxrwx 1 sx sx  1459 Dec 14 07:35 device-evidence.sh
+-rwxrwxrwx 1 sx sx  6047 Dec 14 07:35 fat-inspect.log
+-rwxrwxrwx 1 sx sx  2042 Dec 14 07:35 fat-inspect.sh
+-rwxrwxrwx 1 sx sx    63 Dec 14 07:39 final-check.log
+-rwxrwxrwx 1 sx sx   941 Dec 14 07:39 final-check.sh
+-rwxrwxrwx 1 sx sx 35840 Dec 14 07:35 logs.log
+-rwxrwxrwx 1 sx sx  2129 Dec 14 07:32 logs.sh
+-rwxrwxrwx 1 sx sx  9809 Dec 14 07:38 manifest.json
+-rwxrwxrwx 1 sx sx  7458 Dec 14 07:32 sample.log
+-rwxrwxrwx 1 sx sx  1865 Dec 14 07:32 sample.sh
+-rwxrwxrwx 1 sx sx  2343 Dec 14 07:38 verify-test.log
+-rwxrwxrwx 1 sx sx  1824 Dec 14 07:38 verify-test.sh
+-rwxrwxrwx 1 sx sx 10053 Dec 14 07:38 verify.py
+
+=== verify.py re-run ===
+root: /mnt/e/新建文件夹 (2)
+vendor_boot round: {'state': 'match-round', 'round': 'C'}
+  [OK  ] uefi-clean           match            out\Mu-chenfeng-firstboot.img
+  [OK  ] vendor-boot-current  match            out\vendor_boot-chenfeng27-firstboot.img
+  [OK  ] cf-uefi-old          match            C:\cf\uefi.img
+  [OK  ] cf-vb-old            match            C:\cf\vb-firstboot.img
+  [OK  ] rollback-stock       match            C:\cf\restore\vendor_boot-stock.img
+  [OK  ] kernel-macho         match            out\firstboot\kernel.macho
+  [OK  ] ramdisk-b-raw        match            out\firstboot\ramdisk2.img
+  [OK  ] unixnu-toml-B        match            out\firstboot\espsrc\EFI\UniXNU\unixnu.toml
+  [OK  ] adt                  match            build-logs\firstboot\kernel.macho.adt
+  [OK  ] trustcache           match            ios27\inputs\24A446\d93ap\StaticTrustCache
+  [OK  ] ramdisk-a-raw        match            out\firstboot\ramdisk.img
+  [OK  ] ramdisk-c-packed     match            out\firstboot\ramdisk2-paked.ramdisk
+RESULT: PASS
+verify_exit=0
+
+=== originals unchanged (re-hash the two candidates) ===
+8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250  out/Mu-chenfeng-firstboot.img
+51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d  out/vendor_boot-chenfeng27-firstboot.img
+170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5  out/firstboot/kernel.macho
+33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940  out/firstboot/ramdisk2.img
+b1108217304cd0f68798cec5907fd0348c9b407368ca05f8450ed173393a100e  build-logs/firstboot/kernel.macho.adt
+80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4  ios27/inputs/24A446/d93ap/StaticTrustCache
+
+=== workspace git status (only p0-1 additions expected) ===
+ M build-logs/ci-macos/run.log
+ M build-logs/ci-macos/watch.log
+ M build-logs/push-all2.log
+ M build-logs/sm8635/report.json
+?? TASK-P0-1.md
+?? build-logs/DEBUG-SUMMARY.md
+?? build-logs/adt-generate.log
+?? build-logs/adt-new-baseline.log
+?? build-logs/adt-verify.log
+?? build-logs/adt-verify2.log
+?? build-logs/audit-bundle-full.log
+?? build-logs/audit-bundle-inspect.log
+?? build-logs/audit-bundle-keys.log
+?? build-logs/audit-bundle.log
+?? build-logs/audit-docs.log
+?? build-logs/audit-read.log
+?? build-logs/audit-relationships.log
+?? build-logs/bootimg-build.log
+?? build-logs/bootmenu-schema.log
+?? build-logs/build-tiano.log
+
+=== confirm no device operation was performed this task ===
+(this task ran only: stat, sha256sum, mdir/mcopy -i <file>, python3 read-only)
+FINAL_CHECK_DONE

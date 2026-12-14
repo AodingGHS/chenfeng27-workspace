@@ -1,0 +1,44 @@
+framebuffer node added
+
+=== resulting dts (head) ===
+// SPDX-License-Identifier: BSD-3-Clause
+// Xiaomi Civi 4 Pro (chenfeng), Qualcomm SM8635 "cliffs".
+//
+// The shared resources (CPUs, GIC, timer, UFS, GPU, GMU, SMMU) come from the SoC
+// repository's sm8635.dtsi and stay disabled there. This file enables only what a
+// first bring-up needs: the boot CPU. Everything else waits for its driver work.
+/dts-v1/;
+/include/ "sm8635.dtsi"
+
+/ {
+    model = "Xiaomi Civi 4 Pro";
+    compatible = "xiaomi,chenfeng", "qcom,sm8635";
+
+    // Single contiguous DRAM range for the ADT handoff. Anchored by MR3: the EFI map shows one
+    // 9 GiB type-7 (conventional, RT=0) descriptor [0x8c0000000, 0xb00000000). This is the 8 GiB
+    // reservation-free sub-window that measure_mr3() proves (the first Android reservation inside
+    // the descriptor sits at 0xaeef00000, beyond the window). Verify against the final runtime
+    // allocation before shipping; do not treat the pre-menu snapshot as the loader's hand-off.
+    // Early GOP framebuffer, set up by the Mu firmware (Display_Reserved 0xE3940000 + 0x02B00000)
+    // and handed to XNU through boot args Video[6]. Geometry 1236x2750, depth 32, stride 4944;
+    // the frame (4944*2750 = 13,596,000 bytes) fits inside the 43 MiB splash region. This is the
+    // chenfeng firmware address, not a copied sheng/iPad calibration.
+    framebuffer@e3940000 {
+        compatible = "simple-framebuffer";
+        reg = <0x0 0xe3940000 0x0 0xcf87a0>;
+        width = <1236>;
+        height = <2750>;
+        stride = <4944>;
+        format = "a8r8g8b8";
+        status = "okay";
+    };
+
+    memory@8c0000000 {
+        device_type = "memory";
+        // Address 0x8c0000000 = 0x8 << 32 | 0xc0000000; size 8 GiB = 0x200000000 = 0x2 << 32 | 0x0.
+        reg = <0x8 0xc0000000 0x2 0x0>;
+    };
+};
+
+// Bring-up CPU: a single core keeps the timer and the interrupt path simple.
+DISPLAY_ADD_DONE

@@ -1,0 +1,82 @@
+=== files ===
+Boot.c
+ClangdAutoGen.h
+Config.c
+Font.c
+FontOcLike.c
+Inject.c
+Internal.h
+Kext.c
+Logo.c
+LogoShape.h
+Main.c
+Menu.c
+Slice.c
+Toml.c
+Ui.c
+UiOcLike.c
+UniXNULib.inf
+Volume.c
+
+=== UniXNUEntryXnu dispatch ===
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/UiOcLike.c:1015:    case UniXNUEntryXnu:    return L"XNU";
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1141:    Entry->Type = UniXNUEntryXnu;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1199:    if ((Entry->Type != UniXNUEntryXnu) || (List->Type != TomlArray) || !List->TableArray) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c:198:    case UniXNUEntryXnu:
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Internal.h:198:  UniXNUEntryXnu
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:153:    if (Entry->Type != UniXNUEntryXnu) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:164:  if (Entry->Type == UniXNUEntryXnu) {
+
+=== the boot dispatch (entry type switch) ===
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:153:    if (Entry->Type != UniXNUEntryXnu) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-154-      Status = UniXNUInstallInitrd (Initrd, InitrdSize, &InitrdHandle);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-155-      if (EFI_ERROR (Status)) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-156-        UniXNULog ("boot: cannot publish initrd: %r", Status);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-157-        goto Done;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-158-      }
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-159-
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-160-      UniXNULog ("boot: initrd %s, %u bytes on LoadFile2 initrd media", Entry->Initrd, (UINT32)InitrdSize);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-161-    }
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-162-  }
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-163-
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:164:  if (Entry->Type == UniXNUEntryXnu) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-165-    Status = RunXnu (Config, Entry, Fdt, FdtSize, Initrd, InitrdSize);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-166-    goto Done;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-167-  }
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-168-
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-169-  //
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-170-  // efi and linux: a Linux kernel with the EFI stub is an EFI image whose
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-171-  // command line is its LoadOptions; initrd and DTB are published above.
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-172-  //
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-173-  Path = UniXNUResolveImagePath (Entry->Volume, Entry->Path);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-174-  if (Path == NULL) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-175-    UniXNULog ("boot: cannot resolve %s", Entry->Path);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-176-    Status = EFI_NOT_FOUND;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-177-    goto Done;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c-178-  }
+--
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c-1137-    Entry->Type = UniXNUEntryEfi;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c-1138-  } else if (AsciiStrCmp (Type, "linux") == 0) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c-1139-    Entry->Type = UniXNUEntryLinux;
+--
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-196-    case UniXNUEntryLinux:
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-197-      return L"linux";
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c:198:    case UniXNUEntryXnu:
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-199-      return L"xnu";
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-200-    case UniXNUEntryAction:
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-201-      return L"action";
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-202-    default:
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-203-      return L"efi";
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Ui.c-204-  }
+
+=== loader protocol / DarwinBoot invocation ===
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:11:#include <Protocol/UniXNULoader.h>
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:53:  UNIXNU_LOADER_PROTOCOL  *Loader;
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:58:  Status = gBS->LocateProtocol (&gUniXNULoaderProtocolGuid, NULL, (VOID **)&Loader);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:64:  if (((Loader->Revision != UNIXNU_LOADER_REVISION_1) &&
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:65:       (Loader->Revision != UNIXNU_LOADER_REVISION)) || (Loader->Boot == NULL))
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:76:  if ((KextCount != 0) && (Loader->Revision == UNIXNU_LOADER_REVISION_1)) {
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Boot.c:93:  Status = Loader->Boot (Loader, &Request);
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1280:AddFallbackLoaders (
+/home/sx/UniXNU/package/UniXNUPkg/Library/UniXNULib/Config.c:1596:    if (AddFallbackLoaders (Config, ImageHandle) == 0) {
+XNU_BOOT_FLOW_DONE

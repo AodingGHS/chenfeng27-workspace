@@ -1,0 +1,47 @@
+final check at 2026-12-14T08:01:32+08:00
+
+=== deliverables ===
+total 140
+drwxrwxrwx 1 sx sx  4096 Dec 14 08:01 .
+drwxrwxrwx 1 sx sx  4096 Dec 14 07:59 ..
+-rwxrwxrwx 1 sx sx  9026 Dec 14 08:01 REPORT.md
+-rwxrwxrwx 1 sx sx  1698 Dec 14 07:59 api-inspect.log
+-rwxrwxrwx 1 sx sx   892 Dec 14 07:59 api-inspect.sh
+-rwxrwxrwx 1 sx sx  1699 Dec 14 08:00 build-host.log
+-rwxrwxrwx 1 sx sx  2152 Dec 14 08:00 build-host.sh
+-rwxrwxrwx 1 sx sx    63 Dec 14 08:01 final-check.log
+-rwxrwxrwx 1 sx sx   782 Dec 14 08:01 final-check.sh
+-rwxrwxrwx 1 sx sx 10724 Dec 14 08:00 full-replay.log
+-rwxrwxrwx 1 sx sx  6117 Dec 14 08:00 full-replay.sh
+-rwxrwxrwx 1 sx sx 47400 Dec 14 08:00 host_replay
+-rwxrwxrwx 1 sx sx  5371 Dec 14 08:00 host_replay.c
+-rwxrwxrwx 1 sx sx  3264 Dec 14 07:59 inventory.log
+-rwxrwxrwx 1 sx sx  1557 Dec 14 07:59 inventory.sh
+-rwxrwxrwx 1 sx sx  1957 Dec 14 07:59 lib-inspect.log
+-rwxrwxrwx 1 sx sx  1457 Dec 14 07:59 lib-inspect.sh
+-rwxrwxrwx 1 sx sx  3890 Dec 14 07:59 lib-internals.log
+-rwxrwxrwx 1 sx sx  1025 Dec 14 07:59 lib-internals.sh
+-rwxrwxrwx 1 sx sx  1347 Dec 14 08:01 negative-tests.log
+-rwxrwxrwx 1 sx sx  2312 Dec 14 08:00 negative-tests.sh
+
+=== originals unchanged (key inputs) ===
+8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250  out/Mu-chenfeng-firstboot.img
+51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d  out/vendor_boot-chenfeng27-firstboot.img
+6468f13804c0e6fb673f5f7a55024ac77bb697793f3d28a0b8678294244616c6  out/vendor_boot-chenfeng27-firstboot-stockbase.img
+33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940  out/firstboot/ramdisk2.img
+
+=== the key results in the logs ===
+build-logs/p0-3/full-replay.log:chunks=90 failures=0 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/C.decoded.fat bytes=94286848
+build-logs/p0-3/full-replay.log:BYTE-IDENTICAL: yes
+build-logs/p0-3/full-replay.log:FAT readback: PASS
+build-logs/p0-3/full-replay.log:chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/neg-truncated.out bytes=94286848
+build-logs/p0-3/full-replay.log:chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/neg-offset.out bytes=94286848
+build-logs/p0-3/full-replay.log:chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp/neg-corrupt.out bytes=94286848
+build-logs/p0-3/negative-tests.log:chunks=90 failures=0 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/real.out bytes=94286848
+build-logs/p0-3/negative-tests.log:=== negative cases ===
+build-logs/p0-3/negative-tests.log:chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/neg-truncated.out bytes=94286848
+build-logs/p0-3/negative-tests.log:chunks=90 failures=1 output=/mnt/e/新建文件夹 (2)/build-logs/p0-3/tmp-neg/neg-offset.out bytes=94286848
+
+=== host_replay tool present ===
+-rwxrwxrwx 1 sx sx 47400 Dec 14 08:00 build-logs/p0-3/host_replay
+FINAL_CHECK_DONE

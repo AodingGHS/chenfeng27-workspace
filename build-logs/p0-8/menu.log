@@ -1,0 +1,13 @@
+PASS mode=0 scan=0001 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0002 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0123 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0000 char=000d pulses=129 reads=1 select=1
+PASS mode=0 scan=0102 char=0000 pulses=129 reads=1 select=1
+PASS mode=0 scan=0003 char=0000 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=0031 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=0020 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=000a pulses=129 reads=1 select=1
+PASS mode=1 scan=0000 char=0000 pulses=0 reads=0 select=0
+PASS mode=2 scan=0000 char=0000 pulses=0 reads=0 select=0
+PASS mode=3 scan=0000 char=0000 pulses=129 reads=10 select=0
+PASS mode=4 scan=0000 char=0000 pulses=130 reads=0 select=0

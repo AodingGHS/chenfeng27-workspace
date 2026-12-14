@@ -1,0 +1,40 @@
+=== run status ===
+completed  success
+
+=== artifacts before download ===
+16702071548  unixnu-chenfeng27-logs-1  68620
+16701204925  kernel-macho  27785117
+
+=== download ===
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/kernel-macho/kernel.macho
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/archive-03-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/archive-04-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/archive-05-build-libpthread-kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/archive-06-build-platform-sleep-stub.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/component-ArmCpu.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/component-ArmDTPlatform.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/kernel-bootstrap.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/prelink.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/storage-headers.log
+kernel.macho: /mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/kernel-macho/kernel.macho
+verify log:   /mnt/e/新建文件夹 (2)/build-logs/ci-private/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+
+=== verify against the run's own log ===
+local kernel.macho bytes: 93683712
+local kernel.macho sha256: 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+CI log size: 93683712
+CI log sha256: 170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5
+MATCH: True
+copied to /mnt/e/新建文件夹 (2)/out/firstboot/kernel.macho
+
+=== git ignore check (out/ must be ignored) ===
+.gitignore:3:/out/	out/firstboot/kernel.macho
+
+=== delete the private artifacts ===
+deleting artifact 16702071548
+deleting artifact 16701204925
+artifacts after delete:
+FETCH_VERIFY_DONE

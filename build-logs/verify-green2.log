@@ -1,0 +1,37 @@
+{
+  "target": "ios-27.0.1-24A446",
+  "default_profile": "ios-27.0.1-24A446",
+  "default_matches": true,
+  "target_cache": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
+  "policy_cache": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
+  "policy_matches": true,
+  "logged_ipsw_files": [
+    "iPhone17,1_27.0.1_24A446_Restore.ipsw"
+  ],
+  "logged_kernels": [
+    [
+      "ios-27.0.1-24A446",
+      "c0fd6f82b4e89e6ffd34ad3e5a49ec7512debe545ef01abbe5fd59985c4b8ba2"
+    ]
+  ],
+  "source_log_matches": {
+    "IOStorageFamily": true,
+    "IOHIDFamily": true,
+    "libplatform": true,
+    "libdispatch": true,
+    "AvailabilityVersions": true,
+    "libpthread": true
+  },
+  "checks": {
+    "ipsw": true,
+    "profile": true,
+    "sm8635": true,
+    "native_path": true,
+    "build_inputs": true
+  },
+  "log_matches_target": true,
+  "prelink_verified": false
+}
+
+exit=0
+VERIFY_GREEN2_DONE

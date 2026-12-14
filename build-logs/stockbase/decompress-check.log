@@ -1,0 +1,38 @@
+check at 2026-12-14T07:55:17+08:00
+
+=== clean Mu build log: Decompress modules ===
+BaseUefiDecompressLib.inf
+LzmaCustomDecompressLib.inf
+--- any line mentioning gEfiDecompressProtocolGuid provider
+180
+
+=== the DSC: Decompress driver included? ===
+
+=== the DSC component list (all drivers/apps) ===
+75:  MemoryMapLib
+80:  ConfigurationMapLib
+85:  HobLib
+86:  FdtLib
+87:  UniXNULib
+96:  peridot/AcpiTables.inf
+101:  UniXNUPkg/Application/UniXNU/UniXNU.inf
+102:  UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+103:  UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+104:  DarwinBootPkg/Driver/DarwinBoot.inf
+105:  FatPkg/EnhancedFatDxe/Fat.inf
+
+=== UniXNURamDiskDxe: how it uses the Decompress protocol ===
+261-      return;
+262-    }
+263:    Status = gBS->LocateProtocol (&gEfiDecompressProtocolGuid, NULL, (VOID **)&mDecompress);
+264-    if (EFI_ERROR (Status)) {
+265-      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: decompressor %r\n", Status));
+266-      return;
+267-    }
+268-    mChunkCache = AllocatePool (PACKED_CHUNK_SIZE);
+269-    if (mChunkCache == NULL) {
+270-      return;
+271-    }
+272-    Status = ReadPackedChunk (0);
+273-    if (EFI_ERROR (Status)) {
+DECOMPRESS_CHECK_DONE

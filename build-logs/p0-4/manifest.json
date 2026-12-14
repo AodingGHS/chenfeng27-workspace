@@ -1,0 +1,67 @@
+{
+  "task": "P0-4",
+  "built_at": "2026-12-14T08:12:46+08:00",
+  "timezone": "CST (UTC+08:00)",
+  "baseline_snapshot": "/home/sx/chenfeng-local/firstboot.G9qMloTC",
+  "staging_copy": "/home/sx/chenfeng-local/p04diag",
+  "build_env": {
+    "UNIXNU_REPO": "/home/sx/chenfeng-local/p04diag",
+    "note": "DeviceBuild.py resolves package/ and drivers/DarwinBoot from $UNIXNU_REPO (default ~/UniXNU). The first attempt without it silently built the old ~/UniXNU DarwinBoot; the clean rebuild after rm -rf Build + Conf/.cache used the staging copy."
+  },
+  "image": {
+    "path": "out/Mu-chenfeng-p04-diag.img",
+    "bytes": 1159168,
+    "sha256": "81a9a2445fe00bb9d7e8d73db1ba4a928d555a42ad44c1f6685f2b092bf5a14b",
+    "structure": {
+      "magic": "ANDROID!",
+      "kernel_gz_bytes": 1145310,
+      "dtb_bytes": 9762,
+      "shim_fv_bytes": 3145840,
+      "shim_base": "0xa7100000",
+      "shim_size": "0x300000"
+    }
+  },
+  "build_id": 20261214,
+  "sources_changed": [
+    "package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c",
+    "package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf",
+    "package/UniXNUPkg/Library/UniXNULib/Config.c",
+    "package/UniXNUPkg/Library/UniXNULib/Internal.h",
+    "package/UniXNUPkg/Library/UniXNULib/Main.c",
+    "package/UniXNUPkg/Library/UniXNULib/Ui.c",
+    "package/UniXNUPkg/Library/UniXNULib/UniXNULib.inf",
+    "package/UniXNUPkg/UniXNUPkg.dec"
+  ],
+  "sources_added": [
+    "package/UniXNUPkg/Include/Protocol/UniXNUDiag.h",
+    "package/UniXNUPkg/Library/UniXNULib/DiagFormat.c",
+    "package/UniXNUPkg/Library/UniXNULib/DiagRender.c"
+  ],
+  "diff_file": "build-logs/p0-4/source.diff",
+  "host_tests": {
+    "tool": "build-logs/p0-4/test_format (from DiagFormat.c + test_format.c)",
+    "scenarios": 21,
+    "result": "PASS",
+    "log": "build-logs/p0-4/host-test.log",
+    "covers": [
+      "no trace", "not run", "hob missing", "initrd missing", "raw success",
+      "locate fail", "cache fail", "getinfo fail", "first chunk decompress fail",
+      "later chunk fail + first error", "blockio ok no volume", "no config file",
+      "toml parse fail", "multi-volume fail-then-success", "full success"
+    ]
+  },
+  "fv": {
+    "filetypes": ["DarwinBoot", "DiskIoDxe", "Fat", "PartitionDxe", "UniXNU", "UniXNUDxe", "UniXNURamDiskDxe"],
+    "ffs_guids": ["75CA63AD-FBAE-4A06-92A0-F937C671251D", "29B950CF-586D-49EA-9D71-F88645CCDAF6", "9B665204-A133-47A2-9396-9E2B370A4E25", "1B64AF87-8415-4B57-9B16-680D70913B9F"],
+    "efi_bytes": {"UniXNURamDiskDxe.efi": 9216, "UniXNU.efi": 104448}
+  },
+  "decompress_core": "DxeCore.map still contains UefiDecompress / gEfiDecompressProtocolGuid (5 hits) - the core is unchanged",
+  "p0_1_originals_unchanged": true,
+  "originals_verified": {
+    "out/Mu-chenfeng-firstboot.img": "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250",
+    "out/vendor_boot-chenfeng27-firstboot.img": "51a1764e63ef86c7230ffd178b0731177263f788d6607d7ff349fdf648525a3d",
+    "out/firstboot/kernel.macho": "170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5",
+    "out/firstboot/ramdisk2.img": "33c552244791be6d279cb9498546f515b7feba2bcc4c6ba37715668db1835940"
+  },
+  "not_claimed": "The image was built and verified offline only; it has not run on the device (P0-5 is the device test)."
+}

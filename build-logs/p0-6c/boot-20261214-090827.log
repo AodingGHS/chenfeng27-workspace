@@ -1,0 +1,5 @@
+2026-12-14T09:08:27.6954423+08:00 chenfeng slot=a BUILD=60603 fastboot -s <device-serial> boot E:\新建文件夹 (2)\out\Mu-chenfeng-p06c-volumes.img SHA256=A87766E458A1C28F4E5D34161A9AE05947600128988EAFF78C3AB6766B5E5D5A
+Sending 'boot.img' (1132 KB)                       OKAY [  0.028s]
+Booting                                            OKAY [  0.180s]
+Finished. Total time: 0.210s
+exit=0 2026-12-14T09:08:27.9650380+08:00

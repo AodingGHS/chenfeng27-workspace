@@ -1,0 +1,23 @@
+at 2026-12-14T08:19:42+08:00
+
+=== DXE.inc: storage stack entries ===
+41:  INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+42:  INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
+43:  INF FatPkg/EnhancedFatDxe/Fat.inf
+
+=== FDF includes ===
+84:  !include Include/APRIORI.inc
+85:  !include Include/DXE.inc
+86:  !include Include/RAW.inc
+119:  !include QcomPkg/Extra.fdf.inc
+147:  !include SiliciumPkg/Common.fdf.inc
+
+=== the build log: Fat.inf / EnhancedFatDxe FFS generated? ===
+31
+810:INFO - Building ... /home/sx/chenfeng-local/p04diag/mu/Mu_Basecore/FatPkg/EnhancedFatDxe/Fat.inf [AARCH64]
+
+=== the FV's FFS entries: which modules made it? (the FDF INF list) ===
+APRIORI.inc
+DXE.inc
+RAW.inc
+FAT_FV_DONE

@@ -1,0 +1,17 @@
+=== vendor_boot-chenfeng-handoff-check.img ===
+ image bytes: 100663296 = 96.000 MiB (partition 96 MiB = 100663296)
+ magic: b'VNDRBOOT'
+ ramdisk: 67108864  dtb: 950183  table: 108  bootconfig: 205
+ vbmeta_offset: 68071424  vbmeta_size: 640
+ footer magic: b'AVBf'
+ fixed overhead (page-aligned): 966656  -> max ramdisk: 99696640
+ current ramdisk share: 66.7% of partition
+=== vendor_boot-chenfeng-ipad-adopt.img ===
+ image bytes: 100663296 = 96.000 MiB (partition 96 MiB = 100663296)
+ magic: b'VNDRBOOT'
+ ramdisk: 67108864  dtb: 950183  table: 108  bootconfig: 205
+ vbmeta_offset: 68071424  vbmeta_size: 640
+ footer magic: b'AVBf'
+ fixed overhead (page-aligned): 966656  -> max ramdisk: 99696640
+ current ramdisk share: 66.7% of partition
+VENDOR_MEASURE_DONE

@@ -1,0 +1,49 @@
+=== conclusion ===
+success  completed
+
+=== steps ===
+1 success Set up job
+2 success Check out UniXNU
+3 success Check out the device repository
+4 success Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+5 success Check the inputs
+6 success Install host tools
+7 success Report the runner toolchain
+8 skipped Prepare inputs
+9 skipped Run pre-build steps
+10 success Build kernel
+11 success Verify the loader layout
+12 skipped Build userdata
+13 skipped Build payload
+14 success Collect the text logs
+15 success Upload the build logs
+16 success Summary
+17 success Remove proprietary inputs
+32 success Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+
+=== download artifacts ===
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-03-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-04-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-05-build-libpthread-kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-06-build-platform-sleep-stub.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/component-ArmCpu.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/component-ArmDTPlatform.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/kernel-bootstrap.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/prelink.log
+/mnt/e/新建文件夹 (2)/build-logs/ci-macos/artifacts/unixnu-chenfeng27-logs-1/storage-headers.log
+
+=== loader-header-verify.log ===
+===== loader verify: kernel.macho =====
+size:  93634560 bytes
+sha256: 81e98ccef0ccc6d921635e6b867ae30b85d117bb4f30f5b94ab38b93170740ca
+compiling with: xcrun clang++
+running PlaceImage full-path check...
+18446744005107531776 18446744005201166336 18446744005172012168 10 37580980224 37674614784 37674618880 93650944
+===== loader verify result: PASS =====
+
+=== prelink record site count (should still be 1537) ===
+sites: 1537
+PULL_DISPLAY_RESULT_DONE

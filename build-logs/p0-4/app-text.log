@@ -1,0 +1,83 @@
+text api at 2026-12-14T08:05:13+08:00
+
+=== Font.c exported functions ===
+14:CONST UINT8  gCaFontGlyphs[95][UNIXNU_GLYPH_HEIGHT] = {
+
+=== Font.h / Internal.h font API ===
+497:// User interface (Ui.c, Font.c, Logo.c)
+503:extern CONST UINT8  gCaFontGlyphs[95][UNIXNU_GLYPH_HEIGHT];
+511:extern CONST UINT8  gOcFontGlyphs[95][UNIXNU_OC_GLYPH_HEIGHT];
+512:extern CONST UINT8  gOcFontWidths[95];
+513:extern CONST UINT8  gOcMenuFontGlyphs[95][UNIXNU_OC_MENU_GLYPH_HEIGHT];
+514:extern CONST UINT8  gOcMenuFontWidths[95];
+515:extern CONST UINT8  gOcBodyFontGlyphs[95][UNIXNU_OC_BODY_GLYPH_HEIGHT];
+
+=== UiOcLike.c: text drawing helpers (STATIC functions) ===
+16:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mBackground      = PIXEL (0x0A, 0x0A, 0x0A);
+17:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mSurface         = PIXEL (0x14, 0x14, 0x14);
+18:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mSurfaceSelected = PIXEL (0x1E, 0x1B, 0x29);
+19:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mAccent          = PIXEL (0xA7, 0x8B, 0xFA);
+20:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mAmber           = PIXEL (0xE0, 0xA0, 0x60);
+21:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mText            = PIXEL (0xEC, 0xEE, 0xF2);
+22:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mTextSoft        = PIXEL (0x9C, 0xA3, 0xAF);
+23:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mDim             = PIXEL (0x5C, 0x63, 0x70);
+24:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mError           = PIXEL (0xF8, 0x71, 0x71);
+25:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mLogoWhite       = PIXEL (0xFF, 0xFF, 0xFF);
+37:STATIC CONST CHAR8  *mWordmark[WORDMARK_ROWS] = {
+45:STATIC
+65:STATIC
+74:STATIC
+93:STATIC
+103:STATIC
+122:STATIC
+136:STATIC
+235:STATIC
+336:STATIC
+416:STATIC
+455:STATIC
+522:STATIC
+589:STATIC
+618:STATIC
+645:STATIC
+658:STATIC
+667:STATIC
+676:STATIC
+685:STATIC
+701:STATIC
+717:STATIC
+745:STATIC
+922:STATIC
+1007:STATIC
+
+=== Ui.c: the DrawText-ish helpers ===
+17:STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL  mText        = PIXEL (0xF2, 0xF3, 0xF5);
+28:// Rows of the status area (UniXNUUiDrawStatus Line numbers).
+49:  Ui->Gop->Blt (Ui->Gop, &Color, EfiBltVideoFill, 0, 0, X, Y, W, H, 0);
+53:// Draw Text with its top-left at (X, Y) on a Background box. Returns the
+58:DrawText (
+62:  IN CONST CHAR16                   *Text,
+80:  CONST UINT8                    *Glyph;
+83:  Len = StrLen (Text);
+110:    C     = Text[Index];
+111:    Glyph = gCaFontGlyphs[((C >= 0x20) && (C <= 0x7E)) ? (C - 0x20) : ('?' - 0x20)];
+114:        if ((Glyph[Row] & (0x80 >> Col)) == 0) {
+128:  Ui->Gop->Blt (Ui->Gop, Buffer, EfiBltBufferToVideo, 0, 0, X, Y, W, Ch, 0);
+135:DrawCentered (
+138:  IN CONST CHAR16                   *Text,
+145:  W = MIN (StrLen (Text) * UNIXNU_GLYPH_WIDTH * Scale, Ui->Width);
+146:  DrawText (Ui, (Ui->Width - W) / 2, Y, Text, Scale, Foreground, mBackground, Ui->Width);
+150:// Text console
+155:TextPrintAt (
+159:  IN CONST CHAR16  *Text
+168:  if ((Out == NULL) || (Row >= Ui->TextRows)) {
+175:  Width = MIN (Ui->TextColumns - 1, ARRAY_SIZE (Line) - 1);
+176:  Len   = MIN (StrLen (Text), Width);
+177:  CopyMem (Line, Text, Len * sizeof (CHAR16));
+221:#define PORTRAIT_STATUS_ROWS 2     // Text rows per status line.
+224:// Copy Text into Out (PORTRAIT_TEXT_MAX + 1 characters) cut to MaxChars with
+229:FitText (
+230:  IN  CONST CHAR16  *Text,
+238:  Len      = MIN (StrLen (Text), (UINTN)PORTRAIT_TEXT_MAX);
+241:      CopyMem (Out, Text, (MaxChars - 3) * sizeof (CHAR16));
+247:      CopyMem (Out, Text, MaxChars * sizeof (CHAR16));
+APP_TEXT_DONE

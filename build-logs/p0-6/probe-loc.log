@@ -1,0 +1,59 @@
+at 2026-12-14T08:23:35+08:00
+1587:  UniXNUConfigDiagProbeFs ();
+1621:UniXNUConfigDiagProbeFs (
+1773:  UniXNUConfigDiagProbeFs ();
+--- region 1575-1600
+    DiagConfigFail (UniXNUStageToml, 0, Status);
+  }
+  FreePool (Text);
+  if (EFI_ERROR (Status)) {
+    ConfigError (Config, "unixnu.toml %a", Error);
+    return FALSE;
+  }
+
+  UniXNULog ("config: loaded %s", (CONST CHAR16 *)PcdGetPtr (PcdUniXNUConfigPath));
+  ApplyRoot (Config, Root);
+  gDiagConfig.ApplyState = UniXNUStateOk;
+  gDiagConfig.ApplyStatus = 0;
+  UniXNUConfigDiagProbeFs ();
+  gDiagConfig.EntryCount = (UINT32)Config->EntryCount;
+  gDiagConfig.VolumeState = UniXNUStateOk;
+  gDiagConfig.SourceKind  = UniXNUConfigSourceExternal;
+  TomlFree (Root);
+  return TRUE;
+}
+
+
+//
+// P0-6: passive filesystem enumeration.  Reads handles/protocols only; never
+// connects, mounts or changes the boot flow.
+//
+STATIC CONST EFI_GUID  mRamDiskVendorGuid = {
+--- region 1615-1640
+
+  Vendor = (CONST VENDOR_DEVICE_PATH *)Path;
+  return CompareMem (&Vendor->Guid, &mRamDiskVendorGuid, sizeof (EFI_GUID)) == 0;
+}
+
+VOID
+UniXNUConfigDiagProbeFs (
+  VOID
+  )
+{
+  EFI_STATUS                 Status;
+  EFI_HANDLE                 *Handles;
+  UINTN                      Count;
+  UINTN                      Index;
+
+  gDiagConfig.RamHandleFound = 0;
+  gDiagConfig.RamSfs         = 0;
+  gDiagConfig.SfsTotal       = 0;
+  gDiagConfig.SfsFromFv      = 0;
+  gDiagConfig.SfsFromBlock   = 0;
+  gDiagConfig.SfsUnknown     = 0;
+
+  //
+  // Which volumes exist, and are they FV-backed or block-device-backed?
+  //
+  Status = gBS->LocateHandleBuffer (ByProtocol, &gEfiSimpleFileSystemProtocolGuid, NULL, &Count, &Handles);
+PROBE_LOC_DONE

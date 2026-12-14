@@ -9,7 +9,7 @@ f06752723aca89a177315101bcd644d4364302b4dc9bd3e654072c014788d727  /mnt/c/cf/suki
 patched differs from stock (expected)
 
 === reboot to bootloader ===
-5a3e2d70	 fastboot
+<device-serial>	 fastboot
 current-slot: a
 Finished. Total time: 0.004s
 

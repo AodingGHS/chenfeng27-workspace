@@ -1,0 +1,93 @@
+test time: 2026-12-14T07:47:48+08:00
+
+########## case 1: real baseline ##########
+root: /mnt/e/新建文件夹 (2)
+  [OK  ] history-uefi         match            /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+  [OK  ] history-vendor-boot  match            /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng.img
+  [OK  ] history-payload      match            /mnt/e/新建文件夹 (2)/out/chenfeng-payload.img
+  [OK  ] true-stock           match            /mnt/e/新建文件夹 (2)/out/vendor_boot.img
+  [OK  ] current-c-round      match            /mnt/e/新建文件夹 (2)/out/vendor_boot-chenfeng27-firstboot.img
+  [OK  ] baseline files readable
+         vendor_boot=100663296 payload=16777216
+  [OK  ] vendor_boot header (v4/4096/16MiB@0x1000000)
+         v4 page=4096 ramdisk=16777216 addr=0x1000000
+  [OK  ] sections inside the partition
+         content_end=17735885 partition=100663296
+  [OK  ] AVBf footer
+         AVBf
+  [OK  ] embedded ramdisk == standalone payload
+         61b951f06e39304c
+  [OK  ] payload FAT geometry
+         {"bps": 512, "clusters": 32481, "fats": 2, "kind": "FAT16", "reserved": 1, "root_entries": 512, "sectors_per_fat": 127, "spc": 1, "total_sectors": 32768}
+  [OK  ] config /EFI/UniXNU/unixnu.toml
+         title='CHENFENG-TEST' default='payload-ok' timeout=20 entry='PAYLOAD OK - chenfeng ramdisk works'/'reset'
+RESULT: PASS
+exit=0
+
+########## case 2: temp vendor_boot with one ramdisk byte flipped (digest + embedded mismatch) ##########
+flipped a ramdisk byte in the temp vendor_boot
+root: /tmp/p0-2-vt.qp88Ic
+  [FAIL] history-uefi         missing          /tmp/p0-2-vt.qp88Ic/out/Mu-chenfeng-diag.img
+  [FAIL] history-vendor-boot  digest-mismatch  /tmp/p0-2-vt.qp88Ic/out/vendor_boot-chenfeng.img
+  [OK  ] history-payload      match            /tmp/p0-2-vt.qp88Ic/out/chenfeng-payload.img
+  [WARN] true-stock           missing          /tmp/p0-2-vt.qp88Ic/out/vendor_boot.img
+  [WARN] current-c-round      missing          /tmp/p0-2-vt.qp88Ic/out/vendor_boot-chenfeng27-firstboot.img
+  [OK  ] baseline files readable
+         vendor_boot=100663296 payload=16777216
+  [OK  ] vendor_boot header (v4/4096/16MiB@0x1000000)
+         v4 page=4096 ramdisk=16777216 addr=0x1000000
+  [OK  ] sections inside the partition
+         content_end=17735885 partition=100663296
+  [OK  ] AVBf footer
+         AVBf
+  [FAIL] embedded ramdisk == standalone payload
+         9d8d9b2b7f4c89d3
+  [OK  ] payload FAT geometry
+         {"bps": 512, "clusters": 32481, "fats": 2, "kind": "FAT16", "reserved": 1, "root_entries": 512, "sectors_per_fat": 127, "spc": 1, "total_sectors": 32768}
+  [OK  ] config /EFI/UniXNU/unixnu.toml
+         title='CHENFENG-TEST' default='payload-ok' timeout=20 entry='PAYLOAD OK - chenfeng ramdisk works'/'reset'
+RESULT: FAIL
+exit=1 (expect 1)
+
+########## case 3: temp payload with the real title line corrupted ##########
+corrupted the title = "CHENFENG-TEST" value (comment copy left intact)
+root: /tmp/p0-2-vt.qp88Ic
+  [FAIL] history-uefi         missing          /tmp/p0-2-vt.qp88Ic/out/Mu-chenfeng-diag.img
+  [OK  ] history-vendor-boot  match            /tmp/p0-2-vt.qp88Ic/out/vendor_boot-chenfeng.img
+  [FAIL] history-payload      digest-mismatch  /tmp/p0-2-vt.qp88Ic/out/chenfeng-payload.img
+  [WARN] true-stock           missing          /tmp/p0-2-vt.qp88Ic/out/vendor_boot.img
+  [WARN] current-c-round      missing          /tmp/p0-2-vt.qp88Ic/out/vendor_boot-chenfeng27-firstboot.img
+  [OK  ] baseline files readable
+         vendor_boot=100663296 payload=16777216
+  [OK  ] vendor_boot header (v4/4096/16MiB@0x1000000)
+         v4 page=4096 ramdisk=16777216 addr=0x1000000
+  [OK  ] sections inside the partition
+         content_end=17735885 partition=100663296
+  [OK  ] AVBf footer
+         AVBf
+  [FAIL] embedded ramdisk == standalone payload
+         61b951f06e39304c
+  [OK  ] payload FAT geometry
+         {"bps": 512, "clusters": 32481, "fats": 2, "kind": "FAT16", "reserved": 1, "root_entries": 512, "sectors_per_fat": 127, "spc": 1, "total_sectors": 32768}
+  [FAIL] config /EFI/UniXNU/unixnu.toml
+         title='XXXXXXNG-TEST' default='payload-ok' timeout=20 entry='PAYLOAD OK - chenfeng ramdisk works'/'reset'
+RESULT: FAIL
+exit=1 (expect 1)
+
+########## case 4: temp payload missing ##########
+root: /tmp/p0-2-vt.qp88Ic
+  [FAIL] history-uefi         missing          /tmp/p0-2-vt.qp88Ic/out/Mu-chenfeng-diag.img
+  [OK  ] history-vendor-boot  match            /tmp/p0-2-vt.qp88Ic/out/vendor_boot-chenfeng.img
+  [FAIL] history-payload      missing          /tmp/p0-2-vt.qp88Ic/out/chenfeng-payload.img
+  [WARN] true-stock           missing          /tmp/p0-2-vt.qp88Ic/out/vendor_boot.img
+  [WARN] current-c-round      missing          /tmp/p0-2-vt.qp88Ic/out/vendor_boot-chenfeng27-firstboot.img
+  [FAIL] baseline files readable
+         vendor_boot/payload missing; structural checks skipped
+RESULT: FAIL
+exit=1 (expect 1)
+
+########## case 5: originals untouched ##########
+fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  out/Mu-chenfeng-diag.img
+ad4309b8385076fd43df4f5d38edb0c5810915e24ffbb0af9e688ba38246d9f9  out/vendor_boot-chenfeng.img
+61b951f06e39304c1030db510052b52323e2880c9bb8fe82437bac95bd00441c  out/chenfeng-payload.img
+VERIFY_TEST_DONE

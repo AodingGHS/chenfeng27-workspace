@@ -1,0 +1,33 @@
+PASS mode=0 scan=0001 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0002 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0123 char=0000 pulses=129 reads=10 select=0
+PASS mode=0 scan=0000 char=000d pulses=129 reads=1 select=1
+PASS mode=0 scan=0102 char=0000 pulses=129 reads=1 select=1
+PASS mode=0 scan=0003 char=0000 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=0031 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=0020 pulses=129 reads=1 select=1
+PASS mode=0 scan=0000 char=000a pulses=129 reads=1 select=1
+PASS mode=1 scan=0000 char=0000 pulses=0 reads=0 select=0
+PASS mode=2 scan=0000 char=0000 pulses=0 reads=0 select=0
+PASS mode=3 scan=0000 char=0000 pulses=129 reads=10 select=0
+PASS mode=4 scan=0000 char=0000 pulses=130 reads=0 select=0
+
+RESULT: PASS (0 failures)
+test rc=0
+P06A1_PAGE_DONE
+
+RESULT: PASS (0 failures)
+test rc=0
+FORMATTER_TEST_DONE
+UniXNU.efi 108544 0494fd3b8c38994f58af36dcbc6d864d99bc1918a2d65dd4cf81d23b5982ba45
+UniXNURamDiskDxe.efi 9216 f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29
+DarwinBoot.efi 42496 c84376a19ab074e3aebac70a3437ef53e0502e2a8d862b12014b0ea33d92c25f
+ButtonsDxe.efi 40960 98ae2c055828f18baa6728b8952f6dd0f4598d20bdcd0a39adab831d438c2c0a
+../../out/Mu-chenfeng-p08-keys.img: OK
+../../out/Mu-chenfeng-p06c-volumes.img: OK
+../../out/vendor_boot-chenfeng-p07-fat96.img: OK
+extracted/ButtonsDxe.efi: OK
+extracted/DarwinBoot.efi: OK
+extracted/UniXNU.efi: OK
+extracted/UniXNURamDiskDxe.efi: OK
+source.diff: OK

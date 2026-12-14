@@ -1,0 +1,75 @@
+{
+ "task": "P0-6A1",
+ "built_at": "2026-12-14T08:47+08:00",
+ "derived_from": "P0-6A staging /home/sx/chenfeng-local/p06a.work (BUILD 60601), preserved in place",
+ "image": {
+  "path": "out/Mu-chenfeng-p06a1-visibility.img",
+  "bytes": 1159168,
+  "sha256": "18de7f7f53f3f13e5d9eeb4ac3198191edbfdbb69408ad6290cb0ca7ba6da379",
+  "app": {
+   "bytes": 105472,
+   "sha256": "1c7789ab9a580f95ef1a7833c4ff17649a7875eeaecf21910c9ff986e7446d49",
+   "extracted_sha256": "1c7789ab9a580f95ef1a7833c4ff17649a7875eeaecf21910c9ff986e7446d49",
+   "extracted_matches_build": true
+  },
+  "driver": {
+   "bytes": 9216,
+   "sha256": "f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29",
+   "extracted_sha256": "f971ebe6cf2484edccdb2292bcb6c88ee0ec4c82b621ecd8e4ddc845bc1e6d29",
+   "extracted_matches_build": true
+  },
+  "build_id": 60602,
+  "build_id_proof": "disassembly: app mov w8,#0xecba // =60602 ; driver movk x9,#0xecba",
+  "page_lines": 20,
+  "struct": "v1 (376 B), unchanged"
+ },
+ "change_summary": [
+  "driver/render BuildId 60601 -> 60602",
+  "DiagDrainKeys bounded at UNIXNU_DIAG_DRAIN_MAX=32 reads, reports count + cap flag",
+  "after a capped drain a key is only accepted once ReadKeyStroke reports no-key",
+  "BUILD line carries mode (G/T), drained count and cap flag (!) - still 20 lines",
+  "page exit reason (1 countdown, 2 key) logged through UniXNULog",
+  "120 s fallback to the manual menu is unconditional; no auto-boot"
+ ],
+ "host_tests": {
+  "page": {
+   "scenarios": 26,
+   "result": "PASS",
+   "log": "build-logs/p0-6a1/page-host-test.log",
+   "external_timeout_s": 120,
+   "covered": [
+    "no key",
+    "always-key keyboard",
+    "queue 100 over cap",
+    "cap exactly at limit",
+    "key at 12 s",
+    "device error",
+    "no input device",
+    "text branch + always-key",
+    "first frame",
+    "120 s countdown",
+    "geometry"
+   ]
+  },
+  "formatter": {
+   "scenarios": 15,
+   "result": "PASS",
+   "log": "build-logs/p0-6a1/formatter-test.log"
+  }
+ },
+ "utf16_correction": {
+  "finding": "the P0-6A \"MISSING CONTINUE TO MENU IN\" was an ASCII-only check artifact",
+  "evidence": "UTF-16LE occurrences in the extracted app: CONTINUE TO MENU IN @99680, PRESS ANY KEY @99734, CONTINUE IN @98418, (any key) @98452",
+  "action": "verify script now checks both ASCII and UTF-16LE"
+ },
+ "constraints_respected": {
+  "offline_only": true,
+  "phone_not_touched": true,
+  "no_fastboot": true,
+  "vendor_boot_untouched": true,
+  "kernel_untouched": true,
+  "fat_untouched": true,
+  "build_60601_preserved": true,
+  "diag2_diag5_preserved": true
+ }
+}

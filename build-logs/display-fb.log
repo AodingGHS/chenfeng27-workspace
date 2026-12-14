@@ -1,0 +1,67 @@
+=== framebuffer base + geometry references (0xE3940000 / 1236 / 2750) ===
+/mnt/e/新建文件夹 (2)/ios27/check_memory.py:147:    base, row, width, height, depth = 0xe3940000, 4944, 1236, 2750, 32
+/mnt/e/新建文件夹 (2)/ios27/check_memory.py:175:    splash, = ((a,b) for a,b,name in fixed if name == "splash_region")
+/mnt/e/新建文件夹 (2)/ios27/check_memory.py:176:    require((*splash, "Display_Reserved") in mu, "display range differs from Mu")
+/mnt/e/新建文件夹 (2)/ios27/handoff.cpp:56:    Boot_Video v{0xe3940000,1,4944,1236,2750,32};
+/mnt/e/新建文件夹 (2)/ios27/handoff.cpp:57:    constexpr uint64_t size=4944ULL*2750;
+/mnt/e/新建文件夹 (2)/ios27/handoff.cpp:62:    v.v_height=2750; v.v_baseAddr=UINT64_MAX-3; assert(!cf27VideoFits(&v,size));
+/mnt/e/新建文件夹 (2)/ios27/stage_memory_review.py:33:visible = [span(r) for r in outside] + [select("ramoops_region"),xbl,select("splash_region"),
+/mnt/e/新建文件夹 (2)/ios27/test_memory.py:82:        base = 0xe3940000
+/mnt/e/新建文件夹 (2)/ios27/test_memory.py:83:        end = base + 4944 * 2750
+/mnt/e/新建文件夹 (2)/ios27/test_memory.py:89:            framebuffer((base, end), dsc.replace("1236", "1237"))
+/mnt/e/新建文件夹 (2)/chenfeng-mu/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc:62:  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1236
+/mnt/e/新建文件夹 (2)/chenfeng-mu/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc:63:  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|2750
+/mnt/e/新建文件夹 (2)/chenfeng-mu/Platforms/Xiaomi/chenfengPkg/chenfeng.dsc:64:  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth|32
+/mnt/e/新建文件夹 (2)/chenfeng-mu/Platforms/Xiaomi/chenfengPkg/Library/MemoryMapLib/MemoryMapLib.c:40:  {"Display_Reserved",    0xE3940000, 0x02B00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/android-20261214/adb.txt:393:NODE splash_region
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/android-20261214/android.json:340:    "splash_region": [
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/android-20261214/repeat.txt:393:NODE splash_region
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/android-20261214/root-adb.txt:156:[    0.000000] OF: reserved mem: 0x00000000e3940000..0x00000000e643ffff (44032 KiB) map non-reusable splash_region
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/android-20261214/root-adb.txt:266:PROP reserved-memory/splash_region/reg
+/mnt/e/新建文件夹 (2)/build-logs/sm8635/android-20261214/root-memory.json:902:      "name": "splash_region",
+
+=== check_memory.py framebuffer() ===
+143-
+144-
+145:def framebuffer(splash, dsc):
+146-    # Transcribed from the DARWINBOOT video line in 1797123318261.jpg.
+147-    base, row, width, height, depth = 0xe3940000, 4944, 1236, 2750, 32
+148-    for key, value in (("Width", width), ("Height", height), ("ColorDepth", depth)):
+149-        entries = re.findall(r"^\s*\w+\.PcdFrameBuffer"+key+r"\s*\|\s*(\d+)\s*$", dsc, re.M)
+150-        require(entries == [str(value)], "Mu display "+key)
+151-    require(width * depth == row * 8, "photo stride inconsistent")
+152-    end = base + height * row
+153-    require(base == splash[0] and end <= splash[1], "frame outside splash region")
+154-    return dict(photo="1797123318261.jpg", width=width, height=height, depth=depth, row_bytes=row,
+155-                start=hex(base), end_exclusive=hex(end), frame_bytes=row*height)
+156-
+157-
+158-def main():
+159-    base, digest = stock_fdt()
+160-    msm = tuple(dt.read_fdt(base).cells("qcom,msm-id"))
+161-    data = (root/"out/dtbo_stock.img").read_bytes()
+162-    require(hashlib.sha256(data).hexdigest() == DTBO_SHA, "unexpected DTBO image")
+163-    index, overlay = choose(data, msm)
+164-    merged = merge(base, overlay)
+165-    fixed, dynamic, unknown = regions(merged)
+
+=== BootArgs.h video section ===
+16:  UINT64  Video[6];
+17-  UINT32  MachineType;
+18-  UINT32  TreePadding;
+19-  UINT64  DeviceTree;
+20-  UINT32  DeviceTreeLength;
+21-  CHAR8   CommandLine[1024];
+22-  UINT32  FlagsPadding;
+23-  UINT64  BootFlags;
+24-  UINT64  MemorySizeActual;
+25-} DARWIN_BOOT_ARGS;
+26-
+27-STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, DeviceTree) == 0x60, "DT ABI");
+28:STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, Video) == 0x28, "video ABI");
+29-STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, CommandLine) == 0x6c, "command line ABI");
+30-STATIC_ASSERT (OFFSET_OF (DARWIN_BOOT_ARGS, MemorySizeActual) == 0x478, "memory ABI");
+31-STATIC_ASSERT (sizeof (DARWIN_BOOT_ARGS) == 0x480, "boot_args ABI");
+32-
+33-#endif
+DISPLAY_FB_DONE

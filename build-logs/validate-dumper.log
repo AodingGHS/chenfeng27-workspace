@@ -1,0 +1,30 @@
+=== local legacy kernel.macho files ===
+build-logs/run/kernel.macho  51269632 bytes
+out/kernel.macho  55967744 bytes
+
+=== run the dumper on the legacy control (should be accepted) ===
+accepted: True
+checks: {
+  "magic": true,
+  "cpu": true,
+  "subtype": true,
+  "filetype": true,
+  "has_entry": true,
+  "has_segments": true,
+  "entry_executable": true,
+  "entry_aligned": true,
+  "base_page_aligned": true,
+  "no_segment_overlap": true,
+  "segment_bounds": true,
+  "span_within_window": true
+}
+base: 0xfffffff00427c000 end: 0xfffffff00830d000 span: 0x4091000
+entry: 0xfffffff00743c488
+banner: Darwin Kernel Version 23.6.0: Fri Dec 11 02:44:37 CST 2026; sx:ios-obj/DEVELOPMENT_ARM64_BCM2837
+segments: [('__TEXT', '0xfffffff007004000', '0x168000'), ('__DATA_CONST', '0xfffffff00716c000', '0xf4000'), ('__TEXT_EXEC', '0xfffffff007260000', '0x7e8000'), ('__KLD', '0xfffffff007a48000', '0x4000'), ('__LASTDATA_CONST', '0xfffffff007a4c000', '0x4000'), ('__KLDDATA', '0xfffffff007a50000', '0x4000'), ('__DATA', '0xfffffff007a54000', '0x14c000'), ('__BOOTDATA', '0xfffffff007ba0000', '0x8c000'), ('__PRELINK_TEXT', '0xfffffff00427c000', '0x6a4000'), ('__PRELINK_INFO', '0xfffffff0082d8000', '0x35000'), ('__PLK_TEXT_EXEC', '0xfffffff004920000', '0x1380000'), ('__PRELINK_DATA', '0xfffffff006adc000', '0x154000'), ('__PLK_DATA_CONST', '0xfffffff005ca0000', '0x364000'), ('__LINKINFO', '0xfffffff007c2c000', '0x44000'), ('__LINKEDIT', '0xfffffff007c70000', '0x668000')]
+exit=0
+
+=== cross-check with check_loader_header.py (existing harness) ===
+{'path': 'ios27/inputs/24A446/d93ap/kernelcache.decompressed', 'sha256': 'fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95', 'bytes': 77987840, 'banner': 'Darwin Kernel Version 27.0.0: Thu Aug 13 21:39:16 PDT 2026; root:xnu-13432.2.10~2/RELEASE_ARM64_T8140', 'darwin': '27.0.0', 'mach_type': 12, 'tree_bytes': 0, 'parser_accepted': False, 'stage': 'fileset', 'rejection_line': 264, 'condition': 'if (EFI_ERROR (Status) || (Member.Entry != Kernel->Entry)) { return EFI_LOAD_ERROR; }', 'root_virtual_base': '0xfffffff007004000', 'root_virtual_entry': '0xfffffff00b42c000', 'root_span': 77987840, 'root_offset': '0x4000', 'member_header': '0x8000', 'member_virtual_entry': '0xffffffe00eb1c000', 'entries_match': False, 'member_rejection_line': 206, 'member_entry_executable': False}
+exit=0
+VALIDATE_DUMPER_DONE

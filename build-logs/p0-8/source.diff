@@ -1,0 +1,283 @@
+diff -ruN /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/Boot.c /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/Boot.c
+--- /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/Boot.c	2026-12-14 07:10:12.000000000 +0800
++++ /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/Boot.c	2026-12-14 09:39:05.057778780 +0800
+@@ -6,6 +6,7 @@
+ **/
+ 
+ #include "Internal.h"
++VOID P8Mark (CONST CHAR16 *Name);
+ 
+ #include <Guid/Fdt.h>
+ #include <Protocol/UniXNULoader.h>
+@@ -55,6 +56,7 @@
+   UNIXNU_LOADER_KEXT             *Kexts;
+   UINTN                         KextCount;
+ 
++  P8Mark (L"05 FIND LOADER");
+   Status = gBS->LocateProtocol (&gUniXNULoaderProtocolGuid, NULL, (VOID **)&Loader);
+   if (EFI_ERROR (Status)) {
+     UniXNULog ("xnu: no loader protocol installed; UniXNU does not provide one");
+@@ -68,6 +70,7 @@
+     return EFI_UNSUPPORTED;
+   }
+ 
++  P8Mark (L"06 KEXTS");
+   Status = UniXNUStageKexts (Config, Entry, &Kexts, &KextCount);
+   if (EFI_ERROR (Status)) {
+     return Status;
+@@ -90,6 +93,7 @@
+   Request.Kexts          = Kexts;
+   Request.KextCount      = KextCount;
+   UniXNULog ("xnu: handing off %u staged kext(s) to loader", (UINT32)KextCount);
++  P8Mark (L"07 CALL LOADER");
+   Status = Loader->Boot (Loader, &Request);
+   UniXNUFreeKexts (Kexts, KextCount);
+   return Status;
+@@ -132,12 +136,14 @@
+   InitrdSize   = 0;
+   InitrdHandle = NULL;
+ 
++  P8Mark (L"03 VARIABLES");
+   UniXNUSetEntryVariables (Entry);
+ 
+   if (EFI_ERROR (EfiGetSystemConfigurationTable (&gFdtTableGuid, &FirmwareFdt))) {
+     FirmwareFdt = NULL;
+   }
+ 
++  P8Mark (L"04 DEVICE TREE");
+   Status = UniXNUPrepareDeviceTree (Config, Entry, &Fdt, &FdtSize);
+   if (EFI_ERROR (Status)) {
+     return Status;
+diff -ruN /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/DiagRender.c /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/DiagRender.c
+--- /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/DiagRender.c	2026-12-14 09:03:41.024941228 +0800
++++ /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/DiagRender.c	2026-12-14 09:39:05.056374174 +0800
+@@ -60,7 +60,7 @@
+     }
+   }
+ 
+-  Trace.BuildId = 60603;
++  Trace.BuildId = 60801;
+   Count = UniXNUDiagFormat (&Trace, Lines);
+   if (Count == 20) {
+     P6Display (Lines);
+diff -ruN /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/Main.c /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/Main.c
+--- /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/Main.c	2026-12-14 08:07:58.000000000 +0800
++++ /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/Main.c	2026-12-14 09:39:05.057327082 +0800
+@@ -7,6 +7,17 @@
+ 
+ #include "Internal.h"
+ 
++STATIC UNIXNU_UI *mP8Ui;
++STATIC CONST CHAR16 *mP8Stage;
++VOID P8Mark (CONST CHAR16 *Name);
++VOID P8Mark (CONST CHAR16 *Name)
++{
++  mP8Stage = Name;
++  if (mP8Ui != NULL) {
++    UniXNUUiDrawStatus (mP8Ui, 0, Name);
++  }
++}
++
+ #include <Protocol/SerialIo.h>
+ 
+ STATIC EFI_SERIAL_IO_PROTOCOL  *mSerial;
+@@ -131,6 +142,13 @@
+   Countdown = FALSE;
+   for ( ; ;) {
+     Index  = UniXNUMenuRun (&Ui, &Config, Countdown);
++    if (Index >= Config.EntryCount) {
++      // Keep the error visible, then reinitialize the menu.
++      gBS->Stall (2000000);
++      continue;
++    }
++    mP8Ui = &Ui;
++    P8Mark (L"01 SELECT");
+     Entry  = &Config.Entries[Index];
+     BootCopy = *Entry;
+     if (Entry->Confirm != NULL) {
+@@ -164,6 +182,7 @@
+       continue;
+     }
+ 
++    P8Mark (L"02 BOOT ENTRY");
+     Status = UniXNUBootEntry (ImageHandle, &Config, &BootCopy);
+     if ((Entry->Type == UniXNUEntryAction) && (Entry->Action == UniXNUActionExit)) {
+       return EFI_SUCCESS;
+@@ -173,7 +192,7 @@
+     // The payload returned or failed: back to the menu, without the
+     // countdown so a broken default cannot loop on a machine with input.
+     //
+-    UnicodeSPrint (Ui.Notice, sizeof (Ui.Notice), L"'%s' returned: %r", Entry->Title, Status);
++    UnicodeSPrint (Ui.Notice, sizeof (Ui.Notice), L"%s RET %016lx", mP8Stage, (UINT64)Status);
+     UniXNULog ("menu: entry %u returned %r", (UINT32)Index, Status);
+     gBS->SetWatchdogTimer (0, 0, 0, NULL);
+     Countdown = FALSE;
+diff -ruN /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/Menu.c /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/Menu.c
+--- /home/sx/chenfeng-local/p06c.work/package/UniXNUPkg/Library/UniXNULib/Menu.c	2026-12-14 07:10:12.000000000 +0800
++++ /home/sx/chenfeng-local/p08.work/package/UniXNUPkg/Library/UniXNULib/Menu.c	2026-12-14 09:39:05.056853604 +0800
+@@ -107,17 +107,16 @@
+   INTN           LastShownSecond;
+   UINTN          Count;
+ 
++  UINT32 P8Ticks = 0, P8Keys = 0;
++  CHAR16 P8Line[72];
++
+   Count    = Config->EntryCount;
+   Selected = Config->DefaultIndex;
+   HasInput = (CountInputDevices () > 0);
+ 
+-  if (!Countdown) {
+-    RemainingMs = HasInput ? -1 : (INTN)Config->FallbackTimeout * 1000;
+-  } else if (Config->Timeout < 0) {
+-    RemainingMs = HasInput ? -1 : (INTN)Config->FallbackTimeout * 1000;
+-  } else {
+-    RemainingMs = Config->Timeout * 1000;
+-  }
++  // Diagnostic menu: never choose an entry without a key.
++  (VOID)Countdown;
++  RemainingMs = -1;
+ 
+   RotateMs = Config->RotateSeconds * 1000;
+   if (!HasInput && (RotateMs == 0)) {
+@@ -129,12 +128,7 @@
+     UniXNUUiDrawEntry (Ui, Config, Index, Index == Selected);
+   }
+ 
+-  UniXNUUiDrawStatus (
+-    Ui,
+-    1,
+-    HasInput ? L"Up/Down: select    Enter: boot    1-9: boot entry    Esc: stop timer"
+-             : L"No input device: the default entry boots when the timer ends"
+-    );
++  UniXNUUiDrawStatus (Ui, 1, L"KEY 0  S=---- U=----");
+   if (Ui->Notice[0] != L'\0') {
+     UniXNUUiDrawStatus (Ui, 2, Ui->Notice);
+   }
+@@ -149,17 +143,17 @@
+     (UINT32)RotateMs
+     );
+ 
+-  if (RemainingMs == 0) {
+-    UniXNULog ("menu: timeout 0, booting default");
+-    return Config->DefaultIndex;
+-  }
+-
+   Status = gBS->CreateEvent (EVT_TIMER, TPL_CALLBACK, NULL, NULL, &Timer);
+   if (EFI_ERROR (Status)) {
+-    return Config->DefaultIndex;
++    UniXNUUiDrawStatus (Ui, 0, L"TIMER CREATE FAIL");
++    return MAX_UINTN;
++  }
++  Status = gBS->SetTimer (Timer, TimerPeriodic, EFI_TIMER_PERIOD_MILLISECONDS (TICK_MS));
++  if (EFI_ERROR (Status)) {
++    gBS->CloseEvent (Timer);
++    UniXNUUiDrawStatus (Ui, 0, L"TIMER START FAIL");
++    return MAX_UINTN;
+   }
+-
+-  gBS->SetTimer (Timer, TimerPeriodic, EFI_TIMER_PERIOD_MILLISECONDS (TICK_MS));
+ 
+   EventCount = 0;
+   Events[EventCount++] = Timer;
+@@ -180,18 +174,18 @@
+ 
+     Status = gBS->WaitForEvent (EventCount, Events, &Signaled);
+     if (EFI_ERROR (Status)) {
++      UnicodeSPrint (P8Line, sizeof (P8Line), L"WAIT FAIL %016lx", (UINT64)Status);
++      UniXNUUiDrawStatus (Ui, 0, P8Line);
++      Selected = MAX_UINTN;
+       break;
+     }
+ 
+     Previous = Selected;
+     if (Signaled == 0) {
+-      if (RemainingMs > 0) {
+-        RemainingMs -= TICK_MS;
+-        if (RemainingMs <= 0) {
+-          UniXNULog ("menu: timeout, booting default %u", (UINT32)Config->DefaultIndex);
+-          Selected = Config->DefaultIndex;
+-          break;
+-        }
++      if (++P8Ticks % 10 == 1) {
++        UnicodeSPrint (P8Line, sizeof (P8Line), L"60801 MENU tick=%u IN=%u",
++                       P8Ticks, (UINT32)HasInput);
++        UniXNUUiDrawStatus (Ui, 0, P8Line);
+       }
+ 
+       if (!UserActive && (RotateMs > 0) && (Count > 1)) {
+@@ -202,9 +196,15 @@
+         }
+       }
+     } else {
+-      if (EFI_ERROR (gST->ConIn->ReadKeyStroke (gST->ConIn, &Key))) {
++      Status = gST->ConIn->ReadKeyStroke (gST->ConIn, &Key);
++      if (EFI_ERROR (Status)) {
++        UnicodeSPrint (P8Line, sizeof (P8Line), L"READ FAIL %016lx", (UINT64)Status);
++        UniXNUUiDrawStatus (Ui, 1, P8Line);
+         continue;
+       }
++      UnicodeSPrint (P8Line, sizeof (P8Line), L"KEY %u S=%04x U=%04x",
++                     ++P8Keys, (UINT32)Key.ScanCode, (UINT32)Key.UnicodeChar);
++      UniXNUUiDrawStatus (Ui, 1, P8Line);
+ 
+       if (!UserActive) {
+         //
+diff -ruN /home/sx/chenfeng-local/p06c.work/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c /home/sx/chenfeng-local/p08.work/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+--- /home/sx/chenfeng-local/p06c.work/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c	2026-12-14 07:10:12.000000000 +0800
++++ /home/sx/chenfeng-local/p08.work/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c	2026-12-14 09:39:05.060249533 +0800
+@@ -1019,6 +1019,7 @@
+   UINTN                           UnusedPilCount;
+ 
+   (VOID)This;
++  DiagDraw (L"P8 08 DARWINBOOT", 0);
+   if ((Request == NULL) || (Request->Volume == NULL) || (Request->KernelPath == NULL)) { return EFI_INVALID_PARAMETER; }
+   if ((Request->KextCount != 0) || (Request->DeviceTree != NULL) || (Request->DeviceTreeSize != 0) ||
+       (DarwinCurrentEl () != 4)) {
+@@ -1055,12 +1056,15 @@
+   Excluded = NULL;
+   ExcludedCount = 0;
+   Capacity = 0;
++  DiagDraw (L"P8 09 VOLUME", 1);
+   Status = gBS->HandleProtocol (Request->Volume, &gEfiSimpleFileSystemProtocolGuid, (VOID **)&Fs);
+   if (EFI_ERROR (Status)) { return Status; }
+   Status = Fs->OpenVolume (Fs, &Root);
+   if (EFI_ERROR (Status)) { return Status; }
++  DiagDraw (L"P8 10 READ KERNEL", 2);
+   Status = ReadFile (Root, Request->KernelPath, KERNEL_LIMIT, &Image, &ImageSize);
+   if (EFI_ERROR (Status)) { goto Fail; }
++  DiagDraw (L"P8 11 PARSE KERNEL", 3);
+   Status = ParseKernel (Image, ImageSize, &Kernel);
+   if (EFI_ERROR (Status)) { goto Fail; }
+   Length = StrSize (Request->KernelPath);
+@@ -1068,6 +1072,7 @@
+   if (TreePath == NULL) { Status = EFI_OUT_OF_RESOURCES; goto Fail; }
+   CopyMem (TreePath, Request->KernelPath, Length);
+   StrCatS (TreePath, Length / sizeof (CHAR16) + 11, L".adt");
++  DiagDraw (L"P8 12 READ ADT", 4);
+   Status = ReadFile (Root, TreePath, SIZE_16MB, &Tree, &TreeSize);
+   if (EFI_ERROR (Status)) { goto Fail; }
+   Offset = 0;
+@@ -1096,6 +1101,7 @@
+   }
+   CopyMem (TreePath, Request->KernelPath, Length);
+   StrCatS (TreePath, Length / sizeof (CHAR16) + 11, L".trustcache");
++  DiagDraw (L"P8 13 READ TRUSTCACHE", 5);
+   Status = ReadFile (Root, TreePath, SIZE_16MB, &TrustCaches, &TrustCacheSize);
+   if (EFI_ERROR (Status) && (Status != EFI_NOT_FOUND)) { goto Fail; }
+   if (TrustCaches != NULL) {
+@@ -1145,6 +1151,7 @@
+     Status = EFI_COMPROMISED_DATA;
+     goto Fail;
+   }
++  DiagDraw (L"P8 14 VIDEO / MEMORY", 6);
+   Status = ReadBootVideo (Video);
+   if (EFI_ERROR (Status)) { goto Fail; }
+   RamdiskBytes = ALIGN_VALUE (KeepPacked ? Request->RamdiskSize : RamdiskExpandedSize, EFI_PAGE_SIZE);
+@@ -1263,6 +1270,7 @@
+   FreePool (TreePath); TreePath = NULL;
+   Root->Close (Root); Root = NULL;
+   // Every file is read; the block device is asked once more, and only for a tree that wants the record.
++  DiagDraw (L"P8 15 BEFORE MAP", 7);
+   Status = GetMap (&Map, &Capacity, &MapSize, &Key, &Stride);
+   if (EFI_ERROR (Status)) { goto Fail; }
+   FirmwareFdt = ((InputsOffset != MAX_UINTN) || (OutsideOffset != MAX_UINTN)) ? LocateFirmwareFdt (Map, MapSize, Stride) : 0;

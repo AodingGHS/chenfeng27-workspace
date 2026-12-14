@@ -1,0 +1,31 @@
+at 2026-12-14T08:40:02+08:00
+=== PIXEL macro ===
+sed: -e expression #1, char 1: unknown command: `,'
+
+=== UI mode enum + glyph macros ===
+520-  UniXNUUiText,
+521-  UniXNUUiHeadless
+522:} UNIXNU_UI_MODE;
+523-
+524-typedef struct {
+525-  UNIXNU_UI_MODE                      Mode;
+526-  EFI_GRAPHICS_OUTPUT_PROTOCOL    *Gop;
+527-  UINT32                          Width;
+528-  UINT32                          Height;
+529-  UINTN                           Scale;
+530-  BOOLEAN                         Portrait;         ///< Column layout for a tall panel.
+/home/sx/chenfeng-local/p06a.work/package/UniXNUPkg/Library/UniXNULib/Internal.h:501:#define UNIXNU_GLYPH_WIDTH   8
+/home/sx/chenfeng-local/p06a.work/package/UniXNUPkg/Library/UniXNULib/Internal.h:502:#define UNIXNU_GLYPH_HEIGHT  19
+/home/sx/chenfeng-local/p06a.work/package/UniXNUPkg/Include/Protocol/UniXNUDiag.h:178:#define UNIXNU_DIAG_LINE_MAX  56
+/home/sx/chenfeng-local/p06a.work/package/UniXNUPkg/Include/Protocol/UniXNUDiag.h:179:#define UNIXNU_DIAG_LINES     22
+
+=== the page function region in Ui.c (line numbers) ===
+950:#define UNIXNU_DIAG_FORCED_MS  10000
+958:DiagDrainKeys (
+973:UniXNUUiShowDiagPage (
+1015:      if (ElapsedMs >= UNIXNU_DIAG_FORCED_MS) {
+1016:        if (ElapsedMs == UNIXNU_DIAG_FORCED_MS) {
+1070:    if (ElapsedMs >= UNIXNU_DIAG_FORCED_MS) {
+1071:      if (ElapsedMs == UNIXNU_DIAG_FORCED_MS) {
+1081 /home/sx/chenfeng-local/p06a.work/package/UniXNUPkg/Library/UniXNULib/Ui.c
+DEPS_DONE

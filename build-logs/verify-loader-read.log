@@ -1,0 +1,86 @@
+=== DarwinBoot.c includes (first 30 lines) ===
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+#include <Uefi.h>
+#include <Guid/FileInfo.h>
+#include <Library/BaseLib.h>
+#include <Library/BaseMemoryLib.h>
+#include <Library/DebugLib.h>
+#include <Library/MemoryAllocationLib.h>
+#include <Library/UefiBootServicesTableLib.h>
+#include <Library/PrintLib.h>
+#include <Library/UefiLib.h>
+#include <Guid/HobList.h>
+#include <Protocol/UniXNULoader.h>
+#include <Protocol/BlockIo.h>
+#include <Protocol/Decompress.h>
+#include <Protocol/LoadedImage.h>
+#include <Protocol/GraphicsOutput.h>
+#include <Protocol/SimpleFileSystem.h>
+#include "BootArgs.h"
+#include "BootVideo.h"
+#include "PackedRamdisk.h"
+#include "WindowSize.h"
+#include "MemoryWindow.h"
+#include "LoaderInputs.h"
+#include "ChenfengMap.h"
+
+#define WINDOW_SIZE  SIZE_256MB
+#define BLOCK_SIZE   SIZE_2MB
+// The largest kernel file read: the default window. A macOS kernel collection is about 137 MiB; the window check
+// below still bounds the kernel with everything placed after it.
+#define KERNEL_LIMIT SIZE_256MB
+
+=== headers in the Driver dir ===
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/BootArgs.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/BootVideo.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/ChenfengMap.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/DiagFont.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/LoaderInputs.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/MemoryWindow.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/PackedRamdisk.h
+/mnt/e/新建文件夹 (2)/chenfeng-handoff/DarwinBootPkg/Driver/WindowSize.h
+
+=== struct KERNEL/SEGMENT/LAYOUT + WINDOW_SIZE definitions ===
+26:#define WINDOW_SIZE  SIZE_256MB
+27:#define BLOCK_SIZE   SIZE_2MB
+30:#define KERNEL_LIMIT SIZE_256MB
+31:#define MAX_SEGMENTS 64
+33:typedef struct {
+39:} SEGMENT;
+41:typedef struct {
+42:  SEGMENT  Segments[MAX_SEGMENTS];
+47:} KERNEL;
+50:typedef struct {
+58:} LAYOUT;
+136:ParseKernelHeader (CONST UINT8 *Data, UINTN Size, UINTN Header, KERNEL *Kernel)
+145:  SEGMENT  *Segment;
+170:          (Kernel->Count == MAX_SEGMENTS)) { return EFI_LOAD_ERROR; }
+178:        if ((Segment->Size > WINDOW_SIZE) || (Segment->Address > MAX_UINT64 - Segment->Size) ||
+205:      (Kernel->Base > MAX_UINT64 - WINDOW_SIZE) ||
+206:      (Kernel->End - Kernel->Base > WINDOW_SIZE - SIZE_2MB)) { return EFI_LOAD_ERROR; }
+214:ParseKernel (CONST UINT8 *Data, UINTN Size, KERNEL *Kernel)
+217:  KERNEL     Member;
+227:  SEGMENT    *Child;
+228:  SEGMENT    *Parent;
+554:AllocateWindow (KERNEL *Kernel, UINT64 WindowSize, EFI_PHYSICAL_ADDRESS *Address)
+585:    Candidate = ALIGN_VALUE (Descriptor->PhysicalStart, BLOCK_SIZE) + (Kernel->Base & (BLOCK_SIZE - 1));
+613:AllocateSpan (KERNEL *Kernel, UINT64 WindowSize, UINT64 HeadSize, EFI_PHYSICAL_ADDRESS *Address)
+635:    Candidate = DarwinWindowStart (Map, Size, Stride, BLOCK_SIZE, Kernel->Base & (BLOCK_SIZE - 1), HeadSize, WindowSize,
+658:  CONST KERNEL  *Kernel,
+664:  LAYOUT        *Layout
+965:  KERNEL                          Kernel;
+995:  LAYOUT                          Layout;
+1062:  Status = ReadFile (Root, Request->KernelPath, KERNEL_LIMIT, &Image, &ImageSize);
+
+=== cut markers used by check_loader_header.py ===
+26:#define WINDOW_SIZE  SIZE_256MB
+60:STATIC EFI_HANDLE  mImage;
+68:STATIC UINT32 U32 (CONST VOID *P) { return ReadUnaligned32 ((CONST UINT32 *)P); }
+71:STATIC
+88:STATIC
+134:STATIC
+212:STATIC
+290:STATIC
+428:STATIC
+458:STATIC
+VERIFY_LOADER_READ_DONE

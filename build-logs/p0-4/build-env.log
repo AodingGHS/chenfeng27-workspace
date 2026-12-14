@@ -1,0 +1,46 @@
+build env at 2026-12-14T08:10:13+08:00
+
+=== staging mu/Conf ===
+total 164
+drwxr-xr-x  3 sx sx   4096 Dec 14 08:08 .
+drwxr-xr-x 13 sx sx   4096 Dec 14 08:08 ..
+-rw-r--r--  1 sx sx    142 Dec 14 08:08 .AutoGenIdFile.txt
+drwxr-xr-x  2 sx sx   4096 Dec 14 08:08 .cache
+-rwxr-xr-x  1 sx sx  32963 Dec 10 08:43 build_rule.txt
+-rw-r--r--  1 sx sx   4840 Dec 10 08:43 target.txt
+-rw-r--r--  1 sx sx 106487 Dec 10 08:43 tools_def.txt
+--- target.txt
+#
+#  Copyright (c) 2006 - 2019, Intel Corporation. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+#  ALL Paths are Relative to WORKSPACE
+
+#  Separate multiple LIST entries with a SINGLE SPACE character, do not use comma characters.
+#  Un-set an option by either commenting out the line, or not setting a value.
+
+#
+#  PROPERTY              Type       Use         Description
+#  ----------------      --------   --------    -----------------------------------------------------------
+#  ACTIVE_PLATFORM       Filename   Recommended Specify the WORKSPACE relative Path and Filename
+#                                               of the platform description file that will be used for the
+#                                               build. This line is required if and only if the current
+#                                               working directory does not contain one or more description
+#                                               files.
+ACTIVE_PLATFORM       = EmulatorPkg/EmulatorPkg.dsc
+--- any PACKAGES_PATH config
+
+=== build_uefi.py: where the PACKAGES_PATH comes from ===
+97:def get_device_package_path (device: str) -> Path | None:
+99:    package_name = f"{device}Pkg"
+102:    search_patterns = [f"*/{package_name}", f"*/*/{package_name}"]
+433:    device_package_path = get_device_package_path (ctx.device)
+434:    if device_package_path is None:
+479:    device_script_path = device_package_path / "DeviceBuild.py"
+481:        logger.error (f"The Device Build Script isn't Present in \"{device_package_path}\"!")
+
+=== the build log's PACKAGES_PATH line (staging run) ===
+INFO - PACKAGES_PATH    = /home/sx/chenfeng-local/p04diag/mu:/home/sx/chenfeng-local/p04diag/mu/Platforms/Xiaomi:/home/sx/chenfeng-local/p04diag/mu/Common/Mu:/home/sx/chenfeng-local/p04diag/mu/Common/Mu_OEM_Sample:/home/sx/chenfeng-local/p04diag/mu/Mu_Basecore:/home/sx/chenfeng-local/p04diag/mu/Silicon/Qualcomm:/home/sx/chenfeng-local/p04diag/mu/Silicon/Silicium:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI:/home/sx/chenfeng-local/p04diag/mu/Silicium-ACPI/Platforms/Xiaomi:/home/sx/chenfeng-lo
+BUILD_ENV_DONE

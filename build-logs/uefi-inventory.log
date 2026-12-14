@@ -1,0 +1,41 @@
+=== local UEFI / boot images ===
+-rwxrwxrwx 1 sx sx  1155072 Dec 11 00:15 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-armdry.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 10 22:47 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 11 00:48 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb2.img
+-rwxrwxrwx 1 sx sx 18042880 Dec 10 09:33 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-debug.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 11 02:19 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 11 00:41 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fastboot.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 11 12:00 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fbreboot.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 13 02:47 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-handoff.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 13 08:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-ios27-cpu.img
+-rwxrwxrwx 1 sx sx  1142784 Dec 14 00:21 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review.img
+-rwxrwxrwx 1 sx sx  1159168 Dec 14 01:29 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review2.img
+-rwxrwxrwx 1 sx sx  1159168 Dec 14 02:03 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review3.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 11 00:21 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-miscprobe.img
+-rwxrwxrwx 1 sx sx  1155072 Dec 10 22:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-nojump.img
+-rwxrwxrwx 1 sx sx 17928192 Dec 10 09:51 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+-rwxrwxrwx 1 sx sx  1150976 Dec 10 09:23 /mnt/e/新建文件夹 (2)/out/Mu-chenfeng.img
+-rwxrwxrwx 1 sx sx  3145728 Dec 10 09:48 /mnt/e/新建文件夹 (2)/out/SILICIUM_UEFI.fd
+
+=== sha256 of the candidates ===
+80cd55461fb7a114730ca482f78444bfd41779d2e7d585ea3ece861de1b88c7c  /mnt/e/新建文件夹 (2)/out/SILICIUM_UEFI.fd
+6059983d008ffc53062888d490aef69ca7e73c8c6c50adcd790a18870598e6b3  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-armdry.img
+e6f811d899b38190483372058f56bc505740cb93dbee003f698ba127820ac081  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb.img
+26b8576f2a2138dc2b8d733c50e46bb02c94558372980fbf6500a26d4655a352  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-crumb2.img
+dfeb596cd85af9629441835825fd17d276bb125bd8541cc9652284e5142df226  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-debug.img
+fd4ee9f6a74f47675fba20536bf290d89d852d94ba640459d1144598627fb207  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-diag.img
+85031a3ec5ca36c2d4f9686f39728ee7cd8e72e6bfc591230ffcc719d5e7d996  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fastboot.img
+5587a2cf944dcd76fdfaa4fbb383c489d85291029d8fd9c6ad101593af4b0b5f  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-fbreboot.img
+c4db225e29a00c1caaedc3e8a5cee22b50db1d067463409d808c0e0f5202a6b1  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-handoff.img
+c34f59b8388f3e217cdde339379e1cc2f1977df90739bf1b29f1cee5c3b120ac  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-ios27-cpu.img
+4b0ab150d4182c8ee7f84fd88314db51be34f62d96f656448c394e4f0d85721b  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review.img
+4ca818c3ca8a083ca4b6ae95582a5b5b2520e83b878b4eb3ee664157355db668  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review2.img
+4fe658245119b89cb19c7d56594103e36d0cf31419f61fca9a2532064aecf4cb  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-memory-review3.img
+0ff6d153627155c36e26ad9bcfabbbf7de970377db7170818023bf5ae475e9a8  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-miscprobe.img
+b5d5c7bacd56287faca42f39095d7a9c9a94a3948dbe47fde8b2e6a84b71ffa1  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-nojump.img
+6e03436c9f2d91021ed94b442f6e741d6a08a2a3aa3b51737a13cd07851e9a20  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng-payload.img
+435890bc337f18179cec8efc98ef5365016c78ae20d94f905cc7db8e19c0dccc  /mnt/e/新建文件夹 (2)/out/Mu-chenfeng.img
+
+=== required component strings in the firmware volume ===
+/mnt/e/新建文件夹 (2)/scripts/uefi-inventory.sh: line 18: syntax error near unexpected token `>'
+/mnt/e/新建文件夹 (2)/scripts/uefi-inventory.sh: line 18: `  for s in UniXNURamDiskDxe UniXNULoader GopFrameBuffer GraphicsOutput SEC EntryArg gBS->HandleProtocol; do'

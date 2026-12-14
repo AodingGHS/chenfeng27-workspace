@@ -1,0 +1,58 @@
+=== XNU console/display source files ===
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/iso_font.c
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/video_console.c
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/serial_general.c
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/progress_meter_data.c
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/art/scalegear.c
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/video_scroll.c
+/home/sx/UniXNU-fork/out/feeds/xnu-3199e8bc/osfmk/console/serial_console.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/iso_font.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/video_console.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/serial_general.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/progress_meter_data.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/art/scalegear.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/video_scroll.c
+/home/sx/UniXNU-fork/out/chenfeng27/ios-27.0.1-24A446/chenfeng27/tree/.cache/xnu-work/osfmk/console/serial_console.c
+
+=== video_console / panic / GOP / framebuffer references in the fork tree ===
+/home/sx/UniXNU-fork/scripts/check-mobile-graphics-checkpoints.py
+/home/sx/UniXNU-fork/scripts/build-arm-driver.py
+/home/sx/UniXNU-fork/scripts/check-original-display-exception-checkpoints.py
+/home/sx/UniXNU-fork/scripts/debug_screen.py
+/home/sx/UniXNU-fork/scripts/check-boot-progress-code.py
+/home/sx/UniXNU-fork/scripts/check-mobile-graphics-client-checkpoints.py
+/home/sx/UniXNU-fork/scripts/check-mobile-display-provider.py
+/home/sx/UniXNU-fork/scripts/debug_terminal.py
+/home/sx/UniXNU-fork/scripts/probe-offline-gpu-transport.py
+/home/sx/UniXNU-fork/scripts/check-native-legacy-display.py
+/home/sx/UniXNU-fork/scripts/audit-mobile-graphics-userclient.py
+/home/sx/UniXNU-fork/scripts/check-display-client.py
+/home/sx/UniXNU-fork/scripts/check-gop-handoff-checkpoints.py
+/home/sx/UniXNU-fork/scripts/prepare-original-cpu-render-observer.py
+/home/sx/UniXNU-fork/scripts/debug_screen_viewer.html
+/home/sx/UniXNU-fork/scripts/policies/ipados-27.0.1-24A446/prelink-regression.json
+/home/sx/UniXNU-fork/scripts/audit-target-display-query.py
+/home/sx/UniXNU-fork/scripts/audit-mobile-graphics-legacy.py
+/home/sx/UniXNU-fork/scripts/compatibility.toml
+/home/sx/UniXNU-fork/scripts/add-gpu-plugin-data.py
+/home/sx/UniXNU-fork/scripts/make-data-seed.py
+/home/sx/UniXNU-fork/scripts/patch-xnu-entry-probe.py
+/home/sx/UniXNU-fork/scripts/audit-metal-api-surface.py
+/home/sx/UniXNU-fork/scripts/probe-native-legacy-display.py
+/home/sx/UniXNU-fork/scripts/build-xnu-4k-baseline.sh
+/home/sx/UniXNU-fork/scripts/unixnu/payload.py
+/home/sx/UniXNU-fork/scripts/check-system-framebuffer-client.py
+/home/sx/UniXNU-fork/scripts/check-original-display-mode.py
+/home/sx/UniXNU-fork/scripts/probe-darwinboot-xnu.py
+/home/sx/UniXNU-fork/scripts/prepare-air-nir-diagnostic.py
+
+=== CONFIG flags mentioning console/display/video/gop/fb ===
+
+=== arm64 arch profile: console-related config fragments ===
+/home/sx/UniXNU-fork/profiles/arch/arm64e/patches/xnu/series
+/home/sx/UniXNU-fork/profiles/arch/arm64/patches/xnu/series
+
+=== sheng/peridot display config (reference only, NOT to copy addresses) ===
+/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27-probe/configs/chenfeng27_defconfig:14:# No framebuffer, storage, GPU or network driver yet: the first goal is a kernel
+/mnt/e/新建文件夹 (2)/device-repos/UniXNU-chenfeng27-probe/package/prelink-regression.json:3:  "description": "chenfeng27 diagnostic stand-in. Calibrated from the prelink record of this board's native 4 KiB arm64e kernel against the 24A446 baseline: every missing/stubbed site below was observed once on this kernel. required_original_branches is empty because this kernel does not retain the two Apple branch relocations the profile names (IOMobileFramebufferLegacy's constructor and IOHIDDevice::handleOpen); re-derive both lists before any release, they are kernel-layout specific.",
+DISPLAY_INVENTORY_DONE

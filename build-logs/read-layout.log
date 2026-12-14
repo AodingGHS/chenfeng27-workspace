@@ -1,0 +1,10 @@
+root base: 0xfffffff007004000
+root end: 0xfffffff00c950000
+root span: 0x594c000 = 93634560
+root entry: 0xfffffff00ad82488
+root filetype: 12
+member entry: 0xfffffff00ad82488 entries_match: True
+
+VA base % 2MB (offset): 0x4000
+descriptor_start 0x8c0000000 + offset = pa = 0x8c0004000
+READ_LAYOUT_DONE

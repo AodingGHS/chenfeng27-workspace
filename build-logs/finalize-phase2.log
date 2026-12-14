@@ -1,0 +1,17 @@
+=== device repo: chenfeng27.dts ===
+   fac8498..98fe76e  main -> main
+device main: 98fe76e8b2ea27be05b799d88ffd5c174f3096a4
+
+=== workspace repo: checks + artifacts ===
+   b0cdba5..0c7f5ba  main -> main
+workspace main: 0c7f5ba53872f9bc8648fc1a2cdc84095ff54724
+
+=== final regression ===
+Ran 34 tests in 3.143s
+
+FAILED (failures=2)
+check_sm8635: exit 0
+check_adt_memory: exit 0
+check_selection: exit 0
+check_loader_layout: exit 0
+FINALIZE_PHASE2_DONE

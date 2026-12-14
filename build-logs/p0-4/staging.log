@@ -1,0 +1,44 @@
+staging at 2026-12-14T08:05:34+08:00
+
+=== copy package (source) ===
+=== copy drivers/DarwinBoot (source) ===
+=== copy mu (source only: exclude Build, .git, .venv) ===
+
+=== staging size ===
+2.5G	/home/sx/chenfeng-local/p04diag
+
+=== staging tree top ===
+/home/sx/chenfeng-local/p04diag:
+total 20
+drwxr-xr-x  5 sx sx 4096 Dec 14 08:05 .
+drwxr-xr-x 18 sx sx 4096 Dec 14 08:05 ..
+drwxr-xr-x  3 sx sx 4096 Dec 14 08:05 drivers
+drwxr-xr-x 12 sx sx 4096 Dec 14 07:11 mu
+drwxr-xr-x  4 sx sx 4096 Dec 14 07:10 package
+
+/home/sx/chenfeng-local/p04diag/mu:
+total 1460
+drwxr-xr-x 12 sx sx    4096 Dec 14 07:11 .
+drwxr-xr-x  5 sx sx    4096 Dec 14 08:05 ..
+drwxr-xr-x  5 sx sx    4096 Dec 10 08:43 .github
+-rw-r--r--  1 sx sx     100 Dec 10 08:43 .gitignore
+-rw-r--r--  1 sx sx     824 Dec 10 08:43 .gitmodules
+drwxr-xr-x 79 sx sx    4096 Dec 10 08:43 Binaries
+drwxr-xr-x  2 sx sx    4096 Dec 14 07:10 BootShim
+-rwxr-xr-x  1 sx sx    3718 Dec 10 08:43 Building.md
+drwxr-xr-x  4 sx sx    4096 Dec 10 08:43 Common
+drwxr-xr-x  2 sx sx    4096 Dec 14 07:10 Conf
+-rw-r--r--  1 sx sx    1884 Dec 10 08:43 LICENSE
+-rw-r--r--  1 sx sx 1155072 Dec 14 07:11 Mu-chenfeng.img
+drwxr-xr-x 30 sx sx    4096 Dec 10 08:43 Mu_Basecore
+drwxr-xr-x 14 sx sx    4096 Dec 10 08:43 Platforms
+-rw-r--r--  1 sx sx    1793 Dec 10 08:43 README.md
+
+=== baseline source digests (staging copy) ===
+6f6432417d15d9ffa445796245609c9dea61f300ca027c17691064e6be42dd2a  /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
+2bca96e0cadbf60d8d709239f6bf5dee934eb02d28fe272872d8f775451029e8  /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Config.c
+2ef56f687d207b09a8fe1d67699f16581cb87166af8897b56d613d6458ec6290  /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Main.c
+f0e2ac74c0347655415f81f40848945f76e7dcf4c8569f32dbaacaa596a2fbae  /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/Internal.h
+9f1c2b70cf20e2d002f53261b2ff699ab4c32c9676f76af88c9020eab584eabe  /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+8afae643b8f99a923e9c89ed371538f15895ab974a639e894da9a36f7fc5efad  /home/sx/chenfeng-local/p04diag/package/UniXNUPkg/Application/UniXNU/UniXNU.inf
+STAGING_DONE

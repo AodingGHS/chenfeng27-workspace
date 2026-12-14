@@ -1,0 +1,66 @@
+=== AI-HANDOFF.md MR3 / memory-review mentions ===
+14:| 手机上跑过什么 | MR1 到达菜单，MR2 和 MR3 在菜单前输出诊断页 | [MR3 记录](build-logs/sm8635/mr3/README.md) |
+117:| [MR3](build-logs/sm8635/mr3/README.md) | 照片 1797185314331.jpg 确认历史窗口与一条类型 7 描述符相交 | 只获得菜单前快照，尚未获取最终内存图 |
+119:### MR3 可直接复用的数据
+121:[拍屏转录](build-logs/sm8635/mr3/photo.txt) 与 [临时启动记录](build-logs/sm8635/mr3/fastboot-once.log) 对应。地址按左闭右开记录，末端地址不属于区间。
+133:[窗口外内存回放](build-logs/sm8635/mr2/window.md) 显示若启用外部表且容量足够，即使关闭引导服务回收，也可能列入上述 249.5 MiB。启用回收时还需复核 RAMOOPS 4 MiB。保留区不可只按类型 7 判为空闲。后续先复用 [MR2 数据](build-logs/sm8635/mr2/result.json) 和 [MR3 检查](ios27/check_mr3.py)，无需重复拍摄同一页面。
+169:此前 MR1、MR2、MR3 的单次临时启动均已使用。历史授权不延续到下一次重启。用户曾确认手机已有 Root，历史安卓采样只读。当前任务是交接整理，不含设备操作或对外上传。
+175:> 请在 E:\新建文件夹 (2) 继续 chenfeng27 的 iOS 27.0.1 适配。先读 AI-HANDOFF.md 和 STATUS.md 第 178–180 节，保留板仓库未提交修改。按第 5 节复现离线测试。历史 run 49113161355 是 SM8635 加 iPadOS，身份检查返回 1 符合预期。先做第 8 节第一项，验证实际工作流能否选择 iPhone17,1、d93ap、24A446。保留策略摘要检查和 iPad 对照。不要重复 MR3，不要重启或刷写手机，不要上传文件或触发远程构建。完成后记录修改、测试结果和剩余阻塞。
+
+=== build-logs/sm8635/mr3/README.md ===
+# MR3 高地址内存边界诊断
+
+## 2026-12-14 实测结果
+
+[一次临时启动](fastboot-once.log) 成功，未刷写、切槽或启动 XNU。照片 1797185314331.jpg 的 SHA-256 为 `99b2a3a07f3233c3a7f19b105a432415396322df40092cc388409f451e3e0a0b`。[拍屏转录](photo.txt) 记下 MAP=127、STRIDE=48、HITS=1 和 FULL LIST。只有与目标窗口相交的一条描述符被展示，未采集其余 126 条的边界。
+
+原始描述符 [0x8c0000000, 0xb00000000) 长 9 GiB，类型 7，RT=0。窗口 [0x8c007c000, 0xac007c000) 长 8 GiB，COVER 和 TYPE7 同为 8388608 KiB，RT 为零。窗口起点位于描述符内 496 KiB 处。由此排除第 176 节模拟的“描述符从窗口左端开始”假设。
+
+按本次描述符作为候选，遍历 2 MiB 内 512 种 4 KiB 对齐偏移，均可放下 8 GiB，在安卓记录中均有 System RAM 和设备树支持，且不碰 58 段已知预留或 iomem 的 reserved 区间。安卓在这个 9 GiB 范围内最早的预留始于 0xaeef00000，不能将整个 9 GiB 直接视作跨系统可用。安卓与 Mu 为不同启动。
+
+| 偏移 | 候选起点 | 终点（不含） | 临时 ADT |
+|---|---|---|---|
+| 0 | 0x8c0000000 | 0xac0000000 | 通过 |
+| 0x7c000 | 0x8c007c000 | 0xac007c000 | 通过 |
+| 0x1ff000 | 0x8c01ff000 | 0xac01ff000 | 通过 |
+
+运行 `python -B ios27/check_mr3.py` 可复核转录、MR2、安卓原始采样和范围。运行 `wsl.exe -e python3 -B ios27/check_adt_memory.py` 可刷新 [mr3_control 数据](../ios-27.0.1-24A446/adt-memory.json)。三次容量不一致的对照均被拒绝。WSL 21 项回归通过。
+
+未验证目标内核实际偏移、EFI 分配成功与否、最终交接图。正式配置仍缺 memory 节点，严格预链接校验未通过。后续应比对目标内核和加载器实际返回地址与 ADT 字段。仅凭拍屏无法确定分配地址。
+
+## 构建信息
+
+2026-12-14。诊断目标为 MR2 的 OLD-XNU 历史窗口 [0x8c007c000, 0xac007c000)。只读取菜单前的 EFI 内存图，不尝试申请该窗口，不读取描述符所指位置的内容。与此前 MR2 一样在采样后等待 120 秒，随后进入关闭自动倒计时的菜单。此处不能确认最终内核分配。
+
+[主机测试](tests.log) · [编译记录](build.log) · [诊断代码](../../../ios27/MemoryEdges.inc) · [临时镜像](../../../out/Mu-chenfeng-memory-review3.img)
+
+构建命令为 `wsl.exe -e bash scripts/build-memory-review.sh --mr3`，应用与压缩固件卷均已核对 MR3 标记。镜像 SHA-256 为 `4fe658245119b89cb19c7d56594103e36d0cf31419f61fca9a2532064aecf4cb`。测试包含倒序、相邻边界、空洞、运行时属性与超屏截断。
+
+## 读图
+
+拍下从 MR3 CHENFENG 到 MR3 END 的整屏。MAP 为描述符总数，STRIDE 为单条步长，HITS 为与窗口相交的描述符数量。按起点升序显示原始物理地址，终点不包含在区间内。地址和 TYPE 为十六进制，RT 为运行时属性标志。COVER、TYPE7、RT 汇总按窗口裁剪，单位 KiB。
+
+FULL LIST 表示已显示全部相交条目，不包括窗口外完全不相交的相邻条目。PARTIAL 表示只显示前 16 条和最后一条，汇总仍统计全部。若条目数为零，不能据此推断内存可用。不得用截断表重建缺失区间或推断加载器一定会从这些起点开始分配。
+
+=== files in build-logs/sm8635/mr3/ ===
+total 2160
+drwxrwxrwx 1 sx sx    4096 Dec 14 02:09 .
+drwxrwxrwx 1 sx sx    4096 Dec 14 02:44 ..
+-rwxrwxrwx 1 sx sx    2147 Dec 14 02:01 MemoryReviewRows.inc
+-rwxrwxrwx 1 sx sx    8480 Dec 14 02:01 Mr3.inc
+-rwxrwxrwx 1 sx sx    3335 Dec 14 02:10 README.md
+-rwxrwxrwx 1 sx sx  103936 Dec 14 02:03 UniXNU.efi
+-rwxrwxrwx 1 sx sx 2050950 Dec 14 02:03 build.log
+-rwxrwxrwx 1 sx sx     229 Dec 14 02:07 fastboot-once.log
+-rwxrwxrwx 1 sx sx     166 Dec 14 02:07 fastboot-once.log.output
+-rwxrwxrwx 1 sx sx     243 Dec 14 02:09 photo.txt
+-rwxrwxrwx 1 sx sx   31928 Dec 14 02:01 test-mr3
+-rwxrwxrwx 1 sx sx     233 Dec 14 02:01 tests.log
+
+=== build-logs/chenfeng-ios27-cpu/uefi.log: which config/DTB used? ===
+
+=== the images' DTB sections (vendor_boot dtb vs boot.img) ===
+Mu-chenfeng-memory-review3.img: total=1159168 kernel_gz=1143844 dtb=11228
+Mu-chenfeng-handoff.img: total=1155072 kernel_gz=1142067 dtb=8909
+Mu-chenfeng-diag.img: total=1155072 kernel_gz=1141691 dtb=9285
+MR3_IMAGE_CHECK_DONE

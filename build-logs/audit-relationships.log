@@ -1,0 +1,220 @@
+===== fork (AodingGHS/UniXNU): remotes and commits vs upstream =====
+origin	https://github.com/AodingGHS/UniXNU.git (fetch)
+origin	https://github.com/AodingGHS/UniXNU.git (push)
+-- all branches --
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+-- upstream tracking --
+origin/main
+-- commits on top of origin/upstream base --
+upstream remote url: 
+no upstream remote; checking origin/HEAD..HEAD
+
+===== probe vs chenfeng27 relationship =====
+-- probe remote --
+origin	https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git (fetch)
+origin	https://github.com/AodingGHS/UniXNU-chenfeng27-probe.git (push)
+-- chenfeng27 remote --
+origin	https://github.com/AodingGHS/UniXNU-chenfeng27.git (fetch)
+origin	https://github.com/AodingGHS/UniXNU-chenfeng27.git (push)
+-- probe log --
+f8f3ade chore: keep Python bytecode out of the repository
+987629b probe: scope the required branch check to this kernel and dump the branches it has
+056e974 probe: allow the exact prelink sites this kernel records
+62b180b probe: make the prelink wrapper import native_prelink from the kit
+77f85f0 probe: dump the whole prelink record so the regression policy can be written in one pass
+7750ec3 probe: keep patch_series under [kernel] and place [kernel.prelink] after it
+3506bfc probe: ship a board-specific prelink regression policy and allow the reported site
+aa6e447 config: enable chained fixups and split-segment records for prelink
+184c0c0 probe: publish unixnu_kernel_stack_shift for the 24A446 reviewed prelink site
+24f94f6 probe: satisfy arm64_platform_sleep_hook inside libArmCpu.a for both links
+350cbf1 probe: disable CONFIG_XNU_ARMCPU with the component it builds
+45482a1 probe: drop the component:ArmCpu archive marker too
+-- chenfeng27 log --
+f671575 chenfeng27: iPhone prelink roots verified against the 24A446 cache plus fileset pairing arguments
+bfe2d99 chenfeng27: select the iPhone 27.0.1 target by default and pin its build inputs
+f94c168 chenfeng27: adopt the logging prelink tool and a board-owned regression policy
+559d10c chenfeng27: pin the SM8635 context patch for the 24A446 OS series
+33936ae chenfeng27: pin the published SM8635 hardware description
+5a888c9 chenfeng27: restore the board DTS shape the offline check validates (boot CPU only)
+f668c00 chenfeng27: the SM8635 SoC patch series lives at soc:patches/xnu/series
+5f8bc81 chenfeng27: use the real SM8635 shared support (WaLymT/UniXNU-sm8635-common)
+35fc5b3 chore: keep Python bytecode out of the repository
+54ad700 config: enable chained fixups and split-segment records for prelink
+85b498f chenfeng27: carry the probe's stack-shift patch and prelink prerequisites
+bc55067 components: keep XnuPrelink (the device list replaces the arch list)
+25050fb board: no payload section for a kernel-only build (no platform seed needed)
+56d369d docs: how to run the arm64e kernel build on the UniXNU macOS CI
+5b57649 chenfeng27: minimal iOS 27.0.1 arm64e device skeleton (SM8635 feed pending)
+-- shared ancestors? (try merge-base) --
+merge-base: none
+
+===== workspace top-level tree =====
+--help
+--help.json
+.gitignore
+AI-HANDOFF-CI-history.md
+AI-HANDOFF.md
+ALTERNATIVES.md
+ANALYSIS.md
+BOOT-ROADMAP.md
+CFUM.md
+HANDOVER.md
+IMAGES.md
+ISSUE-UPSTREAM.md
+README.md
+RESTORE-ANDROID.md
+REVIEW.md
+REVIEW2.md
+ROOT-SUKISU.md
+STATUS.md
+Start-DeepSeek.cmd
+Start-DeepSeek.ps1
+Start-DeepSeek.py
+TEST-PLAN.md
+TWRP-REPORT.md
+WELCOME-BACK.md
+build-cache
+build-logs
+chenfeng-handoff
+chenfeng-m1
+chenfeng-mu
+chenfeng-ota_full-OS3.0.310.0.WNJCNXM-user-16.0-d4b8d0785d.zip
+chenfeng-ufs.patch
+context-from-phone
+device-repos
+dist
+ios27
+logs-shots
+out
+payload
+ref-peridotPkg
+scripts
+twrp-device-tree
+
+===== workspace key dirs (2 levels) =====
+-- ios27 --
+APPLE-TOOLCHAIN.md
+BuildManifest.plist
+DEVICE-REPO-SKELETON.md
+MemoryEdges.inc
+MemoryReview.inc
+Probe.inc
+REPORT-20261213.md
+TOOLCHAIN-RESEARCH.md
+__pycache__/check_memory.cpython-314.pyc
+__pycache__/check_sm8635.cpython-314.pyc
+__pycache__/read_manifest.cpython-312.pyc
+__pycache__/reservation_audit.cpython-314.pyc
+check-apple-toolchain.sh
+check_adt_memory.py
+check_android_memory.py
+check_board.py
+check_cfum.py
+check_ci_identity.py
+check_fileset.py
+check_handoff.sh
+check_iphone.py
+check_loader_header.py
+check_memory.py
+check_mr2.py
+check_mr2_window.sh
+check_mr3.py
+check_root_memory.py
+check_selection.py
+check_sm8635.py
+check_ufs.sh
+check_xnu.sh
+compiler_feature.cpp
+config-check/compiler-feature.log
+config-check/handoff.log
+config-check/libChenfengUfsDiag.a
+config-check/resolved.config
+config-check/result.json
+config-check/ufs-compile.log
+config-check/ufs.sha256
+config-check/undefined.txt
+-- scripts --
+add-lib.sh
+add-sec-entryarg.py
+adopt-arg-build.sh
+adopt-arg-patch.sh
+adopt-build.sh
+adopt-fix2.sh
+adopt-nois-build.sh
+adopt-patch.sh
+adopt9-build.sh
+adt-check.sh
+adt-copy.sh
+adt-cpu-compare.sh
+adt-cpu-full-edit.sh
+adt-cpu-inspect.sh
+adt-cpu-minimal-edit.sh
+adt-dramsize.sh
+adt-grep.sh
+adt-identity.sh
+adt-inspect.py
+adt-keys.py
+adt-parse.sh
+adt-parse2.sh
+adt-script.sh
+adt-source.sh
+adt-tree-check.sh
+adt-zeros-build.sh
+adt-zeros2-build.sh
+adtmin-verify.sh
+aes-fix.sh
+aes-path.sh
+allow-missing.sh
+alternatives-doc.sh
+amfi-entry-hex.py
+amfi-fault-disasm.sh
+amfi-null-sites.sh
+amfi-patch-save.sh
+amfi-pmgr-break.sh
+amfi-register-disasm.sh
+amfi-register-prologue.sh
+amfi-src.sh
+-- build-logs --
+CompletionWait.h.before-uic
+DarwinBoot.c.before-arm-enable
+DarwinBoot.c.before-autoreset
+DarwinBoot.c.before-diag
+DarwinBoot.c.before-dryrun
+DarwinBoot.c.before-fastboot
+DarwinBoot.c.before-gptcount
+DarwinBoot.c.before-misc
+DarwinBoot.c.before-miscpatch
+DarwinBoot.c.before-move
+DarwinBoot.c.before-readback
+DarwinBoot.c.before-restore
+DarwinBoot.c.before-slotsuffix
+DarwinBoot.c.with-misc
+DarwinBoot.inf.before
+NativeUfs.cpp.before-adopt
+NativeUfs.cpp.before-adoptarg
+NativeUfs.cpp.before-adoptbreak
+NativeUfs.cpp.before-adoptfix2
+NativeUfs.cpp.before-aq
+NativeUfs.cpp.before-autocode
+NativeUfs.cpp.before-bias
+NativeUfs.cpp.before-bias2
+NativeUfs.cpp.before-dma3
+NativeUfs.cpp.before-dmadump
+NativeUfs.cpp.before-dmamode
+NativeUfs.cpp.before-doorbell
+NativeUfs.cpp.before-fixflag
+NativeUfs.cpp.before-fwcmd
+NativeUfs.cpp.before-fwdump
+NativeUfs.cpp.before-fwfmt
+NativeUfs.cpp.before-hibexit
+NativeUfs.cpp.before-idr
+NativeUfs.cpp.before-idr2
+NativeUfs.cpp.before-info
+NativeUfs.cpp.before-irqtest
+NativeUfs.cpp.before-late
+NativeUfs.cpp.before-linkstart
+NativeUfs.cpp.before-linkup
+NativeUfs.cpp.before-lowdma
+AUDIT_RELATIONSHIPS_DONE
