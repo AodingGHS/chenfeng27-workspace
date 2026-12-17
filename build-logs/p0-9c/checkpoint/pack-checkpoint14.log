@@ -1,0 +1,41 @@
+warning: drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c has type 100755, expected 100644
+warning: drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c has type 100755, expected 100644
+In file included from /mnt/e/新建文件夹 (2)/diagnostics/p08/host_replay.c:14:
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/string.h:37,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/host_replay.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+In file included from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h:18,
+                 from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi.h:16,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/page_host_test.c:13:
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/stdlib.h:32,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/page_host_test.c:12:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+In file included from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h:18,
+                 from /home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Uefi.h:16,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/test_format2.c:7:
+/home/sx/mu-silicium/Mu_Basecore/MdePkg/Include/Base.h:324:9: warning: ‘NULL’ redefined
+  324 | #define NULL  ((VOID *) 0)
+      |         ^~~~
+In file included from /usr/include/string.h:37,
+                 from /mnt/e/新建文件夹 (2)/diagnostics/p08/test_format2.c:6:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:419:9: note: this is the location of the previous definition
+  419 | #define NULL ((void *)0)
+      |         ^~~~
+PASS P0-9B decode and payload
+Verifying final image {'ramdisk_bytes': 29472976, 'ramdisk_address': 16777216, 'dtb_offset': 29478912, 'table_offset': 30429184, 'bootconfig_offset': 30433280, 'vbmeta_offset': 30437376}
+file=/mnt/e/新建文件夹 (2)/out/p09c11-fix/kernel.macho.adt bytes=10692 nodes=12 xnu_aapl_phandles={1: ['/arm-io/intc']}
+INT_NODE /arm-io/timer keys= ['interrupts'] len= {'interrupts': 48} interrupt-parent= 0x1 AAPL,phandle= None plain_phandle= None xnu_parent= /arm-io/intc is_controller= False
+INT_NODE /arm-io/intc keys= ['interrupts'] len= {'interrupts': 12} interrupt-parent= 0x1 AAPL,phandle= 0x1 plain_phandle= 0x1 xnu_parent= /arm-io/intc is_controller= True
+total interrupt nodes: 2 unresolved: 0
+PASS /mnt/e/新建文件夹 (2)/out/p09c14-60esuuu8/vendor_boot-chenfeng-p09c14-oslog-fix.img b1bd18a4c4e7ee5241487ace16bf81b6fee2e62ca1cbec65ca4d0f3a276643e3
+MANIFEST /mnt/e/新建文件夹 (2)/out/p09c14-60esuuu8/manifest.json

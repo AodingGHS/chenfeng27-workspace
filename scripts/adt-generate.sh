@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 export LANG=C.UTF-8
 W="/mnt/e/新建文件夹 (2)"
 LOG="$W/build-logs/adt-generate.log"
@@ -29,9 +30,9 @@ with tempfile.TemporaryDirectory() as tmp:
     print('wrote kernel.macho.adt:', len(adt), 'bytes')
     print('wrote hardware.dtb:', hw.stat().st_size, 'bytes')
 
-# verify the ADT content
+# verify the ADT content (Apple-format ADT with chosen(); hardware nodes come from the FDT)
 adt = (OUT / 'kernel.macho.adt').read_bytes()
-tree = dt.read_fdt(adt)
+tree = dt.read_fdt((OUT / "hardware.dtb").read_bytes())
 
 def chosen(blob):
     pos = 0

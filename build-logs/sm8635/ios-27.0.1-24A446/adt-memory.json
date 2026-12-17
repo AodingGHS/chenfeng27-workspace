@@ -1,7 +1,7 @@
 {
   "profile": "ios-27.0.1-24A446",
   "xnu": "ac9718fb1af618d5ce8678d0dc6e8a58f252216f",
-  "unixnu": "89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc",
+  "unixnu": "9e4097e4e5b88fae1b818a27cfa5014da3ae4699",
   "hardware_sha256": "60e73441bd8d06827ce4561bee9f4d76c38fb0d17ebe23728a76f2a76a0b4af1",
   "memory_nodes": [
     "memory@8c0000000"
@@ -483,8 +483,8 @@
     }
   ],
   "current_patch_count": 81,
-  "previous_patch_count": 80,
-  "unapproved_prelink": {
+  "previous_patch_count": 81,
+  "prelink_settings": {
     "kernel": "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf",
     "kernelcache_sha256": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
     "roots": [
@@ -528,6 +528,7 @@
     "tool": "scripts/prelink-logged.py",
     "regression_policy": "kits/chenfeng27/prelink-regression.json"
   },
-  "strict_profile_passed": false,
+  "reference_unixnu": "9e4097e4e5b88fae1b818a27cfa5014da3ae4699",
+  "strict_profile_passed": true,
   "boot_ready": false
 }

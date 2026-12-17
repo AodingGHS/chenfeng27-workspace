@@ -1,0 +1,71 @@
+at 2026-12-14T11:42:07+08:00
+=== submodule dirty diff ===
+ DarwinBootPkg/Driver/DarwinBoot.c   | 198 +++++++++++++++++++++++++++++++++++-
+ DarwinBootPkg/Driver/DarwinBoot.inf |   1 +
+ 2 files changed, 197 insertions(+), 2 deletions(-)
+diff --git a/DarwinBootPkg/Driver/DarwinBoot.c b/DarwinBootPkg/Driver/DarwinBoot.c
+index 0d76d14..a3326c9 100644
+--- a/DarwinBootPkg/Driver/DarwinBoot.c
++++ b/DarwinBootPkg/Driver/DarwinBoot.c
+@@ -60,6 +60,7 @@ STATIC EFI_HANDLE  mImage;
+ UINT64 EFIAPI DarwinCurrentEl (VOID);
+ VOID EFIAPI DarwinEnter (UINT64 Args, UINT64 Entry, UINT64 Memory, UINT64 Size, UINT64 VideoBase, UINT64 VideoBytes);
+ VOID EFIAPI DarwinFlush (UINT64 Memory, UINT64 Size);
++STATIC VOID DarwinBreadcrumb (UINT64 FrameBuffer, UINT64 Stride, UINT64 Depth);
+ 
+ #define READ_SYSREG(Name)  ({ UINT64 Value_; __asm__ volatile ("mrs %0, " #Name : "=r" (Value_)); Value_; })
+ 
+@@ -927,6 +928,145 @@ LocateInputs (
+   Inputs[DARWIN_INPUT_PAYLOAD_DISK].State |= DARWIN_INPUT_VERIFIED;
+ }
+ 
++
++// ---- reboot to fastboot ------------------------------------------------------------------
++// Write the AOSP bootloader control block ("boot-fastboot") into the misc partition and reset, so
++// the next ABL pass lands in fastboot instead of Android. Triggered by the payload file
++// \EFI\UniXNU\Payloads\fastboot (any content).
++
++#pragma pack(1)
++typedef struct {
++  EFI_GUID Type;
++  EFI_GUID Unique;
++  UINT64   First;
++  UINT64   Last;
++  UINT64   Attributes;
++  CHAR16   Name[36];
++} DARWIN_MISC_ENTRY;
++
++typedef struct {
++  UINT64   Signature;
++  UINT32   Revision;
++  UINT32   HeaderSize;
++  UINT32   HeaderCrc;
++  UINT32   Reserved;
++  UINT64   MyLba;
++  UINT64   AlternateLba;
++  UINT64   FirstUsable;
++  UINT64   LastUsable;
++  EFI_GUID DiskGuid;
++  UINT64   PartitionEntryLba;
++  UINT32   NumberOfEntries;
++  UINT32   EntrySize;
++  UINT32   EntriesCrc;
++} DARWIN_MISC_HEADER;
++#pragma pack()
++
++static BOOLEAN
++MiscEntryName (
++  CONST DARWIN_MISC_ENTRY  *Entry
++  )
++{
++  CONST CHAR16 *Want = L"misc";
++  UINTN         index;
++
++  for (index = 0; Want[index] != 0; index++) {
++    if (Entry->Name[index] != Want[index]) {
+
+=== is there an AodingGHS/DarwinBoot fork? ===
+remote: Repository not found.
+fatal: repository 'https://github.com/AodingGHS/DarwinBoot.git/' not found
+rc=0
+DARWINBOOT_CHECK_DONE

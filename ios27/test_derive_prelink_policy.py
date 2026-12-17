@@ -36,6 +36,47 @@ class ParseRecordTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_record(bad)
 
+    def test_incomplete_or_out_of_range_address_rejected(self):
+        for bad in ("0xZZ", "0x", "0x" + "f" * 17, "1234", "-0x1", "0x1g"):
+            text = RECORD.replace("0xfffffe0007f056e0", bad)
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    parse_record(text)
+
+    def test_count_range_rejected(self):
+        for bad in ("0", "-1", "4294967296", "+1"):
+            text = RECORD.replace("0xfffffe0007f056e0\t1\n", "0xfffffe0007f056e0\t" + bad + "\n")
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    parse_record(text)
+
+    def test_declared_branch_count_must_match(self):
+        missing_branch = RECORD.replace(
+            "branch\t__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass\n", "")
+        with self.assertRaisesRegex(ValueError, "declares 1 but 0"):
+            parse_record(missing_branch)
+        extra_branch = RECORD.replace(
+            "===== native_original_branches: 1 =====",
+            "===== native_original_branches: 0 =====")
+        with self.assertRaisesRegex(ValueError, "declares 0 but 1"):
+            parse_record(extra_branch)
+        no_header = RECORD.replace("===== native_original_branches: 1 =====\n", "")
+        with self.assertRaises(ValueError):
+            parse_record(no_header)
+        duplicate_header = RECORD.replace(
+            "===== native_original_branches: 1 =====",
+            "===== native_original_branches: 1 =====\n===== native_original_branches: 1 =====")
+        with self.assertRaises(ValueError):
+            parse_record(duplicate_header)
+
+    def test_duplicate_site_and_unknown_line_rejected(self):
+        line = "missing\tcom.apple.driver.AppleARMPlatform\t0xfffffe0007f056e0\t1\n"
+        with self.assertRaisesRegex(ValueError, "duplicate site"):
+            parse_record(RECORD.replace(line, line + line))
+        with self.assertRaises(ValueError):
+            parse_record(RECORD.replace("===== end of prelink record =====",
+                                        "garbage line\n===== end of prelink record ====="))
+
 
 class DeriveTests(unittest.TestCase):
     def test_derive_keeps_observed_counts_and_retained_branches(self):
@@ -84,6 +125,15 @@ class DiffTests(unittest.TestCase):
         wanted["missing"] = {}
         changes = diff(current, wanted)
         self.assertTrue(any("0xfffffe0007f056e0" in c for c in changes))
+
+    def test_required_branch_list_changes_detected(self):
+        current = self.policy(required_original_branches=[
+            "__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass", "extra"])
+        changes = diff(current, self.policy())
+        self.assertTrue(any("required_original_branches" in c for c in changes))
+        current = self.policy(required_original_branches=[])
+        changes = diff(current, self.policy())
+        self.assertTrue(any("required_original_branches" in c for c in changes))
 
 
 class EndToEndTests(unittest.TestCase):

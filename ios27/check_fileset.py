@@ -4,6 +4,8 @@ from pathlib import Path
 from prepare_profile import root, target
 
 def entries(data):
+    if len(data) < 32:
+        raise ValueError("Truncated Mach-O header")
     magic, cpu, sub, kind, count, size = struct.unpack_from("<6I",data)
     if (magic,cpu,sub & 0xffffff,kind)!=(0xfeedfacf,0x100000c,2,12):
         raise ValueError("Unexpected Mach-O")
@@ -11,12 +13,23 @@ def entries(data):
     if end>len(data): raise ValueError("Truncated header")
     ids = set()
     for _ in range(count):
+        if at + 8 > end: raise ValueError("Truncated command")
         cmd,n = struct.unpack_from("<II",data,at)
-        if n<8 or at+n>end: raise ValueError("Bad command")
+        if n<8 or (n & 7) or at+n>end: raise ValueError("Bad command")
         if cmd==0x80000035:
+            # LC_FILESET_ENTRY fixed header is 32 bytes before the lc_str identifier.
+            if n < 32: raise ValueError("Truncated fileset entry")
             pos, = struct.unpack_from("<I",data,at+24)
             if not 32<=pos<n: raise ValueError("Bad identifier offset")
-            ids.add(data[at+pos:data.index(b"\0",at+pos,at+n)].decode())
+            stop = data.find(b"\0", at+pos, at+n)
+            if stop < 0: raise ValueError("Unterminated identifier")
+            try:
+                ident = data[at+pos:stop].decode("utf-8")
+            except UnicodeDecodeError as error:
+                raise ValueError("Bad identifier encoding") from error
+            if not ident: raise ValueError("Empty identifier")
+            if ident in ids: raise ValueError("Duplicate fileset identifier: " + ident)
+            ids.add(ident)
         at+=n
     if at!=end or "com.apple.kernel" not in ids: raise ValueError("Incomplete fileset")
     return ids

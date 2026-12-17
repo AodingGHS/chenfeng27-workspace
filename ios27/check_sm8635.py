@@ -10,14 +10,41 @@ import tempfile
 import tomllib
 
 root = Path(__file__).resolve().parents[1]
-repo = Path(os.getenv("UNIXNU_ROOT", Path.home() / "UniXNU-fork")).resolve()
+DEFAULT_REPO = Path(os.getenv("UNIXNU_ROOT", Path.home() / "UniXNU-fork")).resolve()
+repo = DEFAULT_REPO
 soc = root / "device-repos/UniXNU-sm8635-common"
 device = root / "device-repos/UniXNU-chenfeng27"
 output = root / "build-logs/sm8635"
-sys.path.insert(0, str(repo / "scripts"))
-from unixnu import devicetree as dt, patches
-from unixnu.cli import parser
-from unixnu.config import Context
+_LOADED_SCRIPT_PATHS = []
+
+
+def bind_repo(path):
+    """Load the unixnu package fresh from ``path``.
+
+    check_iphone.py runs this module inside a temporary CLI tree that is deleted afterwards.
+    Keeping module-level imports from the first call would leave sys.path and the cached package
+    pointing at that deleted directory on the next in-process run, so every invocation rebinds.
+    """
+    global repo, dt, patches, parser, Context
+    path = Path(path).resolve()
+    for entry in _LOADED_SCRIPT_PATHS:
+        while entry in sys.path:
+            sys.path.remove(entry)
+    _LOADED_SCRIPT_PATHS.clear()
+    for name in list(sys.modules):
+        if name == "unixnu" or name.startswith("unixnu."):
+            del sys.modules[name]
+    scripts = str(path / "scripts")
+    sys.path.insert(0, scripts)
+    _LOADED_SCRIPT_PATHS.append(scripts)
+    repo = path
+    from unixnu import devicetree as dt_module, patches as patches_module
+    from unixnu.cli import parser as parser_module
+    from unixnu.config import Context as ContextClass
+    dt, patches, parser, Context = dt_module, patches_module, parser_module, ContextClass
+
+
+bind_repo(DEFAULT_REPO)
 
 
 def require(ok, message):
@@ -101,7 +128,12 @@ def check(stock, board):
                 arm_io_window=[hex(base),hex(size)], gic=[[hex(a),hex(b)] for a,b in regs])
 
 
-def main(*, profile=None, destination=output, checkout=repo, validate=None, audit=None):
+def main(*, profile=None, destination=output, checkout=None, validate=None, audit=None,
+         repo_root=None):
+    bind_repo(repo_root or repo)
+    if checkout is None:
+        checkout = repo
+    cli_repo = repo
     stock, digest = firmware()
     destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
@@ -109,7 +141,9 @@ def main(*, profile=None, destination=output, checkout=repo, validate=None, audi
         if profile:
             args.extend(["--os", profile])
         def cli(*cmd):
-            return subprocess.check_output([sys.executable,"-B",str(repo/"unixnu"),*cmd,*args], cwd=repo, text=True)
+            return subprocess.check_output(
+                [sys.executable, "-B", str(cli_repo / "unixnu"), *cmd, *args],
+                cwd=cli_repo, text=True)
         cli("defconfig", "chenfeng27_defconfig")
         status = json.loads(cli("status","--json"))
         require(status["configured"] and Path(status["profiles"]["soc"]).resolve() == soc, "wrong SoC profile")

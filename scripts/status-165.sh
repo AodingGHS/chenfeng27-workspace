@@ -78,6 +78,8 @@ PY
 grep -c '^## 165' "$W/STATUS.md"
 
 # refresh the device-repo doc's CI section with the outcome
+python3 - <<'PY'
+import pathlib
 p = pathlib.Path('/mnt/e/新建文件夹 (2)/ios27/DEVICE-REPO-SKELETON.md')
 t = p.read_text(encoding='utf-8')
 add2 = '''

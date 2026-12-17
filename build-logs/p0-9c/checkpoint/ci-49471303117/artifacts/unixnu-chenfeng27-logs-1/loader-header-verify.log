@@ -1,0 +1,7 @@
+===== loader verify: kernel.macho =====
+size:  93700096 bytes
+sha256: 3828691c59a240195bae7faa86b68b8152d30465351b7724e2d855a31ae5aedf
+compiling with: xcrun clang++
+running PlaceImage full-path check...
+18446744005107531776 18446744005201231872 18446744005172012168 10 37580980224 37674680320 37674684416 93716480
+===== loader verify result: PASS =====

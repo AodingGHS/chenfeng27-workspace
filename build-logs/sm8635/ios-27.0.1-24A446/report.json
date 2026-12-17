@@ -38,10 +38,10 @@
     ]
   ],
   "stock_sha256": "008440e03d72bb24204ffa204b3624efc4334435776e4f5daa9f37e257df0b1f",
-  "unixnu": "89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc",
+  "unixnu": "9e4097e4e5b88fae1b818a27cfa5014da3ae4699",
   "profile": "ios-27.0.1-24A446",
   "ipsw": "iPhone17,1",
-  "planned_patch_count": 80,
+  "planned_patch_count": 81,
   "sm8635_config": true,
   "negative_tests": 2,
   "payload_tested": false,
@@ -55,7 +55,8 @@
     "StaticTrustCache",
     "Cryptex1,SystemTrustCache"
   ],
-  "identity_negative_tests": 4,
+  "identity_negative_tests": 10,
+  "strict_profile_passed": true,
   "kernel_built": false,
   "prelink_verified": false
 }

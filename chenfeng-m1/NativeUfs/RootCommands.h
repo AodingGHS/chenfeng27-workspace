@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 // Shared production command path. Included inside the root transport namespace.
 // The host harness replaces only MMIO, DMA synchronization, clock and lock primitives.
+#include "UfsAccessFlags.h"
 // One command slot (RootTransportLayout.h): its request list entry, command descriptor and data area.
 struct UfsSlot {
   unsigned index;
@@ -59,10 +60,8 @@ static bool hostCheckSlot (const UfsSlot &s)
 // read before the doorbell was polled, so a completion between that poll and the sleep is not missed.
 // native-ufs-nois: set from the boot args before any command runs; the port below must not read
 // IS (0x20) when it is set, because that read can stall on this controller.
-static unsigned gNoIS = 0;
 // native-ufs-noread: touch no MMIO at all between the doorbell write and the completion, so a
-// hang inside the poll loop cannot be an MMIO access.
-static unsigned gNoRead = 0;
+// hang inside the poll loop cannot be an MMIO access. Both flags live in UfsAccessFlags.h.
 
 struct HardwareTransferPort {
   const UfsSlot &slot;
@@ -133,7 +132,7 @@ static IOReturn hostIssue (const UfsSlot &slot, uint32_t direction, uint32_t dat
     gHost.ready = false;
     return recordTransport (kIOReturnBusy, *ocs);
   }
-  if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) {
+  if (!gNoIS && (read32 (gHost.hc, 0x20) & kUfsFatalStatus)) {
     gHost.poisoned = true;
     gHost.ready = false;
     return recordTransport (kIOReturnIOError, *ocs);
@@ -179,7 +178,7 @@ static IOReturn hostIssue (const UfsSlot &slot, uint32_t direction, uint32_t dat
   if (!gListUncached) cacheCivac (slot.utrd, 32);
   cacheCivac (slot.ucd, kPrdtOffset + 16 * (entries ? entries : 1U));
   if (dataBytes) cacheCivac (prds ? buffer : slot.data, dataBytes);
-  if (!hostInterruptMode ()) hostWrite (0x20, 1);  // Acknowledge completion only; preserve error evidence. With interrupts the handler does.
+  if (!gNoIS && !hostInterruptMode ()) hostWrite (0x20, 1);  // Acknowledge completion only; preserve error evidence. With interrupts the handler does.
   clock_interval_to_deadline (timeoutUs, kMicrosecondScale, deadline);
   __atomic_or_fetch (&gOutstanding, slot.bit, __ATOMIC_RELEASE);
   gSlotOpcode[slot.index] = slot.ucd[slot.ucd[0] == 1 ? 16 : 12];
@@ -237,7 +236,7 @@ static bool hostClearUcd (const UfsSlot &slot)
     recordTransport (kIOReturnBusy, 15);
     return false;
   }
-  if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) {
+  if (!gNoIS && (read32 (gHost.hc, 0x20) & kUfsFatalStatus)) {
     gHost.poisoned = true;
     gHost.ready = false;
     recordTransport (kIOReturnIOError, 15);
@@ -629,7 +628,7 @@ static IOReturn hostSyncCache (void)
 }
 
 // Runtime UFS Read Descriptor (opcode 0x01) on a pooled slot: safe alongside active block I/O.
-static IOReturn hostQueryReadDesc (uint8_t idn, uint8_t index, void *dst, uint32_t maxBytes, uint32_t *actualBytes)
+[[maybe_unused]] static IOReturn hostQueryReadDesc (uint8_t idn, uint8_t index, void *dst, uint32_t maxBytes, uint32_t *actualBytes)
 {
   if (!gHost.ready || !dst || !maxBytes || maxBytes > 512 - 32) return kIOReturnBadArgument;
   bool pooled;
@@ -664,7 +663,7 @@ static IOReturn hostQueryReadDesc (uint8_t idn, uint8_t index, void *dst, uint32
 }
 
 // Runtime SCSI command strictly on W-LUN 0xC4 (RPMB): TEST UNIT READY (0x00), SECURITY PROTOCOL IN (0xA2), SECURITY PROTOCOL OUT (0xB5).
-static IOReturn hostRpmbScsi (const uint8_t *cdb, uint32_t cdbLen, unsigned direction, void *buf, uint32_t bytes, uint32_t *scsiStatus)
+[[maybe_unused]] static IOReturn hostRpmbScsi (const uint8_t *cdb, uint32_t cdbLen, unsigned direction, void *buf, uint32_t bytes, uint32_t *scsiStatus)
 {
   if (!gHost.ready || !cdb || !cdbLen || cdbLen > 16 || direction > 2 || bytes > kDataMax || (bytes & 3) ||
       (bytes ? (!direction || !buf) : direction)) return kIOReturnBadArgument;

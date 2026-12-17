@@ -1,5 +1,7 @@
 # chenfeng / UniXNU 交接文档（2026-12-10 22:2x 定版）
 
+> **本文已归档。** 2026-12-15 的状态和待办见[当前交接](HANDOFF-P09B.md)。暂不操作手机，不要执行下文旧设备步骤。
+
 ## 一句话
 
 **内核的 `entropy_init → SHA512_Init` 空指针崩溃已修好，QEMU 里稳定输出 panic 屏（带 pc/lr/寄存器/TCR/SCTLR）。产品线（iPhone10,3 / iOS 16.7.16）停在 Image4 的 `mix-n-match`；实验线（iPad_Pro 17.7.11）走过整个 kext 世界，停在 `bzero` 写只读页。**

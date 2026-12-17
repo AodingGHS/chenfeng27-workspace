@@ -44,10 +44,13 @@ def replay(text, sample):
     historical = cases[lo%BLOCK//PAGE]
     if span(historical)!=(lo,hi):
         raise ValueError("historical start not reproduced")
+    overlapping = [max(a,x) for x,y in reserved if x<b and y>a]
+    if not overlapping:
+        raise ValueError("no Android reservation intersects the descriptor")
     return dict(descriptor_start=hex(a),descriptor_end_exclusive=hex(b),descriptor_bytes=b-a,
                 type=7,runtime=False,window_bytes=size,leading_bytes=lo-a,trailing_bytes=b-hi,
                 android_reserved_union_in_descriptor=covered((a,b),reserved),
-                first_android_reservation=hex(min(max(a,x) for x,y in reserved if x<b and y>a)),
+                first_android_reservation=hex(min(overlapping)),
                 offset_count=len(cases),aligned=cases[0],historical_offset=historical,last=cases[-1],
                 allocation_verified=False,phase="pre-menu")
 

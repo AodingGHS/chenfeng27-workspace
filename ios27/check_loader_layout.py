@@ -46,9 +46,6 @@ def main():
 
     # The 8 GiB window [pa, pa+window) is reservation-free: the first Android reservation sits at
     # 0xaeef00000, beyond the window end (pa+window = 0xac0004000).
-    reservations_in_window = sum(
-        size for a, size in ((int(mr["first_android_reservation"], 16), 0),)
-        if pa <= a < pa + window) if False else 0
     first_res = int(mr["first_android_reservation"], 16)
     require(first_res >= pa + window, "an Android reservation falls inside the window")
 
@@ -60,11 +57,18 @@ def main():
     }
     dram_base = 0x8C0000000
     dram_size = 0x200000000  # 8 GiB
-    require(dram_base <= quaternion["physBase"] < dram_base + dram_size,
+    dram_end = dram_base + dram_size
+    require(dram_base <= quaternion["physBase"] < dram_end,
             "physBase outside the ADT dram range")
-    require(quaternion["topOfKernelData"] <= dram_base + dram_size,
+    require(quaternion["topOfKernelData"] <= dram_end,
             "topOfKernelData exceeds the ADT dram range")
     require(quaternion["memSize"] == dram_size, "memSize != ADT dram-size")
+    # XNU manages [physBase, physBase + memSize) (arm_vm_init.c), so the whole span must stay
+    # inside the DRAM range declared by /chosen/dram-base + /chosen/dram-size.
+    require(quaternion["memSize"] <= dram_end - quaternion["physBase"],
+            "physBase + memSize exceeds the ADT dram range")
+    require(quaternion["memSizeActual"] <= dram_end - quaternion["physBase"],
+            "physBase + memSizeActual exceeds the ADT dram range")
 
     result = dict(
         kernel_sha256=layout["sha256"], bytes=layout["bytes"],

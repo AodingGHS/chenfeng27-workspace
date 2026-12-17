@@ -1,0 +1,17 @@
+=== retry wrapper start 2026-12-16T00:51:24+08:00 ===
+[00:51:27] before retry: completed failure attempt=4
+[00:51:27] rerun attempt 5
+{"attempt":5,"conclusion":"","status":"queued"}
+[01:06:54] attempt 5 did not succeed; sleeping 1800s before next retry
+[01:36:57] before retry: completed failure attempt=5
+[01:36:57] rerun attempt 6
+{"attempt":6,"conclusion":"","status":"queued"}
+[01:52:22] attempt 6 did not succeed; sleeping 1800s before next retry
+[02:22:24] before retry: completed failure attempt=6
+[02:22:24] rerun attempt 7
+{"attempt":7,"conclusion":"","status":"queued"}
+[02:37:47] attempt 7 did not succeed; sleeping 1800s before next retry
+[03:07:48] before retry: completed failure attempt=7
+[03:07:48] rerun attempt 8
+{"attempt":8,"conclusion":"","status":"in_progress"}
+RETRY_WRAPPER_SUCCESS 2026-12-16T03:15:21+08:00 attempt=8

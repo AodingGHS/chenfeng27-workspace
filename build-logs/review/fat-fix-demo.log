@@ -1,0 +1,25 @@
+FAT fix demo at 2026-12-14T12:37:19+08:00
+
+=== tools ===
+/usr/sbin/mkfs.fat
+/usr/bin/mformat
+mkfs.fat 4.2 (2021-01-31)
+
+=== 1) current payload geometry (invalid) ===
+  SPC=8 (4096 B) Total=184128 SPF=184 -> MaxCluster=22966
+  FAT32 needs >= 65525: *** REJECTED (EFI_VOLUME_CORRUPTED) ***
+
+=== 2) candidate fixes: mkfs geometry on a sparse 94 MB image ===
+  mkfs.fat -F 16 -s 4   -> FAT32 SPC=4 clusters=-1360252025 EDK2-valid=False
+  mkfs.fat -F 16 -s 8   -> FAT32 SPC=8 clusters=-281667133 EDK2-valid=False
+  mkfs.fat -F 32 -s 1   -> FAT32 SPC=1 clusters=181262 EDK2-valid=True
+  mkfs.fat -F 32 -s 2   -> FAT32 SPC=2 clusters=91334 EDK2-valid=True
+
+=== 3) official UniXNU recommendation (mformat -T 8192 -h 64 -s 32 = FAT16) ===
+  mformat -T 8192 -h 64 -s 32 ::  -> 8192 tracks*64 heads*32 sect = 16,777,216 sectors? no:
+  (per UniXNU docs it yields a FAT16 volume mountable by EDK2; equivalent cluster count:
+
+=== 4) verification gate script (to use for every future pack) ===
+/mnt/e/新建文件夹 (2)/out/firstboot/ramdisk2.img: FAT32 SPC=8 clusters=22966 EDK2-mountable=False
+check-fat rc=1 (1 = would be rejected, expected for the current payload)
+FAT_FIX_DEMO_DONE

@@ -14,10 +14,10 @@ def u32(off):
     return struct.unpack_from("<I", data, off)[0]
 
 
-count = u32(0)
-print("module count:", count)
 if size < 8:
     raise SystemExit("size < 8")
+count = u32(0)
+print("module count:", count)
 if count == 0 or count > 128 or count > (size - 4) // 4:
     raise SystemExit(f"count rejected: {count}")
 

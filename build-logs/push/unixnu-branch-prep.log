@@ -1,0 +1,44 @@
+prep at 2026-12-14T11:41:57+08:00
+=== superproject HEAD / branch ===
+0ae5817 Merge pull request #353 from UniXNU/docs/boot-args-thermal-sched-gpu
+main
+
+=== DarwinBoot submodule state ===
+ 59fcf5d493a579d1a8a81b758a06686ff23f3910 drivers/DarwinBoot (heads/main)
+  sub HEAD: 59fcf5d Merge pull request #8 from UniXNU/pr/sheng-r16-memory-reclaim
+  sub remote: origin	https://github.com/UniXNU/DarwinBoot.git (fetch)
+  sub changes: 2
+ M DarwinBootPkg/Driver/DarwinBoot.c
+ M DarwinBootPkg/Driver/DarwinBoot.inf
+
+=== superproject diff (submodule pointer) ===
+diff --git a/drivers/DarwinBoot b/drivers/DarwinBoot
+--- a/drivers/DarwinBoot
++++ b/drivers/DarwinBoot
+@@ -1 +1 @@
+-Subproject commit 59fcf5d493a579d1a8a81b758a06686ff23f3910
++Subproject commit 59fcf5d493a579d1a8a81b758a06686ff23f3910-dirty
+
+=== what the commit would contain ===
+ m drivers/DarwinBoot
+D  patches/xnu/native-4k-bootstrap-capacity.patch
+A  patches/xnu/zzzz-chenfeng-amfi.patch
+A  patches/xnu/zzzz-chenfeng-bringup.patch
+A  patches/xnu/zzzz-chenfeng-bzero.patch
+A  patches/xnu/zzzz-chenfeng-entry.patch
+A  patches/xnu/zzzz-chenfeng-kstack.patch
+A  patches/xnu/zzzz-chenfeng-noipi.patch
+M  scripts/build-arm-driver.py
+A  scripts/build-native-ufs.sh
+M  scripts/unixnu/payload.py
+
+=== diffstat of staged ===
+ patches/xnu/zzzz-chenfeng-bzero.patch          |  18 +++
+ patches/xnu/zzzz-chenfeng-entry.patch          | 133 ++++++++++++++++++++++
+ patches/xnu/zzzz-chenfeng-kstack.patch         |  15 +++
+ patches/xnu/zzzz-chenfeng-noipi.patch          |  68 +++++++++++
+ scripts/build-arm-driver.py                    |  11 +-
+ scripts/build-native-ufs.sh                    | 152 +++++++++++++++++++++++++
+ scripts/unixnu/payload.py                      |   5 +
+ 10 files changed, 607 insertions(+), 62 deletions(-)
+PREP_DONE

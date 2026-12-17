@@ -8,6 +8,7 @@ if errorlevel 1 goto failed
 exit /b 0
 :missing
 echo Python 3.12 was not found. Please check your Python installation.
+exit /b 1
 :failed
 echo Launch failed. Please copy only the error text, never your API key.
 pause

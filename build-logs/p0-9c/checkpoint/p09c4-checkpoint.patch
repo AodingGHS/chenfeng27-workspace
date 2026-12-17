@@ -1,0 +1,591 @@
+diff --git a/osfmk/arm/arm_init.c b/osfmk/arm/arm_init.c
+index 7244f57..3f5dff5 100644
+--- a/osfmk/arm/arm_init.c
++++ b/osfmk/arm/arm_init.c
+@@ -95,6 +95,76 @@ extern void     patch_low_glo(void);
+ extern int      serial_init(void);
+ extern void sleep_token_buffer_init(void);
+ 
++/* P0-9C stage-2/4 diagnostic framebuffer checkpoints (bootstrap TTBR0 identity window). */
++static uint64_t p09c_fb2_base;
++static uint64_t p09c_fb2_stride;
++static uint32_t p09c_fb2_width;
++static uint32_t p09c_fb2_height;
++static uint32_t p09c_fb2_depth;
++
++void
++p09c_fb_bar(boot_args *args, uint32_t row, uint32_t color)
++{
++	Boot_Video *v;
++	uint64_t base;
++	uint64_t stride;
++	uintptr_t screen;
++	uint32_t columns;
++	uint32_t y;
++	uint32_t x;
++
++	if (args == NULL) {
++		return;
++	}
++	v = &args->Video;
++	base = v->v_baseAddr;
++	stride = v->v_rowBytes;
++	if ((base == 0) || ((v->v_depth & 0xff) != 32) || (stride < 2048) ||
++	    ((uint64_t)row + 64 > v->v_height)) {
++		return;
++	}
++	p09c_fb2_base = base;
++	p09c_fb2_stride = stride;
++	p09c_fb2_width = (uint32_t)v->v_width;
++	p09c_fb2_height = (uint32_t)v->v_height;
++	p09c_fb2_depth = (uint32_t)(v->v_depth & 0xff);
++	columns = (v->v_width < 512) ? (uint32_t)v->v_width : 512;
++	screen = (uintptr_t)base;
++	for (y = 0; y < 64; y++) {
++		volatile uint32_t *line =
++		    (volatile uint32_t *)(screen + (uint64_t)(row + y) * stride);
++		for (x = 0; x < columns; x++) {
++			line[x] = color;
++		}
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++}
++
++/* P0-9C stage-4 diagnostic right-column marker (column 640, 512 px wide). */
++void
++p09c_fb_bar2(uint32_t row, uint32_t color)
++{
++	uint64_t base = p09c_fb2_base;
++	uint64_t stride = p09c_fb2_stride;
++	uintptr_t screen;
++	uint32_t y;
++	uint32_t x;
++
++	if ((base == 0) || (p09c_fb2_depth != 32) || (stride < 2048) ||
++	    ((uint64_t)row + 64 > p09c_fb2_height) || (p09c_fb2_width < (640 + 512))) {
++		return;
++	}
++	screen = (uintptr_t)base + (uint64_t)640 * 4;
++	for (y = 0; y < 64; y++) {
++		volatile uint32_t *line =
++		    (volatile uint32_t *)(screen + (uint64_t)(row + y) * stride);
++		for (x = 0; x < 512; x++) {
++			line[x] = color;
++		}
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++}
++
+ extern vm_offset_t intstack_top;
+ #if __arm64__
+ extern vm_offset_t excepstack_top;
+@@ -357,9 +427,13 @@ arm_init(
+ 	DTEntry chosen = NULL;
+ 	unsigned int dt_entry_size = 0;
+ 
++	p09c_fb_bar(args, 512, 0x008000FF);	/* H: purple, arm_init entry */
++
+ 	arm_slide_rebase_and_sign_image();
++	p09c_fb_bar(args, 576, 0x0000FF80);	/* I: spring green, after image slide/sign */
+ 
+ 	arm_static_if_init(args);
++	p09c_fb_bar(args, 640, 0x0080FF00);	/* J: lime, after arm_static_if_init */
+ 
+ 	/* If kernel integrity is supported, use a constant copy of the boot args. */
+ 	const_boot_args = *args;
+@@ -376,7 +450,11 @@ arm_init(
+ 	BootCpuData.jop_key = ml_default_jop_pid();
+ #endif /* defined(HAS_APPLE_PAC) */
+ 
++	p09c_fb_bar(args, 704, 0x00FFC000);	/* K: amber, before PE_init_platform(FALSE) */
++
+ 	PE_init_platform(FALSE, args); /* Get platform expert set up */
++	p09c_fb_bar(args, 768, 0x00C000FF);	/* L: lavender, after PE_init_platform(FALSE) */
++
+ 	boot_progress_init();
+ 
+ #if __arm64__
+@@ -470,8 +548,9 @@ arm_init(
+ 	}
+ #endif
+ 
++	p09c_fb_bar(args, 832, 0x0000C0FF);	/* M: sky, before ml_parse_cpu_topology */
+ 	ml_parse_cpu_topology();
+-
++	p09c_fb_bar(args, 896, 0x0000FFC0);	/* N: teal, after ml_parse_cpu_topology */
+ 
+ 	boot_cpu_id = ml_get_boot_cpu_number();
+ 	assert(boot_cpu_id >= 0 && boot_cpu_id <= ml_get_max_cpu_number());
+@@ -502,11 +581,13 @@ arm_init(
+ 	 */
+ 	thread->machine.preemption_count = 0;
+ 	cpu_bootstrap();
++	p09c_fb_bar(args, 960, 0x00FF0080);	/* O: pink, after cpu_bootstrap */
+ 
+ 	rtclock_early_init();
+ 
+ 	kernel_debug_string_early("kernel_startup_bootstrap");
+ 	kernel_startup_bootstrap();
++	p09c_fb_bar(args, 1024, 0x00C0C000);	/* P: gold, after kernel_startup_bootstrap */
+ 
+ 	/*
+ 	 * Initialize the timer callout world
+@@ -516,6 +597,7 @@ arm_init(
+ 	cpu_init();
+ 
+ 	processor_bootstrap();
++	p09c_fb_bar(args, 1088, 0x00808000);	/* Q: olive, after cpu_init/processor_bootstrap */
+ 
+ 	if (PE_parse_boot_argn("maxmem", &maxmem, sizeof(maxmem))) {
+ 		xmaxmem = (uint64_t) maxmem * (1024 * 1024);
+@@ -581,8 +663,10 @@ arm_init(
+ 	gDramSize = *dram_size;
+ 	pmap_first_pnum = (ppnum_t)atop(gDramBase);
+ 
++	p09c_fb_bar(args, 1152, 0x00800000);	/* R: maroon, just before arm_vm_init */
+ 	boot_progress_stage("arm_vm_init enter");
+ 	arm_vm_init(xmaxmem, args);
++	p09c_fb_bar(args, 1664, 0x00FFD000);	/* Z: golden yellow, arm_vm_init returned */
+ 	boot_progress_stage("arm_vm_init returned");
+ 
+ 	if (debug_boot_arg) {
+@@ -594,11 +678,15 @@ arm_init(
+ #endif
+ 
+ 	PE_consistent_debug_inherit();
++	p09c_fb_bar(args, 1728, 0x0000FF40);	/* AA: green-cyan, after PE_consistent_debug_inherit */
+ 
+ 	/* Setup debugging output. */
+ 	const unsigned int serial_exists = serial_init();
++	p09c_fb_bar(args, 1792, 0x00B000FF);	/* AB: purple, after serial_init */
+ 	kernel_startup_initialize_upto(STARTUP_SUB_KPRINTF);
++	p09c_fb_bar(args, 1856, 0x00FF6000);	/* AC: orange, after startup up to KPRINTF */
+ 	kprintf("kprintf initialized\n");
++	p09c_fb_bar(args, 1920, 0x0060FF60);	/* AD: mint, after kprintf initialized */
+ 
+ 	serialmode = 0;
+ 	if (PE_parse_boot_argn("serial", &serialmode, sizeof(serialmode))) {
+@@ -638,10 +726,13 @@ arm_init(
+ 		(void)switch_to_serial_console(); /* Switch into serial mode from video console */
+ 		disableConsoleOutput = FALSE;     /* Allow printfs to happen */
+ 	}
++	p09c_fb_bar(args, 1984, 0x00FF0060);	/* AE: deep pink, before PE_create_console */
+ 	PE_create_console();
++	p09c_fb_bar(args, 2048, 0x0060C0FF);	/* AF: light blue, after PE_create_console */
+ 
+ 	/* setup console output */
+ 	PE_init_printf(FALSE);
++	p09c_fb_bar(args, 2112, 0x00C0FF60);	/* AG: yellow-green, after PE_init_printf */
+ 
+ #if __arm64__
+ #if DEBUG
+@@ -650,11 +741,14 @@ arm_init(
+ #endif
+ 
+ 	cpu_machine_idle_init(TRUE);
++	p09c_fb_bar(args, 2176, 0x00FF60C0);	/* AH: pink rose, after cpu_machine_idle_init */
+ 
+ 	PE_init_platform(TRUE, &BootCpuData);
++	p09c_fb_bar(args, 2240, 0x00C060FF);	/* AI: violet, after PE_init_platform(TRUE) */
+ 
+ 	/* Initialize the debug infrastructure system-wide and on the local core. */
+ 	pe_arm_debug_init_early(&BootCpuData);
++	p09c_fb_bar(args, 2304, 0x00FFE0A0);	/* AJ: peach, after pe_arm_debug_init_early */
+ 
+ #if __arm64__
+ 	extern bool cpu_config_correct;
+@@ -671,6 +765,7 @@ arm_init(
+ #endif
+ 
+ 	cpu_timebase_init(TRUE);
++	p09c_fb_bar(args, 2368, 0x00A0FFE0);	/* AK: aqua, after cpu_timebase_init */
+ 
+ #if KPERF
+ 	/* kptimer_curcpu_up() must be called after cpu_timebase_init */
+@@ -678,11 +773,13 @@ arm_init(
+ #endif /* KPERF */
+ 
+ 	PE_init_cpu();
++	p09c_fb_bar(args, 2432, 0x00FFA0E0);	/* AL: orchid, after PE_init_cpu */
+ #if __arm64__
+ 	apt_msg_init();
+ 	apt_msg_init_cpu();
+ #endif
+ 	fiq_context_init(TRUE);
++	p09c_fb_bar(args, 2496, 0x00E0A0FF);	/* AM: lavender pink, after fiq_context_init */
+ 
+ 
+ #if HIBERNATION
+@@ -701,6 +798,7 @@ arm_init(
+ 	 * against string vulnerabilities
+ 	 */
+ 	__stack_chk_guard &= ~(0xFFULL << 8);
++	p09c_fb_bar2(64, 0x00FFFFFF);	/* P1 right: white, before machine_startup */
+ 	machine_startup(args);
+ }
+ 
+diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+index 01ab93b..b5dc9d1 100644
+--- a/osfmk/arm64/arm_vm_init.c
++++ b/osfmk/arm64/arm_vm_init.c
+@@ -51,6 +51,8 @@
+ 
+ #include <san/kasan.h>
+ 
++extern void p09c_fb_bar(boot_args *args, uint32_t row, uint32_t color);
++
+ #if __ARM_KERNEL_PROTECT__
+ /*
+  * If we want to support __ARM_KERNEL_PROTECT__, we need a sufficient amount of
+@@ -1833,6 +1835,8 @@ arm_vm_init(uint64_t memory_size, boot_args * args)
+ 	vm_offset_t      ptpage_vaddr;
+ 	vm_map_address_t dynamic_memory_begin;
+ 
++	p09c_fb_bar(args, 1216, 0x00808080);	/* S: gray, arm_vm_init entry */
++
+ 	/*
+ 	 * Get the virtual and physical kernel-managed memory base from boot_args.
+ 	 */
+@@ -2174,17 +2178,26 @@ arm_vm_init(uint64_t memory_size, boot_args * args)
+ 	kasan_init();
+ #endif /* KASAN */
+ 
++	p09c_fb_bar(args, 1280, 0x0040C0FF);	/* T: light blue, before arm_vm_physmap_init/TTBR1 switch */
+ 	arm_vm_physmap_init(args);
+ 	set_mmu_ttb_alternate(cpu_ttep & TTBR_BADDR_MASK);
++	p09c_fb_bar(args, 1344, 0x00C04000);	/* U: brown, after TTBR1 switch, before TTBR0 invalidation */
+ 
+ #if XNU_MONITOR
+ 	ml_enable_monitor();
+ #endif
+ 
+-	set_mmu_ttb(invalid_ttep & TTBR_BADDR_MASK);
++	/*
++	 * P0-9C stage-3 diagnostic only: leave TTBR0 on the bootstrap V=P table
++	 * (which contains the framebuffer device window) so later checkpoints can
++	 * still paint bars after the TTBR1 kernel-pmap switch.  The normal build
++	 * installs invalid_ttep here.
++	 */
++	/* set_mmu_ttb(invalid_ttep & TTBR_BADDR_MASK); */
+ 
+ 	flush_mmu_tlb();
+ 	kva_active = TRUE;
++	p09c_fb_bar(args, 1408, 0x00FF00C0);	/* V: rose, after kva_active=TRUE with TTBR0 kept */
+ 	// global table pointers may need to be different due to physical aperture remapping
+ 	cpu_tte = (tt_entry_t*)(phystokv(cpu_ttep));
+ 	invalid_tte = (tt_entry_t*)(phystokv(invalid_ttep));
+@@ -2280,7 +2293,9 @@ arm_vm_init(uint64_t memory_size, boot_args * args)
+     }
+ #endif
+ #endif
++	p09c_fb_bar(args, 1472, 0x0040FF00);	/* W: bright green, before pmap_bootstrap */
+ 	pmap_bootstrap(dynamic_memory_begin);
++	p09c_fb_bar(args, 1536, 0x004080FF);	/* X: sky blue, after pmap_bootstrap */
+ 
+ 	disable_preemption();
+ 
+@@ -2406,6 +2421,7 @@ arm_vm_init(uint64_t memory_size, boot_args * args)
+ #endif
+ 	first_avail = avail_start;
+ 	patch_low_glo_static_region(args->topOfKernelData, avail_start - args->topOfKernelData);
++	p09c_fb_bar(args, 1600, 0x00FF4080);	/* Y: coral, near end of arm_vm_init */
+ 	enable_preemption();
+ }
+ 
+diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
+index 07143d5..1cac234 100644
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -65,6 +65,8 @@
+ #include <pexpert/arm64/board_config.h>
+ #include <kern/smr.h>
+ 
++extern void p09c_fb_bar2(uint32_t row, uint32_t color);
++
+ #include <IOKit/IOPlatformExpert.h>
+ #if HIBERNATION
+ #include <IOKit/IOHibernatePrivate.h>
+@@ -514,6 +516,7 @@ user_timebase_type(void)
+ void
+ machine_startup(__unused boot_args * args)
+ {
++	p09c_fb_bar2(128, 0x0000FFFF);	/* P2 right: cyan, machine_startup entry */
+ #if defined(HAS_IPI) && (DEVELOPMENT || DEBUG)
+ 	if (!PE_parse_boot_argn("fastipi", &gFastIPI, sizeof(gFastIPI))) {
+ 		gFastIPI = 1;
+@@ -522,7 +525,7 @@ machine_startup(__unused boot_args * args)
+ 
+ 
+ 	machine_conf();
+-
++	p09c_fb_bar2(192, 0x00FF8000);	/* P3 right: orange, after machine_conf */
+ 
+ 	/*
+ 	 * Kick off the kernel bootstrap.
+diff --git a/osfmk/arm64/start.s b/osfmk/arm64/start.s
+index d66c616..79dd140 100644
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -228,6 +228,44 @@ LEXT(ResetHandlerData)
+  * so that iBoot can compute the reset vector position to set IORVBAR using
+  * only the kernel entry point.  Reset vector = (__start & ~0xfff)
+  */
++
++/*
++ * P0-9C diagnostic candidate only: checkpoint bars painted directly into the
++ * GOP framebuffer that DarwinBoot passed in boot_args.Video.  Call sites before
++ * the MMU is enabled pass boot_args physical with MMU/caches/interrupts off;
++ * the E/F/G sites after SCTLR_EL1 use the bootstrap identity device mapping of
++ * the framebuffer (see Lp09c_fb_map_loop).  ARGS is the physical address of
++ * boot_args and x9..x17 are scratch at all call sites.  Row is the first row of
++ * a 512x64 bar; LO/HI are the two 16-bit halves of the 32-bpp little-endian
++ * RGBX pixel value.
++ */
++	.macro P09C_CHECKPOINT args, row, lo, hi
++	mov	x9, \args			// boot_args, physical
++	ldr	x10, [x9, #0x28]		// Video.v_baseAddr
++	cbz	x10, 9f
++	ldr	x11, [x9, #0x50]		// Video.v_depth
++	and	w11, w11, #0xff
++	cmp	w11, #32
++	b.ne	9f
++	ldr	x12, [x9, #0x38]		// Video.v_rowBytes
++	cmp	x12, #2048
++	b.lo	9f
++	mov	x13, #\row
++	mov	x14, #64
++	movz	w15, #\lo
++	movk	w15, #\hi, lsl #16
++8:	madd	x16, x13, x12, x10
++	mov	x17, #256			// 256 * 8 bytes = 512 pixels
++7:	stp	w15, w15, [x16], #8
++	subs	x17, x17, #1
++	b.ne	7b
++	add	x13, x13, #1
++	subs	x14, x14, #1
++	b.ne	8b
++9:
++	dsb	sy
++	.endm
++
+ 	.align	3
+ 	.globl EXT(_start)
+ LEXT(_start)
+@@ -472,6 +510,7 @@ start_cpu:
+ 	.align 2
+ 	.globl EXT(start_first_cpu)
+ LEXT(start_first_cpu)
++	P09C_CHECKPOINT x0, 64, 0xff00, 0x0000		// A: green, kernel entry reached
+ 
+ 	// Unlock the core for debugging
+ 	msr		OSLAR_EL1, xzr
+@@ -626,16 +665,46 @@ Lkernelcache_base_found:
+ 	lsr		x5,  x24, #(ARM_TT_L2_SHIFT)
+ 	create_bootstrap_mapping x14, x15, x5, x3, x2, x9, x10, x11, x12, x13
+ 
++	/*
++	 * P0-9C stage 2: also identity-map a 16 MiB device window covering the
++	 * GOP framebuffer in the bootstrap V=P tables, so the post-MMU C and
++	 * assembly checkpoints can paint bars through its physical address.
++	 */
++	ldr		x7, [x20, #0x28]		// Video.v_baseAddr (physical)
++	cbz		x7, Lp09c_no_fb_map
++	bic		x7, x7, #(ARM_TT_L2_SIZE - 1)	// align down to a 2 MiB block
++	add		x2, x2, PGBYTES			// allocate one more L2 page
++	add		x6, x25, #(BOOTSTRAP_TABLE_BYTES >> 12), lsl #12
++	cmp		x2, x6
++	b.hs	Lbootstrap_tables_exhausted
++	create_l1_table_entry x7, x1, x2, x8, x9, x10
++	and		x8, x7, #(ARM_TT_L2_INDEX_MASK)
++	lsr		x8, x8, #(ARM_TTE_BLOCK_L2_SHIFT)
++	lsl		x8, x8, #(TTE_SHIFT)
++	add		x4, x2, x8			// L2 entry pointer
++	mov		x5, x7				// physical address cursor
++	MOV64		x6, (ARM_TTE_VALID | ARM_TTE_BLOCK_AF | ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) | ARM_TTE_BOOT_BLOCK_UPPER)
++	mov		x9, #8				// 16 MiB, enough for 2750 rows x 4944
++Lp09c_fb_map_loop:
++	and		x10, x5, #(ARM_TTE_BLOCK_L2_MASK)
++	orr		x10, x6, x10
++	str		x10, [x4], #(1 << TTE_SHIFT)
++	add		x5, x5, #(ARM_TT_L2_SIZE)
++	subs		x9, x9, #1
++	b.ne		Lp09c_fb_map_loop
++Lp09c_no_fb_map:
++
+ 	b Lbootstrap_tables_ready
+ Lbootstrap_tables_exhausted:
+ 	// MMU is still off. Stop with the offending cursor/end preserved for
+ 	// the early debugger rather than corrupting memory or forging a map.
++	P09C_CHECKPOINT x20, 256, 0xffff, 0x00ff	// D: white, bootstrap table pool exhausted
+ 	b Lbootstrap_tables_exhausted
+ Lbootstrap_tables_ready:
+ 	/* Ensure TTEs are visible */
+ 	dsb		ish
+ 
+-
++	P09C_CHECKPOINT x20, 128, 0xff00, 0x00ff	// B: yellow, bootstrap tables built
+ 	b		common_start
+ 
+ /*
+@@ -759,11 +828,15 @@ common_start:
+ 	PAC_INIT_KEY_STATE tmp=x0, tmp2=x1
+ #endif /* HAS_APPLE_PAC */
+ 
++	P09C_CHECKPOINT x20, 192, 0x0000, 0x00ff	// C: red, just before the MMU goes on
++
+ 	// Enable caches, MMU, ROP and JOP
+ 	MOV64   x0, SCTLR_EL1_DEFAULT
+ 	MSR_SCTLR_EL1_X0
+ 	isb		sy
+ 
++	P09C_CHECKPOINT x20, 320, 0x00ff, 0x0000	// E: blue, MMU enabled + isb completed
++
+ #if !VMAPPLE
+ 	MOV64	x1, SCTLR_EL1_DEFAULT
+ 	cmp		x0, x1
+@@ -794,6 +867,8 @@ common_start:
+ #endif  // APPLE_ARM64_ARCH_FAMILY
+ 
+ 
++	P09C_CHECKPOINT x20, 384, 0xffff, 0x0000	// F: cyan, before APPLY_TUNABLES
++
+ #if defined(APPLE_ARM64_ARCH_FAMILY)
+ 	// Read MIDR before start of per-SoC tunables
+ 	mrs x12, MIDR_EL1
+@@ -808,6 +883,8 @@ common_start:
+ 	msr		CPU_OVRD, x9
+ #endif
+ 
++	P09C_CHECKPOINT x20, 448, 0x8000, 0x00ff	// G: orange, after APPLY_TUNABLES, before ret
++
+ 	// If x21 != 0, we're doing a warm reset, so we need to trampoline to the kernel pmap.
+ 	cbnz	x21, Ltrampoline
+ 
+diff --git a/osfmk/console/video_console.c b/osfmk/console/video_console.c
+index 15b5964..d1db2f9 100644
+--- a/osfmk/console/video_console.c
++++ b/osfmk/console/video_console.c
+@@ -92,6 +92,10 @@
+ #include <console/video_console.h>
+ #include <console/serial_protos.h>
+ 
++extern void p09c_fb_bar2(uint32_t row, uint32_t color);
++static boolean_t p09c_vc_entered;
++static boolean_t p09c_vc_drew;
++
+ #include <kern/kern_types.h>
+ #include <kern/kalloc.h>
+ #include <kern/debug.h>
+@@ -1231,8 +1235,16 @@ gc_update_color(int color, boolean_t fore)
+ void
+ vcputc_options(char c, __unused bool poll)
+ {
++	if (!p09c_vc_entered) {
++		p09c_vc_entered = TRUE;
++		p09c_fb_bar2(1088, 0x00FF00FF);	/* P16 right: magenta, vcputc_options entered */
++	}
+ 	if (boot_progress_active()) { boot_progress_putc(c); return; }
+ 	if (gc_initialized && gc_enabled) {
++		if (!p09c_vc_drew) {
++			p09c_vc_drew = TRUE;
++			p09c_fb_bar2(1152, 0x0000FFFF);	/* P17 right: cyan, vcputc_options drawing */
++		}
+ 		VCPUTC_LOCK_LOCK();
+ 		if (gc_enabled) {
+ 			gc_hide_cursor(gc_x, gc_y);
+diff --git a/osfmk/kern/startup.c b/osfmk/kern/startup.c
+index 0125a33..d5bcfc6 100644
+--- a/osfmk/kern/startup.c
++++ b/osfmk/kern/startup.c
+@@ -70,6 +70,8 @@
+ #include <debug.h>
+ #include <mach_kdp.h>
+ 
++extern void p09c_fb_bar2(uint32_t row, uint32_t color);
++
+ #include <mach/boolean.h>
+ #include <mach/machine.h>
+ #include <mach/thread_act.h>
+@@ -529,16 +531,20 @@ kernel_bootstrap(void)
+ 
+ 	code_signing_config_t cs_config;
+ 
++	p09c_fb_bar2(256, 0x00FF00FF);	/* P4 right: magenta, kernel_bootstrap entry */
+ 	printf("%s\n", version); /* log kernel version */
++	p09c_fb_bar2(320, 0x00FFFF00);	/* P5 right: yellow, after version printf */
+ 
+ #if HAS_UPSI_FAILURE_INJECTION
+ 	check_for_failure_injection(XNU_STAGE_BOOTSTRAP_START);
+ #endif
+ 
+ 	scale_setup();
++	p09c_fb_bar2(384, 0x00FF0000);	/* P6 right: red, after scale_setup */
+ 
+ 	kernel_bootstrap_log("vm_mem_bootstrap");
+ 	vm_mem_bootstrap();
++	p09c_fb_bar2(448, 0x000000FF);	/* P7 right: blue, after vm_mem_bootstrap */
+ 
+ 	machine_info.memory_size = (uint32_t)mem_size;
+ #if XNU_TARGET_OS_OSX
+@@ -555,6 +561,7 @@ kernel_bootstrap(void)
+ 	atm_init();
+ #endif
+ 	kernel_startup_initialize_upto(STARTUP_SUB_OSLOG);
++	p09c_fb_bar2(512, 0x0000FFFF);	/* P8 right: cyan, after startup up to OSLOG */
+ 
+ #if CONFIG_UBSAN_MINIMAL
+ 	kernel_bootstrap_log("UBSan minimal runtime init");
+@@ -583,6 +590,7 @@ kernel_bootstrap(void)
+ 
+ 	kernel_bootstrap_log("console_init");
+ 	console_init();
++	p09c_fb_bar2(576, 0x00FF8000);	/* P9 right: orange, after console_init */
+ 
+ 	kernel_bootstrap_log("stackshot_init");
+ 	stackshot_init();
+@@ -593,6 +601,7 @@ kernel_bootstrap(void)
+ #endif
+ 
+ 	kernel_startup_initialize_upto(STARTUP_SUB_MACH_IPC);
++	p09c_fb_bar2(640, 0x008000FF);	/* P10 right: violet, after startup up to MACH_IPC */
+ 
+ 	/*
+ 	 * As soon as the virtual memory system is up, we record
+@@ -600,18 +609,21 @@ kernel_bootstrap(void)
+ 	 */
+ 	kernel_bootstrap_log("PMAP_ACTIVATE_KERNEL");
+ 	PMAP_ACTIVATE_KERNEL(boot_cpu_id);
++	p09c_fb_bar2(704, 0x0000FF80);	/* P11 right: spring green, after PMAP_ACTIVATE_KERNEL */
+ 
+ 	kernel_bootstrap_log("mapping_free_prime");
+ 	mapping_free_prime();                                           /* Load up with temporary mapping blocks */
+ 
+ 	kernel_bootstrap_log("machine_init");
+ 	machine_init();
++	p09c_fb_bar2(768, 0x0080FF00);	/* P12 right: lime, after machine_init */
+ 
+ 	kernel_bootstrap_log("thread_machine_init_template");
+ 	thread_machine_init_template();
+ 
+ 	kernel_bootstrap_log("clock_init");
+ 	clock_init();
++	p09c_fb_bar2(832, 0x00FFC000);	/* P13 right: amber, after clock_init */
+ 
+ 	/*
+ 	 *	Initialize the IPC, task, and thread subsystems.
+@@ -640,6 +652,7 @@ kernel_bootstrap(void)
+ 
+ 	kernel_bootstrap_log("thread_init");
+ 	thread_init();
++	p09c_fb_bar2(896, 0x00C000FF);	/* P14 right: lavender, after thread_init */
+ 
+ 	kernel_bootstrap_log("restartable_init");
+ 	restartable_init();
+@@ -680,6 +693,7 @@ kernel_bootstrap(void)
+ 	if (result != KERN_SUCCESS) {
+ 		panic("kernel_bootstrap: result = %08X", result);
+ 	}
++	p09c_fb_bar2(960, 0x0000C0FF);	/* P15 right: sky blue, after kernel_thread_create */
+ 
+ 	/* TODO: do a proper thread_start() (without the thread_setrun()) */
+ 	thread->state = TH_RUN;

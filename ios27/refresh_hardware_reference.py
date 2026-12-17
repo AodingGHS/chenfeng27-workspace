@@ -4,6 +4,7 @@ The ADT memory check audits the compiled hardware tree byte-for-byte against thi
 Before refreshing it, prove the delta is exactly the intended change and nothing else:
 phandle values are ignored (allocation may shift), everything else must match or be named here.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,7 +35,7 @@ def snapshot(blob, repo):
     return out
 
 
-def main(destination=DEST, repo=None):
+def main(destination=DEST, repo=None, output=None):
     repo = Path(repo or os.getenv("UNIXNU_ROOT", Path.home() / "UniXNU-fork")).resolve()
     sys.path.insert(0, str(repo / "scripts"))
     from unixnu import devicetree as dt
@@ -66,27 +67,65 @@ def main(destination=DEST, repo=None):
     for kind, key, detail in changes:
         print(f"  {kind}: {key} {detail}")
 
-    expected = {
-        "added: /soc/ufsphy_mem@1d80000",  # wait: node names below are the real ones
+    # Only changes on the explicitly reviewed full node paths and properties may refresh the
+    # reference. Leaf names are not enough: two nodes can share a leaf name under other parents.
+    allowed = {
+        "//soc/ufshc@1d84000": {"compatible", "reg", "reg-names", "interrupts", "iommus", "phys",
+                                "clocks", "clock-names", "resets", "reset-names", "power-domains",
+                                "status", "unixnu,adt-name"},
+        "//soc/phy@1d80000": {"compatible", "reg", "status", "lanes-per-direction", "unixnu,adt-name"},
+        "//soc/iommu@15000000": {"compatible", "reg", "status", "unixnu,adt-name"},
+        "//memory@8c0000000": {"device_type", "reg"},
+        "//framebuffer@e3940000": {"reg", "width", "height", "stride", "format", "compatible",
+                                   "status"},
     }
-    # The exact expectations are spelled out after seeing the printout; assert conservatively:
-    # every changed key must live under the ufs nodes or the new memory node, and no node may be
-    # removed.
-    allowed = ("ufshc@1d84000", "phy@1d80000", "iommu@15000000", "apps_smmu", "ufsphy",
-               "memory@8c0000000", "framebuffer@e3940000")
     for kind, key, detail in changes:
-        assert kind != "removed", f"unexpected removal: {key}"
-        assert any(u in key for u in allowed), f"change outside the known nodes: {key} {detail}"
-    assert changes, "nothing changed; the reference does not need refreshing"
+        if kind == "removed":
+            raise ValueError(f"unexpected removal: {key}")
+        if key not in allowed:
+            raise ValueError(f"change outside the known node paths: {key} {detail}")
+        if kind == "added":
+            props = set(detail)
+        elif kind == "changed":
+            # Inspect both sides of every changed node: properties removed on a changed node
+            # must be validated too, not just the new "after" snapshot.
+            props = set(detail.get("before") or {}) | set(detail.get("after") or {})
+        else:
+            raise ValueError(f"unexpected change kind: {kind}")
+        extra = props - allowed[key]
+        if extra:
+            raise ValueError(f"change to unexpected properties on {key}: {sorted(extra)}")
+    if not changes:
+        raise ValueError("nothing changed; the reference does not need refreshing")
 
-    (destination / "hardware.dtb").write_bytes(blob)
-    (destination / "hardware-reference-refresh.json").write_text(
+    old_digest = hashlib.sha256(old).hexdigest()
+    new_digest = hashlib.sha256(blob).hexdigest()
+    if output is None:
+        print("dry run: no files written; pass --output DIR to write a candidate reference")
+        print(f"candidate bytes={len(blob)} sha256={new_digest}, reference sha256={old_digest}")
+        return changes
+    output = Path(output).resolve()
+    destination = Path(destination).resolve()
+    if output == destination:
+        raise ValueError("refusing to overwrite the official reference directory in place; "
+                         "write a candidate to a new --output directory first")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "hardware.dtb").write_bytes(blob)
+    (output / "hardware-reference-refresh.json").write_text(
         json.dumps(dict(changes=[dict(kind=k, node=n, detail=str(d)) for k, n, d in changes],
-                        bytes=len(blob)), indent=2) + "\n")
-    print(f"reference refreshed: {destination / 'hardware.dtb'} ({len(blob)} bytes)")
-    print("delta log: hardware-reference-refresh.json")
+                        bytes=len(blob), candidate_sha256=new_digest,
+                        reference_sha256=old_digest), indent=2) + "\n")
+    print(f"candidate reference written: {output / 'hardware.dtb'} ({len(blob)} bytes)")
+    print("official reference left untouched; compare the candidate before any manual replacement")
     return changes
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--destination", type=Path, default=DEST)
+    ap.add_argument("--repo", type=Path, default=None)
+    ap.add_argument("--output", type=Path, default=None,
+                    help="directory for the candidate hardware.dtb and delta log (never the official directory)")
+    ns = ap.parse_args()
+    main(destination=ns.destination, repo=ns.repo, output=ns.output)

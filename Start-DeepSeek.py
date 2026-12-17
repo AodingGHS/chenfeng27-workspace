@@ -41,15 +41,9 @@ def find_cli():
 
 def validate(cfg):
     expected = tomllib.loads(CONFIG)
-    for key in ("model", "model_provider", "model_catalog_json"):
-        if cfg.get(key) != expected[key]:
-            raise RuntimeError(f"配置项 {key} 已变化，请检查 {HOME / 'config.toml'}")
-    provider = cfg.get("model_providers", {}).get("deepseek", {})
-    fields = ("base_url", "wire_api", "env_key")
-    if (any(provider.get(k) != expected["model_providers"]["deepseek"][k] for k in fields)
-            or any(k in provider for k in ("auth", "experimental_bearer_token", "env_http_headers"))
-            or provider.get("requires_openai_auth")):
-        raise RuntimeError("DeepSeek 接口或认证配置有变化，已在输入密钥前停止。")
+    if cfg != expected:
+        raise RuntimeError("配置内容与预期不一致，已在输入密钥前停止；请检查或重新生成 "
+                           f"{HOME / 'config.toml'}。")
 
 
 def main():

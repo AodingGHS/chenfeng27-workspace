@@ -87,7 +87,8 @@ main (int argc, char **argv)
   fseek (f, 0, SEEK_END);
   long packed_len = ftell (f);
   fseek (f, 0, SEEK_SET);
-  unsigned char *packed = malloc ((size_t)packed_len);
+  if (packed_len < 0) { fprintf (stderr, "cannot size %s\n", packed_path); fclose (f); return 2; }
+  unsigned char *packed = malloc (packed_len ? (size_t)packed_len : 1);
   if (!packed || fread (packed, 1, (size_t)packed_len, f) != (size_t)packed_len) { perror ("read packed"); return 2; }
   fclose (f);
 
@@ -100,7 +101,8 @@ main (int argc, char **argv)
   uint32_t count   = rd32 (packed + 20);
   printf ("packed=%ld magic=UNXNFAT1 logical=%llu chunk=%u count=%u\n",
           packed_len, (unsigned long long)logical, chunk, count);
-  if (chunk != PACKED_CHUNK_SIZE || count != (uint32_t)((logical + chunk - 1) / chunk)) {
+  if (chunk != PACKED_CHUNK_SIZE || logical == 0 || logical > (1ULL << 34) ||
+      count != (uint32_t)((logical - 1) / chunk + 1)) {
     fprintf (stderr, "invalid packed geometry\n");
     return 2;
   }
@@ -110,6 +112,7 @@ main (int argc, char **argv)
   }
 
   unsigned char *out = malloc ((size_t)logical);
+  if (!out) { fprintf (stderr, "out of memory for %llu bytes\n", (unsigned long long)logical); free (packed); return 2; }
   unsigned char *ref = NULL;
   if (ref_path) {
     FILE *r = fopen (ref_path, "rb");
@@ -172,9 +175,12 @@ main (int argc, char **argv)
   }
 
   FILE *o = fopen (out_path, "wb");
-  if (!o) { perror (out_path); return 2; }
-  fwrite (out, 1, (size_t)logical, o);
-  fclose (o);
+  if (!o) { perror (out_path); free (out); free (ref); free (packed); return 2; }
+  if (fwrite (out, 1, (size_t)logical, o) != (size_t)logical || fclose (o) != 0) {
+    fprintf (stderr, "short write to %s\n", out_path);
+    free (out); free (ref); free (packed);
+    return 2;
+  }
   free (out);
   free (ref);
   free (packed);

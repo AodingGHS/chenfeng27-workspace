@@ -3,17 +3,25 @@
 """Bounded ASan/UBSan checks of production root layout and window reads."""
 import argparse
 from pathlib import Path
+import shutil
 import subprocess
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',required=True,type=Path)
-parser.add_argument('--openssl-prefix',type=Path)
+parser.add_argument('--openssl-prefix',type=Path,help='OpenSSL 3 prefix (default: brew on macOS, /usr on Linux)')
 parser.add_argument('--root-image',type=Path,help='Optional existing image: read only its first 4096 bytes')
 parser.add_argument('--verified-root',type=Path,help='UniXNU kits/VerifiedRoot checkout for the table cache check')
 args=parser.parse_args()
 source=Path(__file__).resolve().parent
 out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-openssl=args.openssl_prefix or Path(subprocess.check_output(['brew','--prefix','openssl@3'],text=True).strip())
+if args.openssl_prefix:
+    openssl=args.openssl_prefix.resolve()
+elif shutil.which('brew'):
+    openssl=Path(subprocess.check_output(['brew','--prefix','openssl@3'],text=True).strip())
+elif Path('/usr/include/openssl/sha.h').is_file():
+    openssl=Path('/usr')
+else:
+    raise SystemExit('OpenSSL 3 prefix not found; pass --openssl-prefix')
 for name in ('RootLayout','RootWindowRead','RootDiagnostics','RootPublication'):
     binary=out/name
     command=['clang++','-std=c++17','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-g',str(source/(name+'.cpp')),'-o',str(binary)]

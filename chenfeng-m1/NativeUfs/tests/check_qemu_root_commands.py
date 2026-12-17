@@ -19,14 +19,38 @@ import time
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--output', required=True, type=Path)
 p.add_argument('--qemu', default='qemu-system-aarch64')
-p.add_argument('--verified-root', type=Path, help='VerifiedRoot checkout (default: umbrella kits/VerifiedRoot)')
-p.add_argument('--openssl-prefix', type=Path, help='OpenSSL 3 prefix (default: brew --prefix openssl@3)')
+p.add_argument('--verified-root', type=Path, help='VerifiedRoot checkout (default: auto-detect umbrella/fork kits)')
+p.add_argument('--openssl-prefix', type=Path, help='OpenSSL 3 prefix (default: brew on macOS, /usr on Linux)')
 a = p.parse_args()
 out = a.output.resolve(); out.mkdir(parents=True, exist_ok=True)
 source = Path(__file__).resolve().parent
 import root_path_fixture
-verified_root = (a.verified_root or source.parents[2] / 'kits/VerifiedRoot').resolve()
-openssl = a.openssl_prefix or Path(subprocess.check_output(['brew','--prefix','openssl@3'],text=True).strip())
+
+
+def find_verified_root(explicit):
+    if explicit:
+        return explicit.resolve()
+    for candidate in (Path.home() / 'UniXNU-fork/kits/VerifiedRoot',
+                      Path.home() / 'UniXNU/kits/VerifiedRoot',
+                      source.parents[2] / 'kits/VerifiedRoot'):
+        if (candidate / 'include/verified_root.h').is_file():
+            return candidate.resolve()
+    raise SystemExit('VerifiedRoot checkout not found; pass --verified-root')
+
+
+def find_openssl(explicit):
+    if explicit:
+        return explicit.resolve()
+    brew = shutil.which('brew')
+    if brew:
+        return Path(subprocess.check_output([brew, '--prefix', 'openssl@3'], text=True).strip())
+    if Path('/usr/include/openssl/sha.h').is_file():
+        return Path('/usr')
+    raise SystemExit('OpenSSL 3 prefix not found; pass --openssl-prefix')
+
+
+verified_root = find_verified_root(a.verified_root)
+openssl = find_openssl(a.openssl_prefix)
 library = root_path_fixture.build_library(source,out,verified_root,openssl)
 fixture = root_path_fixture.prepare(out,verified_root)
 lib = C.CDLL(str(library))

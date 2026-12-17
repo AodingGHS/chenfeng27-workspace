@@ -1,0 +1,63 @@
+watching AodingGHS/UniXNU-private-build run 49641077319  2026-12-16T05:19:54+08:00
+[05:19:55] queued 
+[05:20:26] queued 
+[05:20:58] queued 
+[05:21:29] queued 
+[05:22:00] queued 
+[05:22:32] queued 
+[05:23:03] queued 
+[05:23:34] queued 
+[05:24:05] queued 
+[05:24:37] queued 
+[05:25:08] in_progress 
+[05:25:39] in_progress 
+[05:26:10] in_progress 
+[05:26:41] in_progress 
+[05:27:13] in_progress 
+[05:27:44] in_progress 
+[05:28:15] in_progress 
+[05:28:46] in_progress 
+[05:29:18] in_progress 
+[05:29:49] in_progress 
+[05:30:20] in_progress 
+[05:30:51] in_progress 
+[05:31:23] completed success
+run finished: success
+=== artifacts ===
+16933905072	kernel-macho	27788080
+16932972382	unixnu-chenfeng27-logs-2	66429
+=== artifact kernel-macho id=16933905072 size=27788080 ===
+signed URL acquired (length 620)
+gid fe6397648a1c42b7 out kernel-macho.zip
+[05:31:24] active 0/0
+[05:31:25] active 0/27788080
+[05:31:26] active 63342/27788080
+[05:31:27] active 2258798/27788080
+[05:31:28] active 3473510/27788080
+[05:31:29] active 7402474/27788080
+[05:31:30] active 14890113/27788080
+[05:31:31] active 20539441/27788080
+[05:31:32] active 26957886/27788080
+[05:31:33] complete 27788080/27788080
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49641077319\artifacts\kernel-macho.zip 27788080
+zip entries: 1 ['kernel.macho']
+=== artifact unixnu-chenfeng27-logs-2 id=16932972382 size=66429 ===
+signed URL acquired (length 632)
+gid 38928bf9cff141f3 out unixnu-chenfeng27-logs-2.zip
+[05:31:35] active 0/0
+[05:31:36] complete 66429/66429
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49641077319\artifacts\unixnu-chenfeng27-logs-2.zip 66429
+zip entries: 12 ['archive-03-build-corecrypto-14.log', 'archive-04-build-corecrypto-14.log', 'archive-06-build-platform-sleep-stub.log', 'archive-05-build-libpthread-kernel.log', 'archive-07-fileset-reference-logged.log']
+kernel.macho: /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49641077319/artifacts/kernel-macho/kernel.macho
+verify log:   /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49641077319/artifacts/unixnu-chenfeng27-logs-2/loader-header-verify.log
+local kernel.macho bytes: 93700096
+local kernel.macho sha256: 6612d3978ee0d4c95ccbcb92ada12b193e03a5c0acde57706af67bb50b672b47
+CI log size: 93700096
+CI log sha256: 6612d3978ee0d4c95ccbcb92ada12b193e03a5c0acde57706af67bb50b672b47
+MATCH: True
+copied to /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/out/firstboot-p09c10-kalloc/kernel.macho
+=== delete the private artifacts ===
+deleting artifact 16933905072
+deleting artifact 16932972382
+artifacts after delete:
+FETCH_VERIFY_DONE

@@ -1,0 +1,29 @@
+$ C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.EXE devices
+5a3e2d70	 fastboot
+[exit=0]
+[device] serial=5a3e2d70 mode=fastboot
+$ C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.EXE -s 5a3e2d70 getvar product
+product: chenfeng
+Finished. Total time: 0.004s
+[exit=0]
+$ C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.EXE -s 5a3e2d70 getvar current-slot
+current-slot: a
+Finished. Total time: 0.004s
+[exit=0]
+$ C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.EXE -s 5a3e2d70 getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.004s
+[exit=0]
+$ C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.EXE -s 5a3e2d70 getvar partition-size:vendor_boot_a
+partition-size:vendor_boot_a:  0x6000000
+Finished. Total time: 0.005s
+[exit=0]
+[plan] flash vendor_boot_a <- C:\cf\restore\vendor_boot-stock.img sha256=0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab
+$ C:\Users\25092\AppData\Local\Android\platform-tools\fastboot.EXE -s 5a3e2d70 flash vendor_boot_a C:\cf\restore\vendor_boot-stock.img
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.349s]
+Writing 'vendor_boot_a'                            OKAY [  0.029s]
+Finished. Total time: 2.414s
+[exit=0]
+完成：vendor_boot_a 已写入 0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab；未重启设备，请手动重启或继续停留在 bootloader。

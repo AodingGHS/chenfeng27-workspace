@@ -1,0 +1,20 @@
+FAT candidates at 2026-12-14T12:38:01+08:00
+=== 1) current payloads (expect REJECTED) ===
+/mnt/e/新建文件夹 (2)/out/firstboot/ramdisk2.img: FAT32 SPC=8 (4096 B) total=184128 spf=184 clusters=22966 EDK2-mountable=False
+   !! FAT32 with 22966 clusters < 65525 -> EFI_VOLUME_CORRUPTED
+/mnt/e/新建文件夹 (2)/out/firstboot/ramdisk.img: FAT32 SPC=8 (4096 B) total=183936 spf=184 clusters=22942 EDK2-mountable=False
+   !! FAT32 with 22942 clusters < 65525 -> EFI_VOLUME_CORRUPTED
+
+=== 2) candidate repacks of a 94,286,848 B volume (expect mountable) ===
+cand__F_16__s_4.img: FAT16 SPC=4 (2048 B) total=184128 spf=180 clusters=45933 EDK2-mountable=True
+cand__F_16__s_8.img: FAT16 SPC=8 (4096 B) total=184128 spf=96 clusters=22987 EDK2-mountable=True
+cand__F_32__s_1.img: FAT32 SPC=1 (512 B) total=184128 spf=1417 clusters=181262 EDK2-mountable=True
+cand__F_32__s_2.img: FAT32 SPC=2 (1024 B) total=184128 spf=714 clusters=91334 EDK2-mountable=True
+
+=== 3) the 16 MiB baseline payload (the one that DID work on device) ===
+/mnt/e/新建文件夹 (2)/build-logs/run/payload-autofw2.img
+/mnt/e/新建文件夹 (2)/build-logs/run/payload-autofw3.img
+/mnt/e/新建文件夹 (2)/build-logs/run/payload-fastboot.img
+/mnt/e/新建文件夹 (2)/payload/payload.img
+/mnt/e/新建文件夹 (2)/payload/payload.img: FAT16 SPC=1 (512 B) total=32768 spf=127 clusters=32481 EDK2-mountable=True
+FAT_CANDIDATES_DONE

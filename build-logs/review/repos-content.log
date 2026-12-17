@@ -1,0 +1,93 @@
+repos content at 2026-12-14T12:33:07+08:00
+=== UniXNU-chenfeng27-probe ===
+.gitignore
+CI.md
+README.md
+board.toml
+configs/chenfeng27_defconfig
+dts/chenfeng27.dts
+feeds.toml
+local.toml.example
+package/.gitkeep
+package/prelink-regression.json
+patches/xnu/chenfeng-kernel-stack-shift.patch
+patches/xnu/series
+porting.toml
+scripts/build-platform-sleep-stub.py
+scripts/fileset-reference-logged.py
+scripts/package.sh
+scripts/prelink-logged.py
+  files: 17
+
+=== UniXNU-chenfeng27 ===
+.gitignore
+CI.md
+README.md
+board.toml
+configs/chenfeng27_defconfig
+dts/chenfeng27.dts
+feeds.toml
+local.toml.example
+package/.gitkeep
+package/prelink-regression.json
+patches/xnu/chenfeng-kernel-stack-shift.patch
+patches/xnu/series
+porting.toml
+profiles/os/ios-27.0.1-24A446/configs/ios.config
+profiles/os/ios-27.0.1-24A446/patches/xnu/series
+profiles/os/ios-27.0.1-24A446/profile.toml
+scripts/build-platform-sleep-stub.py
+scripts/fileset-reference-logged.py
+scripts/package.sh
+scripts/prelink-logged.py
+scripts/verify-loader/DarwinBoot.c
+scripts/verify-loader/loader_header_host.cpp
+scripts/verify-loader/run.sh
+  files: 23
+
+=== UniXNU-sm8635-common ===
+.gitignore
+README.md
+configs/sm8635.config
+dts/sm8635.dtsi
+kits/README.md
+patches/xnu-12377/series
+patches/xnu-12377/sm8635-boot-progress-context.patch
+patches/xnu/series
+patches/xnu/sm8635-boot-progress-context.patch
+soc.toml
+  files: 10
+
+
+=== workspace top-level code layout ===
+build-cache/
+build-logs/
+chenfeng-handoff/
+chenfeng-m1/
+chenfeng-mu/
+context-from-phone/
+device-repos/
+diagnostics/
+dist/
+ios27/
+logs-shots/
+out/
+payload/
+ref-peridotPkg/
+scripts/
+twrp-device-tree/
+
+=== scripts count / diagnostics ===
+1320
+p08
+
+=== the TASK files (specs) ===
+TASK-P0-1.md
+TASK-P0-2.md
+TASK-P0-3.md
+TASK-P0-4.md
+TASK-P0-6.md
+TASK-P0-6A.md
+TASK-P0-6A1.md
+TASK-P0-6C.md
+REPOS_CONTENT_DONE

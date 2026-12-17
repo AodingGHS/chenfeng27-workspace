@@ -1,0 +1,37 @@
+branch push at 2026-12-14T11:42:19+08:00
+=== 1) capture the DarwinBoot submodule working-tree diff as a patch ===
+261 patches/darwinboot/chenfeng-handoff.patch
+
+=== 2) create the branch and commit ===
+Switched to a new branch 'chenfeng27/port'
+ m drivers/DarwinBoot
+A  patches/darwinboot/README.md
+A  patches/darwinboot/chenfeng-handoff.patch
+D  patches/xnu/native-4k-bootstrap-capacity.patch
+A  patches/xnu/zzzz-chenfeng-amfi.patch
+A  patches/xnu/zzzz-chenfeng-bringup.patch
+A  patches/xnu/zzzz-chenfeng-bzero.patch
+A  patches/xnu/zzzz-chenfeng-entry.patch
+A  patches/xnu/zzzz-chenfeng-kstack.patch
+A  patches/xnu/zzzz-chenfeng-noipi.patch
+M  scripts/build-arm-driver.py
+A  scripts/build-native-ufs.sh
+M  scripts/unixnu/payload.py
+ create mode 100644 patches/xnu/zzzz-chenfeng-kstack.patch
+ create mode 100644 patches/xnu/zzzz-chenfeng-noipi.patch
+ create mode 100755 scripts/build-native-ufs.sh
+commit rc=0
+HEAD: ac30994 chenfeng27: port patches, build scripts and DarwinBoot handoff
+
+=== 3) push to the fork branch ===
+remote: Create a pull request for 'chenfeng27/port' on GitHub by visiting:        
+remote:      https://github.com/AodingGHS/UniXNU/pull/new/chenfeng27/port        
+remote: 
+To https://github.com/AodingGHS/UniXNU.git
+ * [new branch]      chenfeng27/port -> chenfeng27/port
+branch 'chenfeng27/port' set up to track 'aoding/chenfeng27/port'.
+push rc=0
+
+=== 4) verify remote branch ===
+ac309948399341e19676124e3b6bc380c025590b	refs/heads/chenfeng27/port
+UNIXNU_BRANCH_PUSH_DONE

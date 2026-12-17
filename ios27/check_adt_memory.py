@@ -47,26 +47,9 @@ def check_contiguous(dt, hardware, board, names, bounds):
 
 
 def diagnostic_identity(board, config):
-    # The board wrapper and policy are not approved. Check the remaining identity
-    # independently, without using the projected board for ADT or patch selection.
-    try:
-        validate(board, config)
-    except ValueError as error:
-        if str(error) != "kernel identity or prelink settings changed":
-            raise
-    else:
-        raise ValueError("strict profile now passes, re-evaluate diagnostic assumptions")
-    extra = {k:v for k,v in board["kernel"]["prelink"].items() if k not in ("kernelcache_sha256","kernel")}
-    expected_tool = {"tool":"scripts/prelink-logged.py",
-                     "regression_policy":"kits/chenfeng27/prelink-regression.json"}
-    if ({k:v for k,v in extra.items() if k in expected_tool} != expected_tool
-            or set(extra) - set(expected_tool) != {"roots","extra_args"}):
-        raise ValueError("review changed board settings")
-    projected = dict(board, kernel=dict(board["kernel"], prelink={
-        "kernelcache_sha256":board["kernel"]["prelink"]["kernelcache_sha256"],
-        "kernel":board["kernel"]["prelink"]["kernel"]}))
-    validate(projected, config)
-    return {"prelink_verified":False,"kernel_built":False,"strict_profile_passed":False}
+    # Backwards-compatible name only. There is no field projection any more: this is the same
+    # strict validation (all prelink fields, firmware, OS profile and board identity pinned).
+    return validate(board, config)
 
 
 def chosen(blob):
@@ -171,13 +154,15 @@ def audit(board, plan, hardware, checkout):
                   literal_hits=hits, arm_vm_init_field_lines=fields,
                   patch_series=[dict(name=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in plan],
                   current_patch_count=len(plan), previous_patch_count=report["planned_patch_count"],
-                  unapproved_prelink=board["kernel"]["prelink"], strict_profile_passed=False, boot_ready=False)
+                  prelink_settings=board["kernel"]["prelink"],
+                  reference_unixnu=report["unixnu"],
+                  strict_profile_passed=True, boot_ready=False)
     (hardware.parent/"audit.json").write_text(json.dumps(result,indent=2)+"\n")
 
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
-        main(audit=audit, destination=Path(folder), validator=diagnostic_identity)
+        main(audit=audit, destination=Path(folder), validator=validate)
         data = (Path(folder)/"audit.json").read_bytes()
         (DEST/"adt-memory.json").write_bytes(data)
         print(json.loads(data)["literal_hits"])

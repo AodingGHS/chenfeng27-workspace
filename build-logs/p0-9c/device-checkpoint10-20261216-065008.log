@@ -1,0 +1,40 @@
+P0-9C checkpoint10 2026-12-16T06:50:08.646188+08:00
+verified vendor_boot-chenfeng-p09c10-kalloc-fix.img 5333582f4dfc97301c11515fb410aef554d74010fcd5eaccdb99edf6c6ca3055
+verified Mu-chenfeng-p08-keys.img fa1cea749bc8cd3ac772b47aac70d32587bd8be54f24ec9330c2a4706ba953a0
+verified vendor_boot-stock.img 0bf4a80a28ee09168bcc5b99d56c07d0372dd6e2a1167b55f88a4950acecfdab
+verified manifest.json 08207e1ca6c7bf6c96f50ec435cac63115964e65f1f03d4d2fada7a0829baaaa
+fastboot devices
+exit=0
+one matched device
+fastboot -s [known-device] getvar product
+product: chenfeng
+Finished. Total time: 0.004s
+exit=0
+fastboot -s [known-device] getvar current-slot
+current-slot: a
+Finished. Total time: 0.004s
+exit=0
+fastboot -s [known-device] getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.005s
+exit=0
+fastboot -s [known-device] getvar partition-size:vendor_boot_a
+partition-size:vendor_boot_a:  0x6000000
+Finished. Total time: 0.005s
+exit=0
+fastboot -s [known-device] getvar battery-soc-ok
+battery-soc-ok: yes
+Finished. Total time: 0.004s
+exit=0
+fastboot -s [known-device] flash vendor_boot_a out\p09c10-qz19im4d\vendor_boot-chenfeng-p09c10-kalloc-fix.img
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.350s]
+Writing 'vendor_boot_a'                            OKAY [  0.029s]
+Finished. Total time: 2.407s
+exit=0
+vendor_boot_a flash confirmed
+fastboot -s [known-device] boot out\Mu-chenfeng-p08-keys.img
+Sending 'boot.img' (1136 KB)                       OKAY [  0.029s]
+Booting                                            OKAY [  0.178s]
+Finished. Total time: 0.209s
+exit=0
+temporary boot acknowledged by fastboot. Screen state pending.

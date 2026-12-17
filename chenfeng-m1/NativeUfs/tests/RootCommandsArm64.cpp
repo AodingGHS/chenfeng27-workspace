@@ -13,7 +13,7 @@ extern "C" void *memcpy(void *out, const void *in, size_t n) {
 #include "../RootTransportLayout.h"
 using IOReturn=uint32_t;
 constexpr IOReturn kIOReturnSuccess=0, kIOReturnError=0xe00002bc,
-  kIOReturnBadArgument=0xe00002c2, kIOReturnIOError=0xe00002ca,
+  kIOReturnBadArgument=0xe00002c2, kIOReturnUnsupported=0xe00002c7, kIOReturnIOError=0xe00002ca,
   kIOReturnBusy=0xe00002d5, kIOReturnTimeout=0xe00002d6, kIOReturnNotReady=0xe00002d8;
 constexpr unsigned kMicrosecondScale=1, kMillisecondScale=1000;
 struct Host { uint8_t *virt; uint64_t phys; bool ready,poisoned; uintptr_t hc; void *lock; };

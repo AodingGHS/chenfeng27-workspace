@@ -30,10 +30,17 @@ PROFILE = DEVICE / "profiles/os" / TARGET_PROFILE / "profile.toml"
 POLICY = DEVICE / "package/prelink-regression.json"
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+HEX_ADDRESS = re.compile(r"0[xX][0-9a-fA-F]{1,16}")
+BRANCH_HEADER = re.compile(r"===== native_original_branches: ([0-9]+) =====")
 
 
 def parse_record(text: str) -> dict:
-    """Extract missing/stubbed sites and branch symbols from a logged prelink record."""
+    """Extract missing/stubbed sites and branch symbols from a logged prelink record.
+
+    The parser is strict: every line between the record markers must be a recognized record
+    line, site addresses must be complete 64-bit hex literals, site counts must be positive
+    32-bit integers, and the declared native_original_branches count must match the branch lines.
+    """
     text = ANSI.sub("", text)
     start = text.find("===== prelink record:")
     if start < 0:
@@ -41,23 +48,45 @@ def parse_record(text: str) -> dict:
     end = text.find("===== end of prelink record =====", start)
     if end < 0:
         raise ValueError("prelink record is not terminated")
-    record = dict(missing={}, stubbed={}, branches=[])
+    record = dict(missing={}, stubbed={}, branches=[], declared_branches=None)
 
     for line in text[start:end].splitlines():
-        parts = line.strip().split("\t")
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("===== prelink record:"):
+            continue
+        header = BRANCH_HEADER.fullmatch(stripped)
+        if header:
+            if record["declared_branches"] is not None:
+                raise ValueError("duplicate native_original_branches header")
+            declared = int(header.group(1))
+            if declared > 1_000_000:
+                raise ValueError(f"native_original_branches out of range: {declared}")
+            record["declared_branches"] = declared
+            continue
+        parts = stripped.split("\t")
         if len(parts) == 4 and parts[0] in ("missing", "stubbed"):
             _, owner, address, count = parts
-            try:
-                value = int(count)
-            except ValueError:
-                raise ValueError(f"bad site count: {line!r}")
-            record[parts[0]].setdefault(owner, {})[address] = value
-        elif parts[:1] == ["branch"] and len(parts) >= 2:
+            if (not owner or not HEX_ADDRESS.fullmatch(address) or not count.isdigit()
+                    or not 0 < int(count) <= 0xFFFFFFFF):
+                raise ValueError(f"bad site line: {line!r}")
+            value = int(count)
+            sites = record[parts[0]].setdefault(owner, {})
+            key = address.lower()
+            if key in sites:
+                raise ValueError(f"duplicate site: {line!r}")
+            sites[key] = value
+        elif len(parts) == 2 and parts[0] == "branch" and parts[1]:
             record["branches"].append(parts[1])
-        elif parts[:1] == ["====="]:
-            continue
-        elif line.strip().startswith("===== native_original_branches"):
-            continue
+        else:
+            raise ValueError(f"unrecognized prelink record line: {line!r}")
+    if record["declared_branches"] is None:
+        raise ValueError("missing native_original_branches header")
+    if len(record["branches"]) != record["declared_branches"]:
+        raise ValueError(
+            f"native_original_branches declares {record['declared_branches']} "
+            f"but {len(record['branches'])} branch lines were found")
     return record
 
 

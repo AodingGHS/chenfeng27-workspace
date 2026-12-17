@@ -3,11 +3,15 @@
   "default_profile": "ios-27.0.1-24A446",
   "default_matches": true,
   "target_cache": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
-  "policy_cache": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
-  "policy_matches": false,
+  "policy_cache": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
+  "policy_matches": true,
   "logged_ipsw_files": [
     "iPad17,1,iPad17,2,iPad17,3,iPad17,4_27.0.1_24A446_Restore.ipsw"
   ],
+  "prelink_tool": "scripts/prelink-logged.py",
+  "prelink_tool_sha256": "4e5d593f96d85943d180cb46e4e7f46b97add7e08535000839ff1b48f5b6ed30",
+  "prelink_policy": "kits/chenfeng27/prelink-regression.json",
+  "prelink_policy_sha256": "a927a20ddd64e964160b1dfaddd00465f44709353a2fd3da2e3a38163f5c97b4",
   "logged_kernels": [
     [
       "ipados-27.0.1-24A446",

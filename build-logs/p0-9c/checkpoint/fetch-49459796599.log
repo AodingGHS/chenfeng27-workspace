@@ -1,0 +1,44 @@
+watching AodingGHS/UniXNU-private-build run 49459796599  2026-12-15T12:02:41+08:00
+[12:02:44] in_progress 
+[12:03:17] in_progress 
+[12:03:50] in_progress 
+[12:04:22] in_progress 
+[12:04:55] in_progress 
+[12:05:28] in_progress 
+[12:06:01] in_progress 
+[12:06:33] in_progress 
+[12:07:05] in_progress 
+[12:07:38] in_progress 
+[12:08:11] in_progress 
+[12:08:44] completed success
+run finished: success
+=== artifacts ===
+16840824046  kernel-macho  27785806
+16840774078  unixnu-chenfeng27-logs-1  68988
+=== download ===
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/kernel-macho/kernel.macho
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/archive-03-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/archive-04-build-corecrypto-14.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/archive-05-build-libpthread-kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/archive-06-build-platform-sleep-stub.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/archive-07-fileset-reference-logged.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/component-ArmCpu.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/component-ArmDTPlatform.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/kernel-bootstrap.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/kernel.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/prelink.log
+/mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/storage-headers.log
+kernel.macho: /mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/kernel-macho/kernel.macho
+verify log:   /mnt/e/新建文件夹 (2)/build-logs/p0-9c/checkpoint/ci-49459796599/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+local kernel.macho bytes: 93683712
+local kernel.macho sha256: 1e5544f43a6f19eeef5b347d836704a72a6ea28ed1c8a3eef9dbe57cbddccdac
+CI log size: 93683712
+CI log sha256: 1e5544f43a6f19eeef5b347d836704a72a6ea28ed1c8a3eef9dbe57cbddccdac
+MATCH: True
+copied to /mnt/e/新建文件夹 (2)/out/firstboot-p09c2-checkpoint/kernel.macho
+=== delete the private artifacts ===
+deleting artifact 16840824046
+deleting artifact 16840774078
+artifacts after delete:
+FETCH_VERIFY_DONE

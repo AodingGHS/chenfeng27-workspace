@@ -1,0 +1,7 @@
+=== retry9 wrapper start 2026-12-16T04:35:33+08:00 ===
+[04:35:34] status: queued  attempt=1
+[04:49:42] attempt 1 did not succeed; sleeping 1800s before next retry
+[05:19:43] status: completed failure attempt=1
+[05:19:43] rerun after failure
+{"attempt":2,"conclusion":"","status":"queued"}
+RETRY9_SUCCESS 2026-12-16T05:31:42+08:00 attempt=2

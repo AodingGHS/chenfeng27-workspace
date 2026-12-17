@@ -458,7 +458,15 @@ void NativeUfs::adoptAndRead (unsigned level)
   if (!fwList || (fwList & 0xfff)) {
     panic ("NATIVE_UFS adopt: no usable firmware list base=%llx", fwList);
   }
-  IOMemoryDescriptor *region = IOMemoryDescriptor::withPhysicalAddress (fwList, 16384, kIODirectionInOut);
+  // UTRLBA holds the controller's bus address. On chenfeng the kernel physical address is
+  // bus + DRAM base (native-ufs-dma-bias); refuse to map/zero the bus address as CPU memory.
+  uint64_t dmaBias = 0;
+  if (!PE_parse_boot_argn ("native-ufs-dma-bias", &dmaBias, sizeof (dmaBias)) || !dmaBias ||
+      fwList > ~0ULL - dmaBias) {
+    panic ("NATIVE_UFS adopt: native-ufs-dma-bias required for firmware list base=%llx", fwList);
+  }
+  const uint64_t cpuPhys = fwList + dmaBias;
+  IOMemoryDescriptor *region = IOMemoryDescriptor::withPhysicalAddress (cpuPhys, 16384, kIODirectionInOut);
   OSSharedPtr<IOMemoryMap> regionMap;
   if (region) {
     regionMap = OSSharedPtr<IOMemoryMap> (region->map (kIOMapAnywhere), OSNoRetain);
@@ -1105,7 +1113,7 @@ static void hostWaitDone (uint64_t started)
 
 static void hostInterrupt (void *)
 {
-  if (read32 (gHost.hc, 0x20) & 1) {
+  if (!gNoIS && (read32 (gHost.hc, 0x20) & 1)) {
     write32 (gHost.hc, 0x20, 1);
     __asm__ volatile ("dsb sy" ::: "memory");
   }
@@ -1998,12 +2006,16 @@ static bool hostBringUp (const char **why)
     gRootDiagnostic.cba2r = gHost.smmu ? read32 (gHost.smmu, 0x1800 + 4 * (report[0] >> 16)) : 0;
   }
   {
+    // With the SMMU skipped (native-ufs-smmu-skip) gHost.smmu is null and the firmware mapping is
+    // kept; the reachable range is then bounded only by the controller's addressing width.
     uint64_t limit = wide ? ~0ULL : 0x100000000ULL;
-    const uint32_t idr2 = gHost.smmu ? read32 (gHost.smmu, 0x28) : 0;
-    for (unsigned shift = 0; shift <= 8; shift += 4) {
-      const unsigned bits = ufsSmmuAddressBits ((idr2 >> shift) & 15);
-      const uint64_t width = bits ? (bits >= 64 ? ~0ULL : 1ULL << bits) : 0;
-      if (width < limit) limit = width;
+    if (gHost.smmu) {
+      const uint32_t idr2 = read32 (gHost.smmu, 0x28);
+      for (unsigned shift = 0; shift <= 8; shift += 4) {
+        const unsigned bits = ufsSmmuAddressBits ((idr2 >> shift) & 15);
+        const uint64_t width = bits ? (bits >= 64 ? ~0ULL : 1ULL << bits) : 0;
+        if (width < limit) limit = width;
+      }
     }
     gDmaLimit = limit;
   }

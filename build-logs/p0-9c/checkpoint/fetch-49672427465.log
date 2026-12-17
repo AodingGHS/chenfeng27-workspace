@@ -1,0 +1,55 @@
+watching AodingGHS/UniXNU-private-build run 49672427465  2026-12-16T07:19:07+08:00
+[07:19:09] in_progress 
+[07:19:40] in_progress 
+[07:20:11] in_progress 
+[07:20:43] in_progress 
+[07:21:14] in_progress 
+[07:21:45] in_progress 
+[07:22:17] in_progress 
+[07:22:48] in_progress 
+[07:23:20] in_progress 
+[07:23:51] in_progress 
+[07:24:23] in_progress 
+[07:24:55] in_progress 
+[07:25:26] completed success
+run finished: success
+=== artifacts ===
+16943295268	unixnu-chenfeng27-logs-1	66777
+16940259878	kernel-macho	27788131
+=== artifact unixnu-chenfeng27-logs-1 id=16943295268 size=66777 ===
+signed URL acquired (length 639)
+gid 3756737cc32e4b70 out unixnu-chenfeng27-logs-1.zip
+[07:25:28] active 0/0
+[07:25:29] active 0/66777
+[07:25:30] complete 66777/66777
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49672427465\artifacts\unixnu-chenfeng27-logs-1.zip 66777
+zip entries: 12 ['archive-04-build-corecrypto-14.log', 'archive-05-build-libpthread-kernel.log', 'archive-06-build-platform-sleep-stub.log', 'archive-03-build-corecrypto-14.log', 'archive-07-fileset-reference-logged.log']
+=== artifact kernel-macho id=16940259878 size=27788131 ===
+signed URL acquired (length 623)
+gid c4941ce22a0f4610 out kernel-macho.zip
+[07:25:31] active 0/0
+[07:25:32] active 128878/27788131
+[07:25:33] active 1259374/27788131
+[07:25:34] active 5210274/27788131
+[07:25:35] active 8007591/27788131
+[07:25:36] active 12480477/27788131
+[07:25:37] active 20180151/27788131
+[07:25:38] active 23875443/27788131
+[07:25:39] active 26638888/27788131
+[07:25:40] active 27731591/27788131
+[07:25:41] complete 27788131/27788131
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49672427465\artifacts\kernel-macho.zip 27788131
+zip entries: 1 ['kernel.macho']
+kernel.macho: /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49672427465/artifacts/kernel-macho/kernel.macho
+verify log:   /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49672427465/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+local kernel.macho bytes: 93700096
+local kernel.macho sha256: 3166f5ce64db34bf0e620fa6f1aac2ff544ae8f2225be922d4e15c975067fb8c
+CI log size: 93700096
+CI log sha256: 3166f5ce64db34bf0e620fa6f1aac2ff544ae8f2225be922d4e15c975067fb8c
+MATCH: True
+copied to /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/out/firstboot-p09c12-bdev/kernel.macho
+=== delete the private artifacts ===
+deleting artifact 16943295268
+deleting artifact 16940259878
+artifacts after delete:
+FETCH_VERIFY_DONE

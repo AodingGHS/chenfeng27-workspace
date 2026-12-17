@@ -16,6 +16,6 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(filter $(TARGET_DEVICE), chengfeng zorn ruyi peridot houji shennong aurora),$(TARGET_DEVICE))
+ifeq ($(filter $(TARGET_DEVICE), chenfeng zorn ruyi peridot houji shennong aurora),$(TARGET_DEVICE))
 include $(call all-subdir-makefiles,$(LOCAL_PATH))
 endif

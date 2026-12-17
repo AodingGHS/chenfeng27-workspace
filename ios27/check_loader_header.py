@@ -18,32 +18,79 @@ DRIVER = ROOT/"chenfeng-handoff/DarwinBootPkg/Driver/DarwinBoot.c"
 
 
 def member_info(data):
+    if len(data) < 32:
+        raise ValueError("truncated Mach-O header")
+
     def commands(header):
+        if header < 0 or header + 32 > len(data):
+            raise ValueError("truncated Mach-O header")
         count,length = struct.unpack_from("<II",data,header+16)
         at = header+32
         stop = at+length
-        if stop>len(data):
+        if length > len(data) - at:
             raise ValueError("invalid command area")
         for _ in range(count):
             if at+8>stop:
                 raise ValueError("truncated command")
             cmd,n = struct.unpack_from("<II",data,at)
-            if n<8 or at+n>stop:
+            if n<8 or (n & 7) or at+n>stop:
                 raise ValueError("invalid command size")
             yield cmd,data[at:at+n]
             at+=n
         if at!=stop:
             raise ValueError("command count mismatch")
-    header, = [struct.unpack_from("<Q",buf,16)[0] for cmd,buf in commands(0)
-               if cmd==0x80000035 and buf[struct.unpack_from("<I",buf,24)[0]:].split(b"\0")[0]==b"com.apple.kernel"]
+
+    def fileset_name(buf):
+        if len(buf) < 32:
+            raise ValueError("truncated fileset entry")
+        pos, = struct.unpack_from("<I",buf,24)
+        if not 32 <= pos < len(buf):
+            raise ValueError("bad fileset identifier offset")
+        stop = buf.find(b"\0", pos)
+        if stop < 0:
+            raise ValueError("unterminated fileset identifier")
+        try:
+            ident = buf[pos:stop].decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise ValueError("bad fileset identifier encoding") from error
+        if not ident:
+            raise ValueError("empty fileset identifier")
+        return ident
+
+    kernel_headers = []
+    seen_ids = set()
+    for cmd,buf in commands(0):
+        if cmd==0x80000035:
+            ident = fileset_name(buf)
+            if ident in seen_ids:
+                raise ValueError("duplicate fileset identifier: " + ident)
+            seen_ids.add(ident)
+            if ident == "com.apple.kernel":
+                kernel_headers.append(struct.unpack_from("<Q",buf,16)[0])
+    if len(kernel_headers) != 1:
+        raise ValueError("missing or duplicate com.apple.kernel member")
+    header = kernel_headers[0]
     member = list(commands(header))
-    entry, = [struct.unpack_from("<Q",buf,272)[0] for cmd,buf in member if cmd==5]
+    entries = []
+    for cmd,buf in member:
+        if cmd==5:
+            if len(buf) != 288:
+                raise ValueError("invalid LC_UNIXTHREAD size")
+            if struct.unpack_from("<II",buf,8) != (6,68):
+                raise ValueError("unexpected LC_UNIXTHREAD flavor")
+            entries.append(struct.unpack_from("<Q",buf,272)[0])
+    if len(entries) != 1:
+        raise ValueError("missing or duplicate LC_UNIXTHREAD")
+    entry = entries[0]
     exec_ranges = []
     for cmd,buf in member:
-        if cmd==25 and struct.unpack_from("<I",buf,60)[0]&4:
-            va,_,_,n=struct.unpack_from("<QQQQ",buf,24)
-            if n:
-                exec_ranges.append((va,va+n))
+        if cmd==25:
+            if len(buf) < 72:
+                raise ValueError("truncated segment command")
+            if struct.unpack_from("<I",buf,60)[0]&4:
+                va,_,_,n=struct.unpack_from("<QQQQ",buf,24)
+                if n:
+                    exec_ranges.append((va,va+n))
     return header,entry,exec_ranges
 
 

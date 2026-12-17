@@ -104,6 +104,8 @@ ChenfengDiagEntry (
   CONST VOID         *Prop;
   UINT8              *Bytes;
   UINTN              Index;
+  UINTN              Copy;
+  CHAR8              BootArgs[129];
 
   mUsed = 0;
   Say ("\r\n\r\n===== CHENFENG DIAG =====\r\n");
@@ -111,6 +113,8 @@ ChenfengDiagEntry (
   Hob = GetFirstGuidHob (&mEntryArgHobGuid);
   if (Hob == NULL) {
     Say ("entry-arg HOB: MISSING (SEC did not publish x0)\r\n");
+  } else if (GET_GUID_HOB_DATA_SIZE (Hob) < sizeof (UINT64)) {
+    Say ("entry-arg HOB: too small (%u bytes)\r\n", (UINT32)GET_GUID_HOB_DATA_SIZE (Hob));
   } else {
     Dtb = ReadUnaligned64 ((CONST UINT64 *)GET_GUID_HOB_DATA (Hob));
     Say ("x0 = 0x%lx (hob %u bytes)\r\n", Dtb, (UINT32)GET_GUID_HOB_DATA_SIZE (Hob));
@@ -126,21 +130,33 @@ ChenfengDiagEntry (
         if (ReadInitrdProp ((VOID *)(UINTN)Dtb, Chosen, "linux,initrd-start", &Start) &&
             ReadInitrdProp ((VOID *)(UINTN)Dtb, Chosen, "linux,initrd-end", &End))
         {
-          Say ("  initrd size = 0x%lx\r\n", End - Start);
-          Bytes = (UINT8 *)(UINTN)Start;
-          Say ("  initrd first 16:");
-          for (Index = 0; Index < 16; Index++) {
-            Say (" %02x", Bytes[Index]);
+          if (End <= Start) {
+            Say ("  initrd range invalid: start=0x%lx end=0x%lx\r\n", Start, End);
+          } else {
+            Say ("  initrd size = 0x%lx\r\n", End - Start);
+            if (End - Start < 16) {
+              Say ("  initrd too small for a 16-byte header dump\r\n");
+            } else {
+              Bytes = (UINT8 *)(UINTN)Start;
+              Say ("  initrd first 16:");
+              for (Index = 0; Index < 16; Index++) {
+                Say (" %02x", Bytes[Index]);
+              }
+              Say ("\r\n");
+            }
           }
-
-          Say ("\r\n");
         }
 
         Prop = FdtGetProp ((VOID *)(UINTN)Dtb, Chosen, "bootargs", &Len);
         if (Prop == NULL) {
           Say ("  bootargs: ABSENT\r\n");
+        } else if (Len <= 0) {
+          Say ("  bootargs: EMPTY\r\n");
         } else {
-          Say ("  bootargs (%d): %a\r\n", Len, (CONST CHAR8 *)Prop);
+          Copy = ((UINTN)Len < sizeof (BootArgs) - 1) ? (UINTN)Len : (sizeof (BootArgs) - 1);
+          CopyMem (BootArgs, Prop, Copy);
+          BootArgs[Copy] = 0;
+          Say ("  bootargs (%d, shown %u): %a\r\n", Len, (UINT32)Copy, BootArgs);
         }
       }
     }

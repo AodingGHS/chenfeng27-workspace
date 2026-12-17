@@ -90,7 +90,7 @@ class SettingsManager (UpdateSettingsManager, SetupSettingsManager, PrEvalSettin
 
         for f in changedFilesList:
             if "BaseTools" in f:
-                if os.path.splitext(f) not in [".txt", ".md"]:
+                if os.path.splitext(f)[1] not in (".txt", ".md"):
                     build_these_packages = possible_packages
                     break
 

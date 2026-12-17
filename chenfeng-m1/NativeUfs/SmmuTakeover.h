@@ -54,30 +54,33 @@ static UfsSmmuPlan planUfsSmmuBank(uint16_t stream, uint64_t dma, uint64_t bytes
     uint32_t s2cr = read(0xc00 + 4 * i);
     uint32_t mask = (smr >> 16) & 0x7fff;
     bool match = ((smr ^ stream) & 0xffff & ~mask) == 0;
-    bool ourBank = ((s2cr >> 16) & 3) == 0 && (s2cr & 255) == p.bank;
+    // SMMUv2 S2CR: TYPE is bits [17:16] (0 translate, 1 bypass, 2 fault), CBNDX is bits [7:0].
+    const uint32_t type = (s2cr >> 16) & 3U;
+    const uint32_t cbndx = s2cr & 0xffU;
+    bool ourBank = (type == 0) && (cbndx == p.bank);
     if (match) {
       ++matches;
       if (matches > 1 || mask) {
         p.slot = i; p.smr = smr; p.s2cr = s2cr;
         p.error = "conflicting UFS stream mapping"; return p;
       }
-      // chenfeng: the bootloader already maps our stream (smr mask 0).  Nothing else runs at this
-      // point, so take that entry over and reprogram it below instead of demanding a bypass bank.
-      p.reuse = true; p.slot = i;
-      if ((s2cr & 3U) == 1U) {
-        // The stream translates through its own context bank; reuse that bank rather than looking
-        // for a free one, and disable its translation as part of the takeover.
-        p.bank = s2cr & 0xffU;
-        p.ownBank = true;
+      if (type != 0 || cbndx != p.bank) {
+        // Only a stream that already translates through the candidate bank can be taken over here.
+        // This error is retryable so a mapping left on a fallback bank is found again lower down.
+        p.slot = i; p.smr = smr; p.s2cr = s2cr;
+        p.error = "UFS stream maps another context bank"; return p;
       }
+      // chenfeng: the bootloader already maps our stream (smr mask 0) through this bank.  Nothing
+      // else runs at this point, so take that entry over and reprogram it below.
+      p.reuse = true; p.slot = i; p.ownBank = true;
     } else if (ourBank) {
       p.slot = i; p.smr = smr; p.s2cr = s2cr;
       p.error = "reserved context bank already used"; return p;
     }
   }
   uint32_t sctlr = read((p.pages + p.bank) * 4096);
-  if (!p.ownBank && ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
-                                (read(0x1800 + 4 * p.bank) & ~1U))))) {
+  if ((sctlr & 1) || (p.reuse && (sctlr || read(0x1000 + 4 * p.bank) != 0x10000 ||
+                                (read(0x1800 + 4 * p.bank) & ~1U)))) {
     p.error = "reserved context bank not bypass"; return p;
   }
   if (p.slot == 0xffffffffU) p.error = "no free stream-match group";
@@ -97,7 +100,7 @@ static UfsSmmuPlan planUfsSmmu(uint16_t stream, uint64_t dma, uint64_t bytes, Re
   // "conflicting" is retried too: our own stream may already sit on a lower bank from an earlier run that had to fall back.
   auto retryable = [](const char *e) {
     return !__builtin_strcmp(e, "reserved context bank already used") || !__builtin_strcmp(e, "reserved context bank not bypass") ||
-           !__builtin_strcmp(e, "conflicting UFS stream mapping");
+           !__builtin_strcmp(e, "conflicting UFS stream mapping") || !__builtin_strcmp(e, "UFS stream maps another context bank");
   };
   if (!retryable(first.error)) return first;
   for (unsigned attempt = 1; attempt < kBankAttempts; ++attempt) {
@@ -116,20 +119,36 @@ static const char *configureUfsSmmu(const UfsSmmuPlan &p, uint16_t stream, Read 
 {
   if (p.error) return p.error;
   unsigned cb = (p.pages + p.bank) * 4096;
-  if (!p.reuse || p.ownBank) write(cb, 0);
+  const uint32_t targetSmr = 0x80000000U | stream;
+  if (p.reuse && p.ownBank) {
+    // Reused own bank: program only registers that still differ. A second pass over an already
+    // configured bank writes nothing, and a refused write still stops before publication.
+    if (read(cb) != 0) write(cb, 0);
+    if (read(cb) != 0) return "SMMU bypass disable readback";
+    if (read(0x1800 + 4 * p.bank) != 1) write(0x1800 + 4 * p.bank, 1);
+    if (read(0x1000 + 4 * p.bank) != 0x10000) write(0x1000 + 4 * p.bank, 0x10000);
+    if (read(0x1800 + 4 * p.bank) != 1 || read(0x1000 + 4 * p.bank) != 0x10000 || read(cb) != 0)
+      return "SMMU VA64 bypass readback";
+    if (read(0xc00 + 4 * p.slot) != p.bank) write(0xc00 + 4 * p.slot, p.bank);
+    if (read(0xc00 + 4 * p.slot) != p.bank) return "SMMU stream context readback";
+    if (read(0x800 + 4 * p.slot) != targetSmr) write(0x800 + 4 * p.slot, targetSmr);
+    if (read(0x800 + 4 * p.slot) != targetSmr || read(0xc00 + 4 * p.slot) != p.bank)
+      return "SMMU stream mapping readback";
+    return nullptr;
+  }
+  // Newly allocated bank: take it over unconditionally and disable translation before exposing it.
+  write(cb, 0);
   if (read(cb) != 0) return "SMMU bypass disable readback";
   // Set VA64 before exposing a newly allocated stream. Repair an exclusive
   // existing 32-bit bypass too; do not silently reuse the faulty state.
   if (read(0x1800 + 4 * p.bank) != 1) write(0x1800 + 4 * p.bank, 1);
-  if (!p.reuse || p.ownBank) write(0x1000 + 4 * p.bank, 0x10000);
+  write(0x1000 + 4 * p.bank, 0x10000);
   if (read(0x1800 + 4 * p.bank) != 1 || read(0x1000 + 4 * p.bank) != 0x10000 || read(cb) != 0)
     return "SMMU VA64 bypass readback";
-  if (!p.reuse || p.ownBank) {
-    write(0xc00 + 4 * p.slot, p.bank);
-    if (read(0xc00 + 4 * p.slot) != p.bank) return "SMMU stream context readback";
-    write(0x800 + 4 * p.slot, 0x80000000U | stream);
-  }
-  if (read(0x800 + 4 * p.slot) != (0x80000000U | stream) ||
+  write(0xc00 + 4 * p.slot, p.bank);
+  if (read(0xc00 + 4 * p.slot) != p.bank) return "SMMU stream context readback";
+  write(0x800 + 4 * p.slot, targetSmr);
+  if (read(0x800 + 4 * p.slot) != targetSmr ||
       read(0xc00 + 4 * p.slot) != p.bank)
     return "SMMU stream mapping readback";
   return nullptr;

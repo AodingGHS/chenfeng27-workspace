@@ -1,0 +1,16 @@
+watching AodingGHS/UniXNU-private-build run 49477981245  2026-12-15T14:17:41+08:00
+[14:17:43] in_progress 
+[14:18:16] in_progress 
+[14:18:48] in_progress 
+[14:19:21] in_progress 
+[14:19:54] in_progress 
+[14:20:30] in_progress 
+[14:21:03] in_progress 
+[14:21:35] in_progress 
+[14:22:06] in_progress 
+[14:22:39] in_progress 
+[14:23:12] completed failure
+run finished: failure
+=== artifacts ===
+16850460654	unixnu-chenfeng27-logs-1	62020
+build did not succeed; keeping artifacts untouched for inspection

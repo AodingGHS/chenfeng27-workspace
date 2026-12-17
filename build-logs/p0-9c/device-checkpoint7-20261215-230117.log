@@ -1,0 +1,96 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261215230117
+用户名: HT\25092
+RunAs 用户: HT\25092
+配置名称: 
+计算机: HT (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1
+进程 ID: 50676
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== 2026-12-15T23:01:17.0306195+08:00 ===
+candidate=E:\新建文件夹 (2)\out\p09c7-j1joj977\vendor_boot-chenfeng-p09c7-fix.img
+candidate_sha256=5ff688bd6266c1b08ada406e2b91eadfba73a2f97cb61ecdca7654f40f1e5df6
+candidate_bytes=100663296
+mu_sha256=fa1cea749bc8cd3ac772b47aac70d32587bd8be54f24ec9330c2a4706ba953a0
+=== devices ===
+5a3e2d70	 fastboot
+devices_exit=0
+=== getvar product ===
+fastboot.exe : product: chenfeng
+所在位置 C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1:28 字符: 17
++     $product = (& $fb -s $serial getvar product 2>&1 | Out-String)
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (product: chenfeng:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.004s
+product_exit=0
+=== getvar current-slot ===
+fastboot.exe : current-slot: a
+所在位置 C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1:30 字符: 14
++     $slot = (& $fb -s $serial getvar current-slot 2>&1 | Out-String)
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (current-slot: a:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.004s
+current-slot_exit=0
+=== getvar is-userspace ===
+fastboot.exe : is-userspace: no
+所在位置 C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1:32 字符: 19
++     $userspace = (& $fb -s $serial getvar is-userspace 2>&1 | Out-Str ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (is-userspace: no:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.004s
+is-userspace_exit=0
+=== getvar partition-size:vendor_boot_a ===
+fastboot.exe : partition-size:vendor_boot_a:  0x6000000
+所在位置 C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1:34 字符: 15
++ ...   $psize = (& $fb -s $serial getvar partition-size:vendor_boot_a 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (partition-size:vendor_boot_a:  0x6000000:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.005s
+partition-size_exit=0
+=== flash vendor_boot_a ===
+fastboot.exe : Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request fai
+led: remote: 'unknown command')
+所在位置 C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1:46 字符: 5
++     & $fb -s $serial flash vendor_boot_a $cand 2>&1 | ForEach-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Fetching super ...known command'):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Failed to fetch first 1048576 bytes of super partition
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.358s]
+Writing 'vendor_boot_a'                            OKAY [  0.031s]
+Finished. Total time: 2.424s
+flash_exit=0
+=== boot Mu ===
+fastboot.exe : Sending 'boot.img' (1136 KB)                       OKAY [  0.028s]
+所在位置 C:\Users\25092\AppData\Local\Temp\opencode\device7_test.ps1:51 字符: 5
++     & $fb -s $serial boot $mu 2>&1 | ForEach-Object { Write-Output $_ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Sending 'boot.i...OKAY [  0.028s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Booting                                            OKAY [  0.188s]
+Finished. Total time: 0.219s
+boot_exit=0
+LOG=E:\新建文件夹 (2)\build-logs\p0-9c\device-checkpoint7-20261215-230117.log
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261215230120
+**********************

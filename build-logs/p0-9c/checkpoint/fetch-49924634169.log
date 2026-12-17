@@ -1,0 +1,53 @@
+watching AodingGHS/UniXNU-private-build run 49924634169  2026-12-17T06:48:13+08:00
+[06:48:15] in_progress 
+[06:48:46] in_progress 
+[06:49:17] in_progress 
+[06:49:49] in_progress 
+[06:50:20] in_progress 
+[06:50:51] in_progress 
+[06:51:22] in_progress 
+[06:51:54] in_progress 
+[06:52:25] in_progress 
+[06:52:56] in_progress 
+[06:53:28] in_progress 
+[06:53:59] in_progress 
+[06:54:30] completed success
+run finished: success
+=== artifacts ===
+17058677051	kernel-macho	27788157
+17057513529	unixnu-chenfeng27-logs-1	66567
+=== artifact kernel-macho id=17058677051 size=27788157 ===
+signed URL acquired (length 621)
+gid 5f12cf3cbaa64be6 out kernel-macho.zip
+[06:54:32] waiting 0/0
+[06:54:33] active 0/27788157
+[06:54:34] active 178030/27788157
+[06:54:35] active 3473518/27788157
+[06:54:36] active 5323866/27788157
+[06:54:37] active 11154092/27788157
+[06:54:38] active 18933848/27788157
+[06:54:39] active 23105758/27788157
+[06:54:40] active 27733521/27788157
+[06:54:41] complete 27788157/27788157
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49924634169\artifacts\kernel-macho.zip 27788157
+zip entries: 1 ['kernel.macho']
+=== artifact unixnu-chenfeng27-logs-1 id=17057513529 size=66567 ===
+signed URL acquired (length 633)
+gid bde6f8b0138349a5 out unixnu-chenfeng27-logs-1.zip
+[06:54:43] waiting 0/0
+[06:54:44] complete 66567/66567
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49924634169\artifacts\unixnu-chenfeng27-logs-1.zip 66567
+zip entries: 12 ['archive-03-build-corecrypto-14.log', 'archive-05-build-libpthread-kernel.log', 'archive-06-build-platform-sleep-stub.log', 'archive-04-build-corecrypto-14.log', 'archive-07-fileset-reference-logged.log']
+kernel.macho: /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49924634169/artifacts/kernel-macho/kernel.macho
+verify log:   /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49924634169/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+local kernel.macho bytes: 93700096
+local kernel.macho sha256: 3f1d7805aae342ea7d44ea08587001f46bd2d081e07b1360d27167202ca17ca8
+CI log size: 93700096
+CI log sha256: 3f1d7805aae342ea7d44ea08587001f46bd2d081e07b1360d27167202ca17ca8
+MATCH: True
+copied to /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/out/firstboot-p09c16-lockdown/kernel.macho
+=== delete the private artifacts ===
+deleting artifact 17058677051
+deleting artifact 17057513529
+artifacts after delete:
+FETCH_VERIFY_DONE

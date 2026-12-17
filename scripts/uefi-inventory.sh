@@ -15,7 +15,7 @@ echo "=== required component strings in the firmware volume ==="
 for f in "$W/out/SILICIUM_UEFI.fd" "$W/out"/Mu-chenfeng*.img; do
   [ -f "$f" ] || continue
   echo "--- $(basename "$f")"
-  for s in UniXNURamDiskDxe UniXNULoader GopFrameBuffer GraphicsOutput SEC EntryArg gBS->HandleProtocol; do
+  for s in UniXNURamDiskDxe UniXNULoader GopFrameBuffer GraphicsOutput SEC EntryArg 'gBS->HandleProtocol'; do
     if grep -qa "$s" "$f" 2>/dev/null; then echo "    found: $s"; fi
   done
 done

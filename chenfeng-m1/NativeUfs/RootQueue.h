@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 // Root queue takeover; shared with the host fault-injection harness.
+#include "UfsAccessFlags.h"
 static bool hostWaitRegister (unsigned offset, uint32_t mask, uint32_t value)
 {
   uint64_t deadline;
@@ -21,7 +22,7 @@ static uint64_t gAdoptBus = 0;
 
 // Classify the proposed CPU-side page without dereferencing it. Outside the
 // loader's allocation does not imply permission to use a firmware page.
-static const char *hostListConflict (uint64_t page, uint64_t base, uint64_t top, uint64_t size)
+[[maybe_unused]] static const char *hostListConflict (uint64_t page, uint64_t base, uint64_t top, uint64_t size)
 {
   if (!base || !size || base > ~0ULL - size || top <= base || top > base + size ||
       !page || (page & 4095) || page > ~0ULL - 4096) return "invalid range";
@@ -43,7 +44,7 @@ static bool hostCheckAdopt (uint64_t expected, const char **why)
   else if (hostLiveList () != expected) *why = "firmware list changed";
   else if (!(read32 (gHost.hc, 0x60) & 1)) *why = "adopted list not running";
   else if (read32 (gHost.hc, 0x58) || read32 (gHost.hc, 0x78)) *why = "firmware request outstanding";
-  else if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) *why = "firmware controller error";
+  else if (!gNoIS && (read32 (gHost.hc, 0x20) & kUfsFatalStatus)) *why = "firmware controller error";
   else return true;
   return false;
 }
@@ -65,7 +66,7 @@ static bool hostStopQueue (const char **why)
     *why = "firmware request outstanding";
     return false;
   }
-  if (read32 (gHost.hc, 0x20) & kUfsFatalStatus) {
+  if (!gNoIS && (read32 (gHost.hc, 0x20) & kUfsFatalStatus)) {
     recordTransport (kIOReturnIOError, 15);
     *why = "firmware controller error";
     return false;
@@ -101,8 +102,8 @@ static bool hostStartQueue (const char **why)
     *why = "request list address";
     return false;
   }
-  gRootDiagnostic.isBefore = read32 (gHost.hc, 0x20);
-  hostWrite (0x20, gRootDiagnostic.isBefore);
+  gRootDiagnostic.isBefore = gNoIS ? 0 : read32 (gHost.hc, 0x20);
+  if (!gNoIS) hostWrite (0x20, gRootDiagnostic.isBefore);
   // UTRLRSR (0x60) = 1 publishes the list; the controller reads back 1 once it accepts requests.
   if (!gNoStop) {
     hostWrite (0x60, 1);

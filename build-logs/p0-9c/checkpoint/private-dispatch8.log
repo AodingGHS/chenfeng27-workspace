@@ -1,0 +1,12 @@
+=== dispatch 2026-12-15T23:47:25+08:00 ===
+p09c6 patch sha256: 3c4f8bd1c9422743f17b3cb299d9069713fe5e6adb34cd99b16f4b53253f9546
+fixture local sha256: 398f95ebd1983715faaf2466677904ed9dcd5d12cf694bc3e3f91c8b6a9db3a2
+pre_build length: 42899
+=== workflow dispatch ===
+https://github.com/AodingGHS/UniXNU-private-build/actions/runs/49580542952
+dispatch exit: 0
+=== recent runs ===
+49580542952  queued    macOS build  9e4097e4e5b88fae1b818a27cfa5014da3ae4699
+49502973542  completed  failure  Sync device documentation  9e4097e4e5b88fae1b818a27cfa5014da3ae4699
+49479717870  completed  success  macOS build  9e4097e4e5b88fae1b818a27cfa5014da3ae4699
+=== end ===

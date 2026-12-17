@@ -1,0 +1,110 @@
+watching AodingGHS/UniXNU-private-build run 49800892630  2026-12-16T20:52:00+08:00
+[20:52:02] in_progress 
+[20:52:34] in_progress 
+[20:53:07] in_progress 
+[20:53:39] in_progress 
+[20:54:11] in_progress 
+[20:54:43] in_progress 
+[20:55:16] in_progress 
+[20:55:48] in_progress 
+[20:56:20] in_progress 
+[20:56:58] in_progress 
+[20:57:31] in_progress 
+[20:58:03] in_progress 
+[20:58:35] completed success
+run finished: success
+=== artifacts ===
+17001371065	kernel-macho	27788149
+17000403063	unixnu-chenfeng27-logs-1	66424
+=== artifact kernel-macho id=17001371065 size=27788149 ===
+signed URL acquired (length 623)
+gid 02172b7f77734612 out kernel-macho.zip
+[20:58:38] active 0/0
+[20:58:39] active 0/0
+[20:58:40] active 0/27788149
+[20:58:41] active 15289/27788149
+[20:58:42] active 111395/27788149
+[20:58:43] active 126680/27788149
+[20:58:44] active 289419/27788149
+[20:58:45] active 646567/27788149
+[20:58:46] active 826791/27788149
+[20:58:47] active 1231987/27788149
+[20:58:48] active 1801023/27788149
+[20:58:49] active 2112319/27788149
+[20:58:50] active 2718527/27788149
+[20:58:51] active 3324735/27788149
+[20:58:52] active 3586879/27788149
+[20:58:53] active 4160319/27788149
+[20:58:54] active 4766527/27788149
+[20:58:55] active 5110591/27788149
+[20:58:56] active 5765951/27788149
+[20:58:57] active 6454079/27788149
+[20:58:58] active 6847295/27788149
+[20:58:59] active 7486271/27788149
+[20:59:00] active 8207167/27788149
+[20:59:01] active 8583999/27788149
+[20:59:02] active 9288511/27788149
+[20:59:03] active 10074943/27788149
+[20:59:04] active 10435391/27788149
+[20:59:05] active 11189055/27788149
+[20:59:06] active 11909951/27788149
+[20:59:07] active 12221578/27788149
+[20:59:08] active 12893322/27788149
+[20:59:09] active 13505376/27788149
+[20:59:10] active 13783904/27788149
+[20:59:11] active 14421781/27788149
+[20:59:12] active 14978837/27788149
+[20:59:13] active 15290133/27788149
+[20:59:14] active 15912725/27788149
+[20:59:15] active 16568085/27788149
+[20:59:16] active 16895765/27788149
+[20:59:17] active 17452821/27788149
+[20:59:18] active 18009877/27788149
+[20:59:19] active 18354547/27788149
+[20:59:20] active 18895219/27788149
+[20:59:21] active 19599731/27788149
+[20:59:22] active 20222323/27788149
+[20:59:23] active 20484467/27788149
+[20:59:24] active 21043552/27788149
+[20:59:25] active 21616992/27788149
+[20:59:26] active 21878036/27788149
+[20:59:27] active 22566164/27788149
+[20:59:28] active 23206294/27788149
+[20:59:29] active 23482627/27788149
+[20:59:30] active 24195345/27788149
+[20:59:31] active 24802764/27788149
+[20:59:32] active 25065183/27788149
+[20:59:33] active 25718406/27788149
+[20:59:34] active 26283620/27788149
+[20:59:35] active 26530371/27788149
+[20:59:36] active 27038188/27788149
+[20:59:37] active 27388051/27788149
+[20:59:38] active 27486355/27788149
+[20:59:39] active 27675396/27788149
+[20:59:40] active 27737343/27788149
+[20:59:41] active 27753727/27788149
+[20:59:42] complete 27788149/27788149
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49800892630\artifacts\kernel-macho.zip 27788149
+zip entries: 1 ['kernel.macho']
+=== artifact unixnu-chenfeng27-logs-1 id=17000403063 size=66424 ===
+signed URL acquired (length 631)
+gid 36310c910ce849fd out unixnu-chenfeng27-logs-1.zip
+[20:59:45] active 0/0
+[20:59:46] active 0/66424
+[20:59:47] active 31719/66424
+[20:59:48] complete 66424/66424
+complete E:\ÐÂ½¨ÎÄ¼þ¼Ð (2)\build-logs\p0-9c\checkpoint\ci-49800892630\artifacts\unixnu-chenfeng27-logs-1.zip 66424
+zip entries: 12 ['archive-03-build-corecrypto-14.log', 'archive-06-build-platform-sleep-stub.log', 'archive-04-build-corecrypto-14.log', 'archive-05-build-libpthread-kernel.log', 'archive-07-fileset-reference-logged.log']
+kernel.macho: /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49800892630/artifacts/kernel-macho/kernel.macho
+verify log:   /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/build-logs/p0-9c/checkpoint/ci-49800892630/artifacts/unixnu-chenfeng27-logs-1/loader-header-verify.log
+local kernel.macho bytes: 93700096
+local kernel.macho sha256: 477e120bfd8b966947feeae9605e0702fa73fa57b2e64ad14035ad8e558e1496
+CI log size: 93700096
+CI log sha256: 477e120bfd8b966947feeae9605e0702fa73fa57b2e64ad14035ad8e558e1496
+MATCH: True
+copied to /mnt/e/æ–°å»ºæ–‡ä»¶å¤¹ (2)/out/firstboot-p09c14-oslog/kernel.macho
+=== delete the private artifacts ===
+deleting artifact 17001371065
+deleting artifact 17000403063
+artifacts after delete:
+FETCH_VERIFY_DONE

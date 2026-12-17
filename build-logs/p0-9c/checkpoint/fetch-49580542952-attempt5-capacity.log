@@ -1,0 +1,33 @@
+watching AodingGHS/UniXNU-private-build run 49580542952  2026-12-16T00:51:40+08:00
+[00:51:42] queued 
+[00:52:15] queued 
+[00:52:47] queued 
+[00:53:19] queued 
+[00:53:52] queued 
+[00:54:24] queued 
+[00:54:57] queued 
+[00:55:29] queued 
+[00:56:01] queued 
+[00:56:33] queued 
+[00:57:06] queued 
+[00:57:38] queued 
+[00:58:10] queued 
+[00:58:43] queued 
+[00:59:15] queued 
+[00:59:47] queued 
+[01:00:20] queued 
+[01:00:52] queued 
+[01:01:25] queued 
+[01:01:57] queued 
+[01:02:30] queued 
+[01:03:03] queued 
+[01:03:35] queued 
+[01:04:08] queued 
+[01:04:40] queued 
+[01:05:12] queued 
+[01:05:44] queued 
+[01:06:17] queued 
+[01:06:49] completed failure
+run finished: failure
+=== artifacts ===
+build did not succeed; keeping artifacts untouched for inspection

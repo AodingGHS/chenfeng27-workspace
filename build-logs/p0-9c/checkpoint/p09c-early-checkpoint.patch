@@ -1,0 +1,77 @@
+diff --git a/osfmk/arm64/start.s b/osfmk/arm64/start.s
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -228,6 +228,41 @@
+  * so that iBoot can compute the reset vector position to set IORVBAR using
+  * only the kernel entry point.  Reset vector = (__start & ~0xfff)
+  */
++
++/*
++ * P0-9C diagnostic candidate only: early-boot checkpoint bars painted directly
++ * into the GOP framebuffer that DarwinBoot passed in boot_args.Video.  MMU,
++ * caches and interrupts are off at every call site below; ARGS is the physical
++ * address of boot_args and x9..x17 are scratch at all of them.  Row is the
++ * first row of a 512x64 bar; LO/HI are the two 16-bit halves of the 32-bpp
++ * little-endian RGBX pixel value.
++ */
++	.macro P09C_CHECKPOINT args, row, lo, hi
++	mov	x9, \args			// boot_args, physical
++	ldr	x10, [x9, #0x28]		// Video.v_baseAddr
++	cbz	x10, 9f
++	ldr	x11, [x9, #0x50]		// Video.v_depth
++	and	w11, w11, #0xff
++	cmp	w11, #32
++	b.ne	9f
++	ldr	x12, [x9, #0x38]		// Video.v_rowBytes
++	cmp	x12, #2048
++	b.lo	9f
++	mov	x13, #\row
++	mov	x14, #64
++	movz	w15, #\lo
++	movk	w15, #\hi, lsl #16
++8:	madd	x16, x13, x12, x10
++	mov	x17, #256			// 256 * 8 bytes = 512 pixels
++7:	stp	w15, w15, [x16], #8
++	subs	x17, x17, #1
++	b.ne	7b
++	add	x13, x13, #1
++	subs	x14, x14, #1
++	b.ne	8b
++9:
++	.endm
++
+ 	.align	3
+ 	.globl EXT(_start)
+ LEXT(_start)
+@@ -472,6 +507,7 @@
+ 	.align 2
+ 	.globl EXT(start_first_cpu)
+ LEXT(start_first_cpu)
++	P09C_CHECKPOINT x0, 64, 0xff00, 0x0000		// A: green, kernel entry reached
+ 
+ 	// Unlock the core for debugging
+ 	msr		OSLAR_EL1, xzr
+@@ -630,12 +666,13 @@
+ Lbootstrap_tables_exhausted:
+ 	// MMU is still off. Stop with the offending cursor/end preserved for
+ 	// the early debugger rather than corrupting memory or forging a map.
++	P09C_CHECKPOINT x20, 256, 0xffff, 0x00ff	// D: white, bootstrap table pool exhausted
+ 	b Lbootstrap_tables_exhausted
+ Lbootstrap_tables_ready:
+ 	/* Ensure TTEs are visible */
+ 	dsb		ish
+ 
+-
++	P09C_CHECKPOINT x20, 128, 0xff00, 0x00ff	// B: yellow, bootstrap tables built
+ 	b		common_start
+ 
+ /*
+@@ -759,6 +796,8 @@
+ 	PAC_INIT_KEY_STATE tmp=x0, tmp2=x1
+ #endif /* HAS_APPLE_PAC */
+ 
++	P09C_CHECKPOINT x20, 192, 0x0000, 0x00ff	// C: red, just before the MMU goes on
++
+ 	// Enable caches, MMU, ROP and JOP
+ 	MOV64   x0, SCTLR_EL1_DEFAULT
+ 	MSR_SCTLR_EL1_X0

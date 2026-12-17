@@ -1,0 +1,139 @@
+at 2026-12-14T12:32:47+08:00
+
+=== 1) DiagRender: revision check present? ===
+25:  if (!EFI_ERROR (gBS->LocateProtocol (&gUniXNUDiagProtocolGuid, NULL, (VOID **)&Protocol)) &&
+28:    CopyMem (&Trace, Protocol->Trace, sizeof (Trace));
+
+=== 2) page: NULL check ordering (Ui used before NULL check) ===
+UniXNUUiShowDiagPage (
+  IN UNIXNU_UI                           *Ui,
+  IN CONST CHAR16                        Lines[][UNIXNU_DIAG_LINE_MAX],
+  IN UINTN                               Count,
+  IN UINT32                              Seconds
+  )
+{
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Black   = PIXEL (0x00, 0x00, 0x00);
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  White   = PIXEL (0xFF, 0xFF, 0xFF);
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Green   = PIXEL (0x50, 0xE0, 0x70);
+  EFI_GRAPHICS_OUTPUT_BLT_PIXEL  Amber   = PIXEL (0xF0, 0xC0, 0x40);
+  UINTN                          Scale;
+  UINTN                          LineH;
+  UINTN                          Top;
+  UINTN                          Left;
+  UINTN                          Index;
+  UINT32                         ElapsedMs = 0;
+  CHAR16                         Footer[64];
+  CHAR16                         BuildLine[UNIXNU_DIAG_LINE_MAX];
+  UINTN                          FooterY;
+  UINTN                          BuildIdx;
+  BOOLEAN                        Graphics;
+
+  mDiagDrainTotal   = 0;
+  mDiagDrainCapped  = 0;
+  mDiagDrainBlocked = FALSE;
+  mDiagPageExit     = 0;
+  Graphics          = (Ui != NULL) && (Ui->Mode == UniXNUUiGraphics) && (Ui->Gop != NULL);
+  BuildIdx          = DiagBuildLine (Lines, Count);
+
+  if ((gST->ConOut != NULL) && !Graphics) {
+
+=== 3) Main.c: diagnostic hardwiring ===
+87:  UniXNUConfigLoad (ImageHandle, &Config);
+109:  UniXNUUiInit (&Config, &Ui);
+125:  UniXNUDiagRender (&Ui);
+131:  Countdown = FALSE;
+142:        Countdown = FALSE;
+163:      Countdown = FALSE;
+179:    Countdown = FALSE;
+
+=== 4) Config.c: first-error recording ===
+1530:DiagConfigFail (
+1558:    gDiagConfig.ReadState  = gDiagConfig.ReadState == UniXNUStateOk ? UniXNUStateOk : UniXNUStateFail;
+1559:    if (gDiagConfig.ReadStatus == 0) {
+1560:      gDiagConfig.ReadStatus = Status;
+1562:    DiagConfigFail (UniXNUStageConfigRead, 0, Status);
+1566:  gDiagConfig.ReadState = UniXNUStateOk;
+1575:    DiagConfigFail (UniXNUStageToml, 0, Status);
+
+=== 5) driver: MediaId check in RamBlockRead ===
+193:RamBlockRead (
+194-  IN EFI_BLOCK_IO_PROTOCOL  *This,
+195-  IN UINT32                  MediaId,
+196-  IN EFI_LBA                 Lba,
+197-  IN UINTN                   BufferSize,
+198-  OUT VOID                  *Buffer
+199-  )
+200-{
+201-  UINTN  Copied;
+202-
+203-  if (Buffer == NULL) {
+204-    return EFI_INVALID_PARAMETER;
+205-  }
+
+=== 6) driver: diag protocol install failure handling ===
+398-
+399-  Handle = NULL;
+400:  Status = gBS->InstallMultipleProtocolInterfaces (
+401-                  &Handle,
+402-                  &gEfiDevicePathProtocolGuid,
+403-                  &mDevicePath,
+404-                  &gEfiBlockIoProtocolGuid,
+405-                  &mBlockIo,
+406-                  NULL
+407-                  );
+408-  mDiag.BlockIoState  = EFI_ERROR (Status) ? UniXNUStateFail : UniXNUStateOk;
+--
+441-  mDiagProtocol.Trace     = &mDiag;
+442-  mDiagHandle             = NULL;
+443:  Status = gBS->InstallMultipleProtocolInterfaces (
+444-                  &mDiagHandle,
+445-                  &gUniXNUDiagProtocolGuid,
+446-                  &mDiagProtocol,
+447-                  NULL
+448-                  );
+449-  if (EFI_ERROR (Status)) {
+450-    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: diag protocol %r (continuing)\n", Status));
+451-  }
+
+=== 7) INFs: libraries vs sources sanity ===
+## @file
+#  UniXNU boot manager core, shared by the application and the DXE driver.
+#
+#  Copyright (c) 2026, UniXNU contributors. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x00010019
+  BASE_NAME      = UniXNULib
+  FILE_GUID      = 2EA3E316-7EC4-4867-9FEA-ABE1D4E9DBA6
+  MODULE_TYPE    = UEFI_DRIVER
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS  = UniXNULib|UEFI_APPLICATION UEFI_DRIVER DXE_DRIVER
+
+[Sources]
+  Internal.h
+  Boot.c
+  Config.c
+  DiagFormat.c
+  DiagRender.c
+  Font.c
+  FontOcLike.c
+  Inject.c
+  Kext.c
+  Logo.c
+  Main.c
+  Menu.c
+  Slice.c
+  Toml.c
+  Ui.c
+  UiOcLike.c
+  Volume.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  UniXNUPkg/UniXNUPkg.dec
+
+[LibraryClasses]
+  BaseLib
+TARGETED_DONE

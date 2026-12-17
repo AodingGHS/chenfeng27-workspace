@@ -1,0 +1,118 @@
+at 2026-12-14T12:33:20+08:00
+=== Inject.c: UniXNUConnectAll ===
+UniXNUConnectAll (
+  VOID
+  )
+{
+  EFI_STATUS  Status;
+  EFI_HANDLE  *Handles;
+  UINTN       Count;
+  UINTN       Index;
+
+  Status = gBS->LocateHandleBuffer (AllHandles, NULL, NULL, &Count, &Handles);
+  if (EFI_ERROR (Status)) {
+    return;
+  }
+
+  for (Index = 0; Index < Count; Index++) {
+    gBS->ConnectController (Handles[Index], NULL, NULL, TRUE);
+  }
+
+  FreePool (Handles);
+}
+
+=== Config.c: volume scan loop ===
+UniXNUConfigLoad (
+  IN  EFI_HANDLE  ImageHandle,
+  OUT UNIXNU_CONFIG   *Config
+  )
+{
+  EFI_STATUS                 Status;
+  EFI_LOADED_IMAGE_PROTOCOL  *Self;
+  EFI_HANDLE                 *Handles;
+  UINTN                      Count;
+  UINTN                      Index;
+  BOOLEAN                    Loaded;
+  TOML_NODE                  *Root;
+  CHAR8                      Error[96];
+  CHAR16                     Label[64];
+
+  ZeroMem (Config, sizeof (*Config));
+  Loaded = FALSE;
+  UniXNUConfigDiagReset ();
+
+  //
+  // The volume UniXNU was started from wins; then every other volume.
+  //
+  if (!EFI_ERROR (gBS->HandleProtocol (ImageHandle, &gEfiLoadedImageProtocolGuid, (VOID **)&Self))) {
+    gDiagConfig.BootVolumeSeen = 1;
+    Loaded = TryVolume (Config, Self->DeviceHandle);
+  }
+
+  if (!Loaded && (Config->Error[0] == '\0')) {
+    Status = gBS->LocateHandleBuffer (ByProtocol, &gEfiSimpleFileSystemProtocolGuid, NULL, &Count, &Handles);
+    if (!EFI_ERROR (Status)) {
+      for (Index = 0; Index < Count && !Loaded && Config->Error[0] == '\0'; Index++) {
+        gDiagConfig.VolumesSeen++;
+        Loaded = TryVolume (Config, Handles[Index]);
+      }
+
+      FreePool (Handles);
+    }
+  }
+
+  if (Loaded) {
+
+=== Menu.c: countdown semantics ===
+
+UINTN
+UniXNUMenuRun (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config,
+  IN BOOLEAN    Countdown
+  )
+{
+  EFI_STATUS     Status;
+  EFI_EVENT      Timer;
+  EFI_EVENT      Events[2];
+  UINTN          EventCount;
+  UINTN          Signaled;
+  EFI_INPUT_KEY  Key;
+  UINTN          Selected;
+  UINTN          Previous;
+  UINTN          Index;
+  BOOLEAN        HasInput;
+  BOOLEAN        UserActive;
+  INTN           RemainingMs;
+  UINTN          RotateMs;
+  UINTN          RotateAccum;
+  INTN           LastShownSecond;
+  UINTN          Count;
+
+  Count    = Config->EntryCount;
+  Selected = Config->DefaultIndex;
+  HasInput = (CountInputDevices () > 0);
+
+  if (!Countdown) {
+    RemainingMs = HasInput ? -1 : (INTN)Config->FallbackTimeout * 1000;
+  } else if (Config->Timeout < 0) {
+    RemainingMs = HasInput ? -1 : (INTN)Config->FallbackTimeout * 1000;
+  } else {
+    RemainingMs = Config->Timeout * 1000;
+  }
+
+  RotateMs = Config->RotateSeconds * 1000;
+  if (!HasInput && (RotateMs == 0)) {
+    RotateMs = DEFAULT_ROTATE_SEC * 1000;
+  }
+
+  UniXNUUiDrawFrame (Ui, Config);
+  for (Index = 0; Index < Count; Index++) {
+    UniXNUUiDrawEntry (Ui, Config, Index, Index == Selected);
+  }
+
+  UniXNUUiDrawStatus (
+    Ui,
+    1,
+    HasInput ? L"Up/Down: select    Enter: boot    1-9: boot entry    Esc: stop timer"
+CONNECT_CONFIG_DONE

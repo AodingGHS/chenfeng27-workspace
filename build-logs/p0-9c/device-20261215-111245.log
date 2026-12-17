@@ -1,0 +1,13 @@
+﻿[11:12:45.259] P0-9C start serial=5a3e2d70
+[11:12:45.505] candidate sha256=D3D13FE632FECCAA636ABF757CF17BEBFBD349319D6C1E36F48B4ADAFE7EBF66
+[11:12:45.510] mu sha256=FA1CEA749BC8CD3AC772B47AAC70D32587BD8BE54F24EC9330C2A4706BA953A0
+[11:12:45.512] flash vendor_boot_a <- E:\新建文件夹 (2)\out\p09b-jk_wxey4\vendor_boot-chenfeng-p09b.img
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.356s]
+Writing 'vendor_boot_a'                            OKAY [  0.036s]
+Finished. Total time: 2.419s
+[11:12:47.971] flash exit=0
+[11:12:50.515] boot E:\新建文件夹 (2)\out\Mu-chenfeng-p08-keys.img
+Sending 'boot.img' (1136 KB)                       OKAY [  0.028s]
+Booting                                            OKAY [  0.179s]
+Finished. Total time: 0.209s
+[11:12:50.781] boot exit=0

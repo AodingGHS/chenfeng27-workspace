@@ -1,0 +1,190 @@
+at 2026-12-14T12:32:29+08:00
+=== Volume.c lines 110-280 (volume open + read file) ===
+    //
+    // Collapse separators so "a//b" and a leading separator do not double up.
+    //
+    if ((C == '\\') && (O > 0) && (Out[O - 1] == L'\\')) {
+      continue;
+    }
+
+    Out[O++] = ((UINT8)C < 0x80) ? (CHAR16)C : L'_';
+  }
+
+  Out[O] = L'\0';
+  return Out;
+}
+
+STATIC
+EFI_STATUS
+OpenRoot (
+  IN  EFI_HANDLE         Volume,
+  OUT EFI_FILE_PROTOCOL  **Root
+  )
+{
+  EFI_STATUS                       Status;
+  EFI_SIMPLE_FILE_SYSTEM_PROTOCOL  *Fs;
+
+  if (Volume == NULL) {
+    return EFI_NOT_FOUND;
+  }
+
+  Status = gBS->HandleProtocol (Volume, &gEfiSimpleFileSystemProtocolGuid, (VOID **)&Fs);
+  if (EFI_ERROR (Status)) {
+    return Status;
+  }
+
+  return Fs->OpenVolume (Fs, Root);
+}
+
+STATIC
+EFI_STATUS
+OpenPath (
+  IN  EFI_HANDLE         Volume,
+  IN  CONST CHAR16       *Path,
+  OUT EFI_FILE_PROTOCOL  **File
+  )
+{
+  EFI_STATUS         Status;
+  EFI_FILE_PROTOCOL  *Root;
+
+  Status = OpenRoot (Volume, &Root);
+  if (EFI_ERROR (Status)) {
+    return Status;
+  }
+
+  Status = Root->Open (Root, File, (CHAR16 *)Path, EFI_FILE_MODE_READ, 0);
+  Root->Close (Root);
+  return Status;
+}
+
+STATIC
+EFI_FILE_INFO *
+GetInfo (
+  IN EFI_FILE_PROTOCOL  *File
+  )
+{
+  EFI_STATUS     Status;
+  UINTN          Size;
+  EFI_FILE_INFO  *Info;
+
+  Size   = 0;
+  Status = File->GetInfo (File, &gEfiFileInfoGuid, &Size, NULL);
+  if (Status != EFI_BUFFER_TOO_SMALL) {
+    return NULL;
+  }
+
+  Info = AllocatePool (Size);
+  if (Info == NULL) {
+    return NULL;
+  }
+
+  Status = File->GetInfo (File, &gEfiFileInfoGuid, &Size, Info);
+  if (EFI_ERROR (Status)) {
+    FreePool (Info);
+    return NULL;
+  }
+
+  return Info;
+}
+
+EFI_STATUS
+UniXNUReadFile (
+  IN  EFI_HANDLE    Volume,
+  IN  CONST CHAR16  *Path,
+  OUT VOID          **Buffer,
+  OUT UINTN         *Size
+  )
+{
+  EFI_STATUS         Status;
+  EFI_FILE_PROTOCOL  *File;
+  EFI_FILE_INFO      *Info;
+  UINTN              ReadSize;
+  VOID               *Data;
+
+  *Buffer = NULL;
+  *Size   = 0;
+
+  Status = OpenPath (Volume, Path, &File);
+  if (EFI_ERROR (Status)) {
+    return Status;
+  }
+
+  Info = GetInfo (File);
+  if (Info == NULL) {
+    File->Close (File);
+    return EFI_DEVICE_ERROR;
+  }
+
+  if ((Info->Attribute & EFI_FILE_DIRECTORY) != 0) {
+    FreePool (Info);
+    File->Close (File);
+    return EFI_NOT_FOUND;
+  }
+
+  ReadSize = (UINTN)Info->FileSize;
+  FreePool (Info);
+
+  //
+  // One spare zero byte so text files can be treated as C strings.
+  //
+  Data = AllocateZeroPool (ReadSize + 1);
+  if (Data == NULL) {
+    File->Close (File);
+    return EFI_OUT_OF_RESOURCES;
+  }
+
+  Status = File->Read (File, &ReadSize, Data);
+  File->Close (File);
+  if (EFI_ERROR (Status)) {
+    FreePool (Data);
+    return Status;
+  }
+
+  *Buffer = Data;
+  *Size   = ReadSize;
+  return EFI_SUCCESS;
+}
+
+BOOLEAN
+UniXNUFileExists (
+  IN EFI_HANDLE    Volume,
+  IN CONST CHAR16  *Path
+  )
+{
+  EFI_FILE_PROTOCOL  *File;
+
+  if (EFI_ERROR (OpenPath (Volume, Path, &File))) {
+    return FALSE;
+  }
+
+  File->Close (File);
+  return TRUE;
+}
+
+EFI_STATUS
+UniXNUListDirectory (
+  IN  EFI_HANDLE    Volume,
+  IN  CONST CHAR16  *Path,
+  OUT CHAR16        ***Names,
+  OUT UINTN         *Count
+  )
+{
+  EFI_STATUS         Status;
+  EFI_FILE_PROTOCOL  *Dir;
+
+=== which EFI status could the read return UNSUPPORTED? grep ===
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Boot.c:35:  return EFI_UNSUPPORTED;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Boot.c:61:    return EFI_UNSUPPORTED;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Boot.c:68:    return EFI_UNSUPPORTED;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Boot.c:79:    return EFI_UNSUPPORTED;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Boot.c:176:    Status = EFI_NOT_FOUND;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Inject.c:88:      NoteDriverFailure (Config, Driver->File, "cannot resolve path", EFI_NOT_FOUND);
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Inject.c:368:      return EFI_NOT_FOUND;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Inject.c:498:    return EFI_UNSUPPORTED;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Inject.c:506:    return EFI_NOT_FOUND;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Slice.c:209:    return EFI_NOT_FOUND;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Ui.c:660:    Status = EFI_NOT_FOUND;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Volume.c:135:    return EFI_NOT_FOUND;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Volume.c:222:    return EFI_DEVICE_ERROR;
+/home/sx/chenfeng-local/p06a1.work/package/UniXNUPkg/Library/UniXNULib/Volume.c:228:    return EFI_NOT_FOUND;
+FS_CODE2_DONE
